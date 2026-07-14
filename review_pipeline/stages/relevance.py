@@ -5,13 +5,13 @@ All candidates are evaluated in a single API call to minimize round trips.
 """
 from __future__ import annotations
 
-import json
 from typing import TypedDict
 
-from review_pipeline import config
-from review_pipeline.arxiv_client import PaperMetadata
-from review_pipeline.clients import LLMVendor, get_tool_call
-from review_pipeline.tools import RELEVANCE_TOOL as _RELEVANCE_TOOL
+from review_pipeline.infra import config
+from review_pipeline.stages.arxiv_client import PaperMetadata
+from review_pipeline.infra.clients import LLMVendor
+from review_pipeline.infra.tools import RELEVANCE_TOOL as _RELEVANCE_TOOL
+from review_pipeline.stages.utils import call_tool_json
 
 _SYSTEM_PREAMBLE = """\
 You are an expert academic paper reviewer. You will be given the full text of a research paper \
@@ -62,15 +62,10 @@ def evaluate_relevance(
         + "\n".join(candidate_lines)
     )
 
-    response = vendor.chat(
-        system=_SYSTEM_PREAMBLE + "\n\n" + paper_markdown,
-        user=user_message,
-        max_tokens=4096,
-        tools=[_RELEVANCE_TOOL],
-    )
-
-    tool_call = get_tool_call(response)
-    raw_scores: list[dict] = json.loads(tool_call.function.arguments).get("scores", [])
+    raw_scores: list[dict] = call_tool_json(
+        vendor, _RELEVANCE_TOOL, _SYSTEM_PREAMBLE + "\n\n" + paper_markdown,
+        user_message, max_tokens=4096,
+    ).get("scores", [])
 
     results: list[RelevanceScore] = []
     for s in raw_scores:

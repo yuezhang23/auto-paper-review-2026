@@ -18,21 +18,20 @@ scores the paper, so they are extracted here and CACHED — ``prepare_paper_sect
 work instead of re-spending the API calls.
 
 ``section_control`` is re-exported by ``scorer`` for backward compatibility (so existing
-``from review_pipeline.scorer import section_control`` imports keep working), but it lives
+``from review_pipeline.stages.scorer import section_control`` imports keep working), but it lives
 here and carries no Claude dependency.
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 import threading
 from pathlib import Path
 from typing import Any
 
-from review_pipeline.paper_prep import build_paper_sections  # noqa: F401  (re-exported)
-from review_pipeline.tools import DIMENSIONS, SECTION_IMPORTANCE_TOOL
-from review_pipeline.clients import get_tool_call
+from review_pipeline.stages.paper_prep import build_paper_sections  # noqa: F401  (re-exported)
+from review_pipeline.infra.tools import DIMENSIONS, SECTION_IMPORTANCE_TOOL
+from review_pipeline.stages.utils import call_tool_json
 
 logger = logging.getLogger(__name__)
 
@@ -155,14 +154,9 @@ def _query_section_importance(items: list[tuple[str, str]], vendor) -> dict[str,
         # NB: keep tool_choice="auto" (the default) — a forced tool_choice 400s under
         # DeepSeek's thinking mode. Disable thinking: this is a bulk classification and
         # reasoning tokens otherwise exhaust the budget before the tool call is emitted.
-        resp = vendor.chat(
-            system=system,
-            user=user,
-            max_tokens=4096,
-            tools=[SECTION_IMPORTANCE_TOOL],
-            thinking=False,
+        args = call_tool_json(
+            vendor, SECTION_IMPORTANCE_TOOL, system, user, max_tokens=4096, thinking=False,
         )
-        args = json.loads(get_tool_call(resp).function.arguments)
     except Exception as exc:  # noqa: BLE001 — fall back to summary defaults
         logger.warning("[section_prep] section-importance query failed: %s", exc)
         return {}

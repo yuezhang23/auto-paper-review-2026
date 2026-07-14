@@ -23,7 +23,7 @@ import anthropic
 from openai import OpenAI
 from tavily import TavilyClient
 
-from review_pipeline import config
+from review_pipeline.infra import config
 
 logger = logging.getLogger(__name__)
 

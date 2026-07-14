@@ -24,16 +24,16 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from review_pipeline import config
-from review_pipeline.clients import (
+from review_pipeline.infra import config
+from review_pipeline.infra.clients import (
     build_anthropic_client,
     build_llm_client,
     get_tool_call,
     llm_chat,
     setup_analysis_client,
 )
-from review_pipeline.scorer import DIMENSION_LABELS, DimensionScores
-from review_pipeline.tools import DIMENSIONS, SCORE_TOOL as _SCORE_TOOL
+from review_pipeline.stages.scorer import DIMENSION_LABELS, DimensionScores
+from review_pipeline.infra.tools import DIMENSIONS, SCORE_TOOL as _SCORE_TOOL
 
 logger = logging.getLogger(__name__)
 

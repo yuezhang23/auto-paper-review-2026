@@ -447,4 +447,56 @@ SECTION_IMPORTANCE_TOOL = {
 }
 
 # ── Convenience list of all tools ────────────────────────────────────────────
-ALL_TOOLS = [QUERY_TOOL, RELEVANCE_TOOL, PLAN_TOOL, REVIEW_TOOL, SCORE_TOOL]
+# ── Stage 2 (Module 2): paper classification ─────────────────────────────────
+CLASSIFY_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_classification",
+        "description": (
+            "Submit a structured classification of the paper: its research area, "
+            "the core problem it addresses, the main method/approach it proposes, "
+            "the contribution type, and salient keywords. Used downstream to focus "
+            "the literature search and grounding."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "primary_area": {
+                    "type": "string",
+                    "description": "The primary research area / subfield (e.g. 'reinforcement learning', 'diffusion models', 'graph neural networks').",
+                },
+                "problem": {
+                    "type": "string",
+                    "description": "One sentence stating the core research problem or task the paper addresses.",
+                },
+                "method": {
+                    "type": "string",
+                    "description": "One sentence naming the main method/approach/mechanism the paper proposes.",
+                },
+                "paper_type": {
+                    "type": "string",
+                    "description": "The dominant contribution type of the paper.",
+                    "enum": [
+                        "new_method",
+                        "empirical_study",
+                        "theory",
+                        "benchmark_or_dataset",
+                        "survey",
+                        "application",
+                        "position",
+                    ],
+                },
+                "keywords": {
+                    "type": "array",
+                    "description": "5-10 salient technical keywords/phrases characterising the paper.",
+                    "items": {"type": "string"},
+                    "minItems": 3,
+                    "maxItems": 10,
+                },
+            },
+            "required": ["primary_area", "problem", "method", "paper_type", "keywords"],
+        },
+    },
+}
+
+ALL_TOOLS = [QUERY_TOOL, RELEVANCE_TOOL, PLAN_TOOL, REVIEW_TOOL, SCORE_TOOL, CLASSIFY_TOOL]

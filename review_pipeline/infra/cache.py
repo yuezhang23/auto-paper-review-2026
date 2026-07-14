@@ -5,6 +5,7 @@ from typing import Any
 
 _STAGE_FILES = {
     "ocr": "paper.mmd",
+    "classification": "classification.json",
     "queries": "queries.json",
     "search_results": "search_results.json",
     "arxiv_metadata": "arxiv_metadata.json",

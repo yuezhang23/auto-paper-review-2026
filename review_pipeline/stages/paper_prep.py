@@ -29,7 +29,7 @@ import concurrent.futures
 import logging
 import re
 
-from review_pipeline import config
+from review_pipeline.infra import config
 
 logger = logging.getLogger(__name__)
 

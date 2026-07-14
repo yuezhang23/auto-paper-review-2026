@@ -9,6 +9,9 @@ review_pipeline/out/
 review_pipeline/data/
 review_pipeline/test_files/
 review_pipeline/step_outputs/
+# main.py writes these relative to the cwd (repo root) at runtime
+step_outputs/
+related_pdfs/
 
 # Python / OS cruft
 __pycache__/

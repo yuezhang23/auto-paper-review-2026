@@ -28,9 +28,9 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from review_pipeline import config
-from review_pipeline.review_scoring import align_reviews_to_dimensions
-from review_pipeline.clients import build_llm_client
+from review_pipeline.infra import config
+from review_pipeline.eval.review_scoring import align_reviews_to_dimensions
+from review_pipeline.infra.clients import build_llm_client
 
 logger = logging.getLogger(__name__)
 

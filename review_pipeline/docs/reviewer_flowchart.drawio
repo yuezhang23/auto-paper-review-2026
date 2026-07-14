@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" modified="2026-07-13T12:00:00.000Z" agent="Claude" version="24.7.17" type="device">
+  <diagram id="high-level-reviewer" name="High-Level Workflow">
+    <mxGraphModel dx="1100" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Automated Paper Reviewer — High-Level Modules" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#000000;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="285" y="20" width="530" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="source" value="Paper source&lt;br&gt;PDF or LaTeX" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="80" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="markdown" value="&lt;b&gt;1. Paper to Markdown Module&lt;/b&gt;&lt;br&gt;Convert and validate Markdown" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="170" width="340" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="classification" value="&lt;b&gt;2. Paper Classification Module&lt;/b&gt;&lt;br&gt;Classify area, problem, method, and type" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="270" width="340" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="optional_group" value="Related-work grounding&lt;br&gt;&lt;i&gt;(optional — skipped by --skip-related-work)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;strokeWidth=2;fontSize=12;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="350" y="380" width="400" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="search" value="&lt;b&gt;3. Literature Search Module&lt;/b&gt;&lt;br&gt;Search, retrieve, and rank related papers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="420" width="340" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="related_understanding" value="&lt;b&gt;4B. Related Paper Understanding&lt;/b&gt;&lt;br&gt;Generate learning note for each related paper" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="510" width="340" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="target_understanding" value="&lt;b&gt;4A. Target Paper Understanding&lt;/b&gt;&lt;br&gt;Understand + evaluate the target paper&lt;br&gt;&lt;i&gt;2 modes: review  |  score&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=3;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="380" y="650" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="output" value="Review Markdown&lt;br&gt;or Score JSON" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="780" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="source" target="markdown"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="markdown" target="classification"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="related-work path" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="classification" target="search"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="search" target="related_understanding"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="related_understanding" target="target_understanding"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="bypass" value="--skip-related-work" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#666666;fontColor=#333333;strokeWidth=2;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="classification" target="target_understanding">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="150" y="305"/><mxPoint x="150" y="695"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="target_understanding" target="output"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 from typing import Any, TypedDict
 
-# Allow running directly (`python -m review_pipeline.scorer …`) by making the package
+# Allow running directly (`python -m review_pipeline.stages.scorer …`) by making the package
 # root importable before the review_pipeline imports below.
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -55,18 +55,19 @@ from claude_agent_sdk import (  # noqa: E402
     tool,
 )
 
-from review_pipeline import tools as _tools  # noqa: E402
-from review_pipeline.tools import (  # noqa: E402
+from review_pipeline.infra import tools as _tools  # noqa: E402
+from review_pipeline.infra.tools import (  # noqa: E402
     DIMENSIONS,  # re-exported for main.py
     SCORE_SCALE_GUIDE,
 )
 # section_control + the cached section-prep orchestration now live in section_prep (shared,
 # Claude-free) so scorer.py and scorer_deepseek.py reuse one implementation. Re-exported here
-# for backward compatibility with `from review_pipeline.scorer import section_control`.
-from review_pipeline.section_prep import (  # noqa: E402,F401
+# for backward compatibility with `from review_pipeline.stages.scorer import section_control`.
+from review_pipeline.stages.section_prep import (  # noqa: E402,F401
     prepare_paper_sections,
     section_control,
 )
+from review_pipeline.stages.utils import build_related_work_context  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +102,7 @@ class DimensionScores(TypedDict):
 # the model behind it changes. DeepSeek is the default (routed through clients.py to its
 # Anthropic-compatible endpoint); "anthropic" runs Claude natively. SCORE_DIMENSION_MODEL
 # optionally overrides the resolved model name.
-from review_pipeline.clients import agent_sdk_target  # noqa: E402
+from review_pipeline.infra.clients import agent_sdk_target  # noqa: E402
 
 _AGENT_VENDOR = os.getenv("SCORE_AGENT_VENDOR", "deepseek")
 _DIM_MODEL, _AGENT_ENV = agent_sdk_target(_AGENT_VENDOR)
@@ -247,17 +248,6 @@ async def _single_user_msg(text: str):
     }
 
 
-def _build_related_work_context(summaries: dict) -> str:
-    if not summaries:
-        return ""
-    lines = ["\n=== RELATED WORK SUMMARIES ===\n"]
-    for i, (arxiv_id, info) in enumerate(summaries.items(), 1):
-        title = info.get("title", arxiv_id) if isinstance(info, dict) else getattr(info, "title", arxiv_id)
-        summary = info.get("summary", "") if isinstance(info, dict) else getattr(info, "summary", "")
-        lines.append(f"[{i}] {title} (arXiv:{arxiv_id})\n{summary}\n")
-    return "\n".join(lines)
-
-
 # ─── Agent runs ─────────────────────────────────────────────────────────────────
 def _dimension_options(server, allow_web: bool) -> ClaudeAgentOptions:
     allowed = ["Skill", "TodoWrite", "mcp__score__submit_score"]
@@ -377,7 +367,7 @@ def _build_dimension_text(paper_sections: dict, selections: list[dict[str, int]]
 async def _score_paper_async(
     paper_sections: dict, selections: list[dict[str, int]], summaries: dict
 ) -> DimensionScores:
-    related = _build_related_work_context(summaries)
+    related = build_related_work_context(summaries)
     sem = asyncio.Semaphore(_AGENT_CONCURRENCY)
 
     async def _run_dim(dim: str) -> DimensionEntry:
@@ -464,8 +454,8 @@ def score_paper(
 
 if __name__ == "__main__":  # pragma: no cover — manual smoke test
     logging.basicConfig(level=logging.INFO)
-    from review_pipeline.paper_prep import build_paper_sections
-    from review_pipeline.clients import LLMVendor
+    from review_pipeline.stages.paper_prep import build_paper_sections
+    from review_pipeline.infra.clients import LLMVendor
 
     path = sys.argv[1] if len(sys.argv) > 1 else "./data/mds_a/4.md"
     md = Path(path).read_text(encoding="utf-8")

@@ -18,7 +18,6 @@ from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
-SEARCHED = [0] * 10
 
 # Shared lock so concurrent batch workers serialize their JSON appends.
 _SCORES_JSON_LOCK = threading.Lock()
@@ -42,7 +41,7 @@ class _PersistentStageCache:
     """
 
     def __init__(self, paper_id: str, cache_dir, backup_root: Path = _STEP_OUTPUTS_DIR):
-        from review_pipeline.cache import StageCache
+        from review_pipeline.infra.cache import StageCache
         self._upstream = StageCache(paper_id, cache_dir)
         self.paper_id = paper_id
         self._backup_dir = Path(backup_root) / paper_id
@@ -100,8 +99,8 @@ def migrate_cache_to_step_outputs(
     Returns a counter dict: ``{"papers", "stages_migrated", "stages_skipped"}``.
     """
     sys.path.insert(0, str(Path(__file__).parent.parent))
-    from review_pipeline import config
-    from review_pipeline.cache import _STAGE_FILES, _TEXT_STAGES
+    from review_pipeline.infra import config
+    from review_pipeline.infra.cache import _STAGE_FILES, _TEXT_STAGES
 
     if cache_dir is None:
         cache_dir = Path(config.CACHE_DIR)
@@ -231,6 +230,15 @@ Batch examples:
         action="store_true",
         help="Use abstracts only for related papers — skips GPU-intensive OCR of related PDFs.",
     )
+    parser.add_argument("--skip-related-work",
+        dest="skip_related",
+        action="store_true",
+        help=(
+            "Skip the optional related-work path entirely (Module 3 Literature Search + "
+            "Module 4B Related Understanding). The review/score is then produced from the "
+            "target paper alone, with no related-work context."
+        ),
+    )
     parser.add_argument("--score-dimensions",
         action="store_true",
         help=(
@@ -278,6 +286,7 @@ def run_pipeline(
     output_path: Path | None = None,
     force_rerun: bool = True,
     skip_ocr_related: bool = False,
+    skip_related: bool = False,
     markdown_path: Path | None = None,
     score_dimensions: bool = False,
     anthropic_api_key: str | None = None,
@@ -292,9 +301,9 @@ def run_pipeline(
     """Execute all pipeline stages with per-stage caching. Returns output file path."""
     sys.path.insert(0, str(Path(__file__).parent.parent))
 
-    from review_pipeline import config
-    from review_pipeline.clients import PipelineClients
-    from review_pipeline import query_gen, search, arxiv_client, relevance, summarizer, reviewer, scorer, section_prep
+    from review_pipeline.infra import config
+    from review_pipeline.infra.clients import PipelineClients
+    from review_pipeline.modules import PipelineContext, ReviewPipeline
 
     config.apply_llm_overrides(
         provider=llm_provider,
@@ -311,175 +320,44 @@ def run_pipeline(
     cache_key = paper_id or (markdown_path.stem if markdown_path else pdf_path.stem)
     cache = _PersistentStageCache(cache_key, config.CACHE_DIR)
 
-    # ── Stage 2: Markdwon or OCR ─────────────────────────────────────────────────────────
-    if markdown_path is not None:
-        print(f"\n[Stage 2/9] Using provided markdown file: {markdown_path}")
-        paper_md = markdown_path.read_text(encoding="utf-8")
-        cache.save("ocr", paper_md)
-    elif force_rerun or not cache.exists("ocr"):
-        from review_pipeline import ocr
-        print("\n[Stage 2/9] Converting PDF to Markdown (DeepSeek OCR-2)...")
-        ocr_output_path = pdf_path.parent / f"{cache_key}_ocr_output"
-        paper_md, _ = ocr.convert_pdf_to_markdown(paper_id, pdf_path, ocr_output_path, ocr_engine=ocr_engine)
-        cache.save("ocr", paper_md)
-        SEARCHED[2] += 1
-        print(f"  Saved markdown ({len(paper_md):,} chars)")
-    else:
-        print("\n[Stage 2/9] OCR cache hit — loading existing markdown.")
-        paper_md = cache.load("ocr")
+    # Build the per-run context and hand it to the OO pipeline. Each flowchart
+    # module (Markdown → Classification → Literature Search → Understanding →
+    # Review) owns its cached stage(s); see review_pipeline.modules.
+    ctx = PipelineContext(
+        paper_id=paper_id,
+        cache_key=cache_key,
+        cache=cache,
+        clients=clients,
+        venue=venue,
+        force_rerun=force_rerun,
+        skip_ocr_related=skip_ocr_related,
+        skip_related=skip_related,
+        score_dimensions=score_dimensions,
+        pdf_path=Path(pdf_path) if pdf_path is not None else None,
+        markdown_path=Path(markdown_path) if markdown_path is not None else None,
+        output_path=Path(output_path) if output_path is not None else None,
+        ocr_engine=ocr_engine,
+    )
+    result = ReviewPipeline(ctx).run()
 
-    # ── Stage 3: Query Generation (DeepSeek) ─────────────────────────────────
-    if force_rerun or not cache.exists("queries"):
-        print("\n[Stage 3/9] Generating arXiv search queries...")
-        queries = query_gen.generate_search_queries(
-            paper_md, venue=venue, vendor=clients.vendor("query")
-        )
-        cache.save("queries", queries)
-        SEARCHED[3] += 1
-        print(f"  Generated {len(queries)} queries")
-    else:
-        print("\n[Stage 3/9] Query cache hit.")
-        queries = cache.load("queries")
-        print(f"  Loaded {len(queries)} cached queries. e.g. {queries[0] if queries else ''}")
-
-    # ── Stage 4: Tavily Search ────────────────────────────────────────────────
-    if force_rerun or not cache.exists("search_results") or not cache.load("search_results"):
-        print(f"\n[Stage 4/9] Searching arXiv via Tavily ({len(queries)} queries)...")
-        print(f"example qry: {queries[0] if queries else ''}")
-        results = search.run_searches(queries, client=clients.tavily)
-        cache.save("search_results", results)
-        SEARCHED[4] += 1
-        print(f"  Found {len(results)} unique results")
-    else:
-        print("\n[Stage 4/9] Search cache hit.")
-        results = cache.load("search_results")
-
-    arxiv_ids = search.extract_arxiv_ids(results)
-    if not arxiv_ids:
-        logger.warning("No arXiv IDs extracted from search results.")
-        # redo stage 4
-        results = search.run_searches(queries, client=clients.tavily)
-        cache.save("search_results", results)
-        print(f"  Found {len(results)} unique results")
-        arxiv_ids = search.extract_arxiv_ids(results)
-    print(f"  Extracted {len(arxiv_ids)} arXiv IDs. e.g. {arxiv_ids[0] if arxiv_ids else ''}")
-
-    # ── Stage 5: ArXiv Metadata ───────────────────────────────────────────────
-    if force_rerun or not cache.exists("arxiv_metadata") or not cache.load("arxiv_metadata"):
-        print(f"\n[Stage 5/9] Fetching metadata for {len(arxiv_ids)} papers from arXiv...")
-        metadata_map = arxiv_client.fetch_metadata(arxiv_ids)
-        cache.save("arxiv_metadata", metadata_map)
-        SEARCHED[5] += 1
-        print(f"  Fetched metadata for {len(metadata_map)} papers")
-    else:
-        print("\n[Stage 5/9] arXiv metadata cache hit.")
-        metadata_map = cache.load("arxiv_metadata")
-
-    # ── Stage 6: Relevance Ranking (DeepSeek) ───────────────────────────────────
-    if force_rerun or not cache.exists("ranked_papers") or not cache.load("ranked_papers"):
-        print(f"\n[Stage 6/9] Evaluating relevance of {len(metadata_map)} papers...")
-        ranked = relevance.evaluate_relevance(
-            paper_md, metadata_map, vendor=clients.vendor("relevance"), top_k=config.TOP_K_PAPERS
-        )
-        cache.save("ranked_papers", ranked)
-        SEARCHED[6] += 1
-        print(f"  Top-{len(ranked)} papers selected")
-    else:
-        print("\n[Stage 6/9] Relevance ranking cache hit.")
-        ranked = cache.load("ranked_papers")
-
-    # ── Stage 7: Summarization Plan (DeepSeek) ──────────────────────────────────
-    if force_rerun or not cache.exists("summarization_plan") or not cache.load("summarization_plan"):
-        print("\n[Stage 7/9] Planning summarization strategy...")
-        max_ft = 0 if skip_ocr_related else config.MAX_FULL_TEXT_PAPERS
-        plans = summarizer.plan_summarization(
-            paper_md, ranked, vendor=clients.vendor("plan"), max_full_text=max_ft
-        )
-        cache.save("summarization_plan", plans)
-        SEARCHED[7] += 1
-        n_full = sum(1 for p in plans if p["method"] == "full_text")
-        print(f"  {n_full} full-text, {len(plans) - n_full} abstract-only")
-    else:
-        print("\n[Stage 7/9] Summarization plan cache hit.")
-        plans = cache.load("summarization_plan")
-    
-    # pre-check if we have downloaded locally the pdfs if plan requires full text, if not, download it and save to local dir
-    rank_pad = max(2, len(str(len(plans))))
-    for rank, plan in enumerate(plans, 1):
-        # if plan["method"] == "full_text":
-        arxiv_id = plan["arxiv_id"]
-        pdf_url = f"https://arxiv.org/pdf/{arxiv_id}.pdf"
-        pid = arxiv_id.replace(".", "_")
-        filename = f"r{rank:0{rank_pad}d}_{pid}.pdf"
-        local_dir = f"related_pdfs/{paper_id}/{filename}"
-        if not Path(local_dir).exists():
-            import requests, os
-            print(f"Downloading rank-{rank} PDF for {arxiv_id} from {pdf_url}...")
-            response = requests.get(pdf_url)
-            os.makedirs(os.path.dirname(local_dir), exist_ok=True)
-            with open(local_dir, "wb") as f:
-                f.write(response.content)
-
-    # ── Stage 8: Generate Summaries (DeepSeek + OCR) ──────────────────────────────────
-    if force_rerun or not cache.exists("summaries") or not cache.load("summaries"):
-        print("\n[Stage 8/9] Generating related work summaries...")
-        related_cache = cache.dir / "related"
-        summaries = summarizer.build_all_summaries(
-            paper_md, plans, metadata_map, cache_dir=related_cache, vendor=clients.vendor("summary"), ocr_engine=ocr_engine
-        )
-        cache.save("summaries", summaries)
-        SEARCHED[8] += 1
-        print(f"  Summarized {len(summaries)} papers")
-    else:
-        print("\n[Stage 8/9] Summary cache hit.")
-        summaries = cache.load("summaries")
-
-    # ── Stage 9a / 9b: Review or Dimensional Scoring ──────────────────────────
-    # 9a (review) runs on the DeepSeek/OpenAI-compatible vendor. 9b (scoring) runs the 7
-    # dimension agents + judge on CLAUDE via the Agent SDK (ANTHROPIC_API_KEY); the DeepSeek
-    # `vendor` it receives is used only for the section prep summaries + section_control.
-    if score_dimensions:
-        # Stage 9-prep: build the two DeepSeek-derived artifacts both scorer backends need —
-        # `paper_sections` (split + per-section summaries) and `selections` (per-section,
-        # per-dimension raw/summary/omit plan from section_control). Both are cached (stages
-        # `paper_sections` / `section_selections`) by section_prep so a rerun or a switch
-        # between scorer backends reuses the work instead of re-spending DeepSeek calls.
-        print("\n[Stage 9-prep] Preparing paper sections + section-importance plan...")
-        paper_sections, selections = section_prep.prepare_paper_sections(
-            paper_md, vendor=clients.vendor("score"), cache=cache, force_rerun=force_rerun
-        )
-        print(f"  Prepared {len(paper_sections.get('sections', []))} sections")
-
-        print("\n[Stage 9/9] Scoring paper on 7 quality dimensions...")
+    # ── Persist the final artifact ────────────────────────────────────────────
+    # File writing stays here (not in the module) so the batch-safe append lock
+    # in _append_scores_json lives in one place.
+    if result["mode"] == "score":
         json_path = Path(output_path) if output_path else Path("out/ai_results.json")
-        # API-cost log sits next to the main score output (JSONL, one record per paper).
-        cost_log_path = json_path.with_name("ai_costs.jsonl")
-        scores = scorer.score_paper(
-            paper_sections, summaries, vendor=clients.vendor("score"),
-            selections=selections, cost_log_path=cost_log_path, paper_id=cache_key,
-        )
-        cache.save("dimension_scores", scores)
-        for dim in scorer.DIMENSIONS:
-            print(f"  {scorer.DIMENSION_LABELS[dim]}: {scores[dim]['score']}/10")
-        _append_scores_json(json_path, cache_key, scores)
+        _append_scores_json(json_path, cache_key, result["scores"])
         return str(json_path)
-    else:
-        print(f"\n[Stage 9/9] Generating {venue} 2026 review...")
-        _, output_md = reviewer.generate_review(
-            paper_md, summaries, vendor=clients.vendor("review"), venue=venue, year=2026
-        )
-        cache.save("review", output_md)
 
-        # output_path is the file path to save the final markdown review.
-        if output_path is not None:
-            import shutil
-            output_path = Path(output_path)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            # Handle case where output_path exists as a directory
-            if output_path.is_dir():
-                shutil.rmtree(output_path)
-            output_path.write_text(output_md, encoding="utf-8")
-        return str(output_path)
+    output_md = result["output_md"]
+    if output_path is not None:
+        import shutil
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        # Handle case where output_path exists as a directory
+        if output_path.is_dir():
+            shutil.rmtree(output_path)
+        output_path.write_text(output_md, encoding="utf-8")
+    return str(output_path)
 
 
 def run_pipeline_batch(
@@ -524,7 +402,7 @@ def run_pipeline_batch(
     """
     import concurrent.futures
     sys.path.insert(0, str(Path(__file__).parent.parent))
-    from review_pipeline import config
+    from review_pipeline.infra import config
 
     max_workers = max_workers or config.PIPELINE_WORKERS
 
@@ -583,6 +461,7 @@ def main():
         venue=args.venue,
         force_rerun=args.force_rerun,
         skip_ocr_related=args.skip_ocr_related,
+        skip_related=args.skip_related,
         score_dimensions=args.score_dimensions,
         **api_kwargs,
     )
@@ -696,8 +575,7 @@ def main():
 
     print(f"\nBatch: {len(papers)} papers, {args.workers or 'default'} workers.\n")
     results = run_pipeline_batch(papers, max_workers=args.workers, **api_kwargs)
-    # print(f"\nDone. {len(results)} reviews written.")
-    print(f"missed: search: {SEARCHED}")
+    print(f"\nDone. {len(results)} papers processed.")
 
 
 if __name__ == "__main__":
