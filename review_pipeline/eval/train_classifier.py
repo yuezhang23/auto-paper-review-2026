@@ -15,7 +15,7 @@ from sklearn.preprocessing import StandardScaler
 
 OUT_DIR = Path(__file__).parent / "out_score"
 OUT_JSON = Path(__file__).parent / "out" / "human_results.json"  # optional alt source
-META_PATH = Path(__file__).parent / "metadata_300.json"
+META_PATH = Path(__file__).parent.parent / "data" / "metadata_300.json"
 
 DIMENSIONS = [
     "Originality",

@@ -118,10 +118,27 @@ QUERY_TOOL = {
     "type": "function",
     "function": {
         "name": "submit_search_queries",
-        "description": "Submit the generated arXiv search queries for the paper review pipeline.",
+        "description": (
+            "Submit the generated arXiv search queries for the paper review pipeline. "
+            "The most important bucket is method_queries: it must target the paper's "
+            "core methodology so the retrieved related work is closest to the paper's "
+            "actual approach."
+        ),
         "parameters": {
             "type": "object",
             "properties": {
+                "method_queries": {
+                    "type": "array",
+                    "description": (
+                        "Queries targeting the paper's CORE METHODOLOGY/APPROACH — the "
+                        "specific mechanism, algorithm, architecture, objective, or training "
+                        "strategy it introduces — to find papers using the same or closely "
+                        "related methods. Name the concrete technique(s), not generic terms."
+                    ),
+                    "items": {"type": "string"},
+                    "minItems": 3,
+                    "maxItems": 5,
+                },
                 "benchmark_queries": {
                     "type": "array",
                     "description": "Queries targeting benchmarks and baselines used or mentioned in the paper.",
@@ -145,7 +162,9 @@ QUERY_TOOL = {
                 },
 
             },
-            "required": ["benchmark_queries", "problem_queries", "technique_queries"],
+            "required": [
+                "method_queries", "benchmark_queries", "problem_queries", "technique_queries",
+            ],
         },
     },
 }
@@ -447,56 +466,4 @@ SECTION_IMPORTANCE_TOOL = {
 }
 
 # ── Convenience list of all tools ────────────────────────────────────────────
-# ── Stage 2 (Module 2): paper classification ─────────────────────────────────
-CLASSIFY_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "submit_classification",
-        "description": (
-            "Submit a structured classification of the paper: its research area, "
-            "the core problem it addresses, the main method/approach it proposes, "
-            "the contribution type, and salient keywords. Used downstream to focus "
-            "the literature search and grounding."
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "primary_area": {
-                    "type": "string",
-                    "description": "The primary research area / subfield (e.g. 'reinforcement learning', 'diffusion models', 'graph neural networks').",
-                },
-                "problem": {
-                    "type": "string",
-                    "description": "One sentence stating the core research problem or task the paper addresses.",
-                },
-                "method": {
-                    "type": "string",
-                    "description": "One sentence naming the main method/approach/mechanism the paper proposes.",
-                },
-                "paper_type": {
-                    "type": "string",
-                    "description": "The dominant contribution type of the paper.",
-                    "enum": [
-                        "new_method",
-                        "empirical_study",
-                        "theory",
-                        "benchmark_or_dataset",
-                        "survey",
-                        "application",
-                        "position",
-                    ],
-                },
-                "keywords": {
-                    "type": "array",
-                    "description": "5-10 salient technical keywords/phrases characterising the paper.",
-                    "items": {"type": "string"},
-                    "minItems": 3,
-                    "maxItems": 10,
-                },
-            },
-            "required": ["primary_area", "problem", "method", "paper_type", "keywords"],
-        },
-    },
-}
-
-ALL_TOOLS = [QUERY_TOOL, RELEVANCE_TOOL, PLAN_TOOL, REVIEW_TOOL, SCORE_TOOL, CLASSIFY_TOOL]
+ALL_TOOLS = [QUERY_TOOL, RELEVANCE_TOOL, PLAN_TOOL, REVIEW_TOOL, SCORE_TOOL]

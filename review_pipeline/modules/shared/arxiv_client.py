@@ -144,30 +144,44 @@ def fetch_metadata(arxiv_ids: list[str]) -> dict[str, PaperMetadata]:
 
 
 def download(arxiv_id: str, dest_dir: Path, pdf_url: str = None) -> Path:
-    # client.download(arxiv_id, dest_dir="pdfs", pdf_url)
     """Download the PDF for an arXiv paper.
 
-    Returns the path to the saved PDF. Retries up to 3 times on failure.
-    Raises RuntimeError if download fails after all retries.
+    Returns the path to the saved PDF. Retries up to 3 times with backoff.
+    Raises RuntimeError if the download fails after all retries.
     """
+    import requests
+
     dest_dir = Path(dest_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
-
 
     filename = f"{arxiv_id.replace('/', '_')}.pdf"
     dest_path = dest_dir / filename
 
     if dest_path.exists():
         return dest_path
-    
-    import requests
+
     url = pdf_url or f"https://arxiv.org/pdf/{arxiv_id}.pdf"
     print(f"Downloading PDF for {arxiv_id} from {url}...")
-    response = requests.get(url)
-    with open(dest_path, "wb") as f:
-        f.write(response.content)
 
-    return dest_path
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(url, timeout=60)
+            response.raise_for_status()
+            if not response.content:
+                raise RuntimeError("empty response body")
+            with open(dest_path, "wb") as f:
+                f.write(response.content)
+            return dest_path
+        except Exception as exc:
+            last_exc = exc
+            logger.warning(
+                "PDF download failed for %s (attempt %d/3): %s", arxiv_id, attempt, exc,
+            )
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+
+    raise RuntimeError(f"Could not download PDF for {arxiv_id} from {url}: {last_exc}")
 
 if __name__ == "__main__":
     # Example usage

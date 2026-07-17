@@ -42,8 +42,7 @@ follow from it** — never pick a number and rationalize afterward.
 - **Field evolution:** if the claims hold, would it change how others approach their work?
 
 ### 3. Claims Well Supported (`claims_well_supported`)
-- **Claim–evidence alignment:** is each central claim directly backed by the presented
-  data/proofs (e.g. an efficiency claim backed by a FLOPs-vs-accuracy curve)?
+- **Claim–evidence alignment:** is each central claim directly backed by the presented data/proofs (e.g. an efficiency claim backed by a FLOPs-vs-accuracy curve)?
 - **Theoretical rigor:** realistic assumptions; intuition backed by analysis.
 - **Transparency:** are limitations and failure cases honestly acknowledged?
 
@@ -53,8 +52,7 @@ follow from it** — never pick a number and rationalize afterward.
 - **Scaling consistency:** does the advantage hold as model/data size grows?
 
 ### 5. Clarity of Writing (`clarity_of_writing`)
-- **Structure & flow:** can a reader grasp the contribution from abstract + Fig. 1 +
-  conclusion?
+- **Structure & flow:** can a reader grasp the contribution from abstract + Fig. 1 + conclusion?
 - **Formalism:** standard, precise, consistent notation.
 - **Visual communication:** informative figures/tables with clear axes, labels, captions.
 
@@ -64,8 +62,6 @@ follow from it** — never pick a number and rationalize afterward.
 - **Ethics & safety:** proactively addresses dual-use concerns or biases?
 
 ### 7. Contextualization Relative to Prior Work (`contextualization_relative_to_prior_work`)
-- **Historical accuracy:** correctly attributes ideas to original sources, not just the
-  most recent famous paper.
-- **Critical comparison:** explains how the work differs conceptually, not just a list of
-  20 citations.
+- **Historical accuracy:** correctly attributes ideas to original sources, not just the most recent famous paper.
+- **Critical comparison:** explains how the work differs conceptually, not just a list of 20 citations.
 - **Fairness:** acknowledges contemporaneous work and compares neutrally.

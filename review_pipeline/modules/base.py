@@ -14,8 +14,8 @@ Two abstractions live here:
 Flowchart *modules* (see the sibling files) read their inputs from and write
 their outputs to :class:`PipelineContext.data`.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,9 +27,9 @@ class PipelineContext:
     """Everything a module needs to execute for one paper.
 
     ``data`` is the shared blackboard: each module writes its output(s) under a
-    well-known key (``paper_md``, ``classification``, ``ranked_papers``,
-    ``summaries``, ``paper_sections``, ``selections``, …) and reads its inputs
-    from keys written by upstream modules.
+    well-known key (``paper_md``, ``ranked_papers``, ``summaries``,
+    ``paper_sections``, ``selections``, …) and reads its inputs from keys
+    written by upstream modules.
     """
 
     paper_id: str
@@ -45,6 +45,7 @@ class PipelineContext:
 
     pdf_path: Path | None = None
     markdown_path: Path | None = None
+    arxiv_id: str | None = None
     output_path: Path | None = None
     ocr_engine: Any = None
 

@@ -10,7 +10,9 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_BACKEND_DIR = Path(__file__).resolve().parent.parent / "DeepSeek-OCR-vllm"
+# ``modules/shared/ocr.py`` → three parents up is the ``review_pipeline`` package
+# root, preserving the original ``<review_pipeline>/DeepSeek-OCR-vllm`` target.
+_BACKEND_DIR = Path(__file__).resolve().parent.parent.parent / "DeepSeek-OCR-vllm"
 
 _backend_module = None
 

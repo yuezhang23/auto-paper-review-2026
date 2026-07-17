@@ -19,25 +19,29 @@ Two layers coexist:
 
 ### Package layout (`review_pipeline/`)
 The package is organized into subpackages by role:
-- **`modules/`** — the object-oriented pipeline layer: one `PipelineModule` per flowchart box
-  + `PipelineModule.stage()` (the per-step cache envelope) + `ReviewPipeline`
-  (`orchestrator.py`). See "Pipeline architecture" below. A stage's implementation lives **inline in the module that owns it**
-  when that module is its only consumer — query generation + Tavily search live in
-  `literature.py`; related-work summarization + ICLR review generation live in
-  `understanding.py`.
-- **`stages/`** — the thin per-stage implementations that are **shared across modules** (or
-  with `eval`), so they stay importable rather than folded into one module: `ocr`
-  (Modules 1 + 4), `classifier` (Modules 2 + 3), `arxiv_client` / `relevance` (Modules 3 + 4),
-  and the mutually-coupled scoring cluster `paper_prep` / `section_prep` / `scorer` (Module 5,
-  and `scorer` is also imported by `eval`). `utils.py` holds the small helpers these stages
-  (and the module-inlined stages) share — `call_tool_json` (the
-  `vendor.chat → get_tool_call → json.loads` boilerplate) and `build_related_work_context`.
-  The runtime resources `selection_strategy.md` (read/written by `section_prep`) and
-  `scorer.md` live here too.
+- **`modules/`** — the object-oriented pipeline layer. Each flowchart box is its **own
+  sub-package** holding its `PipelineModule` and the stage code only that module uses:
+  `markdown/` (`markdown.py`), `sections/` (`sections.py` — Module 2, splits `paper_md` into
+  the major-section JSON `paper_structure`; owns the section splitter `paper_prep.py`),
+  `literature/`
+  (`literature.py` — query generation + Tavily search inline), and `understanding/`
+  (`understanding.py` — related-work summarization + ICLR review inline; plus the single-owner
+  scoring cluster `scorer.py` / `section_prep.py` and the runtime resources
+  `scorer.md` + `selection_strategy.md`). Each package's `__init__.py` re-exports its
+  `PipelineModule`, so `from review_pipeline.modules.<box> import <Module>` still resolves.
+  `base.py` (`PipelineContext`, `PipelineModule` + its `stage()` cache envelope),
+  `orchestrator.py` (`ReviewPipeline`), and `shared/` sit at the `modules/` root. See "Pipeline
+  architecture" below.
+- **`modules/shared/`** — stage implementations **shared across 2+ modules** (or with `eval`),
+  kept decoupled here rather than folded into one box: `ocr` (Modules 1 + 4),
+  `arxiv_client` / `relevance` (Modules 3 + 4), and `utils.py` — the small
+  helpers used across nearly every module (`call_tool_json`, the
+  `vendor.chat → get_tool_call → json.loads` boilerplate, and `build_related_work_context`).
 - **`infra/`** — cross-cutting infrastructure: `clients.py`, `config.py`, `tools.py`,
   `cache.py`.
 - **`eval/`** — standalone analysis scripts (`review_scoring`, `align_review_4_standard`,
-  `compare_distributions`, `train_classifier`) + the ground-truth `metadata_300.json`.
+  `compare_distributions`, `train_classifier`, `find_novelty_rejections`); their results land
+  in `eval/out/`. The ground-truth `metadata_300.json` lives in `data/` (not `eval/`).
 - **`docs/`** — `reviewer_flowchart.drawio`.
 - **`main.py`** — CLI entry point (`python -m review_pipeline.main`), stays at the package root.
 
@@ -93,27 +97,30 @@ Batch mode auto-skips papers whose output already exists, so reruns are resumabl
 ## Pipeline architecture (the big picture)
 
 **Object-oriented layer (`review_pipeline/modules/`).** The pipeline is organized as the
-six flowchart modules (`reviewer_flowchart.drawio`), each a `PipelineModule` subclass that
+flowchart modules (`reviewer_flowchart.drawio`), each a `PipelineModule` subclass that
 runs one or more cached steps via `self.stage(ctx, stage_key, compute, label=…)` and threads
-state through a shared `PipelineContext` (`.data` blackboard):
+state through a shared `PipelineContext` (`.data` blackboard). (The former Module 2, Paper
+Classification, was removed; the slot is now reused by Section Parsing below.)
 
 1. `MarkdownModule` (`markdown.py`) — Module 1: PDF/markdown → `paper_md` (`ocr` stage).
-2. `ClassificationModule` (`classification.py`) — Module 2: classify area/problem/method/
-   type/keywords via `classifier.classify_paper` (`classification` stage; `CLASSIFY_TOOL`).
-   Its output is fed into query generation to focus the search.
+2. `SectionParseModule` (`sections.py`) — Module 2: deterministic split of `paper_md` into the
+   major-section JSON `paper_structure` (`{"sections": [{"title", "raw"}, ...]}`, `paper_structure`
+   stage). Always runs; no LLM. Reuses the paper-tuned splitter in `sections/paper_prep.py`.
 3. `LiteratureSearchModule` (`literature.py`) — Module 3: `queries → search_results →
-   arxiv_metadata → ranked_papers`.
-4B. `RelatedUnderstandingModule` (`understanding.py`) — *optional* — build a learning note
+   arxiv_metadata → ranked_papers`. Query generation is grounded on the query-relevant sections
+   of Module 2's `paper_structure` (via `sections.build_query_context` — references + appendices
+   dropped), so Module 3 depends on Module 2. Relevance ranking still uses the full `paper_md`.
+4. `RelatedUnderstandingModule` (`understanding.py`) — *optional* — build a learning note
    (summary) per related paper: `summarization_plan`+`summaries` (+ related-PDF pre-download).
-   Runs **before** 4A.
-4A. `TargetUnderstandingModule` (`understanding.py`) — the **terminal** module: understand +
+   Runs **before** Module 5.
+5. `TargetUnderstandingModule` (`understanding.py`) — the **terminal** module: understand +
    evaluate the target paper and emit the final artifact in one of **two modes** —
    review (`review` stage, 9a) or score (in score mode it first builds the target-paper note
-   `paper_sections`+`section_selections`, then the `dimension_scores` stage, 9b). Consumes 4B's
+   `paper_sections`+`section_selections`, then the `dimension_scores` stage, 9b). Consumes Module 4's
    `summaries` (empty when related work is skipped).
 
-The flow is linear: `1 → 2 → [3 → 4B]?optional → 4A → output`. Modules 3 + 4B are the
-optional related-work path, skipped together by `--skip-related-work` (default off); 4A then
+The flow is linear: `1 → 2 → [3 → 4]?optional → 5 → output`. Modules 3 + 4 are the
+optional related-work path, skipped together by `--skip-related-work` (default off); Module 5 then
 reviews/scores the target paper with no related-work context.
 
 `ReviewPipeline` (`orchestrator.py`) sequences the modules; `PipelineModule.stage()` owns the
@@ -125,27 +132,28 @@ each module delegates to them.
 
 The stages themselves are deliberately thin and single-purpose:
 
-1. **Stage 2 — OCR** (`ocr.py` → `run_dpsk_ocr_pdf.py`): PDF → markdown.
+1. **Stage 2 — OCR** (`modules/shared/ocr.py` → `run_dpsk_ocr_pdf.py`): PDF → markdown.
    Lazily imported so the GPU model only loads when actually needed; skipped when a
    `--markdown` file is supplied. `build_ocr_engine()` warms the vLLM model once so it's
    reused across papers in a batch. Note: `ocr.py` resolves the backend at
-   `<repo-root>/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py` (`__file__`'s `parent.parent`),
-   but the upstream code actually lives at `DeepSeek-OCR-master/DeepSeek-OCR-vllm/` — so
-   a GPU/OCR run needs that dir reachable at the repo root (move/symlink it).
-2. **Stage 3 — Query generation** (`modules/literature.py`): DeepSeek generates arXiv search queries.
-3. **Stage 4 — Search** (`modules/literature.py`): Tavily search → candidate arXiv IDs.
-4. **Stage 5 — Metadata** (`arxiv_client.py`): fetch title/abstract/authors from the
+   `<review_pipeline>/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py` (three parents up from
+   `modules/shared/ocr.py`), but the upstream code actually lives at
+   `DeepSeek-OCR-master/DeepSeek-OCR-vllm/` — so a GPU/OCR run needs that dir reachable there
+   (move/symlink it).
+2. **Stage 3 — Query generation** (`modules/literature/literature.py`): DeepSeek generates arXiv search queries from the query-relevant sections of `paper_structure` (`sections.build_query_context` drops references + appendices), not the full paper text.
+3. **Stage 4 — Search** (`modules/literature/literature.py`): Tavily search → candidate arXiv IDs.
+4. **Stage 5 — Metadata** (`modules/shared/arxiv_client.py`): fetch title/abstract/authors from the
    `arxiv` library, falling back to the Semantic Scholar batch API on rate-limits.
-5. **Stage 6 — Relevance ranking** (`relevance.py`): DeepSeek scores all candidates in one
+5. **Stage 6 — Relevance ranking** (`modules/shared/relevance.py`): DeepSeek scores all candidates in one
    call, keeps top-K (`config.TOP_K_PAPERS`).
 6. **Stage 7 — Summarization plan** (`understanding.plan_summarization`): decide which related
    papers get full-text treatment vs. abstract-only (capped by `MAX_FULL_TEXT_PAPERS`).
    `run_pipeline` then pre-downloads needed PDFs into `related_pdfs/<paper_id>/`.
 7. **Stage 8 — Summaries** (`understanding.build_all_summaries`): per-paper related-work
    summaries (full-text papers are OCR'd here too).
-8. **Stage 9a — Review** (`modules/understanding.py`): final ICLR-style review with rating + confidence
+8. **Stage 9a — Review** (`modules/understanding/understanding.py`): final ICLR-style review with rating + confidence
    (label scales defined as `RATING_LABELS` / `CONFIDENCE_LABELS`), OR
-   **Stage 9b — Scoring** (`scorer.py`): integer 1–10 on each of 7 `DIMENSIONS`.
+   **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of 7 `DIMENSIONS`.
    9b is a **multi-agent orchestration on the Claude Agent SDK** (`claude-agent-sdk`): one
    autonomous agent per dimension (each with the `paper-quality-rubric` skill, web
    search, and an in-process MCP `submit_score` tool), run concurrently, then their 7
@@ -171,16 +179,19 @@ The stages themselves are deliberately thin and single-purpose:
    Per-paper total cost is logged as `[scorer] paper scored: $X total`. The skill lives
    at `.claude/skills/paper-quality-rubric/SKILL.md` (discovered via
    `setting_sources=["project"]`).
-   **Stage 9-prep — shared section prep** (`section_prep.py`): both scorer backends (`scorer.py`
-   on Claude and the alternative `scorer_deepseek.py` on DeepSeek/LangGraph) consume the same two
-   DeepSeek-derived artifacts — `paper_sections` (`paper_prep.build_paper_sections` splits the
-   markdown + summarizes each section) and `selections` (`section_control` picks raw/summary/omit
+   **Stage 9-prep — shared section prep** (`modules/understanding/section_prep.py`): the section-prep
+   layer is written to serve the shipped Claude scorer (`scorer.py`) **and** a planned DeepSeek/LangGraph
+   backend (`scorer_deepseek.py`, referenced in the docstrings/tool schemas but **not yet present in the
+   tree**) from one implementation. Both consume the same two
+   DeepSeek-derived artifacts — `paper_sections` (`sections.paper_prep.build_paper_sections` splits
+   the markdown + summarizes each section; note this is the scorer's summarized variant, distinct
+   from Module 2's deterministic `paper_structure`) and `selections` (`section_control` picks raw/summary/omit
    per section per dimension, learning unknown section types into `selection_strategy.md`).
    `section_prep.prepare_paper_sections(paper_md, vendor, cache=…)` builds both and caches each as
-   its own stage (`paper_sections` / `section_selections`), so reruns and a switch between the two
-   backends reuse the work instead of re-spending DeepSeek calls. `section_control` is re-exported
-   from `scorer`/`scorer_deepseek` for backward compatibility but lives in `section_prep` (which
-   has no Claude dependency). Both backends expose
+   its own stage (`paper_sections` / `section_selections`), so reruns and a switch between backends
+   reuse the work instead of re-spending DeepSeek calls. `section_control` lives in `section_prep`
+   (which has no Claude dependency) and is re-exported from `scorer` for backward compatibility.
+   The scorer exposes
    `score_paper(paper_sections, summaries, vendor, selections=None)` — `main.run_pipeline` passes
    the cached `selections`; when omitted, `score_paper` computes them itself.
 
@@ -191,9 +202,9 @@ Cross-cutting modules (all in `infra/`):
   wrapper (DeepSeek uses the OpenAI-compatible SDK with `thinking` mode + retry).
   `get_tool_call()` extracts structured function-call results.
 - **`infra/tools.py`** — centralized OpenAI-style function-calling tool schemas for every stage
-  (`CLASSIFY_TOOL`, `QUERY_TOOL`, `RELEVANCE_TOOL`, `PLAN_TOOL`, `REVIEW_TOOL`, `SCORE_TOOL`) plus the
+  (`QUERY_TOOL`, `RELEVANCE_TOOL`, `PLAN_TOOL`, `REVIEW_TOOL`, `SCORE_TOOL`) plus the
   canonical `DIMENSIONS` list. Structured output on the DeepSeek/`LLMVendor` stages goes
-  through these schemas. (Note: `stages/scorer.py` no longer uses `SCORE_TOOL` — it moved to the
+  through these schemas. (Note: `modules/understanding/scorer.py` no longer uses `SCORE_TOOL` — it moved to the
   Claude Agent SDK with its own MCP `submit_score` tool; `SCORE_TOOL` is still used by the
   `eval/review_scoring.py` script. `DIMENSIONS` remains the single source of truth for both
   paths.)
@@ -204,9 +215,9 @@ Cross-cutting modules (all in `infra/`):
 ### Adding or changing a stage
 Add the tool schema to `infra/tools.py`, write a thin stage function that takes a
 vendor/client and returns plain JSON-serializable data, and register a cache filename in
-`infra/cache.py`'s `_STAGE_FILES`. Put that function **inline in the owning `modules/*.py`
-file** when a single module consumes it; keep it in `stages/` only when 2+ modules (or `eval`)
-share it. Then call it from the owning `PipelineModule.run()` through the cache envelope —
+`infra/cache.py`'s `_STAGE_FILES`. Put that function **inside the owning module's sub-package**
+(e.g. `modules/literature/`) when a single module consumes it; put it in `modules/shared/` only
+when 2+ modules (or `eval`) share it. Then call it from the owning `PipelineModule.run()` through the cache envelope —
 `result = self.stage(ctx, "<stage_key>", lambda: <compute>(...), label="…")` — reading inputs
 from / writing outputs to `ctx.data`; if it's a new box, wire the module into
 `ReviewPipeline.run()`. `PipelineModule.stage()` handles the
@@ -233,7 +244,7 @@ a stage, or you'll keep seeing stale results.
 
 These compare pipeline output against real ICLR reviews and are run standalone (as
 `python -m review_pipeline.eval.<script>`), not via `main.py`. Ground-truth lives in
-`review_pipeline/eval/metadata_300.json`; results land in `review_pipeline/out/`.
+`review_pipeline/data/metadata_300.json`; results land in `review_pipeline/eval/out/`.
 
 - **`eval/review_scoring.py`** — maps real ICLR reviewer comments (the `official_values` in
   `metadata_300.json`) onto the 7 scoring dimensions via DeepSeek, producing the same
@@ -244,6 +255,8 @@ These compare pipeline output against real ICLR reviews and are run standalone (
   human sources (`out/distribution_comparison.png`).
 - **`eval/train_classifier.py`** — trains sklearn classifiers mapping the 7 dimension scores to
   ICLR accept/reject decisions.
+- **`eval/find_novelty_rejections.py`** — scans `data/metadata_300.json` for `Reject` papers and
+  uses DeepSeek to flag those rejected primarily on novelty/originality grounds.
 
 Data directories under `review_pipeline/`: `data/mds_a/` and `data/mds_r/`
 (accepted/rejected paper markdown inputs), `data/related_pdfs/` (downloaded references),

@@ -41,9 +41,10 @@ import sys
 from pathlib import Path
 from typing import Any, TypedDict
 
-# Allow running directly (`python -m review_pipeline.stages.scorer …`) by making the package
-# root importable before the review_pipeline imports below.
-sys.path.insert(0, str(Path(__file__).parent.parent))
+# Allow running directly (`python -m review_pipeline.modules.understanding.scorer …`) by making
+# the package root importable before the review_pipeline imports below.
+# ``modules/understanding/scorer.py`` → three parents up is the ``review_pipeline`` root.
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from claude_agent_sdk import (  # noqa: E402
     ClaudeAgentOptions,
@@ -62,12 +63,12 @@ from review_pipeline.infra.tools import (  # noqa: E402
 )
 # section_control + the cached section-prep orchestration now live in section_prep (shared,
 # Claude-free) so scorer.py and scorer_deepseek.py reuse one implementation. Re-exported here
-# for backward compatibility with `from review_pipeline.stages.scorer import section_control`.
-from review_pipeline.stages.section_prep import (  # noqa: E402,F401
+# for backward compat with `from review_pipeline.modules.understanding.scorer import section_control`.
+from review_pipeline.modules.understanding.section_prep import (  # noqa: E402,F401
     prepare_paper_sections,
     section_control,
 )
-from review_pipeline.stages.utils import build_related_work_context  # noqa: E402
+from review_pipeline.modules.shared.utils import build_related_work_context  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -109,7 +110,7 @@ _DIM_MODEL, _AGENT_ENV = agent_sdk_target(_AGENT_VENDOR)
 if os.getenv("SCORE_DIMENSION_MODEL"):
     _DIM_MODEL = os.getenv("SCORE_DIMENSION_MODEL")
 _AGENT_CONCURRENCY = max(1, int(os.getenv("SCORE_AGENT_CONCURRENCY", "4")))
-_REPO_ROOT = Path(__file__).parent.parent  # where .claude/skills lives
+_REPO_ROOT = Path(__file__).parent.parent.parent  # review_pipeline root; CLI walks up to .claude/skills
 
 # Cost-control knobs (per dimension agent). The Agent SDK is conversational — every turn
 # re-sends the accumulated context — so turns, web scope, a hard $ ceiling, and reasoning
@@ -454,7 +455,7 @@ def score_paper(
 
 if __name__ == "__main__":  # pragma: no cover — manual smoke test
     logging.basicConfig(level=logging.INFO)
-    from review_pipeline.stages.paper_prep import build_paper_sections
+    from review_pipeline.modules.sections.paper_prep import build_paper_sections
     from review_pipeline.infra.clients import LLMVendor
 
     path = sys.argv[1] if len(sys.argv) > 1 else "./data/mds_a/4.md"

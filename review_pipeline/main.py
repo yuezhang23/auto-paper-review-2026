@@ -179,16 +179,16 @@ def parse_args() -> argparse.Namespace:
         description="Generate ICLR-style peer reviews for one or more research papers.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Batch examples:
-  # All .mmd files found recursively under a directory:
-  python -m review_pipeline.main --markdown-dir /content/pdf2md --output-dir /content/reviews
+            Batch examples:
+            # All .mmd files found recursively under a directory:
+            python -m review_pipeline.main --markdown-dir /content/pdf2md --output-dir /content/reviews
 
-  # Explicit list of files:
-  python -m review_pipeline.main --markdown 604.mmd 817.mmd --output-dir /content/reviews
+            # Explicit list of files:
+            python -m review_pipeline.main --markdown 604.mmd 817.mmd --output-dir /content/reviews
 
-  # Single file (original behaviour):
-  python -m review_pipeline.main --markdown paper.mmd --output review.md
-""",
+            # Single file (original behaviour):
+            python -m review_pipeline.main --markdown paper.mmd --output review.md
+            """,
     )
     # ── Input ────────────────────────────────────────────────────────────────
     parser.add_argument("--pdf", default=None, help="Path to a single input PDF (used when --markdown is absent).")
@@ -205,6 +205,16 @@ Batch examples:
         help=(
             "Directory to search for .mmd files (searched recursively). "
             "Mutually exclusive with --markdown."
+        ),
+    )
+    parser.add_argument("--arxiv-id",
+        dest="arxiv_id",
+        default=None,
+        metavar="ID",
+        help=(
+            "arXiv ID of a single target paper (e.g. 2405.18881). Fetches the paper's "
+            "metadata and, if no --markdown/cached markdown is available, downloads the "
+            "PDF and OCRs it. May be combined with --markdown (metadata only, no download)."
         ),
     )
     # ── Output ───────────────────────────────────────────────────────────────
@@ -279,6 +289,7 @@ Batch examples:
                              "(e.g. deepseek, openai). Overrides config.LLM_PROVIDER.")
     return parser.parse_args()
 
+
 def run_pipeline(
     paper_id: str,
     pdf_path: Path,
@@ -288,6 +299,7 @@ def run_pipeline(
     skip_ocr_related: bool = False,
     skip_related: bool = False,
     markdown_path: Path | None = None,
+    arxiv_id: str | None = None,
     score_dimensions: bool = False,
     anthropic_api_key: str | None = None,
     llm_api_key: str | None = None,
@@ -317,7 +329,9 @@ def run_pipeline(
         tavily_key=tavily_api_key,
     )
 
-    cache_key = paper_id or (markdown_path.stem if markdown_path else pdf_path.stem)
+    cache_key = paper_id or (
+        markdown_path.stem if markdown_path else (arxiv_id or pdf_path.stem)
+    )
     cache = _PersistentStageCache(cache_key, config.CACHE_DIR)
 
     # Build the per-run context and hand it to the OO pipeline. Each flowchart
@@ -335,6 +349,7 @@ def run_pipeline(
         score_dimensions=score_dimensions,
         pdf_path=Path(pdf_path) if pdf_path is not None else None,
         markdown_path=Path(markdown_path) if markdown_path is not None else None,
+        arxiv_id=arxiv_id,
         output_path=Path(output_path) if output_path is not None else None,
         ocr_engine=ocr_engine,
     )
@@ -494,10 +509,31 @@ def main():
             print("Error: none of the provided --markdown files exist.", file=sys.stderr)
             sys.exit(1)
 
+    # ── arXiv-ID mode (single paper) ──────────────────────────────────────────
+    # Fetch metadata + reuse a provided/cached markdown, else download + OCR.
+    if args.arxiv_id:
+        if args.markdown_dir or len(md_files) > 1:
+            print(
+                "Error: --arxiv-id is single-paper only (not compatible with "
+                "--markdown-dir or multiple --markdown files).",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        output = run_pipeline(
+            paper_id=args.pdf_name or args.arxiv_id,
+            arxiv_id=args.arxiv_id,
+            pdf_path=Path(args.pdf) if args.pdf else Path("placeholder.pdf"),
+            markdown_path=md_files[0] if md_files else None,
+            output_path=args.output,
+            **pipeline_kwargs,
+        )
+        print(f"\nDone. Output saved to: {output}")
+        return
+
     # ── Single-file mode (PDF without markdown) ───────────────────────────────
     if not md_files:
         if not args.pdf:
-            print("Error: provide --markdown, --markdown-dir, or --pdf.", file=sys.stderr)
+            print("Error: provide --markdown, --markdown-dir, --arxiv-id, or --pdf.", file=sys.stderr)
             sys.exit(1)
         pdf_path = Path(args.pdf)
         if not pdf_path.exists():
@@ -576,7 +612,6 @@ def main():
     print(f"\nBatch: {len(papers)} papers, {args.workers or 'default'} workers.\n")
     results = run_pipeline_batch(papers, max_workers=args.workers, **api_kwargs)
     print(f"\nDone. {len(results)} papers processed.")
-
 
 if __name__ == "__main__":
     main()

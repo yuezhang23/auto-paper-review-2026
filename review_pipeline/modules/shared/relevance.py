@@ -8,10 +8,10 @@ from __future__ import annotations
 from typing import TypedDict
 
 from review_pipeline.infra import config
-from review_pipeline.stages.arxiv_client import PaperMetadata
+from review_pipeline.modules.shared.arxiv_client import PaperMetadata
 from review_pipeline.infra.clients import LLMVendor
 from review_pipeline.infra.tools import RELEVANCE_TOOL as _RELEVANCE_TOOL
-from review_pipeline.stages.utils import call_tool_json
+from review_pipeline.modules.shared.utils import call_tool_json
 
 _SYSTEM_PREAMBLE = """\
 You are an expert academic paper reviewer. You will be given the full text of a research paper \
@@ -32,17 +32,42 @@ def evaluate_relevance(
     candidates: dict[str, PaperMetadata],
     vendor: LLMVendor | None = None,
     top_k: int = None,
+    target_metadata: PaperMetadata | None = None,
 ) -> list[RelevanceScore]:
     """Score each candidate paper and return the top_k most relevant.
 
     Uses a single API call with all candidates in one user message.
     Returns list sorted by relevance_score descending.
+
+    ``target_metadata`` (optional): the target paper's fetched metadata. When
+    provided, an authoritative title/abstract block is prepended to the system
+    prompt and scoring is steered to weight methodological similarity to the
+    target's approach.
     """
     top_k = top_k or config.TOP_K_PAPERS
     vendor = vendor or LLMVendor.for_stage("relevance")
 
     if not candidates:
         return []
+
+    system_prompt = _SYSTEM_PREAMBLE
+    scoring_hint = ""
+    if target_metadata:
+        meta_block_parts = []
+        if target_metadata.get("title"):
+            meta_block_parts.append(f"Title: {target_metadata['title']}")
+        if target_metadata.get("abstract"):
+            meta_block_parts.append(f"Abstract: {target_metadata['abstract']}")
+        if meta_block_parts:
+            system_prompt += (
+                "\n\n=== TARGET PAPER METADATA (authoritative) ===\n"
+                + "\n".join(meta_block_parts)
+            )
+        scoring_hint = (
+            "Weight methodological similarity heavily: a candidate that uses the same or a "
+            "closely related core method/approach as the target paper is more relevant than "
+            "one that merely shares the topic. "
+        )
 
     candidate_lines = []
     for i, (arxiv_id, meta) in enumerate(candidates.items(), 1):
@@ -58,13 +83,16 @@ def evaluate_relevance(
 
     user_message = (
         "Score each of the following candidate papers for relevance to the target paper "
-        "above. Use the submit_relevance_scores tool.\n\n"
+        "above. " + scoring_hint + "Use the submit_relevance_scores tool.\n\n"
         + "\n".join(candidate_lines)
     )
 
+    # All candidates are scored in one call, so the output grows with the number
+    # of candidates (~120 tokens each). Use the model's max so a full search
+    # yield (~50-60 papers) doesn't truncate the tool-call JSON mid-string.
     raw_scores: list[dict] = call_tool_json(
-        vendor, _RELEVANCE_TOOL, _SYSTEM_PREAMBLE + "\n\n" + paper_markdown,
-        user_message, max_tokens=4096,
+        vendor, _RELEVANCE_TOOL, system_prompt + "\n\n" + paper_markdown,
+        user_message, max_tokens=8192,
     ).get("scores", [])
 
     results: list[RelevanceScore] = []

@@ -18,8 +18,8 @@ scores the paper, so they are extracted here and CACHED — ``prepare_paper_sect
 work instead of re-spending the API calls.
 
 ``section_control`` is re-exported by ``scorer`` for backward compatibility (so existing
-``from review_pipeline.stages.scorer import section_control`` imports keep working), but it lives
-here and carries no Claude dependency.
+``from review_pipeline.modules.understanding.scorer import section_control`` imports keep
+working), but it lives here and carries no Claude dependency.
 """
 from __future__ import annotations
 
@@ -29,9 +29,9 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from review_pipeline.stages.paper_prep import build_paper_sections  # noqa: F401  (re-exported)
+from review_pipeline.modules.sections.paper_prep import build_paper_sections  # noqa: F401  (re-exported)
 from review_pipeline.infra.tools import DIMENSIONS, SECTION_IMPORTANCE_TOOL
-from review_pipeline.stages.utils import call_tool_json
+from review_pipeline.modules.shared.utils import call_tool_json
 
 logger = logging.getLogger(__name__)
 

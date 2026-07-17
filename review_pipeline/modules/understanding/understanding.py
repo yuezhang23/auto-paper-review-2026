@@ -32,11 +32,11 @@ from typing import Literal, TypedDict
 
 import requests
 
-from review_pipeline.stages import section_prep, scorer
-from review_pipeline.stages.arxiv_client import PaperMetadata, download
-from review_pipeline.stages.relevance import RelevanceScore
-from review_pipeline.stages.ocr import convert_pdf_to_markdown
-from review_pipeline.stages.utils import call_tool_json, build_related_work_context
+from review_pipeline.modules.understanding import section_prep, scorer
+from review_pipeline.modules.shared.arxiv_client import PaperMetadata, download
+from review_pipeline.modules.shared.relevance import RelevanceScore
+from review_pipeline.modules.shared.ocr import convert_pdf_to_markdown
+from review_pipeline.modules.shared.utils import call_tool_json, build_related_work_context
 from review_pipeline.infra import config
 from review_pipeline.infra.clients import LLMVendor
 from review_pipeline.infra.tools import PLAN_TOOL as _PLAN_TOOL, REVIEW_TOOL as _REVIEW_TOOL
@@ -158,19 +158,19 @@ def _summarize_one(
 ) -> PaperSummary:
     """Summarize a single related paper. Called concurrently from build_all_summaries."""
     arxiv_id = plan["arxiv_id"]
-    # if plan["method"] == "full_text":
-    #     paper_id = arxiv_id.replace(".", "_")
-    #     # check if we've already done OCR + markdown conversion for this paper to avoid redundant work
-    #     local_mmd_dir = f"related_mds/{paper_id}.mmd"
-    #     mmd_path = cache_dir / f"{paper_id}.mmd" or Path(local_mmd_dir)
-    #     if mmd_path.exists():
-    #         related_md = mmd_path.read_text(encoding="utf-8")
-    #     else:
-    #         pdf_path = download(arxiv_id, cache_dir)
-    #         related_md, _ = convert_pdf_to_markdown(paper_id, pdf_path, cache_dir, ocr_engine=ocr_engine)
-    #     summary_text = _summarize_full_text(meta, related_md, plan["focus_areas"], paper_markdown, vendor)
-    # else:
-    summary_text = _summarize_abstract_only(meta, paper_markdown, vendor)
+    if plan["method"] == "full_text":
+        paper_id = arxiv_id.replace(".", "_")
+        # check if we've already done OCR + markdown conversion for this paper to avoid redundant work
+        local_mmd_dir = f"related_mds/{paper_id}.mmd"
+        mmd_path = cache_dir / f"{paper_id}.mmd" or Path(local_mmd_dir)
+        if mmd_path.exists():
+            related_md = mmd_path.read_text(encoding="utf-8")
+        else:
+            pdf_path = download(arxiv_id, cache_dir)
+            related_md, _ = convert_pdf_to_markdown(paper_id, pdf_path, cache_dir, ocr_engine=ocr_engine)
+        summary_text = _summarize_full_text(meta, related_md, plan["focus_areas"], paper_markdown, vendor)
+    else:
+        summary_text = _summarize_abstract_only(meta, paper_markdown, vendor)
     return PaperSummary(arxiv_id=arxiv_id, title=meta["title"], summary=summary_text)
 
 

@@ -32,12 +32,12 @@ from review_pipeline.infra.clients import (
     llm_chat,
     setup_analysis_client,
 )
-from review_pipeline.stages.scorer import DIMENSION_LABELS, DimensionScores
+from review_pipeline.modules.understanding.scorer import DIMENSION_LABELS, DimensionScores
 from review_pipeline.infra.tools import DIMENSIONS, SCORE_TOOL as _SCORE_TOOL
 
 logger = logging.getLogger(__name__)
 
-_METADATA_PATH = Path(__file__).parent / "metadata_300.json"
+_METADATA_PATH = Path(__file__).parent.parent / "data" / "metadata_300.json"
 _REVIEW_CHAR_LIMIT = 60_000  # ~15K tokens; keeps total context within 128K window
 
 
