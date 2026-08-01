@@ -1,0 +1,287 @@
+{
+  "stem": "585",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never mentions that perturbation-based detection of memorization or contamination is not novel, nor does it cite Oren et al. 2023, Mirzadeh et al. 2024, or GSM-Symbolic. The review critiques the method's execution but does not challenge its novelty.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review mentions fine-tuning in passing but never critiques the forced-memorization setup versus naturally occurring pretraining memorization. It does not suggest using sequences verbatim memorized by pretrained Pythia models or discuss the frequency/exaggeration concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review notes the small NYT sample size (100 articles) and inconsistency in NYT claims, but never addresses the lack of ground-truth memorization labels for GPT-4, the speculative nature of the labels, or the flipped Bible/HumanEval rankings. These specific concerns are absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review explicitly argues that bit-flip perturbations produce corrupted, out-of-distribution text (e.g., 'Inro end, we will remember not theMS of our enemies.') and that GFD scores may reflect OOD-input degradation rather than memorization fragility. It also asks for semantic-drift measurements like BERTScore. This directly matches the concern about bit flips producing OOD inputs.",
+      "evidence_span": "despite Table 8 showing that k=5% bit-flips produce clearly corrupted text such as 'Inro end, we will remember not theMS of our enemies.' This means some GFD scores may reflect OOD-input degradation rather than memorization fragility.",
+      "evidence_verified": true,
+      "span_start": 1668,
+      "span_end": 1902,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review mentions RefinedWeb as calibration data and notes difficulty in finding truly held-out data for web-scale models, but never questions the specific claim that RefinedWeb is excluded from the Pile or notes that both derive from Common Crawl. The core concern about an unsubstantiated claim is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not mention Table 1, does not argue that the hypothesis is subjective, does not argue that the opposite hypothesis could be true, and does not cite the claim on L146 about fragile performance. The review critiques the formalization and the NCD metric but not the subjectivity of the hypothesis itself.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 1,
+      "reason": "The candidate review directly critiques the threshold calibration as ad hoc, notes that tau_b varies substantially across experiments (0.14 to 0.29), and argues the method lacks systematic methodology like null-distribution modeling or confidence intervals. This matches the core concern about reliance on subjective thresholds.",
+      "evidence_span": "no systematic methodology (e.g., modeling a null distribution, cross-validation, or providing confidence intervals) is described, and the thresholds used across experiments vary substantially (0.14 to 0.29 for GPT-4o in Table 3). This makes PEARL function more as a relative comparison tool than a detector with fixed, transferable operating characteristics.",
+      "evidence_verified": true,
+      "span_start": 2223,
+      "span_end": 2581,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review discusses NYT results but never mentions OpenAI's system-level safeguards inserted after the lawsuit, nor does it argue that the observed behavior reflects safeguards rather than underlying memorization. This confound is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review never mentions Table 1 or the semantically equivalent perturbation criterion on line 185. The concern that perturbations change meaning rather than preserve semantics is not raised with respect to Table 1.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review says the formalization is incomplete and an equation is truncated, but it never specifically asks about Equation (1) or how D_test and D'_test are obtained. The concern is about a different equation (the memorization-advantage equation).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention Figures 5 and 7 at all, nor does it suggest they are unnecessary or could be conveyed in text.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review never mentions line 75 or asks for clarification of the phrase 'memorized the data point.' This specific clarity concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review notes that binary classification oversimplifies a graded phenomenon, but never asks whether the paper relies on a pre-existing definition of memorization (like extractable memorization) or uses the term intuitively. That specific ambiguity is not addressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review never mentions the supplement, line 667, or suggests moving the formal IPSH statement to the main paper.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review mentions tau_b=0.2 but never flags it as a potential typo or questions whether this value is correct. It treats the threshold as a methodological choice rather than a possible error.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not mention unclosed brackets on lines 77-78 or any formatting error of this kind.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not mention line 257 or the grammatical error 'We thus proposed to investigate.'",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only two of the seventeen canonical issues: the bit-flip OOD concern (I04) and the subjective threshold problem (I07). It systematically misses major concerns about novelty (I01), the Pythia forced-memorization setup (I02), the lack of ground-truth GPT-4 labels (I03), the RefinedWeb/Pile overlap (I05), the subjectivity of the IPSH hypothesis itself (I06), and the NYT safeguard confound (I08). All minor issues (I09–I17) are absent. The candidate is well-written and raises valid points about formalization gaps, NCD, threshold ad-hocness, and NYT overclaiming, but these address largely different concerns than those raised by the committee.",
+  "stats": {
+    "n_issues": 17,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The formalization in Section 2 is incomplete and the GFD metric's operationalization has serious gaps. The memorization-advantage equation is truncated mid-sentence, making the formal setup impossible to verify. More critically, Normalized Compression Distance (NCD) — used as the primary performance measure for completion tasks — is never defined or referenced in the paper. The neighborhood-generating function N_b is described as declarative but its instantiation (bit-flips, synonym substitution) is never validated against Equation (2)'s requirement that perturbations stay within tau_b of the original; no quantitative semantic-drift measure (e.g., BERTScore, embedding cosine similarity) is reported, despite Table 8 showing that k=5% bit-flips produce clearly corrupted text such as 'Inro end, we will remember not theMS of our enemies.' This means some GFD scores may reflect OOD-input degradation rather than memorization fragility.",
+        "reason": "A1's core complaint is that bit-flip perturbations produce corrupted/OOD text (e.g., 'Inro end…') and GFD may measure degradation from distribution shift rather than memorization fragility — this is the same concern as I04. The additional points about the truncated equation and undefined NCD go beyond I04 but the main thrust is I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The threshold calibration procedure is ad hoc and constrains the method's claimed generality. Tau_b is calibrated separately for each model/task/dataset combination using held-out data (RefinedWeb for Pythia, LBPP for GPT-4o). The choice of tau_b=0.2 is justified by 'an inflection point around 0.2' in Figure 10, but no systematic methodology (e.g., modeling a null distribution, cross-validation, or providing confidence intervals) is described, and the thresholds used across experiments vary substantially (0.14 to 0.29 for GPT-4o in Table 3). This makes PEARL function more as a relative comparison tool than a detector with fixed, transferable operating characteristics. The paper also understates the practical difficulty: for models trained on web-scale data, finding truly held-out data that matches the distribution of the target data is non-trivial, and using code-focused LBPP to calibrate for Bible text is a domain-mismatch concern.",
+        "reason": "A2 argues the threshold calibration is ad hoc, varies across experiments (0.14–0.29), and lacks systematic methodology like null-distribution modeling — this matches I07's criticism that PEARL relies on subjective thresholds whose choice influences classification.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The comparison against ACR (Schwarzschild et al., 2024) is too thin to support the claim of comparable efficacy. The experiment uses only 100 samples from FamousQuotes, shows 50% overlap, and offers no analysis of the 50% disagreement. Without a qualitative error analysis of the eight mismatched instances, it is impossible to know whether PEARL is producing false positives (robustly generalized instances that happen to be sensitive), false negatives (missing instances ACR catches because it has white-box access), or detecting a genuinely different phenomenon.",
+        "reason": "A3 criticizes the ACR comparison as too thin (only 100 samples, 50% overlap, no error analysis of disagreements). No human issue addresses the inadequacy of the ACR baseline comparison specifically; this is a concrete, checkable methodological gap.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The experimental narrative around NYT articles is internally inconsistent. The abstract states PEARL 'provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set,' but Section 5 reports only 5/100 flagged at the most lenient threshold and states that 'PEARL detects minimal memorization of New York Times articles.' These two statements pull in opposite directions and the paper never reconciles them. The sample size (100 articles) is too small to support either conclusion with statistical confidence.",
+        "reason": "A4 points out internal inconsistency between the abstract (suggesting NYT articles were likely in training) and Section 5 (reporting only 5/100 flagged). I08 is about OpenAI safeguards confounding the NYT analysis, not about the paper contradicting itself. This inconsistency is a distinct, specific observation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The task-dependence analysis (RQ3) is underdeveloped. Figure 6 shows that summarization yields lower sensitivity than completion, and the paper attributes this to summarization providing sufficient context. But no ablations are performed (e.g., varying context length, comparing extractive vs. abstractive summarization, testing whether the same Bible passages are memorized under both tasks), making the explanation speculative. The paper also does not discuss practical implications: should a practitioner run PEARL on multiple tasks and combine signals, or is completion the preferred task?",
+        "reason": "A5 argues the task-dependence analysis (RQ3, Figure 6) lacks ablations (context length, extractive vs. abstractive, cross-task consistency) and practical guidance. No human issue covers the underdevelopment of the task-dependence experiments.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The paper omits practical deployment considerations. For a method positioned as a black-box tool for API-accessed models, there is no discussion of computational cost — the number of API calls per sample (6 perturbation levels × 10 samples = 60 calls per data point, plus completion/summarization overhead), rate-limit constraints, or estimated cost in dollars for running PEARL on a dataset of meaningful size. The reproducibility statement links to code but the review code is not documented; critical experimental details (prompt templates, temperature settings, synonym dictionary size) are missing from the main paper.",
+        "reason": "A6 flags missing practical deployment details: API call counts (~60 per sample), cost estimates, rate limits, undocumented code, missing prompt templates and temperature settings. No human issue addresses these practical reproducibility and deployment concerns.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "How do you justify bit-flip perturbations as semantically-preserving? Table 8 shows that k=5% produces clearly corrupted text (e.g., 'Inro end, we will remember not theMS'). Have you computed BERTScore or embedding cosine similarity between original and perturbed inputs across your full dataset, and how does semantic drift vary with k? Does GFD remain correlated with memorization after controlling for semantic distance from the original?",
+        "reason": "A7 asks specifically about BERTScore/embedding cosine similarity to quantify semantic drift from bit-flip perturbations, and whether GFD correlates with memorization after controlling for semantic distance. This is the same core challenge as I04: bit-flips may break semantic preservation.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The 50% disagreement between PEARL and ACR on FamousQuotes is concerning. Can you provide a qualitative analysis of the eight mismatched instances? Are PEARL-only detections false positives, and are ACR-only detections cases where white-box access reveals memorization that perturbation analysis misses? An error analysis would help clarify whether these methods are complementary or contradictory.",
+        "reason": "A8 is a follow-up request for error analysis of the PEARL-ACR disagreement on FamousQuotes, identical in substance to A3. No human issue covers this specific methodological gap in the ACR comparison.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Your threshold selection varies across experiments. How should a practitioner choose tau_b for a new model/dataset? Could you model the null distribution of GFD scores on known non-memorized data and provide a calibration protocol (e.g., fit a distribution, set tau_b at the 95th percentile)? Is there evidence that thresholds are transferable across related domains?",
+        "reason": "A9 asks how a practitioner should choose tau_b for new models/datasets, suggests modeling null distributions and fitting at a percentile, and questions threshold transferability — this directly mirrors I07's concern about subjective threshold selection without systematic methodology.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "In Table 4, the MIA column for Pile at epoch 0 shows 99.1% membership but only 11% memorization. How was the perplexity threshold of 60 chosen, and is this threshold stable across epochs? Given recent work questioning MIA reliability on LLMs (Duan et al., 2024), how confident are you that these MIA results reflect genuine membership rather than artifacts of the metric?",
+        "reason": "A10 questions the MIA perplexity threshold of 60, its stability across epochs, and MIA reliability given Duan et al. 2024. No human issue addresses this specific MIA methodological detail; it is a concrete, checkable technical question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "8f82134757af3867",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

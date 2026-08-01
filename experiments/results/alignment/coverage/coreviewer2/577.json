@@ -1,0 +1,267 @@
+{
+  "stem": "577",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review describes the framework but never critiques its technical novelty as limited or as merely combining existing heuristics. The core concern — that the paper lacks a single fundamental algorithmic innovation — is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly states that key architectural components are not ablated, naming retrieval and WebShepherd as missing from the ablation table and noting their individual contributions are unknown. This directly matches the core concern about missing ablation studies.",
+      "evidence_span": "Key architectural components are not ablated. The retrieval-based past-experience mechanism (Section A.1.5), which imports trajectory data from the concurrent Go-Browse work, and the WebShepherd checklist-based reward model are both absent from the ablation table despite being significant design choices. Their individual contributions are unknown.",
+      "evidence_verified": true,
+      "span_start": 1710,
+      "span_end": 2059,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly states that no computational cost is quantified and that zero measurements of wall-clock time, API calls, or token consumption are reported, exactly matching the canonical concern.",
+      "evidence_span": "No computational cost is quantified. The paper makes efficiency claims (e.g., avoiding MCTS rollouts, checkpoint-based state jumping) but reports zero measurements of wall-clock time, API calls, or token consumption. This makes the practical trade-off between accuracy and cost unassessable.",
+      "evidence_verified": true,
+      "span_start": 1416,
+      "span_end": 1707,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate raises concerns about the WebVoyager subset validity and backbone model differences, but does not mention the missing WebDreamer baseline or the fairness of scaffolding across baselines. The specific dimensions of the canonical concern are not addressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate critiques the destructive-action heuristic as having a high false-positive rate (~84%), being evaluated only qualitatively, and relying on fragile assumptions (clicked element being a button). This directly mirrors the concern about ad-hoc rather than principled heuristics.",
+      "evidence_span": "The pre-execution destructive-action heuristic is evaluated only qualitatively (Figure 6 shows ~16% of flagged actions are truly destructive, implying a high false-positive rate) but precision/recall are never reported quantitatively. The heuristic's reliance on the clicked element being a button element makes it fragile against non-standard UI patterns.",
+      "evidence_verified": true,
+      "span_start": 2458,
+      "span_end": 2814,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not mention insufficient safety evaluation, missing comparison against other LLM-agent safety approaches, or inadequate related-work coverage of safety. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 1,
+      "reason": "The candidate directly challenges the SOTA claim as unsupported due to backbone model differences and questions the generalization claims (WebVoyager subset validity). This overlaps concretely with the core concern about over-claiming results.",
+      "evidence_span": "The state-of-the-art claim is confounded by backbone model differences. Table 5 shows AgentSymbiotic at 52.1% with claude-3.5 and ScribeAgent at 53.0% with gpt-4o, both within a narrow margin of WebOperator's 54.56%. Without a controlled comparison holding the backbone model constant, the SOTA claim is unsupported.",
+      "evidence_verified": true,
+      "span_start": 1097,
+      "span_end": 1413,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 1,
+      "reason": "The candidate notes WebShepherd is missing from ablations, asks what its individual contribution is, and flags the framework's dependency on it as a limitation. This is the same core concern: WebShepherd's contribution is not isolated.",
+      "evidence_span": "the WebShepherd checklist-based reward model are both absent from the ablation table despite being significant design choices. Their individual contributions are unknown.",
+      "evidence_verified": true,
+      "span_start": 1889,
+      "span_end": 2059,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate mentions underspecified components and reproducibility issues but does not critique the paper's overall writing quality, organization, or the introduction's clarity about motivation and problem statement. The core concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention the lack of example traces, success/failure case studies, or interpretive discussion of model behavior. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not mention Table 5 or the unexplained performance peak when Rephrased Instruction is disabled and Retrieved examples = 0. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not mention the lack of quantitative results backing the Error Analysis claims in Section 3.3. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not mention the specific formatting errors (Table 4 bolding, Figure 5 label, empty Appendix C). The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not mention inadequate related-work coverage on LLM agent safety or missing comparisons to post-hoc inference or alignment-based safety methods. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate mentions underspecified components generally (Context Variation) but does not raise the three specific points from I15: how past trajectories are selected for RAG, how instructions are rephrased, or what 'Dynamic Environment' means in Table 1. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review overlaps well with the canonical concerns about missing ablations (I02), missing cost analysis (I03), ad-hoc safety heuristics (I05), over-claimed SOTA (I07), and unisolated WebShepherd contribution (I08). However, it systematically misses several major concerns: the limited technical novelty (I01), the incomplete baseline comparisons including missing WebDreamer and scaffolding fairness (I04), insufficient safety evaluation and related work (I06), poor writing quality (I09), and all minor issues (I10–I15) which the candidate does not address at all.",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 5,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 5,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The WebVoyager evaluation uses an unexplained subset of 129 tasks. No selection criteria are provided, making it impossible to assess whether the 14.7-point gain over AgentOccam reflects genuine generalization or cherry-picking. This is a validity threat to the paper's generalization claims.",
+        "reason": "Concerns the unexplained 129-task WebVoyager subset and cherry-picking risk. No human issue mentions this specific selection-criteria gap; I07 is about over-claiming SOTA and generalization but does not name the unexplained subset.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The state-of-the-art claim is confounded by backbone model differences. Table 5 shows AgentSymbiotic at 52.1% with claude-3.5 and ScribeAgent at 53.0% with gpt-4o, both within a narrow margin of WebOperator's 54.56%. Without a controlled comparison holding the backbone model constant, the SOTA claim is unsupported.",
+        "reason": "Directly challenges the SOTA claim due to backbone model confounding — the same core concern as I07, which states the WebVoyager SOTA claim is factually incorrect and unsupported.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "No computational cost is quantified. The paper makes efficiency claims (e.g., avoiding MCTS rollouts, checkpoint-based state jumping) but reports zero measurements of wall-clock time, API calls, or token consumption. This makes the practical trade-off between accuracy and cost unassessable.",
+        "reason": "Explicitly demands wall-clock time, API calls, and token consumption — a direct semantic match with I03, which requests per-task end-to-end time and latency analysis.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Key architectural components are not ablated. The retrieval-based past-experience mechanism (Section A.1.5), which imports trajectory data from the concurrent Go-Browse work, and the WebShepherd checklist-based reward model are both absent from the ablation table despite being significant design choices. Their individual contributions are unknown.",
+        "reason": "Points out that the retrieval mechanism and WebShepherd reward model are missing from the ablation table. I02 explicitly lists RAG and WebShepherd reward model among the un-ablated components.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The reproducibility statement says code will be released 'in the near future' with no accompanying artifact in the submission. Combined with underspecified components — particularly Context Variation, where only 'varying task history length and retrieval' is mentioned but the full set of input variations for b=3 is never enumerated — the paper cannot be fully reproduced from the text alone.",
+        "reason": "Raises reproducibility from code unavailability and underspecified Context Variation component. I09/I15 cover unclear methodological details but not the specific reproducibility-and-artifact concern as a distinct validity threat.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The pre-execution destructive-action heuristic is evaluated only qualitatively (Figure 6 shows ~16% of flagged actions are truly destructive, implying a high false-positive rate) but precision/recall are never reported quantitatively. The heuristic's reliance on the clicked element being a button element makes it fragile against non-standard UI patterns.",
+        "reason": "Argues the destructive-action heuristic is fragile (ad-hoc, tied to button elements) and evaluated only qualitatively. I05 captures exactly this: safety handling relies on ad-hoc heuristics rather than principled solutions.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "How was the WebVoyager subset of 129 tasks selected? Was it random, stratified by website, or based on some other criterion? Without this information, the generalization results cannot be interpreted.",
+        "reason": "Same concern as A1 — asks for the WebVoyager subset selection criteria. No human issue covers this specific gap.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "What are the quantitative precision and recall of the pre-execution destructive-action heuristic on WebArena? The paper states ~16% of flagged actions are truly destructive, implying ~84% false positives. How many destructive actions are missed entirely by the pre-execution check and caught only post-execution?",
+        "reason": "Asks for quantitative precision/recall of the destructive-action heuristic on WebArena — a safety-evaluation gap. I06 states safety-related evaluation is insufficient and must be improved.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Can you report wall-clock time, total API calls, and token consumption for WebOperator compared to a baseline greedy agent on the same tasks? The efficiency claims are unverifiable without these numbers.",
+        "reason": "Same demand as A3 for wall-clock time, API calls, and token consumption; directly matches I03's request for cost/latency analysis.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "What is the contribution of the Go-Browse retrieval component and the WebShepherd reward model to overall performance? Ablating these (e.g., removing retrieval, or replacing the checklist-based reward with a simpler heuristic) would clarify whether the gains come from the tree-search architecture or from these external data and model dependencies.",
+        "reason": "Asks for ablation of Go-Browse retrieval and WebShepherd reward model to isolate tree-search gains — I02 explicitly lists RAG and WebShepherd among un-ablated components and I08 flags WebShepherd dependence.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 3,
+      "extra_kinds": {
+        "plausible_new_concern": 3
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "9341b86453284030",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}
