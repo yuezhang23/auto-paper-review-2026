@@ -22,16 +22,15 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import difflib
-import re
 import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from experiments.alignment import store
+from experiments.alignment import store, textmatch
 from experiments.alignment.schemas import COVERAGE_TOOL, EXTRA_ISSUE_TOOL, PROMPT_VERSIONS
 from experiments.common.arms import ArmLoader, ArmReview, HumanHoldoutArm, PipelineReviewArm, StructuredJsonArm
 from experiments.common.corpus import Corpus, PaperRecord, add_corpus_args, corpus_from_args
+from experiments.common.llm import call_tool_json
 from experiments.common.review_md import ai_concern_items, review_text_for_judge
 
 #: Issues per judge call. Papers here dedupe to ~10-18 issues, so this rarely splits.
@@ -96,55 +95,13 @@ Map every candidate concern with the submit_extra_issue_mapping tool. Return eac
 ai_item_id exactly once."""
 
 
-def _normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "")).strip().lower()
-
-
 def locate_span(span: str, haystack: str) -> tuple[bool, int | None, int | None]:
-    """Find ``span`` in ``haystack``. Returns ``(verified, start, end)`` in *original* offsets.
+    """Find ``span`` in the candidate review; ``(verified, start, end)`` in original offsets.
 
-    Matching is done on whitespace-normalized text (the judge often reflows quotes), then
-    mapped back to real offsets so the renderer can highlight the true characters.
+    Delegates to the shared matcher so the coverage judge and the issue extractor apply the
+    same standard for "quoted verbatim".
     """
-    if not span or not span.strip() or not haystack:
-        return False, None, None
-
-    norm_span = _normalize(span)
-    # Build normalized text alongside a map back to original indices.
-    norm_chars: list[str] = []
-    index_map: list[int] = []
-    prev_space = True
-    for i, ch in enumerate(haystack):
-        if ch.isspace():
-            if prev_space:
-                continue
-            norm_chars.append(" ")
-            index_map.append(i)
-            prev_space = True
-        else:
-            norm_chars.append(ch.lower())
-            index_map.append(i)
-            prev_space = False
-    norm_hay = "".join(norm_chars).strip()
-    # `strip()` may have dropped a leading space; recompute the offset shift.
-    lead = len("".join(norm_chars)) - len("".join(norm_chars).lstrip())
-    index_map = index_map[lead:lead + len(norm_hay)]
-
-    pos = norm_hay.find(norm_span)
-    if pos == -1:
-        match = difflib.SequenceMatcher(None, norm_span, norm_hay).find_longest_match(
-            0, len(norm_span), 0, len(norm_hay))
-        if match.size / max(1, len(norm_span)) < QUOTE_MATCH_RATIO:
-            return False, None, None
-        pos, length = match.b, match.size
-    else:
-        length = len(norm_span)
-
-    if pos >= len(index_map):
-        return False, None, None
-    start = index_map[pos]
-    end = index_map[min(pos + length, len(index_map)) - 1] + 1
-    return True, start, end
+    return textmatch.locate(span, haystack, ratio=QUOTE_MATCH_RATIO)
 
 
 def format_issues_for_judge(issues: Sequence[dict]) -> str:
@@ -168,8 +125,6 @@ def judge_coverage(
     max_tokens: int = 8000,
 ) -> dict:
     """Forward direction: human issue → covered by the candidate?"""
-    from review_pipeline.modules.shared.utils import call_tool_json
-
     candidate_text = review_text_for_judge(arm_review.structured or {})
     raw_judgements: list[dict] = []
     assessments: list[str] = []
@@ -182,7 +137,7 @@ def judge_coverage(
             COVERAGE_USER.format(title=paper.title or paper.stem,
                                  issues=format_issues_for_judge(chunk),
                                  candidate=candidate_text),
-            max_tokens=max_tokens,
+            max_tokens=max_tokens, label=f"coverage[{paper.stem}/{arm_review.arm}]",
         )
         raw_judgements.extend(payload.get("judgements") or [])
         if payload.get("overall_assessment"):
@@ -252,8 +207,6 @@ def judge_extra(
     max_tokens: int = 6000,
 ) -> dict:
     """Reverse direction: candidate concern → matched to a human issue, or extra?"""
-    from review_pipeline.modules.shared.utils import call_tool_json
-
     items = ai_concern_items(arm_review.structured or {})
     if not items:
         return {"mappings": [], "stats": {"n_ai_items": 0, "n_extra": 0, "extra_kinds": {}}}
@@ -263,7 +216,7 @@ def judge_extra(
         vendor, EXTRA_ISSUE_TOOL, REVERSE_SYSTEM,
         REVERSE_USER.format(title=paper.title or paper.stem,
                             issues=format_issues_for_judge(issues), ai_items=listing),
-        max_tokens=max_tokens,
+        max_tokens=max_tokens, label=f"reverse[{paper.stem}/{arm_review.arm}]",
     )
 
     valid_ids = {i["issue_id"] for i in issues}
@@ -348,6 +301,34 @@ def run_paper_arm(
     return store.save(path, payload, meta)
 
 
+#: Namespace for the held-out-reviewer reference lists.
+HOLDOUT_VARIANT = "_holdout"
+
+
+def issue_payload_for(paper: PaperRecord, loader: ArmLoader, vendor, *, force: bool = False) -> dict:
+    """The reference issue list this arm should be judged against.
+
+    Ordinary arms use the shared list built from the whole committee. The human-holdout arm
+    gets its own list built from the *remaining* reviewers — judging a held-out reviewer
+    against a reference that contains their own text would be circular and would report a
+    ceiling of ~100%.
+    """
+    if isinstance(loader, HumanHoldoutArm):
+        from experiments.alignment import issues as issues_mod
+        held_out = loader.held_out_label(paper)
+        if held_out is None:
+            raise ValueError(f"paper {paper.stem} has too few reviewers for a holdout arm")
+        return issues_mod.load_or_build(paper, vendor, exclude_reviewers=(held_out,),
+                                        variant=HOLDOUT_VARIANT, force=force)
+
+    payload = store.load(store.issues_path(paper.stem))
+    if payload is None:
+        raise FileNotFoundError(
+            f"no issue list for paper {paper.stem}; run "
+            f"`python -m experiments.alignment.issues` first")
+    return payload
+
+
 def run_arm(
     corpus: Corpus,
     loader: ArmLoader,
@@ -361,11 +342,7 @@ def run_arm(
     results: dict[str, dict] = {}
 
     def work(paper: PaperRecord):
-        issue_payload = store.load(store.issues_path(paper.stem))
-        if issue_payload is None:
-            raise FileNotFoundError(
-                f"no issue list for paper {paper.stem}; run "
-                f"`python -m experiments.alignment.issues` first")
+        issue_payload = issue_payload_for(paper, loader, vendor, force=force)
         return paper.stem, run_paper_arm(paper, issue_payload, loader.load(paper), vendor,
                                          reverse=reverse, force=force)
 

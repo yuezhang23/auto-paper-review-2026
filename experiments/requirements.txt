@@ -1,0 +1,24 @@
+# Dependencies for the experiments/ layer only.
+#
+# Kept separate from review_pipeline/requirements.txt so installing the baseline never pulls
+# these in, and so a machine missing an optional one still produces a valid, self-describing
+# run — every package below is probed once and recorded in each run's envelope under
+# config.environment.packages.
+
+# --- required ---
+vaderSentiment>=3.3.2        # sentiment polarity for the Co-Reviewer sentiment/rating metrics
+
+# --- recommended ---
+textstat>=0.7.3              # Flesch-Kincaid grade for the LLM-REVal feature set
+                             # (a builtin syllable-heuristic fallback exists if absent)
+
+# --- optional: semantic similarity, only used with `--semantic` ---
+# sentence-transformers>=3.0   # SBERT cosine vs human reviews (~90 MB model download)
+# bert-score>=0.3.13           # BERTScore vs human reviews (~1.4 GB model download)
+
+# --- already present via review_pipeline / the base environment ---
+# rouge-score, spacy>=3.8 + en_core_web_sm, scipy, scikit-learn, pandas, numpy, pytest
+#
+# GPU/Colab-only dependencies for the DeepReviewer baseline live in
+# experiments/deepreviewer/notebook/requirements-colab.txt — deliberately not here, since
+# installing vllm locally would be both useless and destructive to the local torch install.

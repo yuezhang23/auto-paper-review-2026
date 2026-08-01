@@ -1,0 +1,267 @@
+{
+  "stem": "505",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review mentions that RankRAG results are relegated to Appendix B.5 and that FRAG underperforms RankRAG on PopQA, which partially overlaps with the concern about missing empirical comparison. However, the candidate does not mention RankGPT at all, and does not address the second part of the issue — that many baselines in Table 2 are labeled 'inapplicable' without sufficient justification. Partial coverage of a two-part concern is not enough under the strict binary policy.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review restates the paper's reported speed (~15s/query, ~10x speedup) in the summary but never raises the absence of computational cost, latency, memory, or throughput analysis as a missing element or concern. The complexity discussion under weaknesses is about design choices, not about missing cost measurements.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not mention any of the specific missing related-work systems (FineFilter, SCMRAG, SIM-RAG, Astute RAG, Certifiably Robust RAG) and does not flag the omission of noise-filtering prior work as a concern. The related-work coverage gap is entirely absent from the candidate review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review directly raises the concern that different base LLMs across methods in Table 2 confound the comparison, naming SelfRAG, HippoRAG, and Search-o1 as examples, and noting that the main table can be misleading despite a partial fix in Table A.18.",
+      "evidence_span": "Baseline comparisons are not always fair or fully controlled. Several baselines in Table 2 use different backbone models: SelfRAG uses its own fine-tuned 7B/13B models, HippoRAG uses GPT-3.5, Search-o1 uses QWQ-32B. While Table A.18 partially addresses this with matched backbones, the main table (Table 2) can be misleading.",
+      "evidence_verified": true,
+      "span_start": 1303,
+      "span_end": 1628,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review nowhere mentions statistical significance testing, mean, variance, standard deviation, or multiple experimental runs. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate mentions the six-module complexity and multiple LLM calls, but frames it as a reproducibility/robustness/hyperparameter concern rather than the specific deployment concern (VRAM usage, orchestration overhead, agentic-style system) raised in I06. The overlap is too general and does not capture the same concrete concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate mentions reproducibility being hindered by framework complexity, but never flags the absence of code, prompts, data-processing scripts, evaluation harness, retriever configurations, or corpus versions as a specific omission. The concern about missing artifacts is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not discuss the ablation study being limited to a single benchmark, nor does it suggest replicating ablations on another dataset such as LongBench-v2. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the restriction to instruction-based LLM extractors, nor does it question the absence of BERT variants or BM25 as extractors. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate notes 'dependence on instruction-following capability of the extractor model' in the limitations summary, but this is merely restating what the paper itself already acknowledges rather than independently raising it as a concern. Moreover, the candidate does not argue that performance with simpler/weaker models is uncertain or untested.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention synthetic/curated benchmarks or the lack of real-world open-domain or industry data evaluation. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not comment on jargon, dense mathematics, or accessibility for wider audiences. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not mention dialogue, summarization, or conversational settings, and does not note that FRAG is tested only on QA tasks. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not discuss adversarial noise, misleading noise, or resilience testing at the snippet level. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate asks about alternative scoring approaches (learned scoring, perplexity as relevance signal) in the Questions section, but does not frame these as lighter-weight alternatives to reduce inference cost. The cost-reduction motivation central to I15 is missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covered only one canonical concern (I04: different base LLMs confounding comparisons) with concrete semantic overlap. It systematically missed the other 14 issues: it did not flag missing RankGPT or the \"inapplicable\" baseline problem (I01), omitted all cost/latency/memory analysis (I02), ignored the full set of missing related work on noise filtering (I03), and left untouched concerns about statistical testing (I05), deployment overhead beyond latency (I06), missing code/artifacts (I07), single-benchmark ablation (I08), BERT/BM25 extractors (I09), weaker-model performance (I10), real-world data (I11), jargon (I12), non-QA tasks (I13), adversarial robustness (I14), and lighter-weight scoring (I15).",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 1,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 1,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The theoretical analysis, while appreciated, is relatively shallow. Theorem 2.2 essentially formalizes the intuitive idea that more noise tokens dilute attention—a result that follows straightforwardly from the softmax attention definition. Theorem 3.2's proof relies on a series of inequalities whose assumptions about relative attention weights (e.g., Eq. A.30, A.31) are stated without rigorous justification. The Word Mover's Distance assumption (Assumption 2.1) is never empirically validated.",
+        "reason": "Concerns theoretical shallowness: Theorem 2.2 is trivial, Theorem 3.2 lacks rigorous justification for its assumptions, and the WMD assumption is never empirically validated. No canonical issue addresses theoretical rigor or assumption validation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Baseline comparisons are not always fair or fully controlled. Several baselines in Table 2 use different backbone models: SelfRAG uses its own fine-tuned 7B/13B models, HippoRAG uses GPT-3.5, Search-o1 uses QWQ-32B. While Table A.18 partially addresses this with matched backbones, the main table (Table 2) can be misleading. Moreover, RankRAG is cited but its results are only compared in Appendix B.5 (Table A.9), showing FRAG underperforms RankRAG on PopQA (57.97 vs 64.1) despite being presented as achieving \"state-of-the-art.\"",
+        "reason": "Two sub-points: (1) different backbone models across baselines in Table 2 — directly matches I04's concern about different base LLMs confounding gains; (2) RankRAG only in appendix with FRAG underperforming — touches I01. The primary thrust is the backbone-model confound, matching I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The FRAG framework is complex, requiring 6 modules (Extractor, Validator, Prefixer, Deduplicator, Filter, Assessor) and multiple LLM calls per extraction. This introduces many design choices and hyperparameters (relevance thresholds, extraction rounds, batch sizes) that may affect reproducibility and robustness across different domains. The system's sensitivity to these choices is not thoroughly analyzed beyond varying TG.",
+        "reason": "Describes the six-module pipeline as complex with many hyperparameters and notes sensitivity analysis is lacking beyond varying TG. This directly mirrors I06's concern about the heavyweight multi-stage design and deployment challenges, though A3 adds hyperparameter sensitivity as a specific angle.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The fine-tuning for FRAG-ip uses only 3,000 instances from 2 datasets (2WikiMultihopQA and MuSiQue), yet is evaluated on all 7 datasets. This raises questions about whether the fine-tuned extractor truly generalizes or merely memorizes patterns from the training data. Performance on PopQA drops from 57.97 (FRAG) to 53.11 (FRAG-ip, t=1), suggesting some degradation.",
+        "reason": "Questions whether fine-tuning on only 3,000 instances from 2 datasets generalizes, noting PopQA degradation. No canonical issue addresses limited fine-tuning data or cross-dataset generalization of the FRAG-ip training stage specifically.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper claims FRAG \"achieves state-of-the-art performance\" but the evidence is inconsistent. On 2WikiMultihopQA, Search-o1-32B achieves 58/71.4 EM/F1 vs FRAG's 51.5/58.5. On HotpotQA, IRCoT+HippoRAG achieves 45.7/59.2 vs FRAG's 47.7/64.08, but these use different generators. Claims of SOTA should be more carefully qualified.",
+        "reason": "Challenges the SOTA claim with specific counterexamples (Search-o1 beats FRAG on 2WikiMultihopQA, IRCoT+HippoRAG competitive on HotpotQA). While related to I01's baseline concerns, this is distinct: it's about overclaiming given the comparisons that do exist, not about missing baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The extractor and generator are the same model (Qwen2-7B-Instruct) in the main experiments, creating a potential confound: is the gain from better extraction or merely from the model being more familiar with its own extracted content? Cross-model experiments (e.g., using Llama3 as extractor and Qwen2 as generator) would help, but the paper primarily reports same-model pairs.",
+        "reason": "Points out that using the same model for extraction and generation creates a confound — gains may come from model familiarity rather than better context. No canonical issue identifies this same-model confound; I04 is about different models across methods, not same-model artifacts.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "How sensitive is FRAG to the quality of key sequence snippet identification? The prompts for extracting KSS (e.g., Figure A.8) seem relatively simple; have you measured how often KSS extraction fails or produces incomplete snippets, and how this cascades through the pipeline?",
+        "reason": "Asks about sensitivity to KSS extraction quality and whether failure rates have been measured. No canonical issue addresses KSS extraction failure analysis or cascading errors through the pipeline.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper shows FRAG using Qwen2-7B as both extractor and generator. What happens when the extractor and generator are different models (e.g., Qwen2 extracts, Llama3 generates)? This would help disentangle whether gains come from better context or from the model's familiarity with its own extraction patterns.",
+        "reason": "Essentially the same concern as A6 — asks for cross-model experiments to disentangle same-model confound. No canonical issue covers this specific methodological concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "For FRAG-ip, the fine-tuning uses only 3,000 instances from 2WikiMultihopQA and MuSiQue. How does the fine-tuned model perform on tasks that are structurally different (e.g., ARC-Challenge is multiple choice, not open-ended QA)? What evidence do you have that the model isn't overfitting to multi-hop extraction patterns?",
+        "reason": "Questions FRAG-ip generalization to structurally different tasks (e.g., ARC-Challenge as multiple-choice) and risk of overfitting to multi-hop patterns. This extends A4 with a structural-difference angle not present in any canonical issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The relevance scoring in Module Filter uses discrete levels (1, 0.75, 0.5, 0.25, 0). You note inaccurate scoring for prerequisite knowledge (Appendix E.3). Have you considered alternative scoring approaches, such as learned scoring or using the generator's own perplexity as a relevance signal?",
+        "reason": "Asks about alternative relevance scoring (learned scoring, perplexity-based) given inaccuracies with discrete levels. I15 asks about lighter-weight alternatives for cost reduction, which is a different motivation (accuracy vs. cost) — no concrete semantic match.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 8,
+      "extra_kinds": {
+        "plausible_new_concern": 8
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "8a355c0cf82174bd",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

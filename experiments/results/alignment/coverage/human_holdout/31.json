@@ -1,0 +1,244 @@
+{
+  "stem": "31",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review only states that GoldenMem is 'overclaimed in my opinion,' which is a vague gesture toward novelty without raising the specific concern about missing theoretical analysis of compression trade-offs, semantic loss, optimality, or sensitivity to the golden ratio choice.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review never mentions hybrid attention masking, its configuration, or any lack of clarity or ablation around it.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review says nothing about semantic-oriented context retrieval, CLIP/T5, coverage, or ablation of retrieval on downstream coherence.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "No mention in the candidate review of qualitative comparisons with prior methods or limited diversity/richness of generated scenes.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review says GoldenMem is 'overclaimed' but never mentions FramePack or draws any similarity to it; the concern about FramePack specifically is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "No mention of temporal consistency, frame-to-frame continuity, explicit modules/losses, or plausible transitions between keyframes.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not mention the claim about 1,000-second videos or the lack of demo evidence.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "No discussion of keyframe failure modes, hallucinated keyframes, broken limbs, character swapping, lighting jumps, or mitigation strategies.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern about reliance on qualitative/user studies versus standardized reproducible metrics.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "No mention of the interleaving schedule, curriculum, sequence lengths, mixing ratios, or hyperparameter sensitivity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss adaptation to different cinematic genres, lighting, actor types, animation styles, or per-style fine-tuning.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "No mention of data sources, licensing, diversity, or biases in the curated cinematic dataset.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not raise any concern about safeguards against imitating living actors, reproducing copyrighted content, or misuse guardrails.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate mentions MovieDreamer and VideoDirectorGPT for hierarchical video generation, but does not discuss the specific story visualization works (ConsiStory, DramStory, StoryBooth) or the conceptual similarity to story visualization tasks.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not claim the paper reads like a technical report or lacks depth in explaining insights and motivations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "No mention of why a keyframe-based approach was chosen over a native long-context approach like LCT.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not discuss handling of underspecified storylines, latent sampling, clarification prompts, or the diversity-fidelity trade-off.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "No mention of computational or data requirements posing barriers to replication or adoption.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not point out the 'geneeration' typo at lines 254-255.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is extremely brief — only two sentences of substantive critique in the Weaknesses section and a single Question restating a prior rejection on novelty grounds. It gestures vaguely at hierarchical approaches being used before and GoldenMem being \"overclaimed,\" but it systematically misses every single one of the 19 canonical concerns: no theoretical analysis, no ablation details, no missing evidence, no ethics, no failure modes, no typo, and none of the specific experimental gaps raised by the committee. The review is too thin to provide meaningful coverage of any issue.",
+  "stats": {
+    "n_issues": 19,
+    "n_covered": 0,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 0,
+    "evidence_verified_rate": null
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "This hierarchical style to produce narrative videos has been utilized in many previous papers, such as MovieDreamer, VideoDirectorGPT, which weakens the novelty of this paper. And the proposed Goldmem is overclaimed in my opinion.",
+        "reason": "A1 challenges novelty based on the hierarchical style appearing in MovieDreamer/VideoDirectorGPT and calls GoldenMem overclaimed. The human issues address GoldenMem's similarity to FramePack (I05) and missing story-visualization discussion (I14), but no human issue mentions MovieDreamer or VideoDirectorGPT or the broad claim of overclaiming.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "I have reviewed this paper during NIPS2026, where I rejected this paper due to the novelty. As the contributions are unchanged, I still kept my origin rating in NIPS2026.",
+        "reason": "A2 is a procedural remark about having rejected the paper at NIPS2026 and keeping the same rating; it contains no technical concern about the paper itself.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 2,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 1,
+        "generic_boilerplate": 1
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "d13e35b902a74739",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

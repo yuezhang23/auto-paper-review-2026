@@ -1,0 +1,492 @@
+{
+  "stem": "546",
+  "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-tuning LLMs",
+  "decision": "Reject",
+  "average_rating": 4.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The motivation is based on first-order (FO) gradient low-rankness, but the relationship to zeroth-order (ZO) gradients is not established.",
+      "detail": "The paper observes low-rankness in FO fine-tuning gradients and uses that to motivate a ZO method, but a ZO gradient estimated from a single perturbation (loss difference times a Gaussian vector) is not obviously low-rank. The paper should explicitly state the relationship between ZO and FO gradient structure or base the observation on ZO gradients.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "the observation is based on the gradient of first-order fine-tuning has per-iter and temporal low-rankness. But the paper is target on ZO fine-tuning, so the observation supposed to based on gradient of ZO, or should claim clearly the relationship betwween gradient of ZO and FO.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "for a ZO step with one perturbation (I assume its the scenario this paper focus on from Algorithm 2), the gradient is computed by a loss difference and a normal distributed perturbation, so the gradient seems not supposed to be low-rankness.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The temporal low-rankness assumption and the fixed-subspace design are not adequately justified or analyzed.",
+      "detail": "The paper claims to exploit temporal low-rankness but fixes the u_s, v_s subspace after random initialization and never updates it. This is counterintuitive compared to methods like LoZO that periodically update the subspace. The role of the temporal dimension remains ambiguous, and the assumption that gradient subspaces remain stable across iterations is not sufficiently tested (e.g., no monitoring of cosine similarity decay or principal-angle changes over long training, no tests under domain shift).",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "the design choice for this temporal extension is counterintuitive. The method claims to \"empower low-rankness on the temporal dimension\" yet does so by fixing the $u_s, v_s$ subspace after random initialization. One might argue that a method like LOZO, which periodically updates the subspace, is a more logical approach to handling temporal dynamics (i.e., subspace drift) than TeZO's fixed-subspace approach.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The role of the temporal dimension remains ambiguous. The authors introduce low-rankness across training steps but fail to justify why this is beneficial, especially compared to existing methods.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Unlike other low-rank ZO methods (e.g., LoZO, SubZero) that update perturbation bases periodically, this work uses fixed feature vectors throughout training. The authors did not adequately explain why a static basis performs well, undermining the novelty and plausibility of the approach.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The method assumes gradient subspaces remain stable across iterations. Gradient similarity maps (Fig. 6) show partial deviations; robustness under domain shift, curriculum, or non-stationary fine-tuning remains untested.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Temporal subspace stability over long training (e.g., 20 K steps) is not monitored. Reporting cosine similarity decay or principal-angle changes between gradient spaces would clarify robustness.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The methodological novelty is incremental — extending low-rank decomposition from 2D (spatial) to 3D (temporal) is a straightforward modification of LoZO/SubZero.",
+      "detail": "LoZO and Subzero already introduced low-rank decomposition for ZO optimization. TeZO's primary contribution is adding the temporal dimension via CPD, which appears to be a direct extension rather than a fundamentally new idea.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "LoZO and Subzero already introduced the concept of low-rank decomposition for ZO. TeZO's contribution is to extend this from 2D (spatial) to 3D (temporal), which seems to be a straightforward modification.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The paper's finding that Adam helps ZO contradicts prior work (MeZO, ZO-Bench), and the comparison may be confounded by unequal hyperparameter tuning in Table 7.",
+      "detail": "Prior literature reports that Adam provides marginal or no benefit over well-tuned SGD in ZO. In Table 7, SGD variants (e.g., MeZO) were tuned over a coarse log-scale learning-rate grid (e.g., {1e-4, 1e-5, 1e-6, 1e-7}) while Adam variants used a finer grid (e.g., {1e-4, 3e-5, 1e-5, 3e-6}). This tuning imbalance may artifactually inflate the Adam–SGD gap.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Prior literature (e.g., MeZO, ZO-Bench [1]) has often reported that Adam provides marginal or no benefit over well-tuned SGD in the ZO context.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "The SGD variants (e.g., MeZO) were tuned over a very coarse, log-scale grid of learning rates (e.g., {1e-4, 1e-5, 1e-6, 1e-7}). The Adam variants, in contrast, were tuned over a much finer-grained grid (e.g., {1e-4, 3e-5, 1e-5, 3e-6}). This suggests the reported performance gap may be an artifact of tuning bias rather than an intrinsic algorithmic advantage.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "In the MeZO paper, they claim MeZO with Adam, performance will not be significantly improved, which is different from the experiment results in this paper. So in which settings will performance be better with Adam? If the performance improvement after adding Adam is not significant, then there is no need to use mezo-adam.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "It is unclear whether the momentum and variance accumulators in TeZO-Adam provide meaningful guidance, since they accumulate scaled random vectors uncorrelated with the true gradient.",
+      "detail": "In first-order optimization, M_t tracks a meaningful gradient direction. In TeZO, M_t accumulates scaled random variables (κτ) that are uncorrelated with the true gradient. The paper does not clarify whether an EMA of random vectors provides the same benefits as in FO Adam.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "In FO, $M_t$ tracks a meaningful gradient direction. In TeZO, $M_t$ appears to accumulate scaled random variables ($\\kappa\\tau$). It is unclear if this EMA of random vectors, which are uncorrelated with the true gradient, provides meaningful guidance.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "TeZO without Adam performs worse than MeZO, undermining the claim that the low-rank temporal factorization alone is beneficial.",
+      "detail": "According to R2, the TeZO-SGD variant underperforms MeZO-SGD. If the Adam-free version is weaker, the method's value depends entirely on the Adam extension, which itself is disputed.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Without Adam, Tezo performs worse than Mezo.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The experimental setup uses outdated models (OPT, LLaMA) and tasks (mostly GLUE-style), and lacks evaluation on current-generation models and challenging tasks.",
+      "detail": "To demonstrate practical utility in 2025, the method should be evaluated on modern models (e.g., Llama-3, Gemma-3) and more complex tasks such as code, math, instruction tuning, MMLU, or MT-Bench where fine-tuning is most impactful.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The models used (OPT, LLaMA) and tasks (mostly GLUE-style benchmarks) are becoming outdated. The field of ZO for LLMs has matured, and its true value must be demonstrated on current-generation models (e.g., Llama-3, Gemma-3) and on more complex, challenging tasks (e.g., code, math, instruction tuning) where fine-tuning is most impactful.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "It would be better to provide more fine-tuning results on more challenging tasks, on MMLU or MT-Bench, like the setting in [1].",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The paper lacks a dedicated limitations section.",
+      "detail": "There is no discussion of failure modes, sensitivities (e.g., to the fixed random u_s, v_s), or boundaries of applicability.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The paper does not include dedicated discussions on limitations. This omission prevents a clear understanding of the authors' own assessment of their method's potential failure modes, sensitivities (e.g., to the fixed random $u_s, v_s$), or boundaries of applicability.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The explanation of why TeZO-Adam achieves superior memory savings is unclear and lacks a detailed memory-component breakdown.",
+      "detail": "The gain comes from reusing CPD factor vectors for both first- and second-moment states, removing the need to store full optimizer states, but this is only briefly mentioned. A table showing memory allocation among weights, first-order states, and second-order states is needed.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paper does not explicitly analyze why TeZO-Adam outperforms other TeZO variants. The gain originates from reusing CPD factor vectors for both momentum orders—removing the need to store full optimizer states—but this is only briefly mentioned. A more detailed breakdown of memory allocation among weights, first-, and second-order states is needed.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "Accuracy improvements are marginal; the method preserves rather than enhances downstream performance.",
+      "detail": "The reported gains are dominated by computational and memory efficiency, with accuracy improvements below 0.3%. The contribution is primarily an efficiency one rather than a performance one.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Improvements are dominated by computational and memory efficiency; accuracy gains are marginal (< 0.3 %). The method preserves rather than enhances downstream performance.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The runtime cost of CPD factor updates, decomposition, and sampling is not isolated from forward passes and other components.",
+      "detail": "Although TeZO-Adam is reported as 1.63× faster, a per-component runtime breakdown is missing. A wall-clock breakdown for longer sequences is also requested, since forward operations may dominate in those settings and obscure the speedup.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Although TeZO-Adam is reported as 1.63× faster, the runtime cost of CPD factor updates, decomposition, and sampling is not isolated. A per-component runtime profile would clarify whether the speedup derives from algorithmic design or implementation details.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Could you provide a breakdown of the wall-clock time for calculating Mezo and Tezo over tasks with longer sequence , since forward operations would likely consume most of the time in this case? This would allow us to determine the speed improvement of TeZO under less-than-ideal conditions (e.g., small model but long sequence).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "TeZO's benefits are restricted to models above approximately 3B parameters; below 1B the CPD overhead offsets the gains.",
+      "detail": "Appendix B.4 indicates benefits emerge mainly for models ≥ 3B. A quantitative break-even analysis specifying the exact model size where TeZO-Adam begins to outperform MeZO-Adam in both memory and time is needed.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Appendix B.4 indicates TeZO's benefits emerge mainly for models ≥ 3 B parameters; for smaller models (< 1 B), the CPD overhead offsets gains. Clarifying this crossover point quantitatively (e.g., \"break-even\" size) is necessary.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "Hyperparameter sensitivity of critical parameters (ρ, r_th, r_max) is not systematically studied.",
+      "detail": "These parameters are fixed empirically with no exploration of their impact on convergence, stability, and efficiency. A sensitivity plot would enhance reproducibility.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Critical parameters (ρ, rₜₕ, rₘₐₓ) are fixed empirically; no systematic exploration of their impact on convergence, stability, and efficiency.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "The layer-wise dynamic rank adaptation is evaluated only on OPT-13B; generality to LLaMA or RoBERTa is not shown.",
+      "detail": "No evidence is provided that the dynamic rank selection mechanism works across architectures beyond OPT-13B.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Layer-wise rank adaptation was evaluated only on OPT-13B; no evidence is given for generality on LLaMA or RoBERTa.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "The theoretical variance bound (δ > MeZO's) is not empirically validated; its effect on convergence rate or oscillation is unexamined.",
+      "detail": "Although the paper derives that the variance constant δ is slightly higher than MeZO's, no experiments show variance trends or convergence oscillations over training iterations.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Although variance constant δ > MeZO's is theoretically derived, its empirical influence on convergence rate or oscillation is unexamined.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "Numerical stability risks from reusing factor vectors χ over T steps are not addressed.",
+      "detail": "Reusing factor vectors over many steps may cause rounding errors or rank collapse, yet the paper omits any discussion of orthogonalization or normalization countermeasures.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Reusing factor vectors χ over T steps may cause rounding errors or rank collapse; the paper omits orthogonalization or normalization countermeasures.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "TeZO-Adam's optimizer dynamics are not compared to TeZO-M or TeZO-SGD beyond storage compression.",
+      "detail": "There is no analysis of curvature adaptation, effective learning-rate curves, or other optimizer-dynamics comparisons that would distinguish TeZO-Adam's adaptive behavior from its non-adaptive variants.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "TeZO-Adam's gains stem from storage compression, not from improved optimization dynamics; no analysis of curvature adaptation or learning-rate behavior relative to TeZO-M or TeZO-SGD.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I18",
+      "statement": "The claim that combining ZO with LoRA offers negligible benefit lacks quantitative evidence.",
+      "detail": "The paper briefly mentions 'ZO + LoRA' but does not provide experiments to support the claim of negligible benefit; exploring hybridization could enhance applicability.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Although \"ZO + LoRA\" is briefly mentioned, the claim of negligible benefit lacks quantitative evidence. Exploring complementary hybridization could further enhance applicability.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I19",
+      "statement": "The paper lacks a clear schematic or visualization of how TeZO-Adam achieves Adam-level adaptivity with SGD-level memory.",
+      "detail": "A diagram contrasting optimizer-state composition across MeZO, LOZO, and TeZO would better emphasize the contribution hierarchy and memory-compression mechanism.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paper could better emphasize that TeZO-Adam achieves Adam-level adaptivity with SGD-level memory through a schematic of optimizer-state composition (MeZO vs. LOZO vs. TeZO).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I20",
+      "statement": "Training iteration acceleration (faster convergence in terms of steps) is not reported.",
+      "detail": "Other low-rank methods claim faster convergence; the paper reports only wall-clock speedup but not whether TeZO converges in fewer training iterations.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Aside from wall-clock time, is there an training iteration acceleration? As other low-rank method claim to be converged faster.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The paper is well-written, clear, and easy to follow.",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The idea of exploiting low-rank structure across the temporal dimension in addition to model dimensions is well-motivated and innovative.",
+      "category": "novelty",
+      "raised_by": [
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "TeZO-Adam achieves compelling memory efficiency, using only ~35% of MeZO-Adam's memory and even less than standard MeZO-SGD.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The theoretical analysis provides rigorous proofs of unbiasedness, convergence, and variance guarantees comparable to first-order optimizers.",
+      "category": "soundness",
+      "raised_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The dynamic layer-wise rank selection mechanism adapts rank per layer without manual tuning, improving stability.",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "TeZO achieves wall-clock speedup (1.63× faster than MeZO-Adam) by avoiding redundant state expansion.",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The method is extensible across multiple optimizer variants (SGD, Momentum, Adam, LION) with consistent accuracy and stability across architectures.",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "Extensive experiments on multiple LLMs and tasks confirm a strong memory–efficiency trade-off, establishing practical utility for single-device fine-tuning.",
+      "category": "experiments",
+      "raised_by": [
+        "R3",
+        "R4"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 20,
+    "n_major": 7,
+    "n_minor": 13,
+    "n_praise": 8,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 29
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "355b440ead3ecf9b",
+    "excluded_reviewers": []
+  }
+}

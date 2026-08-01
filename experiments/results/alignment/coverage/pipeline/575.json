@@ -1,0 +1,189 @@
+{
+  "stem": "575",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that SURE+ is a combination of existing techniques and questions the component contributions, directly matching the concern about engineering combination without methodological novelty.",
+      "evidence_span": "SURE+ is largely a combination of existing techniques (RegMixup + PixMix, F-SAM, EMA, linear classifier) with the removal of CRL and CSC from SURE. The individual component contributions in the ablation are sometimes modest (e.g., on Far-OOD DS-AURC, going from -CRL to +EMA actually slightly worsens some results, as seen in Table 3).",
+      "evidence_verified": true,
+      "span_start": 1376,
+      "span_end": 1711,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate discusses SIRC but frames it as an algorithmic comparison rather than raising the concern that joint evaluation of OOD detection and failure prediction has already been addressed by multiple prior works [1-5]; the core novelty concern about the unified evaluation framework claim is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate calls DS-F1 and DS-AURC straightforward generalizations with limited mathematical novelty, directly addressing the lack of theoretical justification; it also questions marginal near-OOD gains in Table 1, matching the concern about unconvincing motivation.",
+      "evidence_span": "The core technical contribution — evaluating with two thresholds instead of one — is relatively thin. DS-F1 and DS-AURC are straightforward generalizations of existing metrics where the optimization is performed over a 2D grid of threshold pairs rather than a 1D line. The mathematical novelty is limited.",
+      "evidence_verified": true,
+      "span_start": 707,
+      "span_end": 1012,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review nowhere mentions class imbalance or its effect on DS-F1/DS-AURC; this concern is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not mention that only MSP is used as the ID score or question the generality of the metrics with respect to ID score choice.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate mentions marginal near-OOD benefits only in a question about practical value and in praise of the paper's honesty, never framing it as a well-known observation that does not constitute a novel contribution.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate asks about CRL/CSC ablation and notes modest component contributions, but never requests sensitivity analysis between specific alternatives like EMA vs SWA or RegPixMix vs RegMixup.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate discusses the optimism of min-aggregation in DS-AURC but never addresses the specific unjustified claim around line 348 that DS metrics never worsen evaluation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers the two major concerns about SURE+ being an engineering combination (I01) and the limited mathematical novelty of DS metrics (I03). However, it systematically misses several important issues: the lack of novelty in joint evaluation (I02), class imbalance sensitivity (I04), the narrow use of MSP as ID score (I05), the well-known nature of near-OOD limitations (I06), missing sensitivity analysis for component choices (I07), and the unjustified claim about metrics never worsening evaluation (I08).",
+  "stats": {
+    "n_issues": 8,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The core technical contribution — evaluating with two thresholds instead of one — is relatively thin. DS-F1 and DS-AURC are straightforward generalizations of existing metrics where the optimization is performed over a 2D grid of threshold pairs rather than a 1D line. The mathematical novelty is limited.",
+        "reason": "Candidate calls the double-threshold metrics mathematically thin generalizations of 1D metrics. This directly echoes the human concern that DS-F1/DS-AURC lack theoretical justification and novelty.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The relationship to prior work on selective classification, particularly SIRC (Xia & Bouganis, 2022), is under-explored. SIRC already combines multiple post-hoc scores to handle both ID and OOD data. The paper's main distinction is that SIRC evaluates ID and OOD separately, but this is more of an evaluation choice than a fundamental algorithmic difference.",
+        "reason": "Candidate flags SIRC as prior work that already combines ID/OOD scores, undermining the claimed novelty of a unified framework. Matches the human concern that joint evaluation is already addressed by prior work.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "SURE+ is largely a combination of existing techniques (RegMixup + PixMix, F-SAM, EMA, linear classifier) with the removal of CRL and CSC from SURE. The individual component contributions in the ablation are sometimes modest (e.g., on Far-OOD DS-AURC, going from -CRL to +EMA actually slightly worsens some results, as seen in Table 3).",
+        "reason": "Candidate describes SURE+ as a combination of existing techniques with modest individual contributions. This is the same criticism that SURE+ lacks methodological novelty and is just an engineering assembly.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The DS-AURC metric uses min-aggregation across threshold pairs at each coverage level, providing an optimistic upper bound on performance. The paper does not discuss how realistic this bound is or whether a single fixed threshold pair can approach this optimistic curve in practice.",
+        "reason": "Candidate questions the min-aggregation bound in DS-AURC and whether it is realistic — a specific instance of the missing theoretical/practical justification for the proposed metrics.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper claims that separate evaluation of OOD detection and failure prediction 'can lead to misleading conclusions' (Figure 1a), but this example only shows a single case where CutMix improves OOD AUROC while worsening ID AURC. A more systematic study of how often separate vs. joint evaluation leads to different model rankings would strengthen this claim.",
+        "reason": "Candidate argues that a single example (Figure 1a) is insufficient and requests a systematic study of how often separate vs. joint evaluation changes rankings. No canonical issue requests this specific empirical analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The DS-AURC metric uses min-aggregation (φ = min) to select the best risk at each coverage level. This means the optimal threshold pair can differ across coverage levels, yielding an oracle-style curve. How should practitioners operationalize this — should they select a single threshold pair, and if so, what is the gap between the oracle DS-AURC and the achievable AURC with a fixed pair?",
+        "reason": "Candidate asks how practitioners should operationalize the oracle-style DS-AURC curve with a fixed threshold pair — another facet of the missing theoretical/practical justification for the metric.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "In Table 1, the DS-F1 improvement for Near-OOD is negligible (e.g., MSP single: 67.42, best double: 67.67 with KNN), while Far-OOD shows more meaningful gains. Given that Near-OOD is the more realistic deployment scenario, does this limit the practical value of the double-scoring approach?",
+        "reason": "Candidate observes negligible DS-F1 gains on Near-OOD vs. Far-OOD, questioning practical value. This matches the human concern that near-OOD marginal benefits are already well-known.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The SURE+ recipe removes CRL and CSC, citing simplified training. Was there any ablation that kept CRL/CSC while adding RegPixMix? It's unclear whether CRL/CSC are genuinely harmful or simply not needed when RegPixMix is already present.",
+        "reason": "Candidate explicitly asks for an ablation that keeps CRL/CSC while adding RegPixMix, i.e., a sensitivity analysis for component choices. Matches the human request for such ablations.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "For large-scale ImageNet experiments, only DS-F1 is reported in Table 1. Why is DS-AURC omitted for DeiT-B? This is a significant omission given that AURC is one of the two main proposed metrics.",
+        "reason": "Candidate notes DS-AURC is omitted for ImageNet/DeiT-B experiments — a specific, checkable omission. No canonical issue mentions this gap.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 2
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "a40371415264c056",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

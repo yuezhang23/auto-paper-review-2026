@@ -1,0 +1,219 @@
+{
+  "stem": "32",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "Candidate explicitly criticizes the heuristic's weak theoretical backing, questions the unvalidated assumption (Assumption A.6), and notes that the gap between theory and practice should be acknowledged. In Limitations, it also flags failure modes (multiple equally-attended tokens). This is the same core concern: the heuristic lacks formal justification and risk characterization.",
+      "evidence_span": "The most-attended token heuristic, while empirically supported, has a somewhat weak theoretical backing. Theorem A.9 bounds the excess drift as O(√(d_k)/(R_ℓ√N)), which for typical N≈512 and d_k=128 yields an error term of ~0.025, but the proof relies on Assumption A.6 (attention gap bounded below by c·|M_β^t|) that is not empirically validated. The gap between theory and practice should be acknowledged.",
+      "evidence_verified": true,
+      "span_start": 1909,
+      "span_end": 2316,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "Candidate directly flags hyperparameter sensitivity: notes γ and β are tuned per model/benchmark/length, highlights the 4-6 point accuracy drop with γ changes, and states that no principled method for setting these hyperparameters is provided. This matches the core concern about lack of systematic guidance.",
+      "evidence_span": "Hyperparameter sensitivity and transferability: The method introduces γ (attention similarity threshold) and β (window size), and Table 9 reveals that these are tuned per model, per benchmark, and per generation length. The strong dependence on γ (Table 7: accuracy drops 4-6 points between γ=0.9 and γ=0.7) raises concerns about how much tuning is needed for new tasks or models. No principled method for setting these hyperparameters is provided.",
+      "evidence_verified": true,
+      "span_start": 1458,
+      "span_end": 1906,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "Candidate raises the same concern about narrow baseline comparisons, noting that DeepCache and dLLM-Cache are only compared on a single benchmark/model and that AdaBlock is only discussed in combination. Calls for systematic comparison across all benchmarks. This matches the core concern about insufficient baseline diversity.",
+      "evidence_span": "Comparison with related KV caching methods is narrow: DeepCache and dLLM-Cache are compared only in Table 2 (single benchmark, single model). AdaBlock (Lu et al., 2025) is discussed briefly in Table 16 but only in combination with Elastic-Cache. A systematic comparison across all benchmarks would provide a clearer picture of relative merits.",
+      "evidence_verified": true,
+      "span_start": 2319,
+      "span_end": 2662,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "Candidate only critiques the MACs comparison as misleading and asks for wall-clock overhead, but does not raise the missing profiling of memory bandwidth, cache footprint, DRAM traffic, KV tensor residency, or multi-GPU scalability. This is a narrow point about overhead presentation, not the same comprehensive concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "Candidate does not mention the modest LLaDA-V speedup (29.7 t/s) nor the missing original LLaDA-V baseline in Table 3. The concern is entirely absent from the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "Candidate discusses sliding-window novelty vs. Fast-dLLM but does not ask whether the window advances token-by-token or in full blocks. The concern about unclear mechanics is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "Candidate does not raise concerns about block-caching degrading predictions under long-range constraints or whether a fallback mechanism exists. The issue is not mentioned.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "Candidate makes no mention of the incorrect formatting template. The presentation issue is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "Candidate does not raise the lack of evaluation under extreme KV drift conditions, adversarial inputs, or highly ambiguous prompts. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "Candidate does not address applicability to block diffusion decoding schemes. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "Candidate asks about degradation under aggressive denoising schedules but does not flag that alternative denoising schedules or bidirectional attention variants are missing from experiments. The core missing-experiment concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers the three major theoretical/experimental concerns (I01–I03) well: it directly criticizes the heuristic's weak theoretical backing, flags hyperparameter sensitivity and lack of principled guidance, and notes narrow baseline comparisons. However, it systematically misses almost all minor issues and several major experimental concerns: it does not address missing profiling of memory bandwidth/cache footprint/multi-GPU scalability (I04), the modest LLaDA-V speedup and missing baseline (I05), or any of the minor issues about sliding-window clarity, long-range degradation, template errors, adversarial evaluation, block diffusion applicability, or alternative denoising schedules (I06–I11).",
+  "stats": {
+    "n_issues": 11,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited novelty in the sliding window mechanism: The sliding window over MASK tokens (Section 3.2) is conceptually quite similar to Fast-dLLM's block-wise decoding (Wu et al., 2025). The paper argues that grouping nearby MASK tokens improves accuracy, but the distinction feels incremental—the sliding window is essentially a block-wise scheme with flexible block boundaries. A more detailed comparison, including under what conditions one dominates the other, would strengthen the contribution.",
+        "reason": "Questions the novelty of the sliding window as an incremental variant of Fast-dLLM's block-wise decoding, asking for conditions where one dominates. This is a novelty/carification concern not captured by I03 (baseline breadth), I06 (mechanics clarity), or I10 (block diffusion applicability).",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Hyperparameter sensitivity and transferability: The method introduces γ (attention similarity threshold) and β (window size), and Table 9 reveals that these are tuned per model, per benchmark, and per generation length. The strong dependence on γ (Table 7: accuracy drops 4-6 points between γ=0.9 and γ=0.7) raises concerns about how much tuning is needed for new tasks or models. No principled method for setting these hyperparameters is provided.",
+        "reason": "Directly addresses hyperparameter sensitivity: γ and β tuned per model/benchmark/length, strong γ dependence, no principled setting method. Matches I02 exactly.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The most-attended token heuristic, while empirically supported, has a somewhat weak theoretical backing. Theorem A.9 bounds the excess drift as O(√(d_k)/(R_ℓ√N)), which for typical N≈512 and d_k=128 yields an error term of ~0.025, but the proof relies on Assumption A.6 (attention gap bounded below by c·|M_β^t|) that is not empirically validated. The gap between theory and practice should be acknowledged.",
+        "reason": "Critiques weak theoretical backing of the most-attended-token heuristic, specifically that Theorem A.9 relies on an unvalidated assumption (A.6). Falls squarely under I01's formal justification concern.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Comparison with related KV caching methods is narrow: DeepCache and dLLM-Cache are compared only in Table 2 (single benchmark, single model). AdaBlock (Lu et al., 2025) is discussed briefly in Table 16 but only in combination with Elastic-Cache. A systematic comparison across all benchmarks would provide a clearer picture of relative merits.",
+        "reason": "Argues KV-cache baseline comparisons are too narrow (DeepCache, dLLM-Cache only in Table 2, AdaBlock only combined), requesting systematic cross-benchmark comparison. Matches I03's limited baseline concern.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The analysis of computational overhead (Table 13) compares cache trigger MACs against full attention, but this is misleading—the real comparison should be against the cost of unconditional full recomputation at every step (the baseline). The absolute overhead of the trigger mechanism should be reported in wall-clock time or as a fraction of total inference time.",
+        "reason": "Critiques the overhead analysis methodology: Table 13 compares trigger MACs to full attention rather than to unconditional full recomputation, and lacks wall-clock absolute overhead. Matches I04's overhead profiling gap.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The attention threshold γ is critical for the speed-accuracy trade-off. Can the authors provide guidance on how to set γ for a new model or task without running a full grid search? For instance, does γ correlate with model confidence, task difficulty, or some measurable property of the attention distribution?",
+        "reason": "Asks for principled guidance on setting γ without grid search, including potential correlation with model confidence or attention properties. Same as I02's request for systematic guidance on hyperparameters.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The theoretical analysis in Appendix A assumes the most-attended token has drift bounded by the average plus a small error term (Theorem A.9). However, the empirical validation in Table 18 shows that the most-attended and average tokens have nearly identical cosine similarities (e.g., 0.974 vs. 0.973). If the difference is this small, what is the practical advantage of tracking the most-attended token rather than simply monitoring the average drift? Is the computational saving from tracking one token per layer versus all tokens meaningful?",
+        "reason": "Questions practical advantage of tracking most-attended vs. average token drift given Table 18 shows near-identical cosine similarities (0.974 vs 0.973). This is empirical evidence undermining the heuristic's justification, matching I01.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The method is evaluated only on diffusion LLMs. Can the authors comment on whether the attention-aware and layer-aware cache principles would extend to other bidirectional-attention architectures, such as encoder-only models or diffusion-based image generation models with transformer backbones?",
+        "reason": "Asks about extending principles to encoder-only models and diffusion-based image generation — entirely different architectures beyond the DLLM scope. I11 covers different DLLM schedules/variants but not non-DLLM architectures.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Table 6 shows that as more aggressive denoising schedules are used (5.12 tok/step), the cache update frequency rises from 5.6% to 17.2%. At what point does the overhead of frequent cache updates outweigh the benefits, and would the method degrade to near-baseline performance under very aggressive schedules?",
+        "reason": "Questions at what aggressive denoising schedule the frequent cache updates outweigh benefits and degrade to baseline. This is directly about different denoising schedules, matching I11.",
+        "matched_issue_id": "I11",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 2
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "b74f770040898453",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

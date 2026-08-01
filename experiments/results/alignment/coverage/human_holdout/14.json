@@ -1,0 +1,210 @@
+{
+  "stem": "14",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate only says 'only introducing pre-segmentation and reinforcement learning for video objects, lacking new method design' — a generic remark about model contribution. It does not mention the external models (YOLO, SAM2, ReID), their robustness, failure modes, arbitration logic, or computational overhead.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate does not mention visual pollution, ID characters, overlaid bounding boxes, or any degradation caused by overlays. The concern is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate mentions 'ablation experiments' only in the context of wanting results on VidSTG, not regarding the three reward components (r_t, r_s, r_f). The specific ablation concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate does not request an ablation of each component in the visual prompting pre-processing pipeline. The general remark about 'lacking new method design' does not address this specific need.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not mention GRPO, DeepSeek-R1, or the need to position the contribution as application-level rather than algorithmic.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not discuss the sparse binary spatial reward, its justification, or training stability implications.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not mention majority voting, transient events, or the heuristic assumption for determining the global target ID.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate does not discuss the additive reward design, the coupling of vIoU, or any misalignment between the decoupled training reward and the evaluation metric.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate actually praises the improvement ('refreshing SOTA resulted in a 20.9% improvement in mIoU for HCSTVG-v2') rather than questioning marginal gains. The concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate says 'Insufficient contribution in model design, only introducing pre-segmentation and reinforcement learning ... lacking new method design' — this gestures at limited novelty but does not specifically state that the core contribution is merely visual-prompting plus GRPO, nor does it ask for clarification of the main research challenges.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not raise the issue of unfair comparison due to the model leveraging external models while baselines do not.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate requests results on VidSTG, not on ego-centric (Ego4D) or movie (Grounded-VidSitu) datasets. These are different dataset domains and the specific concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not mention downstream tasks or broader applicability of the visual prompting approach.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not mention cold-start training or any phase before GRPO.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is brief and raises only a few high-level points: an unclear intro sentence, insufficient model-design contribution, and missing results on VidSTG. None of the 14 specific concerns from the committee — covering missing ablations (reward components, preprocessing pipeline), soundness issues (visual pollution, sparse reward, majority voting, reward–metric misalignment, external model dependence), marginal gains, unfair baselines, limited novelty framing, diverse domains, downstream tasks, or cold-start — are addressed even in passing.",
+  "stats": {
+    "n_issues": 14,
+    "n_covered": 0,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 0,
+    "evidence_verified_rate": null
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The last sentence of the second paragraph of the intro should be a description of the core idea, but this sentence is not clear. What does' a compact and interpretable formulation 'refer to.",
+        "reason": "Complains about an unclear sentence in the intro regarding 'compact and interpretable formulation'. No canonical issue addresses intro-level sentence clarity or this specific phrase.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Insufficient contribution in model design, only introducing pre-segmentation and reinforcement learning for video objects, lacking new method design for this problem.",
+        "reason": "States contribution is insufficient and lacks new method design — directly echoes I10's criticism that core novelty is limited and the paper merely shows visual-prompting plus GRPO works.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The commonly used datasets in the field of Video Grounding include VidSTG and HC-STVG. This article only uses HC-STVG, and the effect on VidSTG is unknown, especially the results of ablation experiments.",
+        "reason": "Calls for evaluation on VidSTG in addition to HC-STVG, which is the same category of concern as I12 (insufficient dataset diversity, though I12 names ego-centric/movie datasets instead).",
+        "matched_issue_id": "I12",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "See [Weaknesses].",
+        "reason": "Contains no actual concern — just a bare pointer '[Weaknesses]' with zero substance that could apply to any review.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 4,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 1,
+        "generic_boilerplate": 1
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "4932f9152d34bea2",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

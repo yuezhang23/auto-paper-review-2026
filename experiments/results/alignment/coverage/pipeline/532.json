@@ -1,0 +1,239 @@
+{
+  "stem": "532",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never asks for exact hyperparameter values (α, β, γ, τ, K⁺/K⁻) or instruction prompts. A vague acknowledgement that hyperparameter tuning was not exhaustive does not raise the specific reproducibility concern about missing values.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate asks about dynamically adjusting IR:STS ratios during training, but does not question or point out that the sampler's scheduling mechanism itself is undefined. The core concern — how the sampler decides at each iteration — is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly states that the individual components are incremental adaptations of existing methods and that the primary novelty is integration rather than fundamentally new techniques, matching the core concern about limited novelty.",
+      "evidence_span": "Limited novelty of individual components: The extended InfoNCE with multiple positives/negatives is standard in IR literature. Pearson Loss comes directly from Zhang & Li (2024a). PRO is adapted from Peng et al. (2024). The RankKL loss, while clever, is an incremental adaptation of KL divergence. The primary novelty lies in the integration and the sampling strategy rather than fundamentally new techniques.",
+      "evidence_verified": true,
+      "span_start": 1069,
+      "span_end": 1478,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate explicitly calls out the lack of direct comparison with NV-Embed and other strong unified embedding models, directly matching the concern about missing generalist multi-task baselines.",
+      "evidence_span": "the paper lacks direct comparison with recent strong unified embedding models such as NV-Embed, GritLM, or instruction-tuned models like INSTRUCTOR.",
+      "evidence_verified": true,
+      "span_start": 1623,
+      "span_end": 1771,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not mention the asymmetric loss design (three STS losses vs. one IR loss), the small IR cost for STS gains, or the absence of Pareto control.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review never questions the 'unified framework' terminology or suggests that 'decoupled framework' would be more accurate.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not ask for a mechanistic analysis explaining why IR training boosts STS performance beyond the STS-only specialist. No deep explanation of the synergistic gain is requested.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not mention training-time computational overhead, wall-clock time, or cost comparisons relative to baselines.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate discusses limited data scope (Chinese only) but does not raise the concern that only IR and STS are addressed while broader MTEB categories like classification and clustering are missing. The pair-classification mention is about post-hoc additions, not about task-scope narrowness.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention that performance gains are modest or may fall within evaluation variance/noise.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate mentions only that hyperparameter tuning was not exhaustive, but does not specifically call for sensitivity analysis of loss weights, temperatures, or learning rates beyond batch size.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not propose or request a 2×2 ablation study crossing instruction prompting with the sampling method to isolate CoDiEmb's benefit beyond instructions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate asks about dynamically adjusting IR:STS ratios (curriculum-style), but does not request a systematic ratio sweep under both samplers with matched ratios to disentangle mixture effects from method effects.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two concerns well: it calls out limited novelty of individual components (I03) and the missing comparisons against strong generalist baselines like NV-Embed (I04). However, it systematically misses the remaining 11 issues — it does not press for missing hyperparameter details, the undefined sampler scheduling, the asymmetric loss design, the misleading terminology, the missing mechanistic analysis, computational overhead, narrow task scope, modest gains within variance, hyperparameter sensitivity, the 2×2 instruction ablation, or the ratio sweep.",
+  "stats": {
+    "n_issues": 13,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited novelty of individual components: The extended InfoNCE with multiple positives/negatives is standard in IR literature. Pearson Loss comes directly from Zhang & Li (2024a). PRO is adapted from Peng et al. (2024). The RankKL loss, while clever, is an incremental adaptation of KL divergence. The primary novelty lies in the integration and the sampling strategy rather than fundamentally new techniques.",
+        "reason": "Directly matches I03: both state that individual components (extended InfoNCE, RankKL, PRO/Pearson) are incremental adaptations of existing methods and that the primary contribution is integration and sampling strategy.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Baseline comparison is somewhat narrow: While the InfoNCE, CoSENT, and Mixed baselines are well-chosen for ablating CoDiEmb's design choices, the paper lacks direct comparison with recent strong unified embedding models such as NV-Embed, GritLM, or instruction-tuned models like INSTRUCTOR. The leaderboard comparison in Table 10 is helpful but uses a different backbone and training setup.",
+        "reason": "Directly matches I04: both call out the lack of comparisons against strong generalist unified embedding models such as NV-Embed, INSTRUCTOR, and similar multi-task baselines.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The training data scope is limited to CMTEB (primarily Chinese datasets). While this provides a controlled testbed, the paper would benefit from demonstrating generalizability to English benchmarks (e.g., MTEB) or explicitly discussing cross-lingual transfer, especially given that one backbone (multilingual-e5-large) is multilingual.",
+        "reason": "No canonical issue addresses the limitation to Chinese-only benchmarks or the lack of English MTEB evaluation; I09 concerns task-type breadth (IR+STS only), not language/benchmark scope.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The extension to pair classification and the full CMTEB benchmark (Appendices A.3 and A.7) feels somewhat post-hoc. The decision rule for routing tasks (fine-grained labels → STS branch, otherwise → IR branch) is mentioned only briefly and not systematically evaluated.",
+        "reason": "No canonical issue addresses the post-hoc nature of the pair-classification extension or the lack of systematic evaluation of the routing decision rule; I09 is about broadening task categories, not about evaluating the routing mechanism itself.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper could more thoroughly discuss failure cases or scenarios where CoDiEmb's task decoupling might be harmful. For instance, are there tasks where treating them as IR vs. STS leads to meaningfully different outcomes, and how should practitioners decide?",
+        "reason": "No canonical issue asks for failure-case analysis or practical guidance on when task decoupling may be harmful; I05 addresses asymmetric loss costs and I06 addresses terminology, neither of which covers this.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The dynamic sampler ensures each GPU processes non-overlapping shards of the same data file. How do you handle the case where a dataset is too small for all GPUs to receive a meaningful batch? Is there a minimum dataset size below which CoDiEmb's sampling strategy degrades?",
+        "reason": "No canonical issue addresses the edge case of small datasets in the GPU sharding strategy; I02 is about the IR-vs-STS scheduling decision, not about minimum dataset sizes for the sharding mechanism.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "You mention that STS batch sizes need not be as large as IR batch sizes. Did you experiment with dynamically adjusting the ratio of IR to STS updates during training (e.g., curriculum-style scheduling), rather than keeping them fixed?",
+        "reason": "Directly matches I02: both ask about how the sampler decides IR vs STS ratios and whether curriculum-style scheduling was explored instead of a fixed ratio.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "In Table 6, CoDiEmb's per-task STS scores for AFQMC (69.70) and STS-B (85.11) are slightly lower than the Mixed baseline (70.77 and 84.93 respectively) under MiniCPM. Can you comment on why the Mixed approach sometimes wins on individual STS tasks even though CoDiEmb wins on average?",
+        "reason": "No canonical issue asks for an explanation of per-task variance where the Mixed baseline beats CoDiEmb on individual STS tasks; I10 is about overall gains being within evaluation noise, not about explaining specific per-task reversals.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The RankKL loss uses ranks normalized to [0,1]. How sensitive is this to the choice of the batch size for STS? If the batch size is small, the rank-based target distribution may have limited discriminative granularity. Have you observed this in practice?",
+        "reason": "No canonical issue addresses batch-size sensitivity of the RankKL loss specifically; I11 concerns hyperparameter sensitivity beyond batch size, and I01 concerns missing hyperparameter values, neither covering this granular question about rank granularity at small batch sizes.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "a80ff2b718db0fb5",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

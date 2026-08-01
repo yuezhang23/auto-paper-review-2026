@@ -1,0 +1,443 @@
+{
+  "stem": "585",
+  "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
+  "decision": "Reject",
+  "average_rating": 2.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The idea of using input perturbations to detect memorization/contamination is not novel.",
+      "detail": "Multiple prior works have explored perturbation-based detection of memorization or dataset contamination, including Oren et al. 2023 (permutation test), Mirzadeh et al. 2024 (GSM-8K perturbation), GSM-Symbolic, and others. The paper overclaims novelty.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The idea of using perturbations to detect memorization has been explored in the literature: While the authors present the input perturbation sensitivity hypothesis as a main contribution, this idea is not new to the community, especially in the area of detecting dataset contamination.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "I think the idea itself is not novel or new. Similar ideas have existed for a while (See [1] and [2] where similar ideas are used).",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The idea of using input perturbations to identify localized memorization and contamination in LLMs is not really novel. Variants of this idea have been explored in previous works.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The Pythia validation setting uses forced memorization via fine-tuning rather than naturally occurring pretraining memorization.",
+      "detail": "The authors fine-tune Pythia models on 1000 sequences for 10 epochs to induce memorization, which may overfit and exaggerate memorization effects. Sequences naturally memorized through pretraining are exposed at much lower frequency. R1 suggests using sequences verbatim memorized by pretrained Pythia models instead. R2 notes there is no discussion of detecting memorization of content from pretraining.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "In the validation setting, the authors fine-tuned the pythia models on the positive set (1000 sequences) for 10 epochs to induce memorization -- this unfortunately might just overfit the pre-trained model on the positive set and exaggerate the memorization effects.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "For the Pythia analysis, by the very act of first instilling memorization aren't you weakening the study? This is no longer a study of memorization on pre-trained models but one on model which are forced to memorize certain content and then the method is evaluated on the very same content?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The GPT-4 results are preliminary and lack ground-truth memorization labels.",
+      "detail": "The test is run on only four sources with 100 sequences each and uses speculative labels. The Bible and HumanEval rankings are even flipped relative to the speculative labels, making it hard to assess whether the method works.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The results on GPT-4 is a bit preliminary: The test is only run on four sources, each with 100 sequences, and we only have speculative labels on which sources are memorized. Moreover, out of the four sources, Bible and HumanEval have a ranking that is even flipped from the speculative labels. This unfortunately makes it extremely hard to tell if the method is actually working or not.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The bit-flip perturbation mechanism is questionable and may produce out-of-distribution inputs.",
+      "detail": "Bit flips can change the language or create non-existent UTF-8 IDs, potentially leading to weird characters that degrade performance for reasons unrelated to memorization. For natural text like news articles and books, bit flips may yield samples outside the data distribution, and this difficulty is not discussed.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The bit flip strategy in neighbor data point generation seems ad-hoc. What's an intuition that this strategy would work? Is this similar to introducing typos inputs?",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "I am not convinced that bitflip is a good mechanism because it can change the language or even potentially transform to a non-existent UTF-8 ID. In such a situation where you have very weird characters in the input, I won't be surprised if the model does not perform similarly as the original setting.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The difficulty of naturally perturbing news articles and books is not discussed. The paper proposes to use low-level bit flips to measure memorization (PEARL). However, observed performance drops after such bit flips can be due to many reasons, not necessarily memorization. This is especially the case for natural text, where bit flips might lead to samples outside the data distribution.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The claim that RefinedWeb is excluded from the Pile is unsubstantiated, undermining the threshold calibration.",
+      "detail": "Both RefinedWeb and the Pile are based on Common Crawl data. R4 calls this a major flaw in the analysis since calibration of the sensitivity threshold depends on this assumption. R4 also questions whether requiring data known to be excluded from training is an equally strong assumption as knowing training data itself.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "How do you ensure the samples from RefinedWeb are disjoint from Pile? Don't they share a lot of sources. Can you cite something for the claim in Lines 294-296?",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Refined web is claimed not to be included in the Pile, without evidence. ... Now, refined web is based on the Common Crawl ... The Pile, Pythia's training data, is also based on Common Crawl and other internet data ... How can Refined web be 'know to be excluded' from the Pile? The calibration of the threshold is a crucial step, this seems like a major flaw in the analysis.",
+          "verified": false
+        },
+        {
+          "reviewer": "R4",
+          "text": "it seems to me that your method at least partly relies on the assumption that we have data that is similar (even iid. ?) to the training data, but where we know that it was not included into training - I believe that you need this for the calibration of the capability threshold ... Now: Is this not an equally strong, if not a much stronger requirement?",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The input perturbation sensitivity hypothesis is subjective and not rigorously supported by evidence.",
+      "detail": "R3 argues the Table 1 example does not support the hypothesis — the model identifies spelling mistakes, which looks like generalization, not fragile memorization. R3 also argues the opposite hypothesis could be true (that generating the same response despite perturbation indicates memorization). R4 notes that many observations around memorization and generalization are subjective and not appropriately supported, citing the claim on L146 about fragile performance as an example.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The hypothesis of relying on input perturbation to decide memorization based on performance degradation is subjective, and I do not agree with the hypothesis. ... I would argue that if the model still generates the same/similar response even if input perturbation is applied, then it is a case of memorization, contradicting the original hypothesis. Because, in this case, the model regurgitates the response even if the input prompt is slightly different. Also, the hypothesis in the introduction is not proved rigorously in later part of the paper.",
+          "verified": false
+        },
+        {
+          "reviewer": "R4",
+          "text": "Many of the observations around the interplay between memorization and generalization are subjective and not appropriately supported with evidence. The interplay between memorization and generalization in LLMs is a surprisingly subtle topic. The authors of this paper have clearly thought about this topic, but the analysis is not yet rigorous enough, and their intuitions are not sufficiently supported with evidence.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The PEARL method relies on subjective thresholds to decide memorization.",
+      "detail": "The method depends on several thresholds whose choice influences whether a data point is classified as memorized. R3 suggests a comparison with work that disentangles memorization from generalization without subjective thresholds.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The proposed method relies on several thresholds to decide memorization. The subjectivity of threshold has influences on when a particular data point is treated as memorized or not. I suggest a comparison with [1], where memorization is clearly disentangled from generalization (or learning), and the subjectivity of choosing thresholds is avoided.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The New York Times memorization analysis on GPT-4o is confounded by OpenAI's system-level safeguards.",
+      "detail": "After the NYT lawsuit, OpenAI likely inserted safeguards that prevent the model from reproducing NYT articles. The observed behavior may reflect safeguards rather than the underlying model's memorization.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The memorization analysis of New York Times articles is flawed. The problem is the following: After the New York Times lawsuit, OpenAI, with high likelihood, inserted safeguards into their system that prohibited the model from sending responses that closely correspond to New York Times articles. ... So here you are not really analyzing the LLM itself, but rather the behavior of the safeguards that OpenAI has built around their LLMs.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The memorization examples in Table 1 do not satisfy the semantically equivalent perturbation criterion stated on line 185.",
+      "detail": "The input perturbations shown in Table 1 appear to change meaning or introduce obvious errors rather than preserving semantics.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The memorization examples in Table 1 (the input part) do not satisfy the semantically equivalent criteria mentioned in Line 185.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "Equation (1) is not explained well; it is unclear how D_test and D'_test are obtained.",
+      "detail": "R3 asks for clarification on how the test sets in Equation (1) are constructed.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Equation (1) is not explained well. How do you find $D_{\\text{test}}$ and $D'_{\\text{test}}$?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "Figures 5 and 7 are unnecessary and serve as distractors.",
+      "detail": "R2 suggests their content can be conveyed in text instead.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The paper has a bunch of unnecessary figures which are just serving as distractors (e.g. Fig 5, 7). These figures can easily be mentioned in text.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "The definition of 'memorized the data point' on line 75 is unclear.",
+      "detail": "R1 asks for clarification of what this phrase means in context.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Could the authors clarify what 'memorized the data point' mean on line 75?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "The definition of memorization used in the paper is ambiguous relative to existing definitions like extractable memorization.",
+      "detail": "R4 asks whether the paper relies on a pre-existing definition of memorization or uses the term intuitively, independently of established definitions.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "When you say 'memorization' in the context of LLMs, is there any particular pre-existing definition of this term that you rely on, independently of the definitions that are introduced in this paper? Or are you using the term 'memorization' intuitively, proposing new definitions, that is independently of existing definitions like extractable memorization?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "The formal statement of the Input Perturbation Sensitivity Hypothesis (IPSH) from the supplement should be moved to the main paper.",
+      "detail": "R4 suggests including the formal hypothesis statement from L667 of the supplement in the main body.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "I would suggest including the formal statement of the Hypothesis (IPSH) from L667 in the Supplement into the main paper.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "There is a potential typo: threshold 0.2 on line 323.",
+      "detail": "R1 asks whether this value is correct.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Is the threshold 0.2 on line 323 a typo?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "There are brackets not closed on lines 77–78.",
+      "detail": "R2 notes a formatting error.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Line 77-78 - Brackets not closed",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "There is a typo on line 257: 'We thus proposed to investigate'.",
+      "detail": "R4 flags a grammatical error.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "L257: 'We thus proposed to investigate' (Typo)",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The paper tackles an ambitious problem: detecting LLM memorization without access to training data or model internals.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The paper is well-written and easy to follow.",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The problem under study is timely and highly relevant to the ICLR community.",
+      "category": "other",
+      "raised_by": [
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The authors test the method on both open-source (Pythia) and closed-source (GPT-4o) models.",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The paper explores several angles including task dependence, relation to membership inference, and impact of model size.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The proposed definition of the memorization advantage is interesting.",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The idea of using input perturbations, while not novel, is good and worth studying.",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "The authors provide an anonymous code repository.",
+      "category": "other",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P09",
+      "statement": "Memorization is evaluated across diverse domains including Bible texts, benchmark code, and proprietary content.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 17,
+    "n_major": 8,
+    "n_minor": 9,
+    "n_praise": 9,
+    "quote_verified_rate": 0.84,
+    "n_quotes": 25
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "3b7c1309cbcf1877",
+    "excluded_reviewers": []
+  }
+}

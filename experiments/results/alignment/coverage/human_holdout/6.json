@@ -1,0 +1,305 @@
+{
+  "stem": "6",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review criticizes limited benchmark coverage and missing baselines (OmniDocBench, MinerU), but never mentions testing on different OCR model architectures such as Donut or TrOCR. The concern about a single model family is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "Section 4 explicitly flags the synthetic-only degradation problem and demands evaluation on real-world degraded documents, directly matching the concern about transfer from synthetic to real degradations.",
+      "evidence_span": "Evaluate on real-world degraded documents (e.g., historical documents, which are mentioned in the motivation but never tested)",
+      "evidence_verified": true,
+      "span_start": 3474,
+      "span_end": 3600,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "Section 2 of the candidate review states the paper misses critical work on OCR uncertainty estimation and fails to compare with methods providing quantitative uncertainty measures, which overlaps with the call for softmax/entropy/calibration baselines.",
+      "evidence_span": "the paper misses critical recent work on OCR uncertainty estimation. Notably, it does not cite or compare with methods that provide quantitative uncertainty measures",
+      "evidence_verified": true,
+      "span_start": 1614,
+      "span_end": 1779,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate discusses false-positive tags but only in the context of the cold-start pseudo-labeling procedure, not model over-tagging after training. It never requests visual examples or an error breakdown of tagging failures.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "Nowhere does the candidate review ask for intuition-building examples on tag validity when GT segments are not inside y^hat or on character-level vs. word-level reward granularity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review never flags the LLM vs. VLM terminology issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not comment on the broader significance being limited by the narrow OCR application setting.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review never states that metrics and ablation studies are over-emphasized relative to the data component.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review never mentions the λ hyperparameter or asks about sensitivity of results to it.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review never discusses semi-supervised learning or the LLM generating uncertainty labels for additional training data.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review partially overlaps with the committee's concerns on synthetic-vs-real generalization (I02) and missing uncertainty baselines (I03), but systematically misses most other issues: it does not address the single-model-family limitation (I01), lacks requests for visual examples or error breakdowns of tagging failures (I04), omits intuition-building examples (I05), the LLM/VLM terminology error (I06), limited broader significance (I07), over-emphasis on metrics over data (I08), λ sensitivity (I09), and semi-supervised learning (I10).",
+  "stats": {
+    "n_issues": 10,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "### 1. Limited Benchmark Coverage and Missing Baselines The evaluation is restricted to a single synthetic benchmark (Blur-OCR). The paper does not evaluate on:",
+        "reason": "Complaint that evaluation is restricted to a single synthetic benchmark (Blur-OCR) — this is the same concern as I02, which flags the synthetic-only nature of Blur-OCR and questions real-world transfer.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Established document understanding benchmarks like OmniDocBench [1], which provides diverse real-world PDF documents with comprehensive annotations",
+        "reason": "Asks for evaluation on OmniDocBench, a real-world document benchmark — directly instantiates the I02 concern about transfer beyond synthetic degradations.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "More general OCR benchmarks beyond the two mentioned in Related Work (OCRBench/OCRBench v2)",
+        "reason": "Calls for more general OCR benchmarks beyond the two mentioned; this is another facet of I02's request for broader, more realistic evaluation beyond the single synthetic benchmark.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Recent document parsing systems like MinerU [2] or MinerU2.5 [3], which represent state-of-the-art in document content extraction ### 2. Incomplete Related Work on Uncertainty Quantification The paper misses critical recent work on OCR uncertainty estimation. Notably, it does not cite or compare with methods that provide quantitative uncertainty measures. For instance, recent work on consensus entropy for multi-VLM agreement [4] provides token-level uncertainty scores that can be directly compared with the proposed tagging approach. While the paper mentions entropy-based baselines briefly in Exp4 (Section 7.4), it lacks:",
+        "reason": "Requests comparison with MinerU/MinerU2.5 document parsing systems — the human committee never mentioned these specific systems or any document-parsing baselines. Specific and checkable.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Proper contextualization within the broader uncertainty quantification or calibration literature",
+        "reason": "Says the paper lacks proper contextualization within the broader UQ/calibration literature — the human issues focus on experimental baselines (I03), not on related-work coverage. Specific and checkable.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Discussion of how the proposed explicit tagging approach differs from or improves upon probabilistic uncertainty measures ### 3. Conceptual Issues with the Cold Start Procedure The pseudo-labeling strategy has a fundamental problem: it tags the **model's own errors** on degraded images, not necessarily the **visually unreadable regions**. This conflates two distinct phenomena: a) Text that is visually degraded/unreadable in the image b) Text where the model happened to make a mistake The paper claims (Section 5.1) that \"When the image is unreadable, models tend to guess and are often wrong,\" but this assumption is not validated. Two problematic cases arise:",
+        "reason": "Asks how explicit tagging differs from or improves upon probabilistic uncertainty measures — this is the same gap I03 identifies (no comparison to softmax/entropy/calibration methods).",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "**False positive tags**: The model may correctly transcribe text from a degraded-but-readable region, yet the cold start labels it as uncertain simply because it differs from GT due to actual degradation differences",
+        "reason": "Describes a specific mechanism causing false-positive tags (cold start conflates model errors with visual degradation). I04 already flags limited analysis of false-positive tags and over-tagging.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "**False negative tags**: The model may confidently hallucinate on clear, undegraded regions (a known VLM failure mode [5]), which would not receive uncertainty tags ### 4. Limited Analysis of Generalization Beyond Synthetic Degradations VLMs are known to hallucinate even on clean, high-quality document images [5]. The paper does not:",
+        "reason": "Describes false-negative tags where hallucinations on clean regions go untagged. I04 already asks about under-tagging after GRPO fine-tuning.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Test whether the uncertainty-aware model can identify hallucinations on non-degraded documents",
+        "reason": "Asks whether the model identifies hallucinations on non-degraded documents — this is an OOD generalization question squarely covered by I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Evaluate on real-world degraded documents (e.g., historical documents, which are mentioned in the motivation but never tested)",
+        "reason": "Requests evaluation on real-world degraded documents (historical documents). Directly instantiates I02's call for real-world degradation testing.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "Compare performance on different types of errors: character substitutions vs. hallucinated words/phrases ### 5. Benchmark Construction Concerns The Blur-OCR benchmark applies random combinations of degradations to clean text, but:",
+        "reason": "Asks for error-type breakdown (character substitutions vs. hallucinated words). I04 explicitly requests error breakdowns of tagging failures.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A12",
+        "text": "No analysis is provided on whether the degradations are realistic compared to actual historical documents or real-world low-quality scans",
+        "reason": "Questions whether synthetic degradations are realistic compared to actual historical documents. I02 questions transfer from synthetic to real degradations.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A13",
+        "text": "The paper does not discuss the distribution of degradation severity or provide statistics on what fraction of text becomes truly unreadable",
+        "reason": "Notes missing degradation severity distribution statistics. This is a specific detail under I02's broader concern about synthetic benchmark validity.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A14",
+        "text": "Figure 2 shows sample pages, but there is no quantitative analysis of degradation characteristics This makes it difficult to assess whether Blur-OCR represents realistic use cases or is primarily useful for evaluating this specific training paradigm.",
+        "reason": "Points out no quantitative analysis of degradation characteristics beyond Figure 2 samples. Another specific facet of I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A15",
+        "text": "**Generalization to real degradations**: Can the authors evaluate on real-world degraded documents (e.g., historical document datasets) to demonstrate that the approach generalizes beyond the specific synthetic degradation pipeline?",
+        "reason": "Explicitly asks for evaluation on real-world degraded documents (historical datasets). Direct restatement of I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A16",
+        "text": "**Comparison with MinerU systems**: MinerU and MinerU2.5 [2,3] represent recent advances in document parsing. How does the proposed method compare against these systems on Blur-OCR? If these systems cannot produce uncertainty estimates, can they be combined with the proposed tagging approach?",
+        "reason": "Requests comparison with MinerU systems on Blur-OCR and asks about combining them with the tagging approach. Human committee never mentioned MinerU; this is a specific, checkable new ask.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A17",
+        "text": "**OmniDocBench evaluation**: OmniDocBench [1] provides diverse document types. Can the authors evaluate whether uncertainty tagging helps on this more realistic benchmark?",
+        "reason": "Asks for OmniDocBench evaluation to test on a more realistic benchmark. Directly instantiates I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A18",
+        "text": "**Quantitative uncertainty measures**: How does explicit binary tagging compare with continuous uncertainty scores (e.g., consensus entropy [4], token-level entropy, or multi-model voting confidence)? Can the authors provide experiments showing when discrete tags are preferable to probabilistic scores?",
+        "reason": "Asks how explicit binary tagging compares with continuous uncertainty scores (consensus entropy, token-level entropy, etc.). This is exactly what I03 requests — comparison to entropy-based and probabilistic baselines.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A19",
+        "text": "**Hallucination on clean images**: Does the trained model successfully tag hallucinations that occur on non-degraded, high-quality document images? This would demonstrate that the model learns genuine uncertainty rather than merely memorizing the training degradation distribution.",
+        "reason": "Asks whether the model tags hallucinations on clean, high-quality images — an OOD generalization test. Covered by I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A20",
+        "text": "**Cold start validation**: Can the authors provide analysis showing that the pseudo-labels in the cold start actually correspond to visually degraded regions? For example, human annotations on a sample of cold-start labels, or correlation analysis between degradation strength and tagging frequency.",
+        "reason": "Requests validation that cold-start pseudo-labels actually correspond to visually degraded regions (e.g., human annotation, correlation analysis). No human issue covers validating the cold-start procedure itself. Specific and checkable.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A21",
+        "text": "**Breakdown by error type**: What types of errors are well-covered by UNC tags vs. those that escape detection? Are character-level substitutions easier to catch than word-level hallucinations? ## References [1] Linke Ouyang, Yuan Qu, Hongbin Zhou, et al. OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations. arXiv:2412.07626, 2024. (CVPR’25) [2] Bin Wang, Chao Xu, Xiaomeng Zhao, et al. MinerU: An Open-Source Solution for Precise Document Content Extraction. arXiv:2409.18839, 2024. [3] Junbo Niu, Zheng Liu, Zhuangcheng Gu, et al. MinerU2.5: A Decoupled Vision-Language Model for Efficient High-Resolution Document Parsing. arXiv:2509.22186, 2025. [4] Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR [5] Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, and Edwin Zhang. Why language models hallucinate. arXiv:2509.04664, 2025.",
+        "reason": "Asks which error types are well-covered by UNC tags vs. those that escape detection. I04 explicitly requests error breakdowns of tagging failures.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 21,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "ee3298c006cec7f8",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

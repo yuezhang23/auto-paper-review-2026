@@ -1,0 +1,432 @@
+{
+  "stem": "16",
+  "title": "Conformal Prediction with Corrupted Labels: Uncertain Imputation and Robust Re-weighting",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "Theorem 4's assumption that residual errors are independent of g* predictions and C^UI conditional on Z is unclear about when it holds and may be unrealistic in practice.",
+      "detail": "Reviewers ask for clarification of practical scenarios where the independence condition can reasonably be expected to hold, whether any classifier satisfies it, and whether the method remains approximately valid when the assumption is violated.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Theorem 4 assumes that 'the residual errors are independent of the predictions of g* and of C^UI given the PI Z.' It would be important to clarify the practical scenarios in which this condition can be reasonably expected to hold.",
+          "verified": false
+        },
+        {
+          "reviewer": "R2",
+          "text": "The assumptions underlying Theorem 4, may not hold in many practical scenarios. It would be valuable for the authors to discuss how realistic these assumptions are and whether the proposed method remains approximately valid when they are violated.",
+          "verified": false
+        },
+        {
+          "reviewer": "R3",
+          "text": "Is the entire requirement in Theorem 4 for the noise of the classifier to be independent from X conditional to Z? Does any classifier work? Is this even possible to be independent to X conditional to Z?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The definition of sufficiently accurate does not conform with the term used. Here the only requirement for the error is to be independent from conditional to Z.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The theorems in Section 3.1 are difficult to follow and do not yield a clear, actionable robustness guarantee for the PCP procedure.",
+      "detail": "Reviewer R3 could not connect the theorems to derive a robustness guarantee or understand what the procedure delivers; they also ask for clarification of Q(Z_i), whether WCP uses a 1-alpha threshold, and whether Theorem 1 holds for any beta.",
+      "severity": "major",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "In general I could not connect the theorems in Section 3.1 to derive a robustness guarantee and a well delivered understanding of what the procedure is and what the guarantee would be. This is a shortcoming in the application as it is not clear what assumption holds.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "I can not understand the PCP setup. What is the Q(Z_i)? Do you compute WCP with 1 - alpha threshold for it? Does your theorem 1 hold for any values of beta?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The key robustness assumptions underlying PCP and UI are strong and lack a sensitivity analysis showing how performance degrades under violations.",
+      "detail": "Reviewer R4 notes that assumptions like (X,Y)⊥M|Z for PCP and accurate conditional modeling Y|Z for UI may not hold in real-world corruption processes, and requests either a detailed discussion or an empirical sensitivity/ablation analysis.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "the robustness assumptions underlying each proposed method (e.g., ((X,Y)⊥M|Z) for PCP and accurate conditional modeling (Y|Z) for UI) are relatively strong and may not hold in many real-world corruption processes. A more detailed discussion or empirical sensitivity analysis would help clarify how performance degrades when these assumptions are violated.",
+          "verified": false
+        },
+        {
+          "reviewer": "R4",
+          "text": "How sensitive are PCP and UI to violations of their key assumptions? A short sensitivity or ablation analysis would clarify how performance degrades when these assumptions fail.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The theorems in Section 3 appear to rely on conditional assessment of the weight error, which may implicitly require access to clean labels that are unavailable in practice.",
+      "detail": "Reviewer R3 questions whether conditional error assessment is feasible with real datasets, since it intuitively assumes access to the clean label to estimate corruption.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "I am not sure about it, but seems that the theorems in Section 3 are relying on the conditional assessment of error. If so, is this possible in real datasets? Because this means that you are intuitively assuming that you already have access to the clean label that you can estimate its corruption.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "There is no clear guidance or evidence on when to prefer UI over PCP in practice.",
+      "detail": "Reviewer R1 notes the paper does not show UI consistently outperforms PCP and asks what characteristics of a problem (e.g., whether Z is highly correlated with Y) should determine method selection.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "there is no clear evidence that the UI method consistently outperforms the PCP method. When facing a practical problem, what characteristics should one consider to determine which method is more appropriate?",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "When dealing with a practical problem, what specific characteristics should one consider to determine which method is more suitable? For instance, would the UI method outperform the PCP method when Z is highly correlated with Y?",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The experimental section omits prediction set lengths for the TriplyRobust method.",
+      "detail": "Reviewer R1 requests including TriplyRobust interval lengths for a complete comparison and asks whether they would be significantly longer than those of other methods.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "the experimental section would benefit from including the prediction set lengths of the TriplyRobust method for a complete performance assessment",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "In the experimental section, would the prediction interval lengths produced by the TriplyRobust method be significantly longer than those of the other methods?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The notation at line 318 is ambiguous about whether the residual E_i is computed on uncorrupted samples only or on all samples.",
+      "detail": "If computed on all samples, the true Y_i for corrupted samples is unobservable, making the current notation unclear.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "In line 318, is the residual E_i computed solely for the uncorrupted samples, or for all samples in the reference set? If it's computed for all samples, the true Y_i for the corrupted samples is unobservable. The notation here appears ambiguous.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The inequality symbol at lines 343–344 for the peak-of-conditional-distribution condition may be incorrect.",
+      "detail": "Reviewer R1 questions whether '≥' should be replaced by '≤'.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "In lines 343 and 344, regarding the condition for the peak of the conditional distribution within the interval [a(x), b(x)], would the symbol '≥' be more appropriately replaced by '≤'?",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "Line 176 repeats the word 'indicator'.",
+      "detail": "Minor writing redundancy noted by R3.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Line 176 the term indicator is used twice, maybe you can drop the second one.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "Line 190 may confuse training and calibration distributions.",
+      "detail": "Reviewer R3 asks whether the text at line 190 should refer to the training and calibration distribution instead.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Are you sure about line 190? Shouldn't it be the training and calibration distribution?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The computational overhead of the Triply Robust scheme is not discussed.",
+      "detail": "Reviewer R2 asks the authors to elaborate on the computational cost of combining PCP, UI, and CP.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "it would strengthen the work if the authors could elaborate on the computational overhead of combining PCP, UI, and CP in the Triply Robust scheme",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "The predictive models used in the experiments are not specified.",
+      "detail": "Reviewer R2 asks for clarification of which predictive models were employed.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "It would be helpful if the authors clarified what predictive models were used in their experiments",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "The theoretical analysis of weight estimation error is limited to fixed bias or bounded error settings; the constant-noise-on-weights setup is questioned as unrealistic.",
+      "detail": "Reviewer R2 asks whether results extend to more general or data-dependent weight estimation errors. Reviewer R3 questions why the constant-noise case is even discussed given its unrealism.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Can the authors comment on whether their theoretical results extend to more general or data-dependent weight estimation errors, beyond the fixed bias or bounded error settings analyzed in Theorems 2 and 3?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Why the authors even discuss the setup with the constant noise on the weights? Isn't it too unrealistic?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "The distinction between exchangeability and i.i.d. is not made explicit early in the paper, and the terms are occasionally treated as interchangeable.",
+      "detail": "Reviewer R4 notes this is conceptually inaccurate (exchangeability is strictly weaker) and asks for clarification of the precise assumption used in the theoretical results, especially in the abstract.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "the distinction between exchangeability and i.i.d. should be made explicit early in the paper, particularly in the abstract. Currently, the text occasionally treats these terms as interchangeable, but this is conceptually inaccurate: exchangeability is a strictly weaker assumption than i.i.d.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Please clarify the precise assumption used in your theoretical results. Some parts (e.g., the abstract) seem to equate exchangeability with i.i.d., though the former is weaker.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "Implementation details for estimating the weighting function w(Z) and residual noise in UI are under-explained, especially for high-dimensional settings.",
+      "detail": "Reviewer R4 states this limits reproducibility and asks for more detail on how these quantities are estimated in practice.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "the implementation aspects (such as how to estimate the weighting function (w(Z)) or residual noise in high-dimensional settings) are under-explained and may limit reproducibility.",
+          "verified": false
+        },
+        {
+          "reviewer": "R4",
+          "text": "Provide more detail on how the weighting function (w(Z)) and residual noise in UI are estimated in practice, particularly in high-dimensional settings, to improve reproducibility.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "The experimental evaluation could include additional diagnostics such as calibration error, conditional coverage metrics, and more intuitive visualizations.",
+      "detail": "Reviewer R4 suggests these additions would give a fuller view of empirical performance beyond coverage and interval width.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "the experimental evaluation, though adequate, could be expanded to include additional diagnostics such as calibration error or coverage-interval efficiency, and more intuitive visualizations would help convey how weighting and imputation mechanisms restore validity.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Consider adding calibration error or conditional coverage metrics to complement coverage and interval width, giving a fuller view of empirical performance.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "The paper does not compare against or discuss two prior works on conformal prediction with ambiguous ground truth in calibration data.",
+      "detail": "Reviewer R4 points to two specific papers (OpenReview and NeurIPS 2024) and asks how the authors' findings relate to this existing literature.",
+      "severity": "minor",
+      "category": "related_work",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "How do the authors' findings compare with the existing literature for CP with ambiguous ground truth in the calibration data, that is https://openreview.net/forum?id=L7sQ8CW2FY and https://proceedings.neurips.cc/paper_files/paper/2024/hash/d42a8bf2f40555d4a5120300f98c88f6-Abstract-Conference.html ?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The problem of constructing valid conformal prediction sets under label corruption is important, applicable, and has received little prior attention.",
+      "category": "novelty",
+      "raised_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The theoretical analysis is solid and rigorous, with clearly stated assumptions and precise coverage guarantees under different robustness conditions.",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The proposed Uncertain Imputation (UI) method is novel and constructs reliable prediction sets without requiring explicit knowledge of the distribution shift.",
+      "category": "novelty",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The Triply Robust framework creatively integrates ideas from conformal prediction, causal inference, and robust statistics into a novel uncertainty quantification framework.",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The paper is clearly written, logically structured, and easy to follow despite the technical depth.",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The authors take an organized approach, clearly breaking down the different cases of label corruption and addressing each separately.",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 17,
+    "n_major": 4,
+    "n_minor": 13,
+    "n_praise": 6,
+    "quote_verified_rate": 0.7142857142857143,
+    "n_quotes": 28
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "29a4380bb4b1388b",
+    "excluded_reviewers": []
+  }
+}

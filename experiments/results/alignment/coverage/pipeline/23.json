@@ -1,0 +1,291 @@
+{
+  "stem": "23",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly flags limited novelty relative to Lawrence et al., noting they already introduced the classifier two-sample test for molecular orientation bias — directly matching the concern.",
+      "evidence_span": "Limited novelty beyond Lawrence et al. (2025a), which already introduced the classifier two-sample test for molecular orientation bias. The additional methods (PCA-based orientation mapping, visualization, property-from-orientation regression) are complementary but incremental.",
+      "evidence_verified": true,
+      "span_start": 869,
+      "span_end": 1147,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review discusses the existing Graphormer experiment in Appendix E.5 rather than flagging the absence of model-level experiments on original vs. rotated data. It critiques the existing experiment as insufficient but does not raise the concern that no such experiments exist.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review never discusses whether orientation bias is a coordinate/alignment artifact versus physically meaningful conformational preferences; the concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern that most SOTA architectures are E(3)-equivariant and therefore insensitive to global rotations by design.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review mentions the property-prediction-from-orientation experiment but does not flag the 'empirical proof' claim as misleading or note that the properties are invariant and orientation should not hold physical information about them.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not mention that only cherry-picked properties are reported in Table 1 or that results on all target properties are missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review mentions KL divergence and KS test measures as part of the paper's framework but does not raise the concern that no single-number summary metric for orientation uniformity is provided.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not ask for or note the absence of an explanation for why dataset generation produced orientation bias in QMugs and OMoI25.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention missing citations for two-sample classifier tests or non-parametric hypothesis tests for distributional group symmetry.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review critiques the property-prediction experiment as an 'extreme toy scenario' but does not ask whether a simpler model (e.g., trained only on principal eigenvectors) could decode the signal or request an ablation on minimal architecture.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention the lack of code or raise reproducibility as a concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention issues with Mollweide plot densities, plotting-order artifacts, or color-blind friendly palettes.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not discuss how degeneracies in principal component ranking are handled in Equation 3.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not address the distinction between functional symmetry breaking and distributional symmetry breaking, nor the associated clarity concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not ask about or flag the unclear description of random rotation in Section 3.3 as global vs. local.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review mentions limited novelty only in general terms relative to Lawrence et al.; it does not specifically argue that PCA visualizations or the finding that similar molecules have similar orientations lack novelty.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not suggest directly testing model equivariance error as a more robust alternative to the randomly rotated test set.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate review does not mention that Figure 6 needs larger font labels for the chemical properties.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not discuss whether this work implicates any specific prior publications that used non-equivariant methods on these benchmarks.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only I01 (limited novelty vs. Lawrence et al.) with a clear, direct match. It systematically misses all other concerns: it does not flag missing model-level experiments, the artifact-vs-physics ambiguity, irrelevance to equivariant architectures, misleading claims, cherry-picked properties, missing summary metrics, unexplained dataset bias, missing citations, missing ablations, lack of code, presentation issues, degeneracy handling, symmetry-breaking distinctions, unclear methodology, PCA novelty, equivariance-error alternatives, figure labeling, or implications for prior work. The review is well-written and asks thoughtful questions, but these are largely orthogonal to the committee's specific concerns.",
+  "stats": {
+    "n_issues": 19,
+    "n_covered": 1,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 1,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited novelty beyond Lawrence et al. (2025a), which already introduced the classifier two-sample test for molecular orientation bias. The additional methods (PCA-based orientation mapping, visualization, property-from-orientation regression) are complementary but incremental.",
+        "reason": "Directly matches I01: both flag limited novelty relative to Lawrence et al. (2025a) and note the classifier two-sample test was already introduced there, with remaining contributions being complementary/incremental.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The practical impact on real ML workflows is not deeply quantified. The property-prediction-from-orientation experiment uses only a simple MLP and normalized PCs — an extreme toy scenario. The more realistic Graphormer experiment (Appendix E.5) shows mixed results: in only one sub-case (QM9, MSE metric) does the canonicalized model demonstrably outperform the randomized-baseline model on canonical test data, and the effect is modest.",
+        "reason": "Matches I02: both argue the paper lacks sufficient model-level experiments to demonstrate practical impact of orientation bias on ML workflows. A2 critiques the existing Graphormer experiment as insufficiently quantified, which is the same underlying concern.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The paper's central claim — that non-equivariant models may exploit orientation bias to artificially inflate performance — is plausible but not conclusively demonstrated at a scale that would change how the community evaluates models. The Appendix E.5 results suggest the effect can be architecture- and property-dependent.",
+        "reason": "Also matches I02: the claim that non-equivariant models may exploit orientation bias is not conclusively demonstrated — the same core concern about missing/sufficient model-level evidence. A3 adds the nuance about architecture- and property-dependence but does not raise a distinct issue.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The principal component orientation function, while elegant, is somewhat arbitrary. The paper would benefit from discussing whether different orientation functions yield consistent bias detection results.",
+        "reason": "No human issue asks about robustness of bias detection to the choice of orientation function. I10 is about minimal architecture for decoding, I13 is about PCA degeneracies — neither addresses whether different canonicalization schemes yield consistent results.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The Graphormer experiment (E.5) is your most realistic test of whether orientation bias inflates performance. For the ZPVE/QM9 case, the canonical-trained non-equivariant model achieves MSE 0.000045 on canonical test data vs. 0.000062 for the randomized-trained model — a ~27% reduction. Could you expand on how statistically significant this difference is across multiple seeds, and whether this effect persists for larger model capacities?",
+        "reason": "No human issue asks for statistical significance testing across seeds or scaling to larger model capacities for the Graphormer experiment. I02 asks for experiments to exist; A5 asks for deeper statistical rigor on an experiment that already exists.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Your PCA-based orientation mapping (Equation 2) defines a valid equivariant mapping to SO(3). However, different canonicalization schemes exist (e.g., moment-of-inertia tensor, or learned schemes). Have you verified that your bias detection conclusions are robust to the choice of orientation function? Would a different mapping yield different KL divergence estimates?",
+        "reason": "Similar to A4 — asks whether bias detection conclusions are robust to different canonicalization schemes (moment-of-inertia, learned). No human issue covers this; I10 and I13 address different aspects of PCA/orientation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "For charge density prediction datasets (Appendix E.1), you note that the Cartesian grid evaluation introduces systematic bias even for equivariant architectures due to loss function non-invariance. Could you elaborate on whether you've measured the magnitude of this effect, perhaps by comparing losses evaluated on axis-aligned vs. randomly rotated grids?",
+        "reason": "No human issue discusses charge density prediction datasets, Cartesian grid evaluation, or loss function non-invariance bias. This is a specific, checkable concern about measuring the magnitude of grid-alignment bias for equivariant architectures.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The SPICE2 subset of OMoI25 (Figure 7j) appears nearly uniform. Are there systematic differences in the data-generation pipelines between SPICE2 and the strongly aligned subsets (e.g., geom_orca6, ani2x) that explain this? Understanding this could help future dataset creators avoid introducing bias.",
+        "reason": "Matches I08: both ask for explanations of why specific datasets/subsets exhibit orientation bias. I08 specifically asks about QMugs and OMol25; A8 drills into the SPICE2 vs. other OMol25 subsets, which is a concrete instance of the same request.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 8,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "13fbf24b0d69a3a3",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

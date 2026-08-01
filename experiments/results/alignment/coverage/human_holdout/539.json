@@ -1,0 +1,180 @@
+{
+  "stem": "539",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not mention limited methodological novelty, GoalFlow, or the incremental nature of applying flow matching to trajectory planning. It only gives a positive summary of the paper's contributions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review describes moderated guidance positively as 'novel' and asks for more hyperparameter ablation, but never raises the core concern that the technique is an ad-hoc heuristic whose necessity undermines the claim of learning the true multi-modal distribution, nor does it question whether the guidance could be learned.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review never mentions the PDM scorer, the confounding between moderated guidance and the rule-based scorer, or the need to ablate them separately. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not mention inference speed, the marginal speed advantage over diffusion, or the absence of a speed comparison. The concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not mention GoalFlow or the missing comparison with a prior flow-matching planner. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not address k-means clustering on flattened [x,y] sequences, the exclusion of yaw/speed/scene semantics, or the ad-hoc choice of K=20. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not mention the missing comparison between the flow-based planner and a diffusion-based planner with the same balanced data sampling. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not raise the lack of deeper insights or analysis explaining why the flow-based formulation is better. It merely summarizes the paper's claims without questioning the depth of analysis.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not ask about meter-scale of moderated guidance offsets or the risk of over-nudging on narrow lanes. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention learned critic alternatives to the hand-crafted PDM scorer. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention jerk, training-time smoothness constraints, or second-order flow fields. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is brief, generic, and almost entirely disconnected from the specific concerns raised by the human committee. It offers a positive summary and raises only minor wording issues, a vague request for hyperparameter ablations, and a suggestion for broader dataset evaluation. None of the 11 canonical issues — covering novelty, soundness of moderated guidance, confounded ablations, missing speed comparisons, missing GoalFlow comparison, cluster-based balancing concerns, missing diffusion-with-balancing baseline, lack of analytical depth, meter-scale guidance questions, learned critic alternatives, or training-time smoothness — are addressed. The candidate review fails to engage with the paper's substantive problems.",
+  "stats": {
+    "n_issues": 11,
+    "n_covered": 0,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 0,
+    "evidence_verified_rate": null
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Minor Issues: On page 3, line 122, the term “a diverse trajectory” could be more appropriately referred to as “diverse trajectories”. Similarly, on line 112, the term “a trajectory score model” should perhaps be “trajectory scoring model”.",
+        "reason": "Trivial wording suggestions on specific lines; no canonical issue addresses copy-editing or grammar.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Lack of Ablation Studies on Hyper-parameters: While the paper addresses the importance of the guidance mechanism, there is a need for more quantitative ablation studies on the various hyper-parameters used in the guidance process. Based on Figure 4, the choice of parameters like discrete flow times in the guidance mechanism seems to have a significant impact on the trajectory generation. This process also involves other hyper-parameters like the horizon weight and different magnitudes. A deeper analysis on the hyper-parameters and such designs could provide more insight into this technique.",
+        "reason": "Calls for quantitative ablation of guidance hyper-parameters (discrete flow times, horizon weight, magnitudes); this directly echoes I02's complaint about the ad-hoc heuristic and lack of principled schedule analysis.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The authors primarily evaluate FlowDrive on nuPlan-based datasets, which are highly representative but may not fully cover the variability found in real-world driving environments. The framework’s ability to generalize across a wider range of datasets (such as Waymo and CARLA) remains unclear. Providing more diversity in the evaluation datasets would strengthen the claims of FlowDrive’s real-world applicability.",
+        "reason": "Requests evaluation on additional datasets (Waymo, CARLA) beyond nuPlan to test real-world generalization; no canonical issue mentions dataset diversity or generalizability.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Please refer to the weaknesses section. I do not have other questions.",
+        "reason": "Empty filler — merely refers to prior weaknesses with no substantive content; entirely generic.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 4,
+      "n_extra": 3,
+      "extra_kinds": {
+        "generic_boilerplate": 2,
+        "plausible_new_concern": 1
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "cc2054e145253f3a",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

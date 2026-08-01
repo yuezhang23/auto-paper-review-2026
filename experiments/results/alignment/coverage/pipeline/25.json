@@ -1,0 +1,221 @@
+{
+  "stem": "25",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not mention methodological novelty, does not characterize PCL as a special case of existing works, and does not suggest the paper is better suited as a blog post rather than an academic contribution. The concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review does not name any of the missing prior works (Mindermann et al., Ash et al., Parker-Holder et al., etc.), does not note that related work is relegated to the appendix, and does not call for proper comparison. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review describes PCL as matching or exceeding baselines with reduced convergence time, framing gains positively. It does not raise the concern that accuracy gains over GRPO are marginal (often <1%) or that this limits the significance of the approach.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review directly states that experiments are confined to math reasoning and that generalization to non-math domains is not empirically validated, matching the core concern about limited domain evaluation.",
+      "evidence_span": "The experiments are confined to mathematical reasoning tasks. The authors acknowledge this limitation (Appendix J), but the claim that PCL 'generalizes to non-binary scalar rewards' (Section 7) is not empirically validated on any non-math or non-binary-reward domain (e.g., code generation, dialogue, tool use).",
+      "evidence_verified": true,
+      "span_start": 1594,
+      "span_end": 1905,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review only mentions lack of empirical validation for non-binary reward generalization. It does not raise the deeper concern that the 50% success-rate definition of intermediate difficulty and value model estimation may break down under partial/continuous reward settings like creative writing. The core concern is not addressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review asks a question about value model lag but does not challenge the theoretical grounding or overall reliability of the value model for difficulty prediction. It does not note missing theoretical analysis or warn about undertrained value models in complex settings. The concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not discuss scarcity of intermediate-difficulty prompts, edge cases early/late in training, or distributional bias from selecting only a small subset. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review mentions an assumption that training on intermediate prompts generalizes to easier/harder ones, but this is about the method's assumption rather than the empirical risk of regression, failure on hard tasks, or drift toward narrower reasoning styles. The core concern about reduced diversity and regression is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "The candidate review directly raises the concern about the value model doubling memory footprint and adding overhead, matching the core issue.",
+      "evidence_span": "the value model introduces additional complexity: it requires training and maintaining a separate model with its own memory footprint and hyperparameters (learning rate, architecture size). For the 8B policy, the 8B value model adds non-trivial overhead in memory-constrained settings (Table 15 shows ~20.5s per step for value updates on 8B).",
+      "evidence_verified": true,
+      "span_start": 1249,
+      "span_end": 1591,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention standard deviations, variance, multiple random seeds, or statistical significance of results. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss label imbalance, implicit rebalancing, or effects of filtering near 0.5 when average dataset reward is far from 0.5. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention LLM-as-judge methods or discuss any connection between value-model-based difficulty estimation and LLM-as-judge approaches. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two concerns well: the narrow domain scope (math only, I04) and the memory overhead of the value model (I09). However, it systematically misses most major issues — it does not challenge novelty (I01), does not flag missing related work (I02), does not note marginal gains (I03), and does not address soundness concerns about binary reward assumptions (I05), value model reliability/theory (I06), prompt scarcity (I07), diversity loss (I08), missing variance reporting (I10), label rebalancing (I11), or LLM-as-judge connections (I12).",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The gradient magnitude analysis in Appendix D provides only an upper bound (via Jensen and Cauchy-Schwarz inequalities), not a precise characterization of the relationship between p(x) and gradient norms. This theoretical connection feels incomplete and is not referenced in the main text.",
+        "reason": "Critiques the gradient magnitude analysis in Appendix D as providing only an upper bound rather than a precise characterization. No human issue specifically addresses the looseness of this theoretical derivation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The value model introduces additional complexity: it requires training and maintaining a separate model with its own memory footprint and hyperparameters (learning rate, architecture size). For the 8B policy, the 8B value model adds non-trivial overhead in memory-constrained settings (Table 15 shows ~20.5s per step for value updates on 8B).",
+        "reason": "Directly matches I09: both raise the memory footprint and overhead of training/maintaining a separate value model of comparable size.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The experiments are confined to mathematical reasoning tasks. The authors acknowledge this limitation (Appendix J), but the claim that PCL 'generalizes to non-binary scalar rewards' (Section 7) is not empirically validated on any non-math or non-binary-reward domain (e.g., code generation, dialogue, tool use).",
+        "reason": "Primarily matches I04 (experiments confined to math, no generalization to code/dialogue), and secondarily touches I05 (non-binary rewards unvalidated). I04 is the core complaint.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The optimal batch size finding, while useful, is somewhat decoupled from the main algorithmic contribution (PCL). The two investigations in Section 3 feel like separate studies, and PCL does not explicitly leverage the batch size insight—it uses a fixed (m=512, n=16) configuration.",
+        "reason": "Observes that the batch size investigation is decoupled from the main PCL algorithmic contribution and feels like a separate study. No human issue comments on this structural disconnect.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The purely on-policy setup and 2-3 day training horizon, while justified for clean analysis, limit the generalizability of findings to production-scale asynchronous RL pipelines (e.g., LlamaRL, AREAL) where off-policy data reuse and longer training are standard.",
+        "reason": "Concern about purely on-policy setup and short training horizon limiting generalizability to production-scale async pipelines. No human issue addresses this specific limitation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The value model in PCL is always one step behind the policy (V^{π_{t-1}} is used to filter for π_t). You mention trying importance sampling corrections but found no improvement. Could the lag become more problematic with larger learning rates or fewer generations per prompt, and how would you detect when this off-policyness starts to hurt?",
+        "reason": "Directly matches I06: both question the value model lagging behind the policy and whether this off-policy gap becomes problematic.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Your batch size findings suggest an optimal point around 8K for context length 4096. For longer context lengths (e.g., 8K in Fig. 13), the transition point shifts. Do you have any practical guidance or a rule of thumb for practitioners to estimate this sweet spot without exhaustive sweeps?",
+        "reason": "Asks for practical guidance/rule of thumb to estimate batch size sweet spot without exhaustive sweeps. Not raised by any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "PCL selects prompts closest to τ=0.5 using a value model. Have you considered alternative selection strategies, such as prioritizing prompts where the value model is most uncertain (active learning) or where the value is changing fastest? Could these complementary signals further improve efficiency?",
+        "reason": "Suggests alternative selection strategies beyond difficulty (uncertainty, rate of change). Relates tangentially to I01/I02 but is a forward-looking extension suggestion, not a critique of missing related work or lack of novelty.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 8,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "4133387f4779c8ad",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

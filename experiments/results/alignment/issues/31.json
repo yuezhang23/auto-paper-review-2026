@@ -1,0 +1,517 @@
+{
+  "stem": "31",
+  "title": "Captain Cinema: Towards Short Movie Generation",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "GoldenMem lacks theoretical analysis of compression trade-offs and sensitivity to the golden ratio choice.",
+      "detail": "Section 3.2 provides an operational description and a token-count bound, but no principled analysis of semantic loss, optimality of the inverse-Fibonacci selection policy, or whether less aggressive or adaptive schemes could outperform. No sensitivity study compares performance across different decay ratios (e.g., 1.5, 2.0).",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The mathematical treatment of GoldenMem in Section 3.2, while operationally clear, lacks a principled analysis of compression trade-offs. The geometric decay is motivated by token counts, but there is little insight into semantic loss or the optimality of the selection policy.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "What was the rationale for choosing the golden ratio specifically, beyond the aesthetic connection to the 'golden ratio squares' analogy? How sensitive is performance to the golden ratio choice? Have you tried φ variants (e.g., 1.5, 2.0) or adaptive learned scales?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "GoldenMem has limited novelty due to similarity to FramePack and is overclaimed.",
+      "detail": "Reviewers note that the memory compression mechanism resembles prior work (FramePack), diminishing its claimed novelty, and that the contribution is overstated relative to what it actually provides.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The GoldenMem mechanism is somewhat similar to FramePack, which diminishes its novelty.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "the proposed Goldmem is overclaimed in my opinion.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The semantic context retrieval method (CLIP/T5) is described without sufficient detail for reproducibility and lacks ablation on downstream coherence.",
+      "detail": "Section describing CLIP/T5-based semantic retrieval omits key implementation details. Figure 5 claims CLIP-based retrieval leads to better 'coverage' but does not define how coverage is computed, and no ablation shows impact on downstream movie coherence or consistency.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The approach for semantic-oriented context fetching via CLIP/T5 is described but lacks sufficient detail for reproducibility and interpretation. For example, in Figure 5, it's claimed that CLIP-based retrieval leads to better coverage—but how is 'coverage' computed? There is no ablation showing the impact on downstream movie coherence or consistency.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The hybrid attention masking mechanism is unclear, particularly how it differs between training and inference.",
+      "detail": "The paper does not clearly specify the masking configurations for bidirectional global attention versus causal attention, how masking is applied differently in training and inference, or provide quantitative/qualitative evidence of its impact.",
+      "severity": "major",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The paper provides insufficient clarity on how the hybrid attention masking is applied in training versus inference.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Masking schedule: Do you train with bidirectional global attention and switch to causal at inference? Please clarify the exact masking configurations for both training and inference.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "How is the hybrid attention masking applied differently during training and inference? Can you provide quantitative or qualitative evidence of its impact on model performance?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "No qualitative comparison with existing methods is provided, and generated scenes show limited diversity with no significant difference from LCT.",
+      "detail": "The paper lacks side-by-side qualitative comparisons with prior methods. Based on the provided videos, the diversity and richness of generated scenes are limited and do not clearly surpass the LCT baseline.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "There appears to be no qualitative comparison between Captain Cinema and existing methods. Based on the provided videos, the diversity and richness of the generated scenes are still limited, with no significant difference compared to LCT.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The keyframe-based approach cannot guarantee temporal consistency between shots, and transitions remain challenging.",
+      "detail": "Conditioning on keyframes constrains endpoints but plausible, temporally coherent transitions between them are not assured; motion realism, continuity of lighting, and consistent character actions may still suffer, and the keyframe-conditioned generation model does not appear to alleviate this.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The keyframe-based approach cannot guarantee temporal consistency between shots, and the proposed keyframe-conditioned video generation model does not seem to be able to alleviate the problem either.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Conditioning on keyframes constrains endpoints, but plausible and temporally coherent transitions between them remain challenging; motion realism, continuity of lighting, and consistent character actions may still suffer.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The claim in Figure 1 that Captain Cinema can generate multi-scene videos longer than 1,000 seconds is unsubstantiated.",
+      "detail": "No demo video or empirical evidence of videos exceeding 1,000 seconds is provided to support this prominently displayed claim.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Figure 1 claims that Captain Cinema can generate multi-scene videos longer than 1,000 seconds, but no demo video or evidence of this is provided.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Keyframe generation failures or hallucinated keyframes would cascade into hard-to-correct artifacts, and no analysis of this risk is provided.",
+      "detail": "The method's success hinges on generated keyframes accurately reflecting the narrative and visual style; failure modes in keyframe planning could produce errors that propagate into the final video, but the paper includes no analysis of keyframe quality or robustness to keyframe errors.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The method's success hinges on the generated keyframes accurately reflecting the narrative and desired visual style; failure modes or hallucinated keyframes could produce hard-to-correct artifacts in the final video. Analysis on that could be useful.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "Evaluation relies heavily on qualitative examples and user studies rather than standardized, reproducible metrics.",
+      "detail": "Cinematic quality and narrative consistency are judged subjectively; the paper does not employ standardized reproducible metrics, making objective comparisons and verification difficult.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Cinematic quality and narrative consistency are subjective; the paper relies heavily on qualitative examples and user studies rather than standardized, reproducible metrics, making comparisons and objective evaluation harder.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "The high compute and curated data requirements raise barriers to replication and broader adoption.",
+      "detail": "MM-DiT long-context training with interleaved pairs and high-resolution cinematic data requires substantial computational resources and a carefully curated dataset, reducing accessibility for other researchers.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "MM-DiT long-context training with interleaved pairs and high-resolution cinematic data requires substantial compute and curated data, raising barriers to replication and broader adoption.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The interleaving schedule, curriculum details, and hyperparameter sensitivity are not disclosed.",
+      "detail": "The paper does not provide specifics on sequence lengths, mixing ratios, optimization schedule for the interleaved training, nor does it report how sensitive results are to these hyperparameters.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "What exactly is the interleaving schedule and curriculum for MM-DiT (sequence lengths, mixing ratios, optimization schedule), and how sensitive are results to these hyperparameters?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "No mechanisms are described for handling sparse or under-detailed storylines.",
+      "detail": "The paper does not discuss what the system does when the input storyline lacks detail, such as latent sampling, clarification prompts, or fallback heuristics, nor how output diversity trades off against fidelity in those cases.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Does the system include mechanisms (e.g., latent sampling, clarification prompts, fallback heuristics) when the storyline lacks detail, and how does output diversity vs. fidelity trade off in those cases?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "It is unclear whether frame-to-frame continuity is explicitly enforced by modules or losses, or whether it is emergent from training.",
+      "detail": "The paper does not specify whether there are dedicated modules or loss terms that enforce continuity between frames, leaving uncertainty about whether smooth motion is designed or incidental.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Are there explicit modules or losses that enforce frame-to-frame continuity, or is it emergent from training?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "Common reproducible failure modes are not cataloged and no mitigation strategies are proposed.",
+      "detail": "The paper does not identify typical failure modes such as broken limbs, character swapping, or sudden lighting jumps, nor does it discuss strategies to mitigate them.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "What are the common, reproducible failure modes (e.g., broken limbs, character swapping, sudden lighting jumps), and are there proposed mitigation strategies?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "Adaptability to different cinematic genres, lighting conditions, actor types, or animation styles is not demonstrated.",
+      "detail": "The paper does not show how well the model generalizes across diverse cinematic styles, nor whether fine-tuning is required for each style.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "How well does the model adapt to different cinematic genres, lighting conditions, actor types, or animation styles; is fine-tuning required per style?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "Dataset provenance, licensing terms, diversity, and potential bias are not disclosed.",
+      "detail": "The sources of the curated cinematic dataset, their licensing terms, the dataset's diversity, and how potential bias may affect what stories and styles the model can generate are not reported.",
+      "severity": "major",
+      "category": "ethics",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "What are the sources and licensing terms of the curated cinematic dataset, how diverse is it, and how might dataset bias affect what stories/styles the model can generate?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "No guardrails are described to prevent generation that imitates living actors or copyrighted content without consent.",
+      "detail": "The paper does not discuss how the system prevents or detects outputs that imitate identifiable individuals or copyrighted material, nor are misuse guardrails described.",
+      "severity": "major",
+      "category": "ethics",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "How does the system prevent or detect generation that imitates living actors or copyrighted content without consent, and are there guardrails against misuse?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I18",
+      "statement": "The hierarchical planning-then-synthesis approach lacks novelty due to prior work such as MovieDreamer and VideoDirectorGPT.",
+      "detail": "The two-stage approach of generating keyframes then synthesizing video has been used in several prior papers, weakening the claimed novelty of the overall framework.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "This hierarchical style to produce narrative videos has been utilized in many previous papers, such as MovieDreamer, VideoDirectorGPT, which weakens the novelty of this paper.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I19",
+      "statement": "Related work in story visualization (e.g., ConsiStory, DramStory, StoryBooth) is missing from discussion and comparison.",
+      "detail": "The keyframe-generation-then-animation pipeline is conceptually similar to story visualization tasks; these related works deserve more thorough discussion and comparison in the related work section.",
+      "severity": "minor",
+      "category": "related_work",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The proposed approach—first generating key frames and then extending them into a video—is conceptually similar to story visualization tasks (e.g., ConsiStory, DramStory, StoryBooth). These related works deserve more thorough discussion and comparison.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I20",
+      "statement": "The paper reads like a technical report with insufficient insights and motivations behind the proposed techniques.",
+      "detail": "The paper provides only a brief overview of methods without elaborating on the insights and motivations that led to the design choices.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The overall paper reads more like a technical report, providing only a brief overview of the methods. It would be more convincing if the authors could elaborate on the insights and motivations behind the proposed techniques.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I21",
+      "statement": "There is a typo: 'geneeration' should be 'generation' at lines L254-L255.",
+      "detail": "A spelling error appears in the text.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "L254-L255: 'geneeration' -> 'generation'",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I22",
+      "statement": "No justification is given for choosing a keyframe-based approach over a native long-context approach like LCT.",
+      "detail": "The paper does not explain the design rationale for using a two-stage keyframe-based pipeline rather than a native long-context generation approach.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "I'm curious why this work uses a keyframe-based approach for multi-scene video generation, instead of a native approach like LCT?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The two-stage decomposition into top-down keyframe planning and bottom-up video synthesis is logical, intuitive, and makes multi-scene narrative coherence more tractable.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "GoldenMem is a clever and effective context compression mechanism that preserves long-range visual history with bounded token overhead.",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The experiments are solid and comprehensive, including qualitative and quantitative evaluation, ablation analysis, and stress testing.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The paper is clear and well-structured.",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The figures are diverse and directly illustrate the methodological claims and empirical results.",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "Using explicit keyframes as conditioning signals provides strong structural constraints that improve framing, character consistency, and scene layout compared to unconstrained long-video generation.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "Building a dataset of interleaved data pairs tailored to multi-scene narrative generation helps align training data to the intended output domain.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "The end-to-end pipeline from storyline to finished short movie is a meaningful step toward usable creative tools for filmmakers and storytellers.",
+      "category": "other",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P09",
+      "statement": "The paper tackles the ambitious and important challenge of long-form, multi-scene video generation, moving beyond single-shot clips that current models typically produce.",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P10",
+      "statement": "The preliminary exploration of multi-scene whole-movie generation, including data acquisition and processing methods, will contribute to the community and inspire future work.",
+      "category": "novelty",
+      "raised_by": [
+        "R2"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 22,
+    "n_major": 15,
+    "n_minor": 7,
+    "n_praise": 10,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 27
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "5ce0671ff4f4497d",
+    "excluded_reviewers": []
+  }
+}

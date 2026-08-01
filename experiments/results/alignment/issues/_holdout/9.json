@@ -1,0 +1,247 @@
+{
+  "stem": "9",
+  "title": "Segment Any Events with Language",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "excluded_reviewers": [
+    "R4"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The method's novelty is limited: it merges pretrained foundation models and transfers existing open-vocabulary image segmentation techniques to the event modality without clear justification for the adaptation.",
+      "detail": "R1 states the method is 'essentially a merger of several pretrained foundation models and their data in a clever way.' R3 asks for clarification on how concepts from OpenSeg, MaskCLIP, MaskCLIP++, and OVSeg are adapted to events and whether the adaptation is justified beyond a straightforward transfer.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Limited novelty: the method is essentially a merger of several pretrained foundation models and their data in a clever way.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "it appears that the method is transferring concepts from open-vocabulary image segmentation techniques, such as OpenSeg, MaskCLIP, MaskCLIP++, and OVSeg to the event modality. Could the authors clarify this adaptation and its justification?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The architecture is complex and ablation of individual modules (Spatial Encoding, Mask Feature Enhancer) is insufficient; Tables 4 and 5 are unclear.",
+      "detail": "R1 finds qualitative ablations on Spatial Encoding or Mask Feature Enhancer missing or poorly explained and says Tables 4 and 5 are not understandable. R3 asks for clearer motivation for each module, whether all modules are necessary, and whether a simpler approach could achieve the same results.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Limited ablations: qualitative ablations on the Spatial Encoding or Mask Feature Enhancer are missing or not well explained; I did not understand Tables 4 and 5.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The architecture seems rather complex. Could the authors provide a clearer motivation for the inclusion of these modules? Are all of these modules necessary? Is there a simpler approach that could achieve the same results?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "On the fine-grained DSEC19-Ins dataset the improvement over MaskCLIP narrows to only 0.7 AP, suggesting the distilled representations are less robust when class granularity is high.",
+      "detail": "R2 notes that on DSEC19-Ins the gain over MaskCLIP is just 0.7 AP and interprets this as evidence that the annotation-free distilled representations degrade when class granularity exceeds what the MHSG cues can support.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "DSEC19-Ins is a highly fine-grained dataset: on it, the improvement over MaskCLIP narrows to just 0.7 AP. This, it seems to me that, even with annotation-free training, suggests that the distilled representations are less robust when class granularity exceeds the capacity of available MHSG cues.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The main variant relies on GT-derived visual prompts for mask proposals, weakening the claim of real-world prompt-agnostic flexibility.",
+      "detail": "R2 acknowledges a supplementary prompt-free variant exists but argues that without broader prompt-agnostic validation the claim of real-world flexibility is not convincing.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "I think that the main variant of the method benefits from GT-derived visual prompts for mask proposals; although a supplementary 'prompt-free' variant exists, the claim of real-world flexibility is less convincing without broader prompt-agnostic validation.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "DSEC-Part mask labels may have been created by hand, which would undermine the claim of annotation-free scaling.",
+      "detail": "R2 questions whether part-level mask labels for DSEC-Part were created manually since event data alone may be too impoverished for mask proposals to identify parts, and if so, this contradicts the annotation-free scaling claim.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "For DSEC-Part, are part-level mask labels created 'by hand' (since event data is too impoverished for mask proposals alone to identify parts)? If so, doesn't this somewhat undermine the claim of annotation-free scaling?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "Using image-based SAM masks and CLIP features as supervision for the event modality may suffer from modality discrepancy; image masks may not accurately correspond to event regions, and reconstruction may introduce artifacts.",
+      "detail": "R3 questions how accurately image masks can correspond to event regions given significant modality differences. R2 similarly asks whether reconstructing events to images or mapping event data to traditional vision models introduces artifacts or domain discrepancy, especially under high-speed or low-event-rate conditions.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "couldn't reconstructing events to images or mapping event data to traditional vision models still introduce artefacts or domain discrepancy, especially under high-speed or low-event-rate scenarios?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "MHSG uses SAM masks and CLIP features on images as supervision signals for the event modality, but there may have significant modality differences between events and images. How accurately can image masks correspond to event regions in this context?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "No benchmark is provided to demonstrate open-vocabulary generalization to unseen classes or user-defined text queries.",
+      "detail": "R3 notes that the paper claims to handle open-vocabulary but does not include a benchmark showing generalization to unseen classes or effective handling of arbitrary user-defined text queries.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The paper claims to handle open-vocabulary, but is there a benchmark to demonstrate this capability? For example, can the model generalize to unseen classes, or handle user-defined text queries effectively?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Part-level evaluation is limited to the small, imbalanced DSEC-Part dataset with few categories and no evaluation at finer granularities such as material, action, or state.",
+      "detail": "R3 points out that part-level experiments are conducted solely on DSEC-Part, which has very few categories, a small sample size, and severe class imbalance, and that performance at finer granularities has not been assessed.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The part-level experiments seems conducted solely on the DSEC-Part dataset, which contains very few categories, with a small sample size and severe class imbalance. The model's performance at a finer granularity (e.g., material, action, state) has not been evaluated.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The paper does not analyze conflicts or consistency between predictions at different granularities (e.g., a wheel recognized as both 'car' and 'wheel').",
+      "detail": "R3 notes the absence of any analysis on how the model resolves or handles semantic conflicts when the same region receives labels from different hierarchical levels.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "the paper does not analyze conflicts or consistency between different granularities, for example, how the model handles the situation when a wheel is simultaneously recognized as both a 'car' and a 'wheel'.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The method achieves strong performance, outperforming MaskCLIP and other leading open-vocabulary baselines by 3.4 AP on DSEC11-Ins and 3.2 AP on DDD17-Ins.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The framework enables open-world semantic predictions for event masks and supports free-form language queries for event segmentation.",
+      "category": "novelty",
+      "raised_by": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "Inference is 5–18× faster with fewer than 1/5th the parameters of prior methods, making the approach practical.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The two-stage mask feature enhancement and spatial encoding overcome the 'dead mask' issue where small-event region masks are mapped to zero vectors.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "Four benchmarks are proposed to evaluate open-vocabulary event instance segmentation and part segmentation.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 9,
+    "n_major": 8,
+    "n_minor": 1,
+    "n_praise": 5,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 12
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "f1f0c737f3b558e9",
+    "excluded_reviewers": [
+      "R4"
+    ]
+  }
+}

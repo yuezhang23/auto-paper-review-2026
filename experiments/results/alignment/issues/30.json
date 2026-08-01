@@ -1,0 +1,391 @@
+{
+  "stem": "30",
+  "title": "Translate Policy to Language: Flow Matching Generated Rewards for LLM Explanations",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The paper's framing as explaining an RL agent's policy is confusing and the contribution feels under-motivated.",
+      "detail": "2/3 benchmarks (MMLU, MathQA) are multiple-choice QA tasks with no sequential decision-making or actual RL agent policy; the 'policy' is simply selecting one action from a set. The Explanation LLM emits only a reasoning trace without the final decision/action, making it look like a strict subset of what existing reasoning LLMs already do. It is unclear what concrete problem the work solves for the community.",
+      "severity": "major",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "the only actual 'policy' that is explained is for the SMAC benchmark, with MMLU and MathQA being language-based multiple choice questions where the agent's 'policy' is simply selecting a single action out of a set. Thus, for these benchmarks there is no sequential decision making aspect",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "I find the whole framing around recovering the policy and explanation for some RL agent to be needlessly confusing, as 2/3 of the benchmarks seem more like a commonsense reasoning task",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the method is essentially training a model that, given only the current context or prompt, produces a reasoning trace without ever emitting the final decision/action/answer. It is therefore unclear what the concrete utility of such an 'Explanation LLM' is.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Existing reasoning LLMs already produce step-by-step rationales and, importantly, also output the final answer; the proposed model looks like a strict subset of that capability. Without a clear downstream role, the contribution feels under-motivated.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "Evaluation does not directly measure explanation quality; it relies solely on action-prediction accuracy as a proxy.",
+      "detail": "The core metric is whether GPT-4o can recover the correct action from the generated explanation. There are no direct measures of explanation validity, faithfulness, or other explanation-centric properties. This shifts assessment away from explanation quality and back to task accuracy.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The value of the explanation is measured purely in the action prediction performance. Thus the validity or faithfulness of the explanation is not measured at all.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "what does it mean to have a 'faithful' explanation for a multiple choice question with no information about the model which is generating the answer itself (only access to the question)? This seems like an ill-posed problem to me.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the core metric is whether another LLM (GPT-4o) can recover the correct action from that explanation. This shifts the assessment away from explanation quality and back to task accuracy. There are no direct measures tailored to the produced explanations; instead, the paper relies on inference accuracy as a proxy.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the current evaluation protocol does not convincingly demonstrate that the method has advanced explanation quality.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The method is demonstrated only on small, discrete action spaces and low-dimensional environments, limiting claims of generality.",
+      "detail": "Benchmarks are restricted to multiple-choice QA and SMAC-style discrete actions. The method is not shown for open-ended output spaces or more complex RL domains (e.g., continuous control, high-dimensional observations), leaving practicality and generality unproven.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "the method is demonstrated only in settings with small, discrete action spaces such as multiple-choice QA and SMAC-style actions. This leaves out a very large portion of LLM use cases, where the output space is open-ended.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the overall practicality and generality of the proposed architecture is limited.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "All tasks are symbolic or low-dimensional toy environments. It is unclear whether the method scales to more complex RL domains (e.g., continuous control, high-dimensional observations). This substantially limits the claim of generality.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The approximation of action likelihood by averaging token logits in Section 3.1 may introduce significant estimation error.",
+      "detail": "Averaging token logits to approximate the likelihood of producing multiple actions can be skewed when a single abnormal token contributes disproportionately, potentially undermining the reward modeling.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "In Section 3.1, the authors approximate the likelihood of producing multiple actions by averaging token logits. This approximation may introduce significant estimation error, especially when a single abnormal token contributes disproportionately.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The framework does not address long-term reward accumulation, which is key in RL-based settings.",
+      "detail": "The method focuses on sentence-level rewards and does not account for how rewards accumulate over sequences of decisions or explanations.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The framework does not address the issue of long-term reward accumulation, which is a key consideration in RL-based settings.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "No analysis of robustness under noisy or imperfect reward signals is provided.",
+      "detail": "The paper lacks an evaluation of how the method behaves when proxy reward signals are noisy or imperfect, which is a practical concern for real-world deployment.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "I suggest that the authors analyze the robustness of the proposed method under noisy or imperfect reward signals.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The method is not demonstrated in a standard RL environment such as MuJoCo.",
+      "detail": "The claimed generality would be better supported by showing applicability in a conventional RL benchmark beyond language-based tasks.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Since the framework is claimed to be general-purpose, could the authors demonstrate its applicability in a standard RL environment (e.g., Mujoco)? This would further support the generality of the method.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The method's dependence on large pretrained LLMs like GPT-4 is not analyzed; it is unclear whether smaller models would suffice.",
+      "detail": "The policy-to-language translation relies on large models, and no ablation or analysis explores whether smaller, cheaper models could achieve comparable results.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The policy-to-language translation relies on large models like GPT-4; the paper does not analyze whether smaller models could achieve similar results.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "No theoretical or qualitative analysis is provided for why language intermediates improve policy learning beyond empirical gains.",
+      "detail": "The paper lacks deeper explanation or theoretical justification for the observed improvements, which would strengthen the contribution.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paper does not provide theoretical or qualitative explanations for why language intermediates improve policy learning beyond empirical gains. It could be an add if provided.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "No analysis of sensitivity to translation quality or semantic consistency between translated language and policy behavior.",
+      "detail": "The paper does not explore how noisy or partial translations affect imitation performance, nor does it analyze whether the translated language is semantically consistent with the underlying policy behavior.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "How sensitive is the approach to translation quality—does noisy or partial text reduce imitation performance?",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Have the authors considered analyzing the semantic consistency between translated language and policy behavior?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The organization of baselines in the experiments is unclear.",
+      "detail": "It is not clear which baselines use SFT versus RLHF training, whether DeepSeek and o3-mini are used in place of the ExplanationLLM, and how the comparison methods are structured overall.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "It is not clear to me how the baselines are organized. Is SFT training the ExplanationLLM still? What about RLHF? Does DeepSeek and o3-mini mean they are used in place of the ExplanationLLM?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "It is unclear how the correctness of technical explanations (e.g., the MMLU example in Table 5) can be verified.",
+      "detail": "For domain-specific explanations like those in MMLU, neither the LLM nor human annotators can reliably judge correctness without domain expertise, raising concerns about the trustworthiness of the reported examples.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "In the case of MMLU example in Table 5, this is a very technical explanation. How would either the LLM or human annotators actually know whether the explanation is correct or not without having domain expertise? How do you know the explanation in Table 5 is correct at all, for example?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "The main text is difficult to follow because essential information (e.g., Figure 2, rectified flow model details) is relegated to the Appendix.",
+      "detail": "Key details of the rectified flow model and Figure 2 should be in the main text to improve readability and comprehension.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "I would like to point out that the main text was a bit difficult to follow at first, as some of essential information (e.g., Figure 2) were found in Appendix. I recommend including the information (relevant details of the rectified flow model and Figure 2) in the main text.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "Lines 062–064 about the diffusion forward/inverse process lack sufficient context to be understood.",
+      "detail": "The sentence comparing the Proxy LLM to a forward noising process and the CNF to a denoising inverse only makes sense with diffusion background; a diagram or additional exposition is needed.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "In lines 062-064, the authors state: 'Intuitively, the PROXY LLM acts as a forward process that injects noise into human rewards, and the CNF learns its inverse, partially denoising and recovering the underlying human rewards.' This sentence would make sense only in the context of diffusion process, and therefore I recommend providing more context (a figure or diagram) for the readers.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "The reference to 'an LLM' in Line 203 is ambiguous.",
+      "detail": "It is unclear whether 'an LLM' refers to the Explanation LLM or another model, and this needs to be clarified.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "In Line 203, they say, 'The context c_{j} and explanations y^{e}_{j} are encoded by an LLM.' What does LLM refer to? It looks like they are referring to Explanation LLM, but this needs to be clarified.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The use of a language-conditioned rectified flow / continuous normalizing flow as a reward model for LLM explanations is novel.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The empirical evaluation is thorough, with many benchmarks, baselines, and ablation studies that help understand the method's performance.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The method is supported by theoretical analysis, including an error bound (Theorem 1) for recovering the true human reward distribution.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The human evaluation results are convincing.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The paper is well-organized and clearly written, with a well-structured methodology.",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The topic is interesting and the pluralistic/probabilistic view of explanations is reasonable, likely to generate strong reader interest.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R5"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 15,
+    "n_major": 3,
+    "n_minor": 12,
+    "n_praise": 6,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 24
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "e88099cb3e367175",
+    "excluded_reviewers": []
+  }
+}

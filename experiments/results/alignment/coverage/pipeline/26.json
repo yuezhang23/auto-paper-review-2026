@@ -1,0 +1,257 @@
+{
+  "stem": "26",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never mentions Lu et al. (2025a), never questions whether Theorem 1 or the EPG approach are novel relative to that prior work, and never flags the EPG-over-PSRO advantage as already demonstrated. The concern about incremental contribution is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly states that the baseline comparison set is too narrow — only PSRO is compared — and argues that this weakens the empirical claims. This directly matches the core concern that PSRO alone is insufficient.",
+      "evidence_span": "Limited baseline comparisons: The paper compares only against PSRO (Lanctot et al., 2017). Given that the authors cite Grasper (Li et al., 2024) and MT-PSRO (Li et al., 2023) as state-of-the-art methods, the absence of comparisons against these approaches weakens the empirical claims. PSRO trained directly on test graphs is a somewhat weak baseline since it lacks the generalization mechanism central to this work.",
+      "evidence_verified": true,
+      "span_start": 877,
+      "span_end": 1293,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review contains no mention of DP-guided teacher signal ablations, the teacher's contribution to performance, or any request to disentangle the teacher from the SAC reward.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not discuss belief encoding methods (histogram vs. learned embedding), belief update frequency, or any ablation of belief representation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate mentions DP table infeasibility for large graphs (>10,000 nodes) but does not raise concerns about GNN over-smoothing, memory bottlenecks, multi-pursuer scaling, runtime profiling, or city-scale deployment — the core scalability concerns in I05.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "The candidate directly flags the assumption that the evader has perfect (global) information as unrealistic, mirroring the concern that the DP evader's global-observation assumption may not hold in real asymmetric-information settings.",
+      "evidence_span": "the method assumes the evader always has perfect information, which may not hold in symmetric security scenarios",
+      "evidence_verified": true,
+      "span_start": 4139,
+      "span_end": 4251,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review never mentions exits, reach-avoid settings, the no-exit modelling assumption, or its impact on practical relevance.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate mentions observation range being fixed during training and asks about variable-range training, but this is a different point from the requested sensitivity analysis on how observation range affects trained policies and sub-optimality bounds under reduced observation windows.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the related work section being underdeveloped or insufficient.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention undefined abbreviations, confusing structure, misplaced time-complexity analysis, unclear Equation (3), or insufficient belief-update illustrations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention the binary reward definition (0/1), its simplicity, or any suggestion to refine it.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate notes insufficient training set description (diversity, size distribution) but does not raise the specific methodological concern about how nodes and edges were extracted from Google Maps, granularity, or processing steps.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not discuss belief tree construction, node expansion/pruning, or management of observation histories during tree construction.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention any typographical errors, 'worst-case' wording issues, or math-mode formatting problems.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only 2 of 14 canonical issues: narrow baseline comparisons (I02) and the unrealistic perfect-information evader assumption (I06). It systematically misses major concerns including novelty relative to Lu et al. (I01), missing DP-teacher and belief-representation ablations (I03, I04), scalability beyond small graphs (I05), the no-exit assumption (I07), and all minor issues (I08–I14). The candidate raises its own valid critiques (uniform evader policy limitation, training set diversity) but these do not overlap with the committee's specific concerns.",
+  "stats": {
+    "n_issues": 14,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited baseline comparisons: The paper compares only against PSRO (Lanctot et al., 2017). Given that the authors cite Grasper (Li et al., 2024) and MT-PSRO (Li et al., 2023) as state-of-the-art methods, the absence of comparisons against these approaches weakens the empirical claims. PSRO trained directly on test graphs is a somewhat weak baseline since it lacks the generalization mechanism central to this work.",
+        "reason": "Directly complains about narrow baseline set (PSRO only) and missing comparisons against Grasper/MT-PSRO, which is the same concern as I02's complaint about insufficient baselines and PSRO being the sole comparator.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The belief update assumes a uniform evader policy by default (Section 3.2, Eq. 7), which is acknowledged but not deeply analyzed. Table 4 shows that using the true opponent policy improves performance substantially (e.g., 0.23→0.54 on The Bund), suggesting the uniform assumption is a significant limitation in practice. The paper does not discuss how to estimate or learn the evader policy online.",
+        "reason": "Concerns the uniform evader policy default in the belief update (Eq. 7) and the lack of online evader-policy estimation; the human list has nothing about this specific belief-update behavioral assumption or online learning of opponent policy.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The theoretical results depend on the existence of a pure-strategy Nash equilibrium (Theorem 1). The paper does not characterize when this condition holds for graph-based PEGs, nor does it discuss what happens when only mixed-strategy equilibria exist. This limits the generality of the optimality claims.",
+        "reason": "Asks about when pure-strategy Nash equilibria exist for graph-based PEGs and what happens under mixed-strategy equilibria; no human issue addresses the conditions or generality of Theorem 1's equilibrium assumption.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Training set details are insufficiently described. The 150 synthetic graphs from the Dungeon environment and 150 random urban locations from Google Maps are mentioned but their structural diversity, size distribution, and relationship to test graphs are not analyzed. The impact of training set composition on generalization is thus unclear.",
+        "reason": "Questions training set composition, structural diversity, size distribution, and relationship to test graphs; distinct from I12 which is about node/edge extraction methodology from Google Maps, not about corpus diversity analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The observation range is fixed at 2 during training, and while Table 7 shows the policy generalizes to larger ranges, there is no analysis of whether training with variable observation ranges would improve robustness or generalization further.",
+        "reason": "Directly matches I08's call for sensitivity analysis on observation range, specifically noting the range is fixed at 2 during training and questioning whether variable-range training would help.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Theorem 1 states the DP policy is optimal when a pure-strategy Nash equilibrium exists. Can the authors characterize for which classes of graph-based PEGs this condition holds? What happens empirically when only mixed-strategy equilibria exist — do the DP policies degrade gracefully?",
+        "reason": "Same concern as A3 — characterizing when pure-strategy Nash equilibria hold for graph-based PEGs and behavior under mixed equilibria — just phrased as questions.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The belief update (Eq. 7) defaults to a uniform evader policy. Have the authors considered online estimation of the evader's policy from observed movements? This seems feasible when the evader is occasionally observed and could substantially improve performance, as suggested by Table 4.",
+        "reason": "Same concern as A2 — uniform evader policy in belief update and online estimation feasibility — rephrased as a question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper only evaluates with m=2 pursuers. The grouping mechanism from EPG is mentioned in Appendix D.2 and Table 8 shows results for m=4 and m=6. How does the training setup generalize — are separate policies trained for each m, or does a single policy handle variable pursuer counts?",
+        "reason": "Asks about multi-pursuer training methodology (separate vs. shared policies for variable m), which falls under I05's explicit mention of 'multi-pursuer settings' as an unaddressed scalability dimension.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Why is PSRO chosen as the sole RL baseline? The paper cites Grasper and MT-PSRO as related work; a comparison against these methods (even if adapted for partial observability) would significantly strengthen the empirical evaluation.",
+        "reason": "Same as A1: questions PSRO as sole baseline and requests Grasper/MT-PSRO comparisons, matching I02's narrow-baseline complaint.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The training uses 300 graphs total. Is there evidence that this corpus is sufficiently diverse? Were there test-time failures that could be traced to specific graph properties underrepresented in training?",
+        "reason": "Same concern as A4 — whether the 300-graph training corpus is sufficiently diverse and whether underrepresentation caused test failures.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "7c7570b82d52d285",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

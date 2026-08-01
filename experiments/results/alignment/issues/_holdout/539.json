@@ -1,0 +1,312 @@
+{
+  "stem": "539",
+  "title": "FlowDrive: moderated flow matching with data balancing for trajectory planning",
+  "decision": "Reject",
+  "average_rating": 4.5,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "excluded_reviewers": [
+    "R4"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The methodological novelty is limited: applying flow matching to trajectory planning is an incremental step over existing diffusion planners and prior flow-based planners such as GoalFlow.",
+      "detail": "All three reviewers note that the core ideas—flow matching for trajectories, data balancing, and constrained sampling—have already been explored in related work. The contribution is seen as a straightforward application rather than a fundamental advance.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The core idea is to apply flow-matching (specifically rectified flow) to trajectory planning. While this is a valid contribution, it feels like an incremental step given that other generative models, including diffusion planners (which are related to flows) and even other flow-matching planners (like GoalFlow, as cited), already exist in the literature.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The method's novelty appears somewhat limited. The core contribution seems to be a straightforward application of flow-matching to the autonomous driving planning task, supplemented by a simple resampling technique.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The technical novelty is somewhat limited, as most of the key ideas—such as data balancing, constrained sampling, and flow-based formulations—have already been explored in related works.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The moderated guidance technique (Section 3.4) is an ad-hoc heuristic rather than a principled improvement, and its necessity undermines the claim that the flow model has learned the true multi-modal trajectory distribution.",
+      "detail": "Reviewers question why manual in-loop lateral perturbations are needed at all: if the flow model correctly captures multi-modality, sampling alone should produce diverse trajectories. They also ask whether the guidance could be learned (e.g., classifier-free or value-guided) instead of using a hand-tuned δ_lat and a single injection at t=1/2, and whether multi-step or scene-conditioned schedules were tested.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "This guidance, which involves injecting small lateral perturbations during the flow steps, feels like a practical heuristic to force diversity rather than a fundamental improvement. If the flow model truly learned the multi-modal trajectory distribution, it's not clear why this manual guidance should be necessary.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Why is this in-loop perturbation needed? If the flow model has correctly learned the multi-modal data distribution, shouldn't sampling from the model (perhaps with low temperature) be enough to generate diverse and feasible trajectories? Does the fact that this guidance is so effective suggest that the base FlowDrive model is failing to capture the necessary diversity (e.g., for overtaking)?",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Could the guidance be made learned (e.g., classifier-free style or value-guided) rather than hand-tuned δ_lat and a single mid-flow injection? Any early experiments on learning δ_lat or learning where to inject?",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Moderated guidance is injected once at t=1/2, did you test multi-step schedules, or learned schedules conditioned on scene risk (e.g., near merges)?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The ablation study does not separate the effect of moderated guidance from the rule-based PDM scorer, making it impossible to tell where the SOTA performance gain of FlowDrive* really comes from.",
+      "detail": "FlowDrive* combines the base flow model, moderated guidance, and a rule-based PDM scorer. Reviewers request an ablation with: (a) base FlowDrive (no guidance) + PDM scorer, and (b) FlowDrive + moderated guidance without the PDM scorer. R2 also notes that reliance on rule-based post-processing blurs the comparison with purely learning-based systems.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The final SOTA model (FlowDrive*) combines the base flow model, the moderated guidance, and a rule-based scorer from the PDM planner. The ablations don't clearly separate the impact of these last two components. It's hard to tell if the performance gain comes from the novel guidance or just from applying a strong, existing rule-based filter to an ensemble of 30 candidates.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Could you provide an ablation that separates the effect of the guidance from the effect of the rule-based scorer? For example, what is the performance of: * Base FlowDrive (no guidance) + PDM scorer (with 30 samples)? * FlowDrive + moderated guidance, but without the final PDM scorer (e.g., just taking the best-of-30 based on a simpler metric, or the 0-offset trajectory)?",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Hybrid dependence blurs novelty in final SOTA: FlowDrive* relies on post-processing (smoothing, speed-limit enforcement) and rule-based scoring (PDM) to pick the executed plan; this makes comparisons with purely learning-based systems less clean.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The claimed speed advantage of flow matching over diffusion is marginal and not convincingly demonstrated; no inference speed comparison is provided.",
+      "detail": "FlowDrive requires about 8 inference steps and exceeds DiffusionPlanner by only 20%, yet rectified flow methods can work with a single step. Moreover, given the small model sizes used in planning, even an order-of-magnitude speedup may not be practically significant. R3 notes the paper provides no inference speed comparison despite claiming fewer forward passes as a key motivation.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "While efficiency and higher speed are always a positive feature, in the context and size of the models used in planning, the difference seems to be of lower importance. These models are small and fast anyway, so even reducing the inference time by an order of magnitude does not seem very important alone.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "In Sec. 4.4 and Tab. 2(b), experiments show that FlowDrive still requires about 8 inference steps and exceeds DiffusionPlanner by only 20%. This improvement seems marginal, especially considering that rectified flow methods can perform well using only a single step [1][2].",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "the paper does not provide an inference speed comparison, despite claiming that flow-based methods require fewer forward passes.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The main experiment (Table 1) lacks a comparison with GoalFlow, a prior flow-matching planner for autonomous driving.",
+      "detail": "R2 states that although GoalFlow is an end-to-end method, a comparison against its planner module is necessary to fully demonstrate the contribution of the proposed planner.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The main experiment lacks a comparison with GoalFlow. Although it is an end-to-end method, a comparison against its planner module seems necessary to fully demonstrate the contribution of the proposed planner.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The cluster-based data balancing (Section 3.2) uses k-means only on flattened [x,y] sequences, ignoring yaw, speed, and scene semantics, and the choice of K=20 is ad-hoc.",
+      "detail": "R2 questions whether including yaw/speed or map-relative features would alter rare-mode coverage and the gains in Table 2a, and notes that an ad-hoc K may underspecify rare but safety-critical interactions.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Clustering target space: k-means on flattened [x,y] ignores yaw/speed and scene semantics; choice K= 20 is ad-hoc and may underspecify rare but safety-critical interactions.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "I am curious that your cluster-based balancing uses only [x,y] sequences—would including yaw/speed (or map-relative features) alter the rare-mode coverage and the gains in Table 2a?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "Missing comparison between the proposed flow-based planner and a diffusion-based planner with the same balanced data sampling.",
+      "detail": "R3 notes that such a comparison would strengthen the empirical justification that the flow-based formulation, rather than the data balancing alone, drives the improvement.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "A comparison between the proposed flow-based planner and a diffusion-based planner with balanced data sampling is also missing, which would strengthen the empirical justification of the approach.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The experimental section lacks deeper insights beyond baseline comparisons and ablations; it is difficult to understand why the flow-based planner is a better choice.",
+      "detail": "R3 notes that most results are limited to comparisons and ablations without analysis that explains the advantage of the flow formulation.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The experimental section lacks deeper insights. Most results focus on baseline comparisons and ablations, making it difficult to understand why the flow-based planner is a better choice.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The real-world meter-scale of the moderated guidance offset magnitudes is unclear, and the risk of over-nudging on narrow lanes is not addressed.",
+      "detail": "R2 asks what the corresponding meter-scale is across city types for the offsets sampled in normalized coordinates, and how the method prevents over-nudging on narrow lanes.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The offset magnitudes are sampled in normalized coordinates—what's the corresponding meter-scale across city types, and how do you prevent over-nudging on narrow lanes?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "No learned critic alternative to the hand-crafted PDM scorer is explored for trajectory selection.",
+      "detail": "R2 asks whether learning-only variants can reach the same diversity and safety if the hand-crafted scorer is replaced with a learned critic.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "I am curious that FlowDrive* relies on rule-based scoring (PDM) for selection—do your learning-only variants reach the same diversity/safety if you replace the hand-crafted scorer with a learned critic?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "Jerk is handled only post-hoc; training-time smoothness constraints or second-order flow fields are not explored.",
+      "detail": "R2 asks whether the authors have tried training-time smoothness constraints or second-order flow fields as in cited second-order planning work.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The jerk is handled post-hoc—have you tried training-time smoothness constraints or second-order flow fields (as in 'second-order planning' work you cite)?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "FlowDrive achieves state-of-the-art (or near-SOTA) performance on the nuPlan and interPlan benchmarks, outperforming previous learning-based and hybrid planners on almost all metrics in Table 1.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The cluster-based data balancing strategy effectively addresses the long-tail problem, yielding a significant performance boost (e.g., from 81.91 to 85.37 on Val14) compared to no balancing or scenario-based balancing.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The paper is clearly presented and easy to follow, with a clean planning-oriented flow formulation and few-step sampling.",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "FlowDrive demonstrates strong wall-clock efficiency versus diffusion planners, with fast inference using few sampling steps.",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 11,
+    "n_major": 8,
+    "n_minor": 3,
+    "n_praise": 4,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 21
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "f576575b922b2cd6",
+    "excluded_reviewers": [
+      "R4"
+    ]
+  }
+}

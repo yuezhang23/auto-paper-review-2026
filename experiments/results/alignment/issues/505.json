@@ -1,0 +1,383 @@
+{
+  "stem": "505",
+  "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+  "decision": "Reject",
+  "average_rating": 4.4,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The paper lacks empirical comparison with context-condensing and reranking baselines such as RankRAG and RankGPT, and many baselines in Table 2 are labeled \"inapplicable\" without sufficient justification.",
+      "detail": "R2 notes that no empirical results with RankRAG are shown and RankGPT results use a different LLM; only a conceptual comparison appears in Appendix B.5. R4 adds that many baselines in the main results table are marked \"inapplicable\" with insufficient reasoning, weakening the credibility of the reported improvements.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "the comparison with other context-condensing approaches should be comprehensively analyzed in addition to the statements in B5. In this work, no empirical results with RankRAG are shown, and the results of RankGPT were based on a different LLM (old Llama-7B). Without the comparison with these real baseline models, the benefit of the proposed method is still unclear.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The main results table labels many baselines as “inapplicable” without sufficient justification, which undermines the empirical validity of the reported improvements. Providing clearer reasoning or partial reproductions would strengthen the credibility of the experimental claims.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "No computational cost, latency, memory, or throughput analysis is provided for FRAG or FRAG-ip relative to baselines.",
+      "detail": "R2, R3, R4, and R5 all request runtime, inference latency, peak memory, concurrent throughput, or tail-latency measurements. R4 specifically notes that the FRAG-ip comparison is limited to naïve RAG and lacks a compute-matched evaluation against other noise-reduction baselines.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "This method adds computational cost during the inference stage. The overhead could be measured and compared with other methods.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Despite FRAG-ip, snippet-extraction adds LLM calls that may still slow things down for very large, complex queries.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "there is no evaluation of peak memory consumption, concurrent throughput, or tail-latency (P90/P99) under realistic serving conditions. The primary comparison of FRAG-ip is also limited to naïve RAG; a compute- and context-matched evaluation against other RAG noise-reduction baselines would better illustrate the system’s trade-offs.",
+          "verified": true
+        },
+        {
+          "reviewer": "R5",
+          "text": "The paper introduces FRAG-ip to address the latency of FRAG, but it fails to provide a comparative cost analysis (e.g., runtime, inference latency) against the baseline methods.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "Missing related work on noise filtering in RAG (e.g., FineFilter, SCMRAG, SIM-RAG, Astute RAG, Certifiably Robust RAG) and unclear articulation of novelty relative to these prior methods.",
+      "detail": "R3 states the core concept overlaps with FineFilter, SCMRAG, and SIM-RAG and asks authors to cite these works and clarify unique contributions. R5 notes that recent studies on noise filtering and robustness such as Astute RAG and Certifiably Robust RAG are overlooked.",
+      "severity": "major",
+      "category": "related_work",
+      "raised_by": [
+        "R3",
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "I think the core concept (snippet-level filtering in RAG and multi-hop self-awareness) isn’t fully original. major ideas are also present in FineFilter, SCMRAG, SIM-RAG, and related literature. Authors need to cite these works, clarify their unique contributions, and openly discuss overlap.",
+          "verified": true
+        },
+        {
+          "reviewer": "R5",
+          "text": "The discussion of related work appears to overlook recent and relevant studies on noise filtering and robustness in RAG (e.g., [1][2]). Situating FRAG in relation to these contemporary methods would provide a more complete picture of its novel contributions to the field.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "Performance comparisons in Table 2 use different base LLMs across methods, confounding the assessment of FRAG's true gains.",
+      "detail": "R5 points out that model capability is a significant variable and using different base LLMs makes it difficult to isolate the gains attributable to the FRAG framework itself. A comparison where all methods share the same base LLM is requested.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "The central performance claims in Table 2 are confounded by the use of different base LLMs across methods. As model capability is a significant variable, this makes it difficult to isolate the true performance gains attributable to the FRAG framework itself. A more direct comparison, where FRAG and all baselines utilize the same base LLM, would provide a much fairer and clearer assessment of its advantages.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "No statistical significance testing or reporting of mean and variance over multiple runs.",
+      "detail": "R5 notes that it is necessary to report the mean and standard deviation over multiple experimental runs to confirm that observed gains are consistent and not artifacts of run-to-run variability.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "The paper reports strong accuracy improvements, but it lacks an analysis of statistical significance. Reporting the mean and variance over multiple experimental runs would be necessary to confirm that the observed gains are consistent and not an artifact of run-to-run variability.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The six-stage pipeline with multiple LLM invocations makes the system heavyweight and raises deployment concerns beyond latency alone.",
+      "detail": "R4 argues that the multi-stage, decision-driven design makes FRAG closer to an agentic-style system than a conventional RAG pipeline, and the complexity poses significant challenges for real-world deployment including inflated VRAM usage and orchestration overhead.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The six-stage pipeline and multiple LLM invocations make the overall system heavyweight. Its multi-stage, decision-driven design makes the full FRAG pipeline conceptually closer to an agentic-style system rather than a conventional RAG pipeline. The resulting complexity and latency poses significant challenges for real-world deployment.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "No code, prompts, data-processing scripts, evaluation harness, retriever configurations, or corpus versions are provided, making reproduction difficult.",
+      "detail": "R4 states that given the multi-module pipeline and the separate FRAG-ip training stage, reproducing results would be difficult without access to these implementation details.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "No open-source code or implementation details are provided. Given the multi-module pipeline and the separate FRAG-ip training stage, reproducing the results would be difficult without access to the exact prompts, data-processing scripts, evaluation harness, retriever configurations, and corpus versions used in the experiments.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The ablation study is conducted on only a single benchmark; generalizability of component contributions across datasets is not shown.",
+      "detail": "R5 suggests replicating the ablation on a different benchmark such as LongBench-v2 to confirm that conclusions about each component's contribution, particularly Self-Recognition, generalize.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R5"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R5",
+          "text": "The ablation experiments, while insightful, are conducted on a single benchmark. To strengthen the paper's conclusions, it would be beneficial to replicate this study on a different benchmark (such as LongBench-v2). This would help confirm if the contributions of individual components, particularly Self-Recognition, generalize across different datasets and task structures.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The extractor models are restricted to instruction-based LLMs (Llama3-8B-Instruct, Qwen2-7B-Instruct); commonly used extractors like BERT variants and BM25 are not evaluated.",
+      "detail": "R1 asks why only instruction-based models were chosen for the extractor and why commonly used extractors such as BERT and BM25 were not covered in the experiments.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The used extractor models are restricted to instruction-based models. The commonly used extractors, like BERT and its variants, and BM25-based methods are not covered.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "FRAG relies on strong instruction-following LLMs; performance with simpler or weaker models is uncertain.",
+      "detail": "R3 notes that the approach depends on strong instruction-following capability and results may not hold when using simpler models.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Relies on strong instruction-following LLM, uncertain results with simpler models.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "Most benchmarks are synthetic or curated; evaluation on real-world open-domain or industry data is missing.",
+      "detail": "R3 would like to see results on noisy, open-source web data and real-world use cases rather than only synthetic or curated datasets.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Most benchmarks are synthetic or curated; I'd like to see more real-world open domain or industry use cases.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "The paper is packed with jargon and dense mathematics, reducing accessibility for wider audiences.",
+      "detail": "R3 notes that the writing style may be a barrier to broader readership.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Paper is packed with jargon and math, which may hurt accessibility for wider audiences.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "FRAG has not been tested on conversational settings such as dialogue or summarization, only on QA tasks.",
+      "detail": "R3 asks whether FRAG has been tested beyond QA, e.g., for dialogue or summarization, and notes this would be valuable.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Have you tested FRAG in a conversational (not just QA) setting, e.g., for dialogue or summarization?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "Resilience of FRAG to misleading or snippet-level adversarial noise is not evaluated.",
+      "detail": "R3 asks how resilient FRAG is to adversarial or misleading noise at the snippet level.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "How resilient is FRAG to misleading/snippet-level adversarial noise?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "No exploration of lighter-weight snippet relevance scoring methods to reduce inference cost.",
+      "detail": "R3 asks whether there are ideas for lighter-weight alternatives to reduce the inference cost of snippet-level relevance scoring.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Any ides on lighter-weight snippet relevance scoring to reduce inference cost?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The work addresses a fundamental and timely problem — noise degradation in Retrieval-Augmented Generation — with a strong theoretical motivation.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R5"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "FRAG delivers substantial and consistent performance gains (5–13 points) across multiple LLMs and datasets on both single-hop and multi-hop QA tasks.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The snippet-level relevance filtering is a meaningful advance over sentence-level approaches, and the Self-Recognition mechanism for multi-hop queries is a clever addition.",
+      "category": "novelty",
+      "raised_by": [
+        "R3",
+        "R5"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "FRAG-ip provides a practical efficiency-oriented variant that accelerates the framework by approximately 10x, showing attention to real-world deployment.",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The method greatly reduces the length of context information needed during RAG generation.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The paper provides clear ablation studies that demonstrate the importance of each component.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The manuscript is clearly written with a comprehensive problem decomposition supported by careful analysis.",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 15,
+    "n_major": 7,
+    "n_minor": 8,
+    "n_praise": 7,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 20
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "e81e4db010fd52ca",
+    "excluded_reviewers": []
+  }
+}

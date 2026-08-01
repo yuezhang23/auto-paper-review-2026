@@ -1,0 +1,245 @@
+{
+  "stem": "558",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate mentions that Theorem 3.1 relies on assumptions (Lipschitz scores, strong log-concavity) and questions their realism, but does not raise the core concerns: that A1–A3 and constants are never defined, that no proof or proof sketch is provided, and that a tighter bound does not entail a lower function value. The candidate critiques assumption realism, which is a different point.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly states that TSDiff — one of the newer diffusion-based baselines listed in the issue — is not included, and argues this makes it hard to assess what SFdiff adds. This raises the same concern about missing contemporary diffusion baselines.",
+      "evidence_span": "The most directly comparable baseline — TSdiff (Kollovieh et al., 2023b), which also generates the complete sequence conditioned on history — is not included in the experimental comparison, making it difficult to assess what SFdiff adds beyond prior total-sequence generation methods.",
+      "evidence_verified": true,
+      "span_start": 805,
+      "span_end": 1089,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate asks a question about what differentiates Self-Generation from TSDiff, but does not directly state that the manuscript is vague, fails to spell out architectural/loss/sampling differences, or lacks ablations quantifying incremental benefit. A question seeking clarification is not the same as raising the concern that the explanation is missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate directly highlights that CFG degrades performance on Solar (with exact CRPS values) and notes the paper offers no substantive explanation, which is precisely the concern that the CFG claim conflicts with Solar results.",
+      "evidence_span": "CFG degrades performance on the Solar dataset (0.250 without CFG → 0.277 with CFG), and the paper offers no substantive explanation for this failure mode.",
+      "evidence_verified": true,
+      "span_start": 1852,
+      "span_end": 2006,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not mention the missing Table 5, dataset statistics, hyperparameters, or the unspecified denoising network architecture. The concern is entirely absent from the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not mention the absence of point-forecast metrics such as MSE, MAE, RMSE, or SMAPE. The concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate mentions ablations on γ, diffusion steps, and CFG weight, but does not raise the specific concern that there is no ablation isolating the contribution of historical sequence reconstruction. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate says nothing about qualitative forecast trace plots or predictive intervals being missing for real-world datasets. The concern is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate briefly notes lack of guidance on γ selection and VP SDE sensitivity, but does not call for a systematic sensitivity analysis across multiple hyperparameters or for statistical significance tests. These are distinct demands and are not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not mention varying input context length or forecast horizon. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not discuss any correlation between performance gain and dataset anomaly. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not point out unnumbered equations or margin overflows on lines 246–247. The formatting issue is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two major concerns well: it flags the missing TSDiff baseline (I02) and the contradictory CFG results on Solar (I04). However, it systematically misses many issues — it does not address the lack of rigor in Theorem 3.1 (missing definitions/proof), the absent Table 5 and architecture details, missing point-forecast metrics, insufficient ablations on historical reconstruction, or any of the minor issues (qualitative plots, sensitivity tests, context-length studies, anomaly correlation, formatting).",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The most directly comparable baseline — TSdiff (Kollovieh et al., 2023b), which also generates the complete sequence conditioned on history — is not included in the experimental comparison, making it difficult to assess what SFdiff adds beyond prior total-sequence generation methods.",
+        "reason": "Calls out the absence of TSdiff (TSDiff) as a baseline — this is the same missing-baseline concern as I02, which explicitly lists TSDiff among the diffusion-based baselines that should have been included.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Empirical improvements are marginal on 4 of 5 datasets. On Exchange, SFdiff-CFG (0.005) ties with Transformer MAF, VES, and VAR. On Electricity, SFdiff-CFG (0.015) ties with MG-TSD. On Wiki, SFdiff-CFG (0.046) is only 0.001 better than CSDI (0.047). Only Solar shows a clear win (0.250 vs 0.287).",
+        "reason": "Argues that empirical gains are marginal on 4/5 datasets (ties or 0.001 differences). This specific quantification of weak improvement is not raised by any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The claim in Section 3.1 that \"SFdiff learns mathematically same conditional distribution p(x^total|x^hist) = p(x^pred|x^hist)\" is mathematically incorrect — these are different distributions, as p(x^total|x^hist) includes a degenerate component for the history.",
+        "reason": "Points out a specific mathematical error: p(x^total|x^hist) = p(x^pred|x^hist) is incorrect because the total distribution includes a degenerate history component. No human issue flags this particular equation-level mistake.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The theoretical analysis (Theorem 3.1) relies on strong assumptions (Lipschitz scores, strong log-concavity) whose realism for actual time series data is not discussed or empirically validated.",
+        "reason": "Questions whether the strong Lipschitz-score and log-concavity assumptions in Theorem 3.1 are realistic for actual time series — the human issues (I01) only ask for definitions and proof, not empirical validation of the assumptions.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "CFG degrades performance on the Solar dataset (0.250 without CFG → 0.277 with CFG), and the paper offers no substantive explanation for this failure mode.",
+        "reason": "Same core observation as I04: CFG worsens performance on Solar (0.250 → 0.277) and the paper lacks explanation.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The loss function notation in Section 3.1 is ambiguous: l(θ) is defined as a squared L2 norm (scalar), yet a Hadamard product with mask m is applied, implying element-wise operations. It is unclear whether the loss operates element-wise or on the full vector.",
+        "reason": "Flags ambiguous loss-function notation (scalar L2 norm vs. element-wise Hadamard product with mask). No human issue addresses this notational ambiguity.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Why is TSdiff (Kollovieh et al., 2023b) — which also generates the complete sequence and uses history-guided sampling — not included as a baseline? What specifically differentiates Self-Generation from the total-sequence generation in TSdiff?",
+        "reason": "Asks what differentiates Self-Generation from TSDiff's total-sequence generation — directly mirrors I03's demand for concrete architectural, loss, and sampling differences from TSDiff.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "How realistic are Assumptions A1–A3 (Lipschitz-in-history score, strong log-concavity in both history and prediction) for the real-world datasets used in the experiments? Can the authors provide empirical evidence that these assumptions approximately hold?",
+        "reason": "Requests empirical evidence that A1–A3 hold on real-world datasets; the human issues only flag missing definitions (I01), not missing empirical validation of assumption plausibility.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Can the authors explain why CFG hurts performance on the Solar dataset while helping on all others? Is this related to dataset characteristics (e.g., dimensionality, noise level, periodicity)?",
+        "reason": "Same as A5/I04: asks why CFG hurts Solar, probing dataset characteristics as possible causes.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The claim p(x^total | x^hist) = p(x^pred | x^hist) is mathematically incorrect. Can the authors clarify what equality or relationship they intended, and how the training objective actually relates to learning the predictive distribution?",
+        "reason": "Asks for clarification of the incorrect distributional equality claim — same mathematical issue as A3; no human issue covers this equation-level error.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "What is the computational overhead of Self-Generation compared to prediction-only generation at inference time? The paper mentions this as a limitation but provides no runtime measurements.",
+        "reason": "Requests concrete runtime measurements for Self-Generation vs. prediction-only inference; the humans never ask about computational overhead or runtime.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 7
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "3fad1d43be532c22",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

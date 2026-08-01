@@ -1,0 +1,268 @@
+{
+  "stem": "575",
+  "title": "From Misclassification to Outliers: Joint Reliability Assessment in Classification",
+  "decision": "Reject",
+  "average_rating": 3.3333,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "SURE+ is an engineering combination of existing techniques and lacks methodological novelty.",
+      "detail": "The modifications over SURE replace components (CRL loss, CSC head, SWA, data augmentation) with off-the-shelf alternatives (EMA, linear classifier, RegPixMix, F-SAM). Reviewers see no fundamentally new idea and note that the motivation for each component choice is not presented.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The modifications over SURE are mainly component replacements using existing methods (e.g., EMA, F-SAM, RegPixMix), without introducing fundamentally new ideas. The resulting method reads more like a collection of known techniques rather than a coherent new approach.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "The framework mixes metric design, pipeline tweaks, and augmentation choices, making it hard to identify the core contribution. The work feels somewhat 'mixed and unfocused.'",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The proposed SURE+ method appears to be an engineering modication of several established regularization techniques integrated into the existing SURE framework.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "the authors propose to adopt several off-the-shelf techniques to improve the baseline SURE. Though achieving higher performance, this method is not well related to the paper's main contribution and claims, more like an engineering combination, not a new method.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The motivation for adding each technique to SURE is not presented.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The claim of proposing a unified evaluation framework for OOD detection and failure prediction is not novel.",
+      "detail": "Several prior works [1-5] have already addressed the joint evaluation of OOD detection and misclassification/failure prediction. The paper's distinction rests on the double-scoring mechanism rather than the concept of joint evaluation, and the benchmarking contribution is seen as incremental.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The paper's primary claim of proposing a unified evaluation for OOD detection and failure prediction is not entirely novel. Several prior works [1-5] have already addressed this problem. The paper's distinction rests mainly on the double scoring mechanism rather than the concept of joint evaluation, which significantly weakens the framework's overall contribution.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "While the authors claim to establish a new benchmark, the contribution seems incremental and largely empirical, with little conceptual advancement.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The proposed DS-F1 and DS-AURC metrics lack theoretical justification and their motivation is unconvincing.",
+      "detail": "It is unclear why the double-scoring setup is inherently better than existing single-scoring reliability measures such as AURC, AUROC, or ECE. The observed gains in Table 1 are marginal, and reviewers request a deeper analysis or mathematical rationale for superiority.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The motivation behind these metrics is not fully convincing—why a double scoring setup is inherently better than existing reliability measures (e.g., AURC, AUROC, ECE). From Table 1, the observed gains appear marginal.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "The paper would benefit from a deeper analysis or theoretical discussion showing why the proposed double scoring better reflects model reliability or uncertainty.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The proposed metrics are viewed as a trivial extension of existing single-scoring metrics (F1 and AURC) to a two-dimensional threshold space. They do not introduce new theoretical insights into risk modeling.",
+          "verified": false
+        },
+        {
+          "reviewer": "R3",
+          "text": "while separate scores and be adopted to evaluate the model's performance on failure prediction and OOD detection, the significance of calculating a joint metric remains unclear.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The DS-F1 and DS-AURC metrics inherit known sensitivity to class imbalance from their single-scoring counterparts.",
+      "detail": "Like F1 and AURC, the proposed metrics are still heavily influenced by the absolute number of mispredicted ID samples and OOD samples, which can obscure the true effectiveness of the detection mechanism under highly imbalanced class distributions.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Furthermore, similar to their single-scoring counterparts, these metrics are still heavily influenced by the absolute number of mispredicted ID samples and the number of OOD samples. This reliance can obscure the true effectiveness of the underlying detection mechanism when the class distributions are highly imbalanced, which is a known limitation in failure detection benchmarking.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The experiments use only MSP as the ID score, which is insufficient to validate the generality of the proposed metrics.",
+      "detail": "By definition, ID scores can be any measure of failure likelihood, yet only MSP — which is also a kind of OOD score — is used, making it a special case. A broader set of ID scores is needed to thoroughly examine the metrics.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "the authors only use the MSP score as the ID score, which is also a kind of OOD score, making it a special case. By definition, the ID scores can be any scores that measure the failure likelihood. Therefore, adopting only the MSP as the ID score doesn't thoroughly examine the proposed new metrics.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The observation that OOD-based methods give only marginal benefits under near-OOD conditions is already well-known and not a contribution.",
+      "detail": "This limitation has been widely recognized in prior work [1-5]; simply re-confirming it does not constitute a significant contribution.",
+      "severity": "minor",
+      "category": "novelty",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The key experimental observation that OOD-based methods provide only marginal benefits under challenging near-OOD conditions is a widely recognized limitation [1-5]. Simply re-confirming this known challenge does not constitute a significant contribution.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "No sensitivity analysis is provided for the specific component choices in SURE+.",
+      "detail": "It is unclear how sensitive the results are to choices such as EMA versus SWA or RegPixMix versus RegMixup; an ablation or sensitivity study is expected.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "How sensitive are the results to the specific component choices (e.g., EMA vs. SWA, RegPixMix vs. RegMixup)?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The claim that DS metrics never worsen evaluation by producing scores at least as high as F1 / as low as AURC is not clearly justified.",
+      "detail": "Around line 348, the paper states that the two metrics never worsen evaluation, but the correlation between the score scale and evaluation quality is not explained.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "At around line 348, why do the two metrics never worsen the evaluation by producing scores that are at least as high as F1 score and as low as AURC. I don't see a direct correlation between the score scale and evaluation quality.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The paper addresses an important and timely topic: reliable classification that jointly considers OOD detection and failure prediction.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The joint evaluation framework is conceptually reasonable and helps bridge two often-separated research directions.",
+      "category": "novelty",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The paper provides comprehensive experimental results on standard benchmarks, showing consistent improvements.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The writing is generally clear and the experimental setup is reproducible.",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The paper clearly demonstrates the necessity of jointly evaluating OOD detection and misclassification prediction for real-world reliability.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The paper proposes straightforward metrics DS-F1 and DS-AURC to evaluate models in the joint OOD detection and failure prediction setting.",
+      "category": "novelty",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "SURE+ integrates several techniques to improve upon the SURE baseline, achieving better performance on both OOD detection and ID accuracy.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 8,
+    "n_major": 3,
+    "n_minor": 5,
+    "n_praise": 7,
+    "quote_verified_rate": 0.9375,
+    "n_quotes": 16
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "669080d0037e103b",
+    "excluded_reviewers": []
+  }
+}

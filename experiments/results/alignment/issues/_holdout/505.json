@@ -1,0 +1,260 @@
+{
+  "stem": "505",
+  "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+  "decision": "Reject",
+  "average_rating": 4.4,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [
+    "R5"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The main results table lacks empirical comparisons with key context-condensing and reranking baselines such as RankRAG and RankGPT, and many baselines are labeled 'inapplicable' without sufficient justification.",
+      "detail": "Reviewers expect head-to-head empirical results against methods like RankRAG and RankGPT, not only a conceptual discussion in Appendix B.5. Additionally, several baselines in the main results table are dismissed as inapplicable with insufficient reasoning, undermining the credibility of the reported gains.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "While the proposed FRAG method improves the RAG performances of LLMs in vanilla RAG, the comparison with other context-condensing approaches should be comprehensively analyzed in addition to the statements in B5. In this work, no empirical results with RankRAG are shown, and the results of RankGPT were based on a different LLM (old Llama-7B). Without the comparison with these real baseline models, the benefit of the proposed method is still unclear.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The main results table labels many baselines as 'inapplicable' without sufficient justification, which undermines the empirical validity of the reported improvements. Providing clearer reasoning or partial reproductions would strengthen the credibility of the experimental claims.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The computational cost and inference overhead of FRAG are not measured or compared against other methods.",
+      "detail": "FRAG adds multiple LLM calls for snippet extraction. Reviewers want measurement of latency, peak memory consumption, concurrent throughput, and tail-latency (P90/P99) under realistic serving conditions. The FRAG-ip efficiency variant is only compared against naïve RAG, not other noise-reduction baselines, and its evaluation is limited to the appendix.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "This method adds computational cost during the inference stage. The overhead could be measured and compared with other methods.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Despite FRAG-ip, snippet-extraction adds LLM calls that may still slow things down for very large, complex queries.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The six-stage pipeline and multiple LLM invocations make the overall system heavyweight. Its multi-stage, decision-driven design makes the full FRAG pipeline conceptually closer to an agentic-style system rather than a conventional RAG pipeline. The resulting complexity and latency poses significant challenges for real-world deployment.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The discussion of FRAG-ip appears mainly in the appendix and remains incomplete—there is no evaluation of peak memory consumption, concurrent throughput, or tail-latency (P90/P99) under realistic serving conditions. The primary comparison of FRAG-ip is also limited to naïve RAG; a compute- and context-matched evaluation against other RAG noise-reduction baselines would better illustrate the system’s trade-offs.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The core concept of snippet-level filtering with multi-hop self-awareness overlaps substantially with prior work (FineFilter, SCMRAG, SIM-RAG) that is neither cited nor discussed.",
+      "detail": "R3 identifies that major ideas in FRAG also appear in FineFilter, SCMRAG, SIM-RAG, and related literature. The authors need to cite these works, clarify their unique contributions, and openly discuss overlap beyond claiming the specific pipeline adds implementation detail.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "I think the core concept (snippet-level filtering in RAG and multi-hop self-awareness) isn't fully original. major ideas are also present in FineFilter, SCMRAG, SIM-RAG, and related literature. Authors need to cite these works, clarify their unique contributions, and openly discuss overlap.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "No code, implementation details, prompts, data-processing scripts, or evaluation harness are provided, making reproduction of the multi-module pipeline difficult.",
+      "detail": "Given the six-stage pipeline, the separate FRAG-ip training stage, and the multiple LLM invocations, reproducing results requires access to exact prompts, data-processing scripts, evaluation harness, retriever configurations, and corpus versions — none of which are provided.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "No open-source code or implementation details are provided. Given the multi-module pipeline and the separate FRAG-ip training stage, reproducing the results would be difficult without access to the exact prompts, data-processing scripts, evaluation harness, retriever configurations, and corpus versions used in the experiments.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The extractor models used in experiments are restricted to strong instruction-following LLMs (Llama3-8B-Instruct, Qwen2-7B-Instruct); commonly used extractors such as BERT, BM25, and their variants are not evaluated.",
+      "detail": "Reviewers question whether FRAG works with simpler, more widely-used extractor models and want results with BERT-based extractors or BM25-based methods to assess robustness to extractor quality.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The used extractor models are restricted to instruction-based models. The commonly used extractors, like BERT and its variants, and BM25-based methods are not covered.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Relies on strong instruction-following LLM, uncertain results with simpler models.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "Most benchmarks are synthetic or curated; real-world open-domain or industry use cases are not evaluated.",
+      "detail": "R3 wants to see FRAG tested on noisy, open-source web data rather than only synthetic/curated datasets, and also asks about performance in conversational settings such as dialogue or summarization.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Most benchmarks are synthetic or curated; I'd like to see more real-world open domain or industry use cases.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Can FRAG be extended to noisy, open-source web data (not just synthetic/curated datasets)?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The paper is packed with jargon and dense mathematics, which hurts accessibility for wider audiences.",
+      "detail": "R3 notes that the heavy use of jargon and mathematical notation makes the paper harder to follow for broader readership.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Paper is packed with jargon and math, which may hurt accessibility for wider audiences.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "FRAG addresses a fundamental and active problem in RAG for LLMs — the tension between wider retrieval and noise — with a well-motivated snippet-level approach.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The paper theoretically demonstrates the negative impact of noise on RALM performance, grounding the method in a clear motivation.",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "FRAG delivers substantial and consistent performance gains (5–13 accuracy points) across multiple LLMs and datasets in both single-hop and multi-hop QA settings.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The Self-Recognition mechanism is a clever design for handling multi-hop and complex queries by reusing previously extracted facts to maintain logical relationships.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "Clear ablation studies demonstrate the importance of each component of the FRAG pipeline.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "FRAG greatly reduces the length of context information during RAG, making generation more efficient.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The FRAG-ip efficiency variant shows attention to practical deployment by folding multiple steps into the extractor to reduce latency.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "The manuscript is clearly written with a comprehensive problem decomposition supported by careful analysis.",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 7,
+    "n_major": 4,
+    "n_minor": 3,
+    "n_praise": 8,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 13
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "eb325606c6d140cc",
+    "excluded_reviewers": [
+      "R5"
+    ]
+  }
+}

@@ -18,14 +18,14 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import difflib
-import re
 import sys
 from typing import Sequence
 
 from experiments.alignment import store
 from experiments.alignment.schemas import ISSUE_CATEGORIES, ISSUE_LIST_TOOL, PROMPT_VERSIONS
+from experiments.alignment.textmatch import contains as quote_found
 from experiments.common.corpus import Corpus, PaperRecord, add_corpus_args, corpus_from_args
+from experiments.common.llm import call_tool_json
 
 SYSTEM = """\
 You are compiling the official concern list for one paper from its peer reviews.
@@ -85,21 +85,13 @@ def format_reviews_for_extraction(paper: PaperRecord, *, exclude: Sequence[str] 
     return "\n\n".join(blocks)
 
 
-def _normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "")).strip().lower()
-
-
 def verify_quote(quote: str, haystack: str) -> bool:
-    """Is this quote really in the reviewer's text? Exact first, then a fuzzy fallback."""
-    q, h = _normalize(quote), _normalize(haystack)
-    if not q or not h:
-        return False
-    if q in h:
-        return True
-    # Tolerate small extraction artifacts (dropped markdown, smart quotes) but nothing that
-    # amounts to a paraphrase.
-    match = difflib.SequenceMatcher(None, q, h).find_longest_match(0, len(q), 0, len(h))
-    return match.size / max(1, len(q)) >= 0.90
+    """Is this quote really in the reviewer's text?
+
+    Tolerant of presentational drift (stripped markdown, straightened quotes, a flattened
+    bullet list) but not of paraphrase — see :mod:`experiments.alignment.textmatch`.
+    """
+    return quote_found(quote, haystack)
 
 
 def build_issue_list(
@@ -107,17 +99,20 @@ def build_issue_list(
     vendor,
     *,
     exclude_reviewers: Sequence[str] = (),
-    max_tokens: int = 8000,
+    max_tokens: int = 16000,
 ) -> dict:
-    """One LLM call → the canonical issue list for this paper."""
-    from review_pipeline.modules.shared.utils import call_tool_json
+    """One LLM call → the canonical issue list for this paper.
 
+    ``max_tokens`` is generous: a 5-reviewer paper yields ~15 issues each carrying several
+    verbatim quotes, and a truncated response is the single most common failure here.
+    """
     reviews_blob = format_reviews_for_extraction(paper, exclude=exclude_reviewers)
     raw = call_tool_json(
         vendor, ISSUE_LIST_TOOL,
         SYSTEM,
         USER_TEMPLATE.format(title=paper.title or f"paper {paper.stem}", reviews=reviews_blob),
         max_tokens=max_tokens,
+        label=f"issues[{paper.stem}]",
     )
     return _postprocess(raw, paper, exclude_reviewers=exclude_reviewers)
 
@@ -193,19 +188,50 @@ def _postprocess(raw: dict, paper: PaperRecord, *, exclude_reviewers: Sequence[s
     }
 
 
+def reverify(paper: PaperRecord, payload: dict) -> dict:
+    """Recompute the quote ``verified`` flags in place — **no LLM call**.
+
+    Verification is pure post-processing, so improving the matcher must not cost a rerun of
+    the extraction. Returns the updated payload with refreshed ``stats``.
+    """
+    text_by_label = {r.label: r.text() for r in paper.human_reviews}
+    valid = set(text_by_label) - set(payload.get("excluded_reviewers") or ())
+    total = ok = 0
+    for issue in payload.get("issues") or []:
+        for quote in issue.get("quotes") or []:
+            total += 1
+            text = quote.get("text", "")
+            verified = verify_quote(text, text_by_label.get(quote.get("reviewer", ""), ""))
+            if not verified:
+                for label in valid:
+                    if verify_quote(text, text_by_label.get(label, "")):
+                        quote["reviewer"], verified = label, True
+                        break
+            quote["verified"] = verified
+            ok += int(verified)
+    payload.setdefault("stats", {})
+    payload["stats"]["quote_verified_rate"] = (ok / total) if total else None
+    payload["stats"]["n_quotes"] = total
+    return payload
+
+
 def load_or_build(
     paper: PaperRecord,
     vendor,
     *,
     exclude_reviewers: Sequence[str] = (),
+    variant: str = "",
     force: bool = False,
 ) -> dict:
-    """Cached issue list. Recomputes only when the reviews or the prompt version change."""
+    """Cached issue list. Recomputes only when the reviews or the prompt version change.
+
+    ``variant`` namespaces the artifact — used for the held-out-reviewer reference set.
+    """
     reviews_blob = format_reviews_for_extraction(paper, exclude=exclude_reviewers)
     meta = store.make_meta(kind="issues", prompt_version=PROMPT_VERSIONS["issues"],
                            inputs={"reviews": reviews_blob, "title": paper.title},
                            excluded_reviewers=list(exclude_reviewers))
-    path = store.issues_path(paper.stem)
+    path = store.issues_path(paper.stem, variant)
     if not force:
         cached = store.load_if_fresh(path, meta)
         if cached:
@@ -250,10 +276,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     add_corpus_args(parser)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--force", action="store_true", help="Recompute even when cached.")
+    parser.add_argument("--reverify-only", action="store_true",
+                        help="Re-check quote verification against cached issue lists. No LLM calls.")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
     corpus = corpus_from_args(args)
+
+    if args.reverify_only:
+        rates = []
+        for paper in corpus:
+            path = store.issues_path(paper.stem)
+            payload = store.load(path)
+            if payload is None:
+                print(f"  [{paper.stem}] no cached issue list; skipping", file=sys.stderr)
+                continue
+            before = payload["stats"].get("quote_verified_rate")
+            payload = reverify(paper, payload)
+            after = payload["stats"]["quote_verified_rate"]
+            store.save(path, {k: v for k, v in payload.items() if k != "_meta"},
+                       payload.get("_meta", {}))
+            rates.append(after)
+            arrow = "" if before is None or after is None else f"  ({before:.0%} → {after:.0%})"
+            print(f"  [{paper.stem}] quotes verified {after:.0%}{arrow}"
+                  if after is not None else f"  [{paper.stem}] no quotes")
+        if rates:
+            print(f"\n[alignment/issues] re-verified {len(rates)} papers · "
+                  f"mean {sum(rates) / len(rates):.1%} (0 LLM calls)")
+        return 0
+
     if args.dry_run:
         print(f"Would extract issue lists for {len(corpus)} papers — 1 LLM call each, "
               f"cached and shared by every arm.")

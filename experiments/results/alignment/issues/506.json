@@ -1,0 +1,382 @@
+{
+  "stem": "506",
+  "title": "Prior-based 4D Human-Scene Reconstruction from Monocular Videos",
+  "decision": "Reject",
+  "average_rating": 3.5,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The method is evaluated only on a self-collected dataset with no results on any public benchmark.",
+      "detail": "All quantitative and qualitative results are on the authors' own small dataset. Reviewers expect evaluation on standard benchmarks such as SHSD, EMDB, PROX, NeuMan, Panoptic Studio, DNA-Rendering, Human3.6M, or ZJU-Mocap to demonstrate generalization and enable fair comparison.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The first weakness is the small dataset. The authors only use a few self-captured videos and scans. This makes the evaluation narrow and limits how much we can trust the generalization. It would be better to test on public datasets or unseen environments.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The main results shown are on a single self-collected dataset, which has limited complexity in scene and human motions (e.g. all three supplementary videos have a mostly static camera with the same action of turning and walking).",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Quantitative and qualitative evaluation on at least one standard dataset (e.g. the SHSD proposed by HSR paper) would strengthen the results of the paper. There are many standard human-scene interaction datasets (EMDB, PROX, NeuMan) and multi-view studio captures permitting novel-view evaluation (Panoptic Studio, DNA-Rendering).",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Lack of evaluation on any publicly available benchmark. The method is only validated on a self-collected dataset, making it difficult to assess generalization or compare fairly with existing approaches.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The method requires three separate input videos (human scan, scene scan, and acting video) instead of a single monocular video, severely limiting practicality.",
+      "detail": "Existing work operates directly on monocular videos. Requiring clean, separate human and scene scanning videos is infeasible in real-world monocular scenarios. No information is provided about how these scans are synchronized temporally or geometrically. This also makes the comparison with single-video methods like ExAvatar unfair.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Sec. 4.1 claims that the method requires three videos as input (a human scanning video, a scene scanning video, and a joint human-scene acting video). The need for human scanning video and scene scanning video is not assumed by existing work which operates directly on monocular videos (e.g. ODHSR, Shape of Motion), limiting the applicability of the method on unconstrained smartphone videos (as proposed in the introduction).",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The proposed method relies on two separate scanned videos—one for the human and one for the static scene—before performing the joint reconstruction. This assumption severely limits the method’s practicality and reproducibility. In real-world monocular scenarios, obtaining clean and aligned human and scene scans is often infeasible.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Moreover, all sequences are self-captured, and the paper provides no information about how these scans are temporally or geometrically synchronized.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Unfair comparison. The proposed method uses three videos per subject for reconstruction, whereas ExAvatar operates on a single monocular video.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The evaluation protocol is invalid because all frames are used for both training and testing, with no train/test split.",
+      "detail": "The absence of a proper train/test split (as stated in L398) undermines the validity of the reported metrics such as PSNR.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Invalid evaluation protocol. As stated in L398, \"All of the frames are used for both training and testing,\" which is not a reasonable practice. The absence of a proper train/test split undermines the validity of the reported metrics.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The baseline comparisons are insufficient: too few baselines, and using ExAvatar as both a component and a baseline conflates ablation with external comparison.",
+      "detail": "Only a few baselines are compared. More recent dynamic Gaussian or NeRF-based models should be included. Additionally, ExAvatar serves both as an internal component and as an external baseline, which is methodologically unsound.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Lack of large-scale comparisons is also considerable in my opinion. The paper only compares to a few baselines. It would be more convincing to include more recent dynamic Gaussian or NeRF-based models to show stronger evidence.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Using ExAvatar both as a component and as a baseline conflates ablation with external comparison, making the evaluation methodologically unsound.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Unfair comparison. The proposed method uses three videos per subject for reconstruction, whereas ExAvatar operates on a single monocular video.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The method assumes constant foot contact with a ground plane, which does not hold for common activities such as walking.",
+      "detail": "The ground-plane contact loss assumes the feet are always in contact with the ground, but in activities like walking the feet lift off the ground, making this assumption invalid.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The method assumes constant foot contact with a ground plane, which is not the case even in simple human-scene interaction activites such as walking.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The method lacks novelty; it mainly combines existing 3DGS-based scene reconstruction and avatar models with only minor optimization refinements, and the avatar deformation appears identical to ExAvatar.",
+      "detail": "The avatar deformation design offers no clear methodological innovation over ExAvatar. The 'scene prior' and 'avatar prior' are not true learned priors but pre-reconstructed assets obtained from other models or separate videos.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Lack of novelty and insufficient contribution. The method mainly combines existing 3DGS-based scene reconstruction and avatar models with only minor optimization refinements. The avatar deformation design appears identical to ExAvatar, offering no clear methodological innovation.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Misleading use of the term \"prior\". The \"scene prior\" and \"avatar prior\" are not true learned priors but pre-reconstructed assets obtained from other models or separate videos. This design relies on external pre-fitted results rather than an intrinsic modeling prior.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The scene and motion complexity is very limited, and the method's ability to generalize to diverse motions, multiple people, different outfits, or varied backgrounds is unproven.",
+      "detail": "All supplementary videos show a mostly static camera with the same action of turning and walking. The framework seems limited to simple single-person interactions.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Another weakness is that the method might not handle diverse motions or multiple people. It is unclear if it can generalize beyond single-person scenes. The framework seems limited to simple interactions.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The main results shown are on a single self-collected dataset, which has limited complexity in scene and human motions (e.g. all three supplementary videos have a mostly static camera with the same action of turning and walking).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Runtime, efficiency, and implementation details (learning rates, loss weights, training iterations, optimization time, model size) are missing.",
+      "detail": "No information is provided about how long optimization takes, how large the model is, or whether it can run in real time. Training hyperparameters are not specified.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "I believe the work is missing discussion of runtime and efficiency. There is no information about how long optimization takes or how big the model is. It is important because Gaussian-based methods can be heavy, and readers want to know if this can run in real time or not.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The paper lacks important implementation details such as learning rates, loss weights, training iterations, and optimization settings. How efficient is your method compared with existing approaches in terms of training time and computational cost?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "Parts of the method section are hard to follow: variables appear without definition, equations are dense, notation is unclear, and there are typos.",
+      "detail": "For example, in L250 the meanings of E and P_c are not clarified. The regularization loss is vaguely described and lacks supporting mathematical formulation. There are inconsistent spellings such as 'Exavatar' vs 'ExAvatar'.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Finally, some parts of the method section are hard to follow, especially the optimization details. Variables appear without clear definition, and equations are sometimes dense. It would help to explain the intuition behind the math more.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Poor organization and unclear notation. Several variables and equations are undefined or poorly explained. For example, in L250, the meanings of $E$ and $P_c$ are not clarified. The regularization loss is vaguely described and lacks a supporting mathematical formulation. Training details are missing, and typos (e.g., inconsistent use of \"Exavatar\" vs. \"ExAvatar\") further affect the paper’s clarity.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "It is unclear which losses apply during each of the three optimization stages (static scene, human reconstruction, joint optimization).",
+      "detail": "The paper should specify whether the photometric loss, normal loss, and contact loss apply only to the joint optimization stage or also to the earlier stages.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "To my understanding, the paper uses three stages of optimization (static scene reconstruction, human reconstruction, and joint optimization). What are the losses used during each optimization stage? Do the photometric loss, normal loss, and contact loss only apply to the joint optimization stage?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The sensitivity of the method to errors in SMPL fitting and to noisy or low-quality priors is not analyzed.",
+      "detail": "If the initial SMPL pose or scale is wrong, it is unclear whether the optimization can recover. Similarly, the reliance on accurate scan priors is not discussed.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "How sensitive is your approach to errors in SMPL fitting? If the initial pose or scale is wrong, does the optimization recover it?",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "What would happen if the priors are noisy or low-quality? Does the system rely heavily on accurate scan priors, or can it still work with rough inputs?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "Details of how the scene scan is constructed, and whether it contains the human, are not provided.",
+      "detail": "The paper does not explain the scene scanning procedure or address potential contamination by the human in the scene scan.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "How the scene scan is constructed? Does the scene scan contains the human?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The method addresses a challenging and important task of jointly reconstructing 4D humans and scenes from monocular video.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The use of normal and contact losses helps improve geometry quality.",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The method achieves good results compared to strong baselines with visible improvement in figures.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The ablation studies are complete and easy to understand.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The method combines feed-forward priors (Depth Anything V2, Sapiens normals, HMR) with Gaussian optimization in an effective way.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The approach enables joint reconstruction from a single monocular video, removing the need for multi-view camera setups and improving real-world practicality.",
+      "category": "novelty",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "Integrating a static 3DGS scene prior with an animatable SMPL-based Gaussian human prior effectively separates static and dynamic components while preserving geometric detail.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "Jointly optimizing camera poses, human motion, and Gaussian parameters achieves smooth temporal coherence and realistic human-scene interactions.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P09",
+      "statement": "The paper provides clear qualitative comparisons and demo videos.",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 12,
+    "n_major": 7,
+    "n_minor": 5,
+    "n_praise": 9,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 25
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "5a1fb0256450defb",
+    "excluded_reviewers": []
+  }
+}

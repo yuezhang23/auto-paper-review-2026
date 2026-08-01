@@ -1,0 +1,297 @@
+{
+  "stem": "6",
+  "title": "Teaching VLMs to Admit Uncertainty in OCR from Lossy Visual Inputs",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "excluded_reviewers": [
+    "R4"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "Experiments are limited to a single OCR model family (Qwen2-VL), and generalization to other architectures such as Donut or TrOCR is unknown.",
+      "detail": "R1 notes the backbone choice is quite limited. R3 specifically calls out that the method is tested on only one OCR model family and that it remains unclear whether it generalizes to multi-modal VLMs such as Donut or TrOCR.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The backbone choice is quite limited.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Experiments are limited to a single OCR model family. It remains unclear whether the proposed method generalizes to other setups (e.g., multi-modal vision-language models such as Donut or TrOCR).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The Blur-OCR benchmark uses synthetic degradations, and it is unclear how well results transfer to real-world degradations or out-of-distribution scenarios.",
+      "detail": "R2 notes the benchmark has synthetic degradations and questions transfer to actual degradations found in practice. R1 asks how well the method generalizes to more OOD scenarios. R3 also asks about behavior in non-OCR settings such as code transcription or speech recognition.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "i also want to know how well the method (and models) generalizes to more OOD scenarios.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The benchmark that they introduce has synthetic degradations. It is unclear how much the results transfer to actual degradations found in practice.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "How would the approach behave in non-OCR settings, such as code transcription or speech recognition?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The paper lacks comparison with standard uncertainty baselines such as softmax probabilities, entropy-based rejection, or calibration methods.",
+      "detail": "R2 explicitly asks for comparison to uncertainty baselines like softmax probabilities and entropy. R3 notes that comparison baselines are relatively narrow with no direct comparison to entropy-based rejection or calibration approaches.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Can the authors compare their method to some baselines used in the uncertainty literature like softmax probabilities, entropy etc?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Comparison baselines are relatively narrow — no direct comparison with alternative uncertainty modeling approaches such as entropy-based rejection or calibration.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "There is limited qualitative analysis of false-positive tags (over-tagging), and no visual examples or error breakdowns of tagging failures are provided.",
+      "detail": "R3 notes the limited qualitative analysis of false-positive tags and suggests visual examples or error breakdowns to strengthen interpretability. R3 also asks whether the model tends to under-tag after GRPO fine-tuning.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "There is limited qualitative analysis of false-positive tags (over-tagging). Some visual examples or error breakdowns could strengthen interpretability claims.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Did you observe any tendency for the model to under-tag uncertainty after GRPO fine-tuning?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The paper lacks intuition-building examples, particularly for tag validity when GT segments are not inside y^hat (lines 113) and for character-level vs. word-level reward granularity (lines 370).",
+      "detail": "R2 finds the tag validity and alignment explanation around lines 113 unclear and asks for a clarifying example. R2 also asks for an example illustrating the tradeoff between character-level and word-level granularity, and what character-level rewards mean.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The authors discuss tag validity and alignment around lines 113. I don’t fully understand how the GT segments which are not inside y^hat work. It would be nice to clarify with an example.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "In lines 370, the authors discuss the tradeoff of using character level vs word level granularity for tags. Could the authors provide an example along with the text? This would make it easier to follow. What do the authors mean by character level rewards?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The paper uses the term “LLM” but should use “VLM” since the models are vision-language models.",
+      "detail": "R1 notes the terminology should be VLM rather than LLM throughout the paper.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "I think the paper should use “VLM” instead of “LLM.”",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The broader significance of the work is limited because it focuses on a specific OCR application setting.",
+      "detail": "R1 acknowledges practical value but notes that the broader significance is limited given the specific application setting.",
+      "severity": "minor",
+      "category": "novelty",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Although admitting uncertainty in OCR has some practical value, on the other hand, the broader significance is also limited since the work focuses on a specific application setting.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "The paper over-emphasizes metrics and ablation studies relative to the data component, which deserves more attention.",
+      "detail": "R1 appreciates the detailed metric section and ablation studies but feels the data component should receive more effort than defining metrics.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "While I appreciate the detailed metric section and the following ablation studies, it feels somewhat over-emphasized. The data component should likely deserve more effort than defining the metrics.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "Sensitivity of results to the λ hyperparameter in the reward function is not reported.",
+      "detail": "R3 asks whether the authors tried training with other values of λ and how sensitive results are to this hyperparameter.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Did the authors try training with other values of λ — how sensitive are results to this hyperparameter?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "The paper does not explore semi-supervised learning, where the LLM itself could generate uncertainty labels for additional training data.",
+      "detail": "R1 asks whether semi-supervised learning is feasible on this task since uncertainty can be generated by the LLM itself, even if not perfectly calibrated.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "is it possible to do semi-supervised learning on this task since uncertainty can also be generated by LLM itself (although it may not be so well-calibrated)?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The writing is clear and the paper is easy to follow, with transparent motivation and mathematical detail.",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "Introducing uncertainty-aware generation in OCR to mark unclear spans has practical value and is conceptually simple yet effective.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The experiments include extensive ablation studies that help clarify the effectiveness of the method.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The GRPO objective is well designed, balancing transcription accuracy and tagging F1 while preventing pathological behaviors via the reward-damping term.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The evaluation setup is thorough, reporting both accuracy and uncertainty metrics and analyzing different training stages.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The work comprehensively discusses cold-start SFT, reward formulation, character vs. word level tagging, and different hyperparameters.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "Uncertainty estimation in the context of OCR is an important and underexplored problem, and using RL to address it is an interesting technique.",
+      "category": "novelty",
+      "raised_by": [
+        "R2"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 10,
+    "n_major": 3,
+    "n_minor": 7,
+    "n_praise": 7,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 16
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "35c1c4ed2ff16bca",
+    "excluded_reviewers": [
+      "R4"
+    ]
+  }
+}

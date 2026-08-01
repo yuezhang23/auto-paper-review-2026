@@ -1,0 +1,223 @@
+{
+  "stem": "26",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not mention Lu et al. (2025a), Theorem 1, EPG, PSRO, or the need to demarcate novelty beyond adding partial observability. The novelty concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly states that the paper lacks comparisons against stronger multi-agent RL baselines (QMIX, MAVEN, RODE), which directly matches the concern that comparing only against PSRO is insufficient.",
+      "evidence_span": "the paper does not compare against recent multi-agent RL baselines that handle partial observability (e.g., QMIX, MAVEN, or RODE). It’s unclear whether the gains are due to the belief mechanism or simply better architecture.",
+      "evidence_verified": true,
+      "span_start": 1707,
+      "span_end": 1931,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate raises the concern that scaling beyond ~200 nodes is unclear and that larger graphs may cause issues, which directly matches the missing scaling analysis for graph complexity. However, it does not address number of pursuers or wall-clock runtime.",
+      "evidence_span": "Scalability Beyond ~200 Nodes Unclear: All test graphs have ≤231 nodes. It’s unclear how R2PS scales to larger urban or infrastructure networks (e.g., city-scale road graphs with 10⁴–10⁵ nodes). GNNs may suffer from over-smoothing or memory bottlenecks.",
+      "evidence_verified": true,
+      "span_start": 883,
+      "span_end": 1136,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate does not mention insufficient test-set diversity or missing sensitivity analyses for observation range under trained RL policies. These concerns are absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate mentions an ablation concern about belief representation (histogram vs. learned embedding, belief update frequency), not about the DP-guided teacher signal. The teacher-signal ablation concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate discusses the evader having global observation, which is about the evader's sensing capabilities, not about the assumption that the evader's policy is known or approximable. The core concern about known/approximable evader policy is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not mention the no-exit assumption, exits, or reach-avoid settings anywhere. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate does not mention that the related work section is underdeveloped. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not mention undefined abbreviations, confusing placement of time complexity analysis, or unclear motivation for Equation (3). These clarity concerns are absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not mention that belief-update derivations need clearer illustrations or worked examples. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 1,
+      "reason": "The candidate explicitly states the paper does not explore asymmetric settings where the evader has limited sensing, directly matching the concern that the evader also operating under partial observability is not considered.",
+      "evidence_span": "the paper does not explore asymmetric information settings where the evader also has limited sensing—a more balanced and arguably more realistic scenario.",
+      "evidence_verified": true,
+      "span_start": 1284,
+      "span_end": 1438,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not mention the binary reward definition or any need to refine it for nuanced pursuit outcomes. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not mention any of the specific typos ('worst-case' misspelling, math-mode formatting of 'Pos' and 'belief'). This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three concerns well: the narrow baseline comparison (I02), missing scaling analysis for graph size (I03), and the unexplored symmetric partial-observability setting for the evader (I11). However, it systematically misses the majority of major issues: novelty relative to Lu et al. (I01), missing sensitivity analyses and test diversity (I04), the teacher-signal ablation (I05), the known-evader-policy assumption (I06), and the no-exit assumption (I07). All minor concerns (I08–I10, I12–I13) are also absent.",
+  "stats": {
+    "n_issues": 13,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited Ablation on Belief Representation: While the belief mechanism is central, the paper lacks ablation studies on how belief is encoded (e.g., histogram vs. learned embedding) or how belief update frequency affects performance. Is the gain primarily from belief averaging, or from the specific network architecture?",
+        "reason": "Asks for ablation on belief encoding (histogram vs. learned embedding) and belief update frequency. The canonical issues ask for ablation on the DP-guided teacher signal (I05) but not on belief representation itself. This is a distinct, specific, checkable concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Scalability Beyond ~200 Nodes Unclear: All test graphs have ≤231 nodes. It’s unclear how R2PS scales to larger urban or infrastructure networks (e.g., city-scale road graphs with 10⁴–10⁵ nodes). GNNs may suffer from over-smoothing or memory bottlenecks.",
+        "reason": "Concern about scaling to larger graphs (10^4–10^5 nodes) directly instantiates I03's request for scaling analysis with respect to graph complexity and size.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Assumption on Evader Observability: The DP evader is assumed to have global observation, which is realistic for a worst-case adversary. However, the paper does not explore asymmetric information settings where the evader also has limited sensing—a more balanced and arguably more realistic scenario.",
+        "reason": "Asks about asymmetric information where the evader also has partial observability, which is exactly the symmetric-setting concern raised in I11.",
+        "matched_issue_id": "I11",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Reproducibility Concerns: Graph construction from real-world locations (e.g., “Downtown Map”) lacks methodological detail: How were nodes/edges extracted from Google Maps? What’s the granularity?",
+        "reason": "Requests methodological detail on graph construction from Google Maps for real-world maps. Canonical issues do not mention graph-construction reproducibility; I04 covers test-set diversity but not the extraction methodology.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Comparison to Modern MARL Methods: While Grasper and EPG are cited, the paper does not compare against recent multi-agent RL baselines that handle partial observability (e.g., QMIX, MAVEN, or RODE). It’s unclear whether the gains are due to the belief mechanism or simply better architecture.",
+        "reason": "Calls for comparison against modern MARL baselines (QMIX, MAVEN, RODE) that handle partial observability, directly matching I02's demand for stronger baselines beyond PSRO.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "While the belief mechanism is central, the paper lacks ablation studies on how belief is encoded (e.g., histogram vs. learned embedding) or how belief update frequency affects performance. Is the gain primarily from belief averaging, or from the specific network architecture?",
+        "reason": "Duplicate of A1: same wording about belief-representation ablation not covered by any canonical issue. I05 targets the teacher signal, not belief encoding.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Graph construction from real-world locations (e.g., “Downtown Map”) lacks methodological detail: How were nodes/edges extracted from Google Maps? What’s the granularity?",
+        "reason": "Duplicate of A4: same wording about missing methodological detail for graph construction from real-world locations. No canonical issue addresses this.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 7,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 8.0,
+  "confidence": 2.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "56d8235273b50033",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "stem": "30",
+  "title": "Translate Policy to Language: Flow Matching Generated Rewards for LLM Explanations",
+  "decision": "Accept (Poster)",
+  "average_rating": 6.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [
+    "R5"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The framing and positioning of the paper are confusing: the stated goal is to explain an RL agent's policy, but 2/3 benchmarks (MMLU, MathQA) are static multiple-choice QA tasks with no sequential decision-making, and the trained model produces only explanations without the final action, making its concrete utility unclear.",
+      "detail": "Reviewers note that for MMLU and MathQA the 'policy' is simply selecting one answer from a set, with no sequential aspect. The ExplanationLLM generates a reasoning trace but never emits the decision itself, which existing reasoning LLMs already do. It is therefore unclear what downstream problem this solves or what 'faithful explanation' even means when the model that produced the answer is not accessible.",
+      "severity": "major",
+      "category": "clarity",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "the only actual 'policy' that is explained is for the SMAC benchmark, with MMLU and MathQA being language-based multiple choice questions where the agent's 'policy' is simply selecting a single action out of a set. Thus, for these benchmarks there is no sequential decision making aspect",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "I find the whole framing around recovering the policy and explanation for some RL agent to be needlessly confusing, as 2/3 of the benchmarks seem more like a commonsense reasoning task",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the method is essentially training a model that, given only the current context or prompt, produces a reasoning trace without ever emitting the final decision/action/answer. It is therefore unclear what the concrete utility of such an 'Explanation LLM' is.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Existing reasoning LLMs already produce step-by-step rationales and, importantly, also output the final answer; the proposed model looks like a strict subset of that capability.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "Evaluation does not directly measure explanation quality, faithfulness, or validity — the core metric is only whether GPT-4o can recover the correct action from the explanation.",
+      "detail": "The paper uses action-prediction accuracy by an external LLM as the proxy for explanation quality. There are no direct, explanation-centric metrics (e.g., faithfulness, semantic consistency, or human-judged quality of the rationale itself). If the paper is positioned as an interpretability contribution, this is a substantial gap.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The value of the explanation is measured purely in the action prediction performance. Thus the validity or faithfulness of the explanation is not measured at all.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "what does it mean to have a 'faithful' explanation for a multiple choice question with no information about the model which is generating the answer itself (only access to the question)? This seems like an ill-posed problem to me.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "the core metric is whether another LLM (GPT-4o) can recover the correct action from that explanation. This shifts the assessment away from explanation quality and back to task accuracy.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "If the work is to be read as an interpretability paper, this is a substantial gap: explanation-centric models should be judged on properties of the explanations themselves.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The method is demonstrated only on settings with small, discrete action spaces (multiple-choice QA, SMAC) and does not show how to extend to open-ended or continuous output spaces.",
+      "detail": "The evaluation is limited to tasks where the action is chosen from a small discrete set. This leaves out a large portion of LLM use cases with open-ended generation. No demonstration or discussion of extending to richer action spaces (e.g., standard RL environments like MuJoCo) is provided.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "the method is demonstrated only in settings with small, discrete action spaces such as multiple-choice QA and SMAC-style actions. This leaves out a very large portion of LLM use cases, where the output space is open-ended.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "could the authors demonstrate its applicability in a standard RL environment (e.g., Mujoco)? This would further support the generality of the method.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "The likelihood approximation in Section 3.1 that averages token logits to represent the probability of producing multiple actions may introduce significant estimation error.",
+      "detail": "Averaging token logits could be problematic when a single abnormal token contributes disproportionately, potentially undermining the soundness of the likelihood estimates used in the method.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "In Section 3.1, the authors approximate the likelihood of producing multiple actions by averaging token logits. This approximation may introduce significant estimation error, especially when a single abnormal token contributes disproportionately.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The framework does not address long-term reward accumulation, which is a key consideration in RL-based settings.",
+      "detail": "The method focuses on sentence-level rewards optimized with PPO but does not account for how rewards accumulate over longer sequences or multiple steps, which is standard in reinforcement learning.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The framework does not address the issue of long-term reward accumulation, which is a key consideration in RL-based settings.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The organization of baselines in the experiments is unclear — it is not obvious how SFT and RLHF baselines are configured, or what the DeepSeek and o3-mini baselines represent.",
+      "detail": "The reviewer asks whether SFT still trains the ExplanationLLM, what RLHF means in this context, and whether DeepSeek and o3-mini are used in place of the ExplanationLLM. These details are not clearly explained.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "It is not clear to me how the baselines are organized. Is SFT training the ExplanationLLM still? What about RLHF? Does DeepSeek and o3-mini mean they are used in place of the ExplanationLLM?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "Robustness of the proposed method under noisy or imperfect reward signals is not analyzed.",
+      "detail": "The reviewer suggests that the method's sensitivity to the quality of the proxy reward signal from the proxy LLM should be studied, as real-world reward signals may be imperfect.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "I suggest that the authors analyze the robustness of the proposed method under noisy or imperfect reward signals.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The use of a language-conditioned rectified flow (continuous normalizing flow) as a distributional reward model is novel.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The empirical section is broad, with many benchmarks, baselines, and thorough ablations across backbones and rewards.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The paper provides a theoretical error bound for recovering the true human reward distribution (Theorem 1), reinforcing the soundness of the approach.",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The human evaluation is convincing.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "The generalization figure (Fig. 1) helps support the claim that the reward model can separate true and false samples.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 7,
+    "n_major": 4,
+    "n_minor": 3,
+    "n_praise": 5,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 14
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "f2b106b7b4312017",
+    "excluded_reviewers": [
+      "R5"
+    ]
+  }
+}

@@ -23,8 +23,14 @@ SIDEBYSIDE_DIR = ALIGNMENT_ROOT / "sidebyside"
 METRICS_DIR = ALIGNMENT_ROOT / "metrics"
 
 
-def issues_path(stem: str) -> Path:
-    return ISSUES_DIR / f"{stem}.json"
+def issues_path(stem: str, variant: str = "") -> Path:
+    """Issue list for a paper.
+
+    ``variant`` namespaces alternative reference sets. The human-holdout arm needs one:
+    scoring a held-out reviewer against a list that includes their own text would be
+    circular, so that arm gets a list built from their colleagues only.
+    """
+    return (ISSUES_DIR / variant / f"{stem}.json") if variant else ISSUES_DIR / f"{stem}.json"
 
 
 def coverage_path(arm: str, stem: str) -> Path:

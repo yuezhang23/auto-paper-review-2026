@@ -1,0 +1,370 @@
+{
+  "stem": "532",
+  "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity",
+  "decision": "Reject",
+  "average_rating": 3.5,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "Exact hyperparameter values for the STS loss (α, β, γ), the PRO temperature τ, per-dataset K⁺/K⁻, and the task-specific instruction prompts are not reported.",
+      "detail": "The weights that combine Pearson, Rank-KL, and PRO losses are never specified; the PRO temperature is missing; and the actual instruction strings used for each task are not listed in Appendix A.2 or elsewhere. Reviewers consider this a reproducibility blocker.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Missing exact α/β/γ weights, temperatures, and K⁺/K⁻ per dataset; Appendix A.2 confirms instructions were used, but does not list the actual prompts. Release full configs and prompts.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The weights $\\alpha$, $\\beta$, and $\\gamma$ of the total STS loss are never specified in the paper, which hinders reproducibility.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Can the authors please provide the missing hyperparameters crucial for reproducibility: the weights $\\alpha$, $\\beta$, and $\\gamma$ for the STS loss components, and the temperature $\\tau$ for PRO loss?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "The scheduling mechanism of the dynamic single-source sampler is undefined.",
+      "detail": "It is unclear how the sampler decides at each iteration whether to draw an IR batch or an STS batch (e.g., 1:1 alternation, proportional to dataset size, or a curriculum). R3 also questions whether the strategy ensures balanced training or merely disjoint batches.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The dynamic single-source data sampler is a core component, but its scheduling mechanism is completely undefined. How are the tasks (IR vs. STS) alternated? Is it a 1:1 iteration, or proportional to dataset size, or some other curriculum?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Does the dynamic sampling strategy ensure balanced training between IR and STS, or simply disjoint task batches?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The proposed techniques (extended InfoNCE, LRankKL, task-specific sampling) are incremental adaptations of existing methods, and the unified format plus task-conditioned batching are standard practice.",
+      "detail": "LRankKL is very close to classical listwise losses such as ListNet, ListMLE, and RocketQA, yet the paper does not explicitly connect to that literature. Unified data formats and instruction-conditioned routing are already used by INSTRUCTOR and LLM2Vec. Both R1 and R3 consider the novelty limited.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Limited novelty relative to listwise LTR. The proposed LRankKL is extremely close to classical listwise losses (ListNet/ListMLE/RocketQA). The paper should explicitly connect to that literature and temper novelty claims around the STS loss.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Unified format & task-conditioned batching framed as contributions. These are standard practice in instruction-tuned and LLM-backbone embedding training; keep them as implementation notes, cite precedent (INSTRUCTOR; LLM2Vec), and avoid implying novelty.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Limited novelty: the proposed methods such as extended InfoNCE, rank-normalized losses, and task-specific sampling, are largely incremental adaptations of existing techniques.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "Comparisons against strong generalist multi-task baselines such as NV-Embed and Jina-v3 (Task-LoRA) are missing.",
+      "detail": "The experiments compare only against internal objectives (InfoNCE, CoSENT, mixed sampler) but lack external generalist embedding models that also address multi-task IR+STS. Even frozen-backbone adaptations of these models would help calibrate the reported effect sizes.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Results largely compare to internal objectives (InfoNCE, CoSENT, mixed sampler). Missing are strong generalist comparators such as NV-Embed and Jina-v3/Task-LoRA, which directly address multi-task IR+STS. Even frozen-backbone adaptions would help calibrate effect size.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "How does the proposed framework compare to more recent multi-task embedding approaches such as NV-Embed? Can authors provide quantitative comparisons with recent studies?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The loss design is asymmetric: STS receives three losses while IR uses only one contrastive loss, causing small IR costs for STS gains with no Pareto control.",
+      "detail": "Table 2 shows that CoDiEmb's gains come at a small cost to IR performance. For IR-first applications this trade-off may be undesirable, yet the paper provides no mechanism to control the IR:STS emphasis (e.g., loss weights or sampling ratios that can be swept).",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The STS side receives three losses (Pearson/Rank-KL/PRO) while IR uses a single contrastive loss; unsurprisingly, Table 2 (p.8) shows small IR costs for STS gains. For IR-first settings this may be undesirable; the paper should expose a Pareto control over IR:STS emphasis.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The term 'unified framework' is misleading because CoDiEmb uses two completely separate processing logics rather than a single unified loss.",
+      "detail": "R2 argues that CoDiEmb functions as a task switcher calling different loss functions per task, making 'decoupled framework' more accurate terminology than 'unified framework.'",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The paper calls this a 'unified framework', but it functions more like a task switcher. It doesn't use a single, unified loss function to model both tasks. Instead, it calls two completely different processing logics. While this is from an engineering perspective, in an academic context, like a decoupled framework, which might be more accurate than a 'unified framework.'",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "No deep explanation is provided for the synergistic gain where IR training boosts STS performance beyond a specialist STS-only model.",
+      "detail": "The geometric analysis in Section 4 only describes outcomes; it does not isolate whether the gain comes from the expanded cross-device negative pool, the extended InfoNCE loss, or another factor. R2 asks for a concrete mechanistic analysis.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "While the paper demonstrates a synergistic gain (IR helping STS), it fails to provide a deep explanation for why this occurs.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The geometric analysis in Section 4 describes the outcome. Do the authors have a more concrete analysis of the mechanism behind the synergistic gain? Specifically, why does training on IR with CoDiEmb's setup boost STS performance beyond a specialist STS-only model? Is it the expanded negative pool from cross-device sampling, or the specific nature of the extended InfoNCE loss, or some other factor?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Training-time computational overhead of CoDiEmb relative to baselines is not reported.",
+      "detail": "CoDiEmb introduces more complex sampling logic and three listwise STS losses, yet no wall-clock training time or cost comparison against InfoNCE, CoSENT, or the mixed sampler is provided. R4 also notes the overall cost may still be significant despite DeepSpeed ZeRO-1 and gradient checkpointing.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Does this significantly increase the training's computational overhead and time? The paper provides no comparison of training duration or computational cost against baseline methods.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "While the paper mentions the use of DeepSpeed ZeRO-1 and gradient checkpointing to conserve computational resources, the overall computational cost of training CoDiEmb on large datasets may still be significant.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The task scope is narrow: only IR and STS are addressed, whereas MTEB and BEIR treat multi-task generalization across many more categories as standard.",
+      "detail": "R3 notes that balancing only IR and STS is a subset of the broader multi-task challenge. R4 and R3 both ask about extending CoDiEmb to other MTEB categories such as classification and clustering, or to a broader range of tasks and domains.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The scope of joint optimization is narrow. Recent IR work (e.g., BEIR, MTEB) already treats multi-task or zero-shot generalization as standard, so balancing only IR and STS tasks represents a subset of a broader, already-explored challenge.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Could CoDiEmb be extended to other MTEB task categories (e.g., classification, clustering), and do the authors already have experimental results or preliminary findings in this direction?",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "While the paper demonstrates the effectiveness of CoDiEmb on Pair Classification tasks, it would be valuable to explore its generalization to a broader range of tasks and domains.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "Reported performance gains are modest and may fall within expected variance of large-scale embedding evaluations.",
+      "detail": "R3 states that the improvements over baselines are small enough that they could be attributable to evaluation noise rather than genuine method superiority.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The reported performance gains are modest, often falling within the expected variance of large-scale embedding evaluations.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "Hyperparameter sensitivity beyond batch size is not explored.",
+      "detail": "R4 notes that while batch-size impact is briefly mentioned, sensitivity to other hyperparameters (loss weights, temperatures, learning rates, etc.) is not studied, and such analysis would strengthen robustness claims.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paper briefly mentions the impact of batch size on model performance but does not explore the sensitivity of CoDiEmb to other hyperparameters in detail. Further analysis of hyperparameter tuning and robustness would be beneficial.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "A 2×2 ablation study crossing instruction prompting with the sampling method is needed to isolate CoDiEmb's benefit beyond instructions alone.",
+      "detail": "Since all methods already use task-specific instructions, R1 asks for a controlled experiment: {w/ vs w/o instructions} × {Mixed vs CoDiEmb}, with asymmetric prompting for IR and symmetric for STS following INSTRUCTOR practice.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Since all methods use task-specific instructions (Appendix A.2), quantify the incremental benefit of CoDiEmb beyond instruction prompting with a 2×2 study: {w/ vs w/o instructions} × {Mixed vs CoDiEmb}. For IR, use asymmetric prompting (query-only), for STS symmetric prompting, following INSTRUCTOR practice.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "An IR:STS data-mixture ratio sweep is needed to rule out data imbalance as the driver of STS-favoring gains.",
+      "detail": "R1 asks to hold objectives fixed and sweep IR:STS sampling ratios under both the Mixed and CoDiEmb samplers, comparing matched ratios and reporting Avg-IR, Avg-STS, and Overall to disentangle mixture effects from method effects.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "To rule out data-mixture imbalance as the driver of STS>IR gains, hold objectives fixed and sweep IR:STS sampling ratios under both the Mixed and CoDiEmb samplers, comparing matched ratios. Report Avg-IR, Avg-STS, and Overall.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The paper tackles the persistent negative-transfer problem between IR and STS with a well-motivated diagnosis of why joint training fails.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "CoDiEmb provides a systematic framework that decouples tasks at the data ingestion, loss calculation, and batch sampling levels.",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "Each task-specific loss is explicitly aligned with the task's primary evaluation metric, a more principled approach than naive multi-task learning.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The dynamic single-source sampler is a clever, practical contribution that prevents mixed-task gradient interference while handling heterogeneous batch sizes.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "CoDiEmb yields consistent gains across three backbones on the CMTEB suite.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The paper includes useful ablations, batch-size robustness studies, and representation-space diagnostics showing reduced over-smoothing and anisotropy.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The framework is conceptually simple, avoiding complex multi-stage pipelines or architectural modifications, making it easy to implement.",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 13,
+    "n_major": 9,
+    "n_minor": 4,
+    "n_praise": 7,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 23
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "bec945afdf119f71",
+    "excluded_reviewers": []
+  }
+}

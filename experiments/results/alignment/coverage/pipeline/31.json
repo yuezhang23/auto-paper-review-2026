@@ -1,0 +1,345 @@
+{
+  "stem": "31",
+  "arm": "pipeline",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never mentions theoretical analysis of GoldenMem compression trade-offs, semantic loss, optimality of inverse-Fibonacci selection, or sensitivity to different decay ratios. The only related mention is a question about quantitative comparison to FramePack, which is about empirical comparison not theoretical analysis.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review explicitly notes that FramePack proposes a closely related context compression mechanism, that GoldenMem comparison to it is relegated to the appendix, and that differences are described only qualitatively — directly raising the concern that novelty is limited and overclaimed relative to FramePack.",
+      "evidence_span": "Comparison to FramePack is relegated to the appendix (Appendix J): FramePack proposes a closely related context compression mechanism and is acknowledged as concurrent work, yet the direct empirical comparison appears only in the appendix and the differences, while real, are described qualitatively.",
+      "evidence_verified": true,
+      "span_start": 2289,
+      "span_end": 2589,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not mention CLIP, T5, semantic context retrieval, coverage computation, or missing ablations on downstream coherence. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review never discusses hybrid attention masking, bidirectional vs. causal attention, training vs. inference masking differences, or any evidence of its impact.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review notes narrow baselines (only IC-LoRA and LCT) but does not raise the specific concern about absent qualitative comparisons, limited scene diversity, or lack of significant difference from LCT.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review mentions that output remains keyframe-conditioned shot interpolation but never addresses temporal consistency between shots, motion realism, lighting continuity, or transition challenges.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review makes a general comment about overclaimed capabilities but never specifically calls out the unsubstantiated 1,000-second claim in Figure 1 or the absence of demo evidence for that claim.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review asks about failure modes generally but does not specifically address the risk that keyframe generation failures or hallucinations would cascade into hard-to-correct artifacts, nor the lack of analysis of keyframe quality or robustness.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "The candidate review directly critiques the reliance on user studies lacking methodological detail and the inadequacy of VBench-2.0 metrics for narrative coherence, matching the concern about qualitative/user-study reliance over standardized reproducible metrics.",
+      "evidence_span": "The user study (Table 1) lacks critical methodological details — number of participants, recruitment, inter-annotator agreement, or statistical significance tests are not reported. The VBench-2.0 metrics primarily capture low-level visual quality rather than narrative coherence, which is the paper's central claim.",
+      "evidence_verified": true,
+      "span_start": 1798,
+      "span_end": 2113,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 1,
+      "reason": "The candidate review explicitly calls out extreme computational cost (32–256 H100 GPUs, 72–200 hours) as a significant barrier to entry, matching the concern about high compute requirements limiting replication and adoption.",
+      "evidence_span": "Computational cost is extreme and not adequately discussed: Training requires 32–256 H100 GPUs for 72–200 hours. The environmental impact is briefly mentioned in the ethics statement but not quantified (e.g., estimated CO2 emissions). For a method targeting democratization of content creation, this barrier to entry is significant.",
+      "evidence_verified": true,
+      "span_start": 3087,
+      "span_end": 3419,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention interleaving schedule, curriculum details, mixing ratios, sequence lengths, or hyperparameter sensitivity at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review never discusses sparse or under-detailed storylines, latent sampling, clarification prompts, or fallback heuristics.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not discuss whether frame-to-frame continuity is explicitly enforced by dedicated modules or loss terms, or whether it is emergent from training.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 1,
+      "reason": "The candidate review asks what the primary failure modes are and notes the paper does not analyze when or why the system breaks down, which directly addresses the concern that common reproducible failure modes are not cataloged.",
+      "evidence_span": "What are the primary failure modes of Captain Cinema? The paper shows impressive curated results but does not analyze when or why the system breaks down — e.g., how does it handle rapid scene changes, complex character interactions, or contradictory narrative prompts?",
+      "evidence_verified": true,
+      "span_start": 4247,
+      "span_end": 4515,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not discuss adaptability to different cinematic genres, lighting conditions, actor types, or animation styles.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 1,
+      "reason": "The candidate review directly raises dataset opacity as a significant concern, specifically calling out missing details on sources, licenses, release plans, and difficulty in assessing data quality or potential biases.",
+      "evidence_span": "Dataset opacity is a significant concern: The paper states data comes from 'public available sources' (~500 hours) but provides no details on which sources, what licenses, or whether the dataset will be released. The data processing pipeline uses proprietary Gemini for annotation. This severely limits reproducibility and makes it difficult to assess data quality or potential biases.",
+      "evidence_verified": true,
+      "span_start": 1368,
+      "span_end": 1753,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review summarizes what the paper itself acknowledges about misinformation, non-consensual media, and IP violations, but does not independently raise the missing concern that no guardrails are described to prevent imitation of living actors or copyrighted content. The data copyright mention is about sourcing, not output guardrails.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate review mentions MovieDreamer only in the context of missing evaluation baselines, not as a critique that the hierarchical planning-then-synthesis approach lacks novelty due to prior work.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not mention ConsiStory, DramStory, StoryBooth, or story visualization at all. The missing-baselines comment mentions different works (VideoTetris, StoryDiffusion, MovieDreamer).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I20",
+      "label": 0,
+      "reason": "The candidate review does not critique the paper's style as being like a technical report or lacking insights and motivations behind design choices.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I21",
+      "label": 0,
+      "reason": "The candidate review never mentions any spelling error or typo anywhere in the text. No reference to 'geneeration' or to lines L254-L255 appears.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I22",
+      "label": 0,
+      "reason": "The candidate review does mention LCT but only to criticize the narrow baseline set in evaluation, not to flag the missing design rationale for why a keyframe-based approach was chosen over a native long-context approach like LCT. That specific clarity concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers concerns about GoldenMem's similarity to FramePack (I02), reliance on qualitative/user-study evaluation over standardized metrics (I09), extreme computational cost as a barrier (I10), uncatalogued failure modes (I14), and dataset opacity including licensing and bias (I16). It systematically misses theoretical analysis of compression trade-offs (I01), semantic retrieval details and ablations (I03), attention masking clarity (I04), qualitative comparison and diversity concerns (I05), temporal consistency (I06), the unsubstantiated 1,000-second claim (I07), keyframe failure cascades (I08), undisclosed training hyperparameters (I11), sparse storyline handling (I12), frame-to-frame continuity enforcement (I13), genre adaptability (I15), guardrails (I17), novelty vs. MovieDreamer (I18), missing story visualization works (I19), and the technical-report writing style (I20). The candidate review is thorough in its own right — raising concerns about reproducibility, dataset opacity, evaluation gaps, and computational cost — but it systematically misses the two canonical issues from the human committee. It never flags the spelling typo (I21) and never questions the lack of design rationale for choosing keyframe-based over native long-context generation (I22).",
+  "stats": {
+    "n_issues": 22,
+    "n_covered": 5,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 5,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Heavy reliance on proprietary, closed-source models undermines reproducibility: Both the data annotation pipeline (Gemini 2.0 Flash) and a substantial portion of the quantitative evaluation (Gemini 2.5 Flash for long-context stress test scoring, Table 2) depend on proprietary Google models whose behavior may change or become unavailable. This makes exact reproduction impossible and raises concerns about evaluation stability.",
+        "reason": "Concern about reliance on proprietary closed-source Gemini models for annotation and evaluation, which may change or become unavailable, threatening exact reproducibility. No human issue specifically flags proprietary model dependency as a reproducibility barrier.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Dataset opacity is a significant concern: The paper states data comes from 'public available sources' (~500 hours) but provides no details on which sources, what licenses, or whether the dataset will be released. The data processing pipeline uses proprietary Gemini for annotation. This severely limits reproducibility and makes it difficult to assess data quality or potential biases.",
+        "reason": "Directly mirrors I16's concern about undisclosed dataset sources, licensing, and release details, with the added note about proprietary Gemini annotation.",
+        "matched_issue_id": "I16",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Quantitative evaluation has notable gaps: The user study (Table 1) lacks critical methodological details — number of participants, recruitment, inter-annotator agreement, or statistical significance tests are not reported. The VBench-2.0 metrics primarily capture low-level visual quality rather than narrative coherence, which is the paper's central claim. The baseline comparison set is narrow (only IC-LoRA and LCT), omitting relevant works like VideoTetris, StoryDiffusion, and MovieDreamer that are discussed in related work.",
+        "reason": "The core complaint is about evaluation methodology gaps — insufficient user-study details and metrics that don't capture narrative coherence — which aligns with I09's concern about over-reliance on subjective evaluation without standardized reproducible metrics.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Comparison to FramePack is relegated to the appendix (Appendix J): FramePack proposes a closely related context compression mechanism and is acknowledged as concurrent work, yet the direct empirical comparison appears only in the appendix and the differences, while real, are described qualitatively. A more thorough quantitative comparison in the main text would strengthen the GoldenMem contribution.",
+        "reason": "Directly addresses I02's concern about GoldenMem's similarity to FramePack and insufficient differentiation; the complaint that the FramePack comparison is relegated to the appendix is the same underlying novelty/overclaiming issue.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Claims may be somewhat overstated relative to demonstrated capability: The paper's framing ('whole-movie generation,' 'feature-length cinematic narratives') suggests capabilities beyond what is shown. The generated output remains keyframe-conditioned shot interpolation — a step forward but still far from a complete movie with audio, dialogue, pacing control, or truly open-ended duration.",
+        "reason": "Matches I02's critique that the contribution is overstated relative to what it actually provides ('whole-movie,' 'feature-length' claims vs. keyframe-conditioned interpolation).",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Computational cost is extreme and not adequately discussed: Training requires 32–256 H100 GPUs for 72–200 hours. The environmental impact is briefly mentioned in the ethics statement but not quantified (e.g., estimated CO2 emissions). For a method targeting democratization of content creation, this barrier to entry is significant.",
+        "reason": "Directly matches I10's concern about high compute requirements (32–256 H100 GPUs) raising barriers to replication and broader adoption.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Can the authors provide concrete details about the dataset — specifically which public sources were used, what licenses apply, and whether the dataset or at least its composition can be released to enable reproducibility?",
+        "reason": "Same as A2 — asks for dataset sources, licenses, and release plans, which is the exact concern raised in I16.",
+        "matched_issue_id": "I16",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The user study in Table 1 reports AHR (Average Human Ranking) but omits the number of participants, their qualifications, the evaluation interface, and any statistical significance testing. Could the authors provide these details and, ideally, inter-annotator agreement metrics?",
+        "reason": "Asks for user-study methodological details (participants, qualifications, agreement metrics, significance), which is a concrete instance of I09's concern about evaluation relying on subjective studies without reproducible rigor.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How does GoldenMem compare quantitatively to FramePack's context compression in the main evaluation setting (not just the appendix discussion)? A head-to-head comparison on the same 32-frame generation task with metrics would significantly strengthen the claim that GoldenMem is 'a more optimal solution.'",
+        "reason": "Asks for head-to-head quantitative comparison with FramePack — the same novelty/overclaiming concern captured by I02 regarding GoldenMem vs. FramePack.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "What are the primary failure modes of Captain Cinema? The paper shows impressive curated results but does not analyze when or why the system breaks down — e.g., how does it handle rapid scene changes, complex character interactions, or contradictory narrative prompts?",
+        "reason": "Directly matches I14's concern that common reproducible failure modes are not cataloged and no mitigation strategies are proposed.",
+        "matched_issue_id": "I14",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "Given the reliance on Gemini for both data annotation and evaluation, how sensitive are the results to the choice of annotator/evaluator model? Would open-source alternatives (e.g., LLaVA, Qwen-VL) produce consistent findings?",
+        "reason": "Asks about sensitivity of results to the choice of proprietary annotator/evaluator model — a specific, checkable concern the human committee did not raise. No existing issue addresses annotator-model sensitivity.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 2
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "545f10032ad645b3",
+    "arm": "pipeline",
+    "reverse": true
+  }
+}

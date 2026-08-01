@@ -1,0 +1,210 @@
+{
+  "stem": "23",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never mentions Lawrence et al. (ICLR 2025 AI4Mat workshop) or any prior work presenting the same two-sample classifier test idea. The concern about novelty and missing citation is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate asks whether models like EGNNs are susceptible to random rotations, but does not frame this as a missing experiment comparing equivariant vs. non-equivariant models on rotated benchmarks, nor does it connect the gap to unsupported claims about performance inflation. It is a loosely related suggestion, not the same concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review says nothing about missing code or reproducibility. The concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "No mention of a single quantitative metric summarizing deviation from uniformity. The candidate does not address this at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not ask why QMugs and OMol25 show orientational bias or request any putative explanation. The review instead questions whether the bias is an artifact at all, which is a different concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not mention cherry-picked target properties or that Table 1 reports only a subset of available properties. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not address the claim about canonical orientation 'holding information about a molecule's properties' or the distinction between dataset artifacts and physical relationships. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "No mention of missing citations for two-sample classifier tests (Lopez-Paz & Oquab, 2017) or non-parametric hypothesis tests for distributional group symmetry. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not discuss functional vs. distributional symmetry breaking or Wang et al. (2024). The concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "No mention of exploring a minimal architecture or a simple PCA-eigenvector model for decoding orientation signal. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not mention equivariance error or the suggestion about randomly rotated test sets vs. directly computing equivariance error. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "No mention of Mollweide plot densities, dot plotting order in Figure 6, or color-blind friendly palettes. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not ask about degeneracies in principal component ranking or how the max function in Eq. 3 handles reflection symmetries. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not question whether PCA-based visualizations or the 'chemically similar molecules' observation are novel, nor does it mention CORINA's deterministic rules. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is brief and raises only a few high-level concerns: questioning whether the pose bias is an artifact versus physical realism, noting that equivariant models should be insensitive to global rotations, and suggesting a check on trained models like EGNNs. None of these concretely match any of the 14 specific issues raised by the human committee — the candidate systematically misses all major and minor concerns about missing citations, reproducibility, cherry-picked properties, metric summarization, degeneracy handling, presentation issues, and the specific technical gaps identified.",
+  "stats": {
+    "n_issues": 14,
+    "n_covered": 0,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 0,
+    "evidence_verified_rate": null
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "I find the paper’s argument about “pose bias” somewhat unclear. The 3D molecular geometries in datasets like QM9, QMugs, and OMol25 are generated using physics-based computational chemistry software, and therefore correspond to energetically stable conformers of each molecule. These conformations are naturally determined by the molecule’s 2D topology, atom types, and underlying energy landscape. From a physical standpoint, certain configurations or poses are expected to be more stable and thus more frequently observed — similar to how structures in the Protein Data Bank (PDB) reflect biologically preferred conformations. Given this, it seems there may be a misinterpretation between “pose bias” (a coordinate or orientation artifact) and physical realism (the fact that molecules adopt specific stable conformations). Could the authors clarify whether the observed “pose bias” truly represents an artifact of how datasets are stored and oriented, or whether it simply reflects physically meaningful conformational preferences inherent to molecular systems?",
+        "reason": "The candidate conflates 'pose bias' (global orientation artifact) with physically meaningful conformational preferences, questioning whether the observed bias is even an artifact. This misunderstanding is not reflected in any canonical human issue; the human reviewers all accepted the orientation-artifact premise and focused on other concerns.",
+        "matched_issue_id": "",
+        "extra_kind": "ungrounded_or_speculative",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "I understand that, when developing methods for downstream applications on these molecular datasets, it is important to account for how global molecular poses relate to their representation in Cartesian coordinates. However, most state-of-the-art molecular machine learning architectures are E(3)-equivariant or invariant, meaning they operate on geometric quantities such as interatomic distances, angles, and relative orientations, rather than on absolute Cartesian coordinates. Consequently, these models are inherently insensitive to global rotations and translations of the molecule. This raises the question of how practically relevant the reported orientation bias is, given that such equivariant models should, by design, be unaffected by the dataset’s global coordinate frame.",
+        "reason": "The candidate argues that E(3)-equivariant architectures are by design insensitive to global rotations, questioning the practical relevance of the orientation bias — directly echoing I02's concern that no experiments compare model types on rotated benchmarks to support claims about performance inflation.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "I think it would be more beneficial to check if this so-called \"pose bias\" is demonstrated in the models that have been trained on these datasets such as EGNNs, etc, to see if they are also susceptible to the variations wrt random rotations.",
+        "reason": "The candidate explicitly asks for experiments checking whether trained models (e.g., EGNNs) are susceptible to random rotations — this is the same core ask as I02, which flags the absence of model comparisons on rotated benchmarks.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Can the authors describe how the random rotation operation is being executed in Sec 3.3, as it's not fully clear how it is applied to the canonical molecular pose? Is it a global or local transformation applied to the canonical position?",
+        "reason": "The candidate asks for a concrete technical clarification about how the random rotation is applied (global vs. local) in Section 3.3. No human reviewer raised this specific implementation question; it is checkable and specific to the paper.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 4,
+      "n_extra": 2,
+      "extra_kinds": {
+        "ungrounded_or_speculative": 1,
+        "plausible_new_concern": 1
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "62c50dc256a2f052",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

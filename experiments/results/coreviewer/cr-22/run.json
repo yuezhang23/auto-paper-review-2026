@@ -1,0 +1,155 @@
+{
+  "config": {
+    "run_id": "cr-22",
+    "experiment": "coreviewer",
+    "arm": "baseline+coreviewer2+coreviewer4",
+    "timestamp": "2026-08-01T22:56:58Z",
+    "git_sha": "ab1d99d",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 22,
+      "n_accept": 10,
+      "n_reject": 12,
+      "n_human_reviews": 90,
+      "n_with_human_dims": 21,
+      "n_missing_markdown": 278,
+      "stems": [
+        "6",
+        "9",
+        "14",
+        "16",
+        "23",
+        "25",
+        "26",
+        "30",
+        "31",
+        "32",
+        "505",
+        "506",
+        "532",
+        "539",
+        "546",
+        "557",
+        "558",
+        "566",
+        "572",
+        "575",
+        "577",
+        "585"
+      ]
+    },
+    "params": {
+      "arms": [
+        {
+          "experiment": "coreviewer",
+          "arm": "baseline",
+          "params": {
+            "agents": [],
+            "context_mode": "full",
+            "venue": "ICLR",
+            "related_work": false
+          },
+          "module_overrides": [
+            "target_understanding"
+          ],
+          "private_stages": [
+            "cr_final",
+            "cr_flags"
+          ],
+          "env": {},
+          "venue": "ICLR",
+          "skip_related": true,
+          "skip_ocr_related": true,
+          "score_dimensions": false,
+          "fingerprint": "ce190aa4"
+        },
+        {
+          "experiment": "coreviewer",
+          "arm": "coreviewer2",
+          "params": {
+            "agents": [
+              "crit",
+              "revise"
+            ],
+            "context_mode": "full",
+            "venue": "ICLR",
+            "related_work": false
+          },
+          "module_overrides": [
+            "target_understanding"
+          ],
+          "private_stages": [
+            "cr_final",
+            "cr_flags"
+          ],
+          "env": {},
+          "venue": "ICLR",
+          "skip_related": true,
+          "skip_ocr_related": true,
+          "score_dimensions": false,
+          "fingerprint": "56b7149f"
+        },
+        {
+          "experiment": "coreviewer",
+          "arm": "coreviewer4",
+          "params": {
+            "agents": [
+              "crit",
+              "flag",
+              "revise"
+            ],
+            "context_mode": "full",
+            "venue": "ICLR",
+            "related_work": false
+          },
+          "module_overrides": [
+            "target_understanding"
+          ],
+          "private_stages": [
+            "cr_final",
+            "cr_flags"
+          ],
+          "env": {},
+          "venue": "ICLR",
+          "skip_related": true,
+          "skip_ocr_related": true,
+          "score_dimensions": false,
+          "fingerprint": "a47bf4bd"
+        }
+      ],
+      "context_mode": "full",
+      "related_work": false
+    },
+    "vendors": {
+      "default": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "query": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "relevance": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "plan": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "summary": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "review": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "score": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    }
+  },
+  "papers": {},
+  "summary": {}
+}

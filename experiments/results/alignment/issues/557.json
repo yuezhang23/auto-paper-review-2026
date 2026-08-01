@@ -1,0 +1,500 @@
+{
+  "stem": "557",
+  "title": "LLM-HFR-RL: Large Language Model (LLM)-Driven Cross-Modal Fine-Grained Alignment and Reinforcement Learning for the Prediction of Heart Failure Risk",
+  "decision": "Reject",
+  "average_rating": 1.5,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The cross-modal alignment mechanism lacks novelty and is poorly justified; no comparison with other multimodal fusion methods is provided.",
+      "detail": "The alignment projects cross-modal data to a shared space and maximizes cosine similarity, which well-established works (CLIP, ALBEF, LiT) already do. No explanation of research gaps or how this method differs is given. Additionally, the soundness of rigid similarity maximization across fundamentally different modalities (text vs. graph embeddings) with small datasets is questioned, with no theoretical justification or experimental support.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The cross-modal alignment poorly justified: No comparison with other multimodal fusion methods",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The cross-modal alignment mechanism lacks originality. The general idea is still projecting cross modal data of an instance to a shared space, and maximize their cosine similarities. Well-established works [1], [2], [3] have operated on the same general idea, with only slight difference in implementation.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "does a rigid similarity maximization actually work well for two completely different modalities, encoding different information with vastly different architectures? Especially in the case of a used dataset, where only a small number of a few thousand samples are available, the effectiveness of the proposed method is in doubt.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "No comparison showing that LLM-generated trend summaries outperform simpler temporal encoding methods; the LLM's contribution appears superficial.",
+      "detail": "The paper does not compare LLM-generated summaries against simpler alternatives like raw numerical sequences or standard temporal encodings. R4 notes the LLM serves mainly as a text generator rather than an active reasoning or representation-learning component, giving the impression of a well-engineered composition rather than a fundamentally new LLM integration.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "No comparison showing LLM-generated summaries outperform simpler temporal encoding methods",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "how LLM component plays role (LLM summaries vs. raw numerical sequences)?",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "the LLM’s role appears superficial—serving mainly as a text generator rather than an active reasoning or representation-learning component. The overall architecture largely combines existing encoding modules (BERT, LSTM, Transformer, RL) in a structured pipeline, giving the impression of a well-engineered composition rather than a fundamentally new integration of LLM capabilities into clinical reasoning or temporal modeling.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "Limited information about joint training; no details on how gradients are balanced across loss components.",
+      "detail": "The paper lacks explanation of how the multiple loss terms (alignment loss, prediction loss, RL loss) are jointly optimized, specifically how gradients are balanced.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Limited information about joint training.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "can you provide details on joint optimization? e.g. how are gradients balanced?",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "State representation is a simple linear projection with no justification for why this is sufficient.",
+      "detail": "The paper uses a simple linear projection to form the RL state representation but provides no rationale for this design choice or why a more expressive representation is unnecessary.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "State representation is a simple linear projection. This needs justification why it is not too simplistic.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "No analysis or visualization of the learned testing policies is provided.",
+      "detail": "The paper does not examine what testing strategies the RL agent actually learns, leaving the policy behavior uninterpreted.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "No analysis on learned policies",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "can you analyze the learned testing policies?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "Theoretical inconsistency in Equation 27: PPO (on-policy) and Q-Learning (off-policy) are combined additively, which is a significant error; no ablation compares PPO-only, Q-learning-only, and combined variants.",
+      "detail": "PPO is an on-policy policy gradient method using data from the current policy, while Q-Learning is off-policy and convergence-based. Adding their losses together in Equation 27 is theoretically unsound. Additionally, no experiment isolates the contribution of each RL component.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Theoretical inconsistency exists between PPO and Q-Learning: PPO is an on-policy policy gradient using data generated solely by the current policy, while Q-Learning is off-policy convergence-based. However, the authors add these together in Equation 27, constituting a significant error.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "more justification is needed as to why combining two value-based RL approaches stabilizes training. No ablation or figure is presented to compare PPO-only, Q-learning only, and combined variants.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "RL motivation is unclear; EHR definitions (state, action, transition, reward) are ambiguous; the cost reward is manually assigned without validation.",
+      "detail": "The paper does not clearly justify why RL is needed given the final objective still relies on supervised metrics (AUC/F1). Core RL concepts like state, action, and transition are ambiguously defined in the EHR context. The cost reward appears manually assigned rather than data-driven, with no explanation of how cost labels were obtained or validated.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "This paper addresses RL methods where EHR definitions are ambiguous, such as State, action, transition, and reward—particularly action decision-making.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "Motivation for RL is unclear. The paper does not clearly justify why reinforcement learning is needed, since the final objective still relies on supervised prediction metrics (AUC/F1). The cost reward appears manually assigned rather than data-driven, and it is not explained how these cost labels were obtained or validated.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Similar RL-based approaches for clinical test recommendation already exist (DiaLLMs, ACL 2025) and are not compared or discussed.",
+      "detail": "DiaLLMs (ACL 2025) addresses EHR-enhanced clinical test recommendation and diagnosis prediction using similar RL directions, yet the paper neither cites nor differentiates from it.",
+      "severity": "major",
+      "category": "related_work",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "similar approaches already exist in ACL 2025 [1].  [1] DiaLLMs: EHR Enhanced Clinical Conversational System for Clinical Test Recommendation and Diagnosis Prediction, 2025, ACL",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "Table 1 lacks statistical reporting: no mean, standard deviation, confidence intervals, or significance tests across runs or folds.",
+      "detail": "Results are reported as single-point numbers without 5-fold cross-validation mean/std, confidence intervals, or statistical significance tests, making it impossible to assess whether reported improvements (e.g., 0.5% AUC) are meaningful or due to random variation.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Table 1 lacks detailed 5-fold cross-validation. It should include the mean and standard deviation for each metric to better highlight your method’s performance.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Reporting the results over multiple runs with statistical tests will make the conclusions more reliable and generalizable.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The lack of confidence intervals, significance tests, or statistical reporting weakens the reliability of claimed improvements (e.g., is 0.5% AUC increase statistically meaningful?).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "No ablation studies are present in the paper despite being referenced in the text (Table 3 is a hyperparameter table, not an ablation).",
+      "detail": "The paper mentions an ablation study at lines 424–431 referring to Table 3, but Table 3 actually contains hyperparameters. No ablation results are shown, so the effectiveness of each proposed component cannot be verified.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "No ablation studies: The paper mentions an ablation study in Table 3 (424-431), but that content is not present in the paper at all (Table 3 is actually a hyperparameter table). As such, the effectiveness of each proposed component cannot be justified.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "No ablation or figure is presented to compare PPO-only, Q-learning only, and combined variants.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "LLM model version (e.g., DeepSeek R1 vs. V3), prompt, and generation settings (top-p, top-k) are not disclosed; no comparison with alternative LLMs (Mistral, Qwen, Gemma) is provided.",
+      "detail": "Critical reproducibility information about the LLM component is missing. Additionally, the choice of DeepSeek is not justified against alternatives, and robustness to other foundation models is not evaluated, making the LLM a potential single point of failure.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Why was DeepSeek chosen as the base framework? Comparisons with other frameworks like Mistral, Qwen, Gemma, etc., are absent.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "the paper does not mention which models (DeepSeek R1, V3?...) are actually used, the prompt used for this task, or other settings such as top-p or top-k. This is very critical information that was left out.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Robustness to other pretrained/foundation models: How does this method translate when applying other LLMs for the task of reasoning, especially for lighter-weight models? As of now, the DeepSeek model seems to be a critical point of failure for the model.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "Hallucination in LLM-generated medical summaries is not addressed.",
+      "detail": "LLMs are prone to hallucination in specialized medical domains, and undetected hallucinations could render the lab value process modeling ineffective. The paper provides no mechanism for detecting or mitigating this risk.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "how does the paper handle the problem of hallucination, which is prone to occur in specialized medical domains? If the LLM encounters hallucination going undetected, then that could render the lab value process modelling ineffective.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "Computation cost of large LLMs plus a separate text embedding model may limit applicability in resource-limited healthcare settings.",
+      "detail": "The framework uses a large language model (possibly hundreds of billions of parameters) for reasoning plus another pretrained text embedding model (hundreds of millions of parameters). It is unclear whether the modest accuracy gains justify the increased complexity, error-proneness, and expense compared to lightweight architectures.",
+      "severity": "major",
+      "category": "other",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Computation Cost: The paper utilizes a Large Language Model (possibly hundreds of billions of parameters) for reasoning, then another Pretrained Text Embedding model for representation (hundreds of millions of parameters). Compared with other contemporary works that utilize much more lightweight architectures, is this method applicable for healthcare institutions with limited resources, or use cases that require fast processing time? Is the few percent gap in accuracy justified to implement a much more complex, error-prone, and expensive system?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "Evaluation is limited to a single clinical task (heart failure prediction); other clinically important tasks are not tested.",
+      "detail": "The paper only evaluates on heart failure prediction, but tasks such as mortality prediction, readmission prediction, or COPD prediction would provide stronger evidence of generalizability.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The paper only includes a single clinical task, specifically Heart Failure Prediction. However, in real-world use cases, many other clinically important prediction tasks may require a more in-depth analysis of the patient’s health history, such as mortality prediction, readmission prediction, or prediction of other critical conditions, like COPD.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "Missing comparisons with recent LLM-based EHR methods such as GraphCare (2024), DearLLM (2025), EMERGE (2024), and RAM-EHR (2025).",
+      "detail": "The baselines are limited to traditional EHR models (LSTM, RETAIN, CGL) and omit contemporary LLM-driven or retrieval-augmented methods that represent the current state of LLM-based medical reasoning and multimodal alignment.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The experimental evaluation mainly contrasts the proposed framework with traditional EHR models (e.g., LSTM, RETAIN, CGL), but omits comparisons with more recent LLM-driven or retrieval-augmented methods such as GraphCare (2024), DearLLM (2025), EMERGE(2024) and RAM-EHR (2025).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "Demographic data used in Figure 2 is not specified or discussed despite demographics being important clinical factors for heart failure.",
+      "detail": "Figure 2 depicts demographic data but the paper does not state which specific demographic variables were used, nor does it discuss their clinical relevance.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Figure 2 in the paper uses demographic data. Which specific data were utilized? These details require discussion, especially since demographics are important clinical factors for heart failure.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "Hyperparameter tuning across baselines is not discussed; it is unclear whether baselines were reimplemented or taken from published results.",
+      "detail": "Without disclosure of how baselines were tuned or sourced, the fairness of the experimental comparison is in doubt.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "there is no discussion of how hyperparameters were tuned or controlled across baselines. ... Furthermore, it is unclear if all baselines were reimplemented or taken from published numbers; this distinction matters for fair comparison.",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "issue_id": "I18",
+      "statement": "RL training details are missing: convergence criteria, reward clipping, and hyperparameter tuning strategies are not reported.",
+      "detail": "These omissions are critical for reproducibility and reliability, especially on small or imbalanced medical datasets.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "There is also a lack of information on convergence criteria, reward clipping, or hyperparameter tuning strategies, which could impact reliability, especially on small/imbalanced medical datasets.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I19",
+      "statement": "The Related Work section redundantly discusses RL studies twice, weakening narrative flow.",
+      "detail": "RL-related work appears in two separate places with overlapping references, making the section unfocused.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The Related Work section repeats reinforcement learning (RL) studies twice—first as part of the general categorization of EHR modeling directions and again in a separate paragraph that restates the same references. This redundancy weakens the narrative flow and makes the section appear unfocused.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I20",
+      "statement": "No clinical validation that LLM-generated trend summaries are accurate is provided.",
+      "detail": "The paper does not verify whether the textual trend summaries generated by the LLM are clinically correct or meaningful.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "can you provide clinical validation that LLM-generated trend summaries are accurate?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "Addresses an important clinical problem by balancing accurate heart failure prediction with cost-effective test selection.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "Integrates multiple data modalities (lab tests, clinical notes, structured EHR) into a unified ternary fusion architecture.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "RL-driven decision engine extends the framework from risk prediction to actionable, cost-aware clinical decision-making via a well-designed multi-objective reward function.",
+      "category": "novelty",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "Evaluated on both MIMIC-III and eICU, providing evidence of generalization across ICU settings.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "Well-written and easy to follow, with illustrative figures and clear technical explanations.",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "Achieves state-of-the-art results, significantly outperforming contemporary baselines on both datasets.",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 20,
+    "n_major": 16,
+    "n_minor": 4,
+    "n_praise": 6,
+    "quote_verified_rate": 0.9090909090909091,
+    "n_quotes": 33
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "182343384e85e6c7",
+    "excluded_reviewers": []
+  }
+}

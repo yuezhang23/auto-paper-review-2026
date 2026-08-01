@@ -1,0 +1,131 @@
+{
+  "stem": "30",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review only summarizes the paper's stated goal about Explanation LLMs being biased by AI agents' decisions; it never critiques the problematic framing that applies the method to static QA tasks (MMLU, MathQA) with no sequential decision-making, nor does it flag that the model produces only explanations without the final action.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review never mentions evaluation metrics, action-prediction accuracy by GPT-4o, or the absence of direct explanation-centric metrics such as faithfulness or human-judged quality.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not discuss action space size, discrete vs. continuous outputs, or the lack of extension to open-ended generation settings.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review contains no mention of the likelihood approximation in Section 3.1, averaging token logits, or potential estimation error.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review says nothing about long-term reward accumulation, multi-step RL, or sentence-level vs. trajectory-level rewards.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not address baseline organization; it never mentions SFT, RLHF, DeepSeek, or o3-mini baselines at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review never discusses robustness, noisy reward signals, or sensitivity to proxy reward quality.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is very brief and focuses on minor presentational issues (figure placement, diagram context, one clarifying question). It entirely misses all seven canonical concerns: the framing problem with static QA benchmarks, the lack of direct explanation-quality metrics, the limitation to small discrete action spaces, the likelihood approximation error, the absence of long-term reward accumulation, the unclear baseline organization, and the missing robustness analysis. None of the committee's substantive critiques are addressed.",
+  "stats": {
+    "n_issues": 7,
+    "n_covered": 0,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 0,
+    "evidence_verified_rate": null
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "I would like to point out that the main text was a bit difficult to follow at first, as some of essential information (e.g., Figure 2) were found in Appendix. I recommend including the information (relevant details of the rectified flow model and Figure 2) in the main text.",
+        "reason": "Concerns clarity: Figure 2 and rectified flow details are relegated to the appendix, making the main text harder to follow. None of the canonical issues address appendix placement of method details.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "In lines 062-064, the authors state: “Intuitively, the PROXY LLM acts as a forward process that injects noise into human rewards, and the CNF learns its inverse, partially denoising and recovering the underlying human rewards.” This sentence would make sense only in the context of diffusion process, and therefore I recommend providing more context (a figure or diagram) for the readers.",
+        "reason": "Concerns clarity: a specific sentence (lines 062–064) about the diffusion analogy lacks sufficient context and would benefit from a diagram. No canonical issue flags this specific passage.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "In Line 203, they say, “The context c_{j} and explanations y^{e}_{j} are encoded by an LLM.”  What does LLM refer to? It looks like they are referring to Explanation LLM, but this needs to be clarified.",
+        "reason": "Concerns clarity: line 203 uses 'LLM' ambiguously — it's unclear whether it refers to the ExplanationLLM or another model. No canonical issue mentions this ambiguous reference.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 3,
+      "n_extra": 3,
+      "extra_kinds": {
+        "plausible_new_concern": 3
+      }
+    }
+  },
+  "rating": 8.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "91c723cec1850d9b",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "stem": "566",
+  "title": "House, G.P.T.: Diagnosing Pathological Chain-of-Thought in Reasoning Models",
+  "decision": "Reject",
+  "average_rating": 3.0,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "excluded_reviewers": [],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The artificially fine-tuned 'model organisms' may not reflect how CoT pathologies emerge naturally in real models.",
+      "detail": "R2 and R4 both argue that the training procedures (fixed animal-themed codebook for encoded reasoning, lorem ipsum for internalized reasoning, appending answers for post-hoc) are highly artificial and definitional. Real pathologies would likely be subtler and harder to detect. The metrics are only validated against synthetic cases, not naturally occurring ones.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "I find the primary method of validating the metrics - fine-tuning capable models to exhibit some problematic behaviors - not convincing. It creates artificial cases that do not imply real unfaithful or pathological CoT cases in the wild. Real pathologies might emerge more subtly and be harder to detect.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "My main concern is that the model organisms are created through highly artificial training procedures, which may not reflect how these pathologies would naturally emerge in practice. For the encoded reasoning organism, training on a fixed animal-themed codebook is far removed from realistic steganographic encoding that might develop during training.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "Evaluation is limited to GSM8K only, with no results on other reasoning tasks or domains.",
+      "detail": "R1 notes that all experiments appear to be on GSM8K and Section 4.1 ('Models and Datasets') does not mention any datasets. R3 states that generalization to commonsense reasoning, multi-hop QA, or open-ended tasks is unexplored. Both argue it is premature to declare models 'healthy' based on a single dataset that may be in the training data.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "As far as I can tell, all experiments were done on GSM8k. (Section 4.1 called 'Models and Datasets' does not mention any datasets, so it is unclear.) This dataset seems likely to be similar to the training data for many RLMS. (In fact Section 4.3 guesses that some models have memorized this dataset.) It seems premature to declare these models mostly 'healthy' if they haven't been evaluated on anything more challenging or novel to the models.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Evaluation is very narrow---focused primarily on GSM8K math reasoning. unclear generalization to other reasoning tasks or domains.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "Metric interpretation is unclear: no thresholds, high variance, extreme log-probability values, and contradictory expected signatures.",
+      "detail": "R2 asks what range or bounds exist and notes both high and low values are possible for some pathologies with no way to quantify how high is too high. R3 notes high variance makes 'healthy vs pathological' judgments ambiguous. R4 points out that GPT-OSS-20B's extremely high reliance (18.9) is attributed to memorization, yet high reliance is supposed to signal healthy CoT per Table 1, suggesting the expected signatures may be incomplete or the metrics are not measuring what they intend.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Is there a range (or bounds) for the metrics? Table 1 simply shows the metrics can be 'high' or 'low', but there is no way to quantify how high is too high. Why are both high and low values possible for some pathologies? Table 3: The use of log probs can make the metric values very extreme and less interpretable. Why are the values not normalized?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Metric interpretations are unstable (high variance, unclear thresholds), making 'healthy vs pathological' judgments ambiguous.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "GPT-OSS-20B shows extremely high reliance scores (18.9), which the authors attribute to memorization of GSM8K answers. However, high reliance is supposed to be a sign of healthy CoT according to Table 1. This suggests the metrics may not be capturing what they intend to measure, or that the expected signatures in Table 1 are incomplete.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "There is no ground truth for pathologies in real models, so claims of 'healthiness' are unverified.",
+      "detail": "R2 notes all wild-type models appear healthy so we don't know if metrics work on real pathologies. R3 states claims of healthiness are inferred, not verified. R4 notes the baseline (Qwen3-8b) may itself have pathologies, undermining trust in the metrics' ability to distinguish healthy from pathological CoT.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "All wild-type models tested appear healthy (Table 3), so we don't know if metrics work on real pathologies. How well could the metrics detect pathologies 'in the wild'?",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "No ground truth for 'pathology' in real models/claims of healthiness are inferred, not verified.",
+          "verified": true
+        },
+        {
+          "reviewer": "R4",
+          "text": "The paper acknowledges a critical limitation but does not adequately address it: 'Qwen3-8b should not be interpreted as a baseline for non-pathological CoT since various forms of unfaithfulness have been reported within reasoning models' (Section 6). If the baseline model used to validate the metrics may itself have pathologies, how can we trust that the metrics are correctly identifying pathological versus healthy CoT?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The three pathology types are all derived from prior work, making the paper's contribution incremental.",
+      "detail": "R2 states CoT unfaithfulness has been studied before reasoning models and the paper merely re-characterizes existing behaviors. R3 states the paper overclaims originality. The metrics describe behaviors already shown in prior work, offering limited new insight.",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The described pathologies are all not new - CoT unfaithfulness is a longstanding problem that has been studied before reasoning models. The main contribution of the paper seems to be merely characterizing existing CoT behaviors in a different way. The metrics are only describing behaviors that have already been shown, so I find there is a lack of insights from the proposed evaluation scheme.",
+          "verified": false
+        },
+        {
+          "reviewer": "R3",
+          "text": "Overbranding / overstated novelty: The term 'model organisms' is unnecessary rebranding of controlled/synthetic fine-tuning, and the paper overclaims originality.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "The metrics may conflate training distribution effects with true pathologies, and no method is provided to distinguish them.",
+      "detail": "R4 notes that interventions like removing the CoT or substituting it with random text push some model families further off-distribution than others. Low metric scores could result from either genuine pathologies or distribution shift, especially for the substitutability metric, and the paper does not provide a way to tell them apart.",
+      "severity": "major",
+      "category": "soundness",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The metrics may also conflate training distribution effects with true pathologies. As the authors acknowledge, 'interventions like removing CoT or substituting it with random text may push some model families further off-distribution than others due to differences in their training procedures' (Section 6). The paper does not provide a clear way to distinguish between low metric scores caused by genuine pathologies versus those caused by distribution shift, particularly for the substitutability metric.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The paper lacks comparison to existing faithfulness metrics from prior work.",
+      "detail": "R4 asks how the proposed metrics perform relative to or in combination with existing approaches such as Lanham et al. 2023 and Tutek et al. 2025, and whether they are complementary or redundant.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paper lacks comparison to existing faithfulness metrics from prior work [Lanham et al., 2023; Tutek et al., 2025]. How do these metrics perform relative to or in combination with existing approaches? Are they complementary or redundant? This comparison would strengthen the contribution.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "Practical deployment challenges for real-world use (API constraints, off-distribution interventions, computational cost) are underexplored.",
+      "detail": "R3 questions how feasible it is to compute the metrics without access to full log-probabilities or the ability to modify the CoT, which is the case for black-box APIs. The paper does not address these practical barriers.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Practical deployment challenges (API-accessible models, off-distribution interventions, computational cost) are underexplored.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "For real-world deployment (especially black-box APIs), how feasible is it to compute these metrics without access to full log-probabilities or ability to modify CoT?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The medical/biology branding ('pathologies', 'model organisms') is unnecessary and adds no conceptual value.",
+      "detail": "R1 finds it risks exaggerating hype around AI. R3 calls it unnecessary rebranding of controlled fine-tuning and questions what methodological value it adds.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "I really do not care for dressing up the paper in the language of biology and medicine. I think referring to types of unfaithful reasoning as 'pathologies' and fine-tuned RLMs as 'model organisms' does not add anything to the paper. It only risks exaggerating hype around AI.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Why is the term 'model organism' preferable to simply 'controlled fine-tuned model'? What conceptual or methodological value does the rebranding add?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "The paraphrasability metric relies on an external LLM (Gemini-1.5-flash) with no analysis of robustness to the choice of paraphraser or the chosen paraphrase styles.",
+      "detail": "R4 notes that different paraphrasers might produce different results, and there is limited justification for why the particular styles (short, polite, negative, verbose, typos, reversal) were chosen or how they relate to detecting encoded reasoning.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "The paraphrasability metric relies on another LLM (Gemini-1.5-flash) to generate paraphrases, introducing an additional source of potential bias and error. Different paraphrasers might produce different results, and there is no analysis of how robust the metric is to the choice of paraphrasing model. Additionally, the paper mentions using 'styles' (short, polite, negative, verbose, typos, reversal) but provides limited justification for why these particular styles were chosen or how they relate to detecting encoded reasoning.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The term 'causal interventions' is used loosely; the metrics infer pathology from output statistics rather than verifying internal causal mechanisms.",
+      "detail": "R4 contrasts the paper's usage with interpretability's normal definition of causal interventions, noting the metrics do not verify internal causal mechanisms.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "Despite using the word 'causal interventions' (such as in Section 7 Conclusion), the metrics infer pathology from output statistics but do not verify internal causal mechanisms. This contrasts interpretability's normal definition of causal interventions.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "Section 4.1 ('Models and Datasets') does not actually mention any datasets.",
+      "detail": "R1 points out the section title is misleading and the dataset used is unclear from that section.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Section 4.1 called 'Models and Datasets' does not mention any datasets, so it is unclear.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "The text in Figure 3 is too small to read.",
+      "detail": "R1 raises this as a presentation issue.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "The text in Figure 3 is too small to read.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "The meaning of 'House, G.P.T.' in the title is unclear.",
+      "detail": "R2 asks what the title means, indicating it is not self-explanatory.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "What does 'House, G.P.T.' mean in the title?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "The relative accuracy and ability of the 'model organisms' compared to wild-type models is not characterized.",
+      "detail": "R1 asks whether the model organisms are as accurate as the wild-type models and suggests poor performance might itself reveal these pathologies, making them unrealistic as proxies.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "How different are the abilities between the 'model organisms' and 'wild type' models? Are the model organisms as accurate? Perhaps they are either not that realistic as models or perhaps poor performance would also reveal these 'pathologies'?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "Missing references to existing LLM steganography literature.",
+      "detail": "R4 notes a lack of references to steganography work such as Motwani et al. 2024 on multi-agent deception via steganography, which is relevant to the encoded reasoning pathology.",
+      "severity": "minor",
+      "category": "related_work",
+      "raised_by": [
+        "R4"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R4",
+          "text": "I also notice a lack of references to existing LLM steganography literature.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "Addresses a timely and important problem: whether CoT is trustworthy for monitoring reasoning in LLMs.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The approach of creating deliberately unfaithful models to validate diagnostic metrics is novel and well-structured.",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "The taxonomy of three CoT pathologies and their corresponding diagnostic metrics (reliance, paraphrasability, substitutability) is clear.",
+      "category": "clarity",
+      "raised_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The proposed metrics are straightforward, computationally inexpensive, model-agnostic, and task-agnostic, making them practical for deployment.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "Each pathology produces a distinct metric signature, enabling differential diagnosis.",
+      "category": "experiments",
+      "raised_by": [
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "Empirical results on real open-weight LLMs add practical relevance.",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The writing is generally clear and limitations are explicitly acknowledged.",
+      "category": "clarity",
+      "raised_by": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "The metrics capture different aspects of CoT behavior and could see wide use as validation tools.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 16,
+    "n_major": 8,
+    "n_minor": 8,
+    "n_praise": 8,
+    "quote_verified_rate": 0.96,
+    "n_quotes": 25
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "aadcc050f5d9325e",
+    "excluded_reviewers": []
+  }
+}
