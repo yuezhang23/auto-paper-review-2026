@@ -1,0 +1,88 @@
+{
+  "config": {
+    "run_id": "smoke-cachehit",
+    "experiment": "baseline",
+    "arm": "pipeline",
+    "timestamp": "2026-08-01T22:10:46Z",
+    "git_sha": "96bf8ee",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 1,
+      "n_accept": 0,
+      "n_reject": 1,
+      "n_human_reviews": 4,
+      "n_with_human_dims": 1,
+      "n_missing_markdown": 0,
+      "stems": [
+        "585"
+      ]
+    },
+    "params": {
+      "experiment": "baseline",
+      "arm": "pipeline",
+      "params": {
+        "related_work": false,
+        "venue": "ICLR",
+        "stage": "9a"
+      },
+      "module_overrides": [],
+      "private_stages": [
+        "review"
+      ],
+      "env": {},
+      "venue": "ICLR",
+      "skip_related": true,
+      "skip_ocr_related": true,
+      "score_dimensions": false,
+      "fingerprint": "041e22c0"
+    },
+    "vendors": {
+      "default": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "query": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "relevance": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "plan": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "summary": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "review": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "score": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": null,
+        "vaderSentiment": null,
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "finished_at": "2026-08-01T22:10:48Z"
+  },
+  "papers": {
+    "585": {
+      "stem": "585",
+      "ok": true,
+      "seconds": 0.0,
+      "review_chars": 6273,
+      "rating": 6,
+      "parsed": true
+    }
+  },
+  "summary": {
+    "n_papers": 1,
+    "n_ok": 1,
+    "n_failed": 0,
+    "n_resumed": 0,
+    "reviews_dir": "experiments/results/baseline/smoke-cachehit/reviews",
+    "failures": {}
+  }
+}
