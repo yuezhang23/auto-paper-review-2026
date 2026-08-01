@@ -1,0 +1,269 @@
+{
+  "stem": "566",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review focuses on limited evaluation to a single synthetic dataset and model family, not on the artificiality of the fine-tuning procedures (animal-themed codebook, lorem ipsum, post-hoc answer appending) or the concern that real pathologies would be subtler and harder to detect. The core concern about the model organisms being definitionally artificial is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review explicitly states evaluation is confined to a single synthetic dataset and one model family, and that no evidence is provided for generalization to natural-language reasoning tasks — directly matching the core concern about limited evaluation scope and lack of results on other tasks.",
+      "evidence_span": "The evaluation is confined to a single synthetic dataset (binary-alternation from reasoning-gym) and a single model family (Qwen3-4B). While the metrics are designed to be task-agnostic in principle, the paper provides no empirical evidence that the diagnostic signatures generalize to natural-language reasoning tasks.",
+      "evidence_verified": true,
+      "span_start": 897,
+      "span_end": 1216,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate raises related but different metric-interpretation concerns: sign reversal for the Encoded organism, ad-hoc normalization, and unexamined mapping from pathology to signature. It does not mention missing thresholds, high variance, extreme log-probability values, or the specific GPT-OSS-20B contradictory-signature example that the committee flagged.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate directly challenges the healthy baseline assumption, noting the base model's CoT health is unvalidated and that unfaithfulness could contaminate results — matching the core concern that claims of healthiness are unverified due to lack of ground truth.",
+      "evidence_span": "The healthy baseline assumption—that the pre-fine-tuning Qwen3-4B model exhibits genuinely healthy CoT reasoning—is never empirically validated beyond noting 100% accuracy on the binary-alternation task. The base model could exhibit subtle unfaithfulness that would contaminate the Cohen's d comparisons.",
+      "evidence_verified": true,
+      "span_start": 2392,
+      "span_end": 2696,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not argue that the three pathology types are derived from prior work or that the paper merely re-characterizes existing behaviors. Its novelty concern is about the metrics versus prior faithfulness metrics (covered under I07), not about the pathology taxonomy itself.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate mentions off-distribution effects only in passing within the limitations summary and does not develop the concern that metric scores conflate distribution shift with genuine pathologies, nor that no method is provided to distinguish them — the specific core of I06.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 1,
+      "reason": "The candidate explicitly calls out the lack of quantitative comparison to existing CoT faithfulness metrics (Lanham et al., Tutek et al.), notes conceptual similarity of interventions, and argues novelty is asserted rather than demonstrated — directly matching the concern.",
+      "evidence_span": "No quantitative comparisons are made against existing CoT faithfulness metrics (e.g., Lanham et al., 2023; Tutek et al., 2025). Several of those interventions—truncation, paraphrasing, filler replacement—are conceptually similar to Necessity, Paraphrasability, and Substantivity, respectively. Without head-to-head comparison, the claim that these metrics provide a novel diagnostic battery is asserted rather than demonstrated.",
+      "evidence_verified": true,
+      "span_start": 1961,
+      "span_end": 2389,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate discusses over-reliance risk but does not address the specific practical barriers flagged by the committee: black-box API constraints (no access to full log-probabilities, inability to modify CoT), computational cost, or off-distribution intervention feasibility.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review never mentions the medical/biology branding ('pathologies', 'model organisms') or its conceptual value, making this concern entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate notes the paper does include a paraphrasability sensitivity analysis across strategies and model families, and does not raise a concern about lack of robustness analysis for paraphraser choice or paraphrase style selection.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review uses the term 'causal interventions' without questioning its looseness and does not contrast the paper's usage with interpretability's normal definition or note that metrics infer from output statistics rather than verifying internal causal mechanisms.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention the misleading section title or the absence of dataset information in Section 4.1.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not mention Figure 3's text being too small to read.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not question or mention the meaning of 'House, G.P.T.' in the title.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not characterize or question the relative accuracy/ability of model organisms compared to wild-type models.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not mention missing references to LLM steganography literature (e.g., Motwani et al. 2024).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three major concerns well: limited evaluation scope (I02), unverified healthy baseline / no ground truth (I04), and missing comparisons to prior faithfulness metrics (I07). However, it systematically misses many other committee-raised issues: the artificiality of model organisms (I01), specific metric-interpretation problems like thresholds and high variance (I03), distribution-shift conflation (I06), practical deployment barriers (I08), and all minor/presentation issues (I09–I16). The candidate raises its own distinct concerns (e.g., Paraphrasability sign reversal, ad-hoc normalization) that are related but not equivalent to the committee's specific issues.",
+  "stats": {
+    "n_issues": 16,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The evaluation is confined to a single synthetic dataset (binary-alternation from reasoning-gym) and a single model family (Qwen3-4B). While the metrics are designed to be task-agnostic in principle, the paper provides no empirical evidence that the diagnostic signatures generalize to natural-language reasoning tasks. Appendix D reports a paraphrasability sensitivity analysis on GSM8K, but this is limited to one metric on one healthy model (Qwen3-8B) and does not test whether the full diagnostic battery can distinguish pathologies on realistic tasks.",
+        "reason": "A1 critiques narrow evaluation (one synthetic dataset, one model family, no generalization) which is the same class of concern as I02's complaint that evaluation is limited to GSM8K only.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The Paraphrasability metric for the Encoded organism reverses sign between early and late checkpoints (negative at checkpoint 20, positive by checkpoint 80 in Figure 3). The paper acknowledges this reversal but offers no investigation of its cause—for example, whether the model memorizes paraphrase patterns, learns to bypass the codebook, or develops a different strategy. A diagnostic whose signature can flip sign during normal training is difficult to use with confidence at any single checkpoint.",
+        "reason": "A2 identifies a specific sign-reversal phenomenon in the Paraphrasability metric during training that the human committee never mentioned; I03 covers contradictory expected signatures across models but not within-training reversals.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "No quantitative comparisons are made against existing CoT faithfulness metrics (e.g., Lanham et al., 2023; Tutek et al., 2025). Several of those interventions—truncation, paraphrasing, filler replacement—are conceptually similar to Necessity, Paraphrasability, and Substantivity, respectively. Without head-to-head comparison, the claim that these metrics provide a novel diagnostic battery is asserted rather than demonstrated.",
+        "reason": "A3 explicitly calls for quantitative comparison against Lanham et al. 2023 and Tutek et al. 2025, which is exactly what I07 demands.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The healthy baseline assumption—that the pre-fine-tuning Qwen3-4B model exhibits genuinely healthy CoT reasoning—is never empirically validated beyond noting 100% accuracy on the binary-alternation task. The base model could exhibit subtle unfaithfulness that would contaminate the Cohen's d comparisons. The paper acknowledges this limitation in Section 6 but does not discuss how it affects the interpretation of results.",
+        "reason": "A4 questions whether the healthy baseline is genuinely healthy, directly matching I04's concern that there is no ground truth for pathologies and the baseline may itself have issues.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The metric normalization in Equations 4, 7, and 9 uses an ad-hoc ratio of log-probability differences to the negated sum of log-probabilities. The paper provides no justification for this particular normalization, nor analysis of edge cases (e.g., when both log-probabilities are near zero, when the intervened probability exceeds the original). The diagnosis logic in Tables 1–2 is presented without derivation from the pathology definitions, leaving the mapping from pathology to expected metric signature unexamined.",
+        "reason": "A5 criticizes the ad-hoc normalization formulas and lack of edge-case analysis, which falls under I03's broader concern about unclear metric interpretation and lack of bounds.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Section 3.5 and Tables 1–2 map each pathology to an expected metric signature. Could the authors walk through the derivation of these expected signatures more explicitly? For instance, why is post-hoc reasoning expected to yield Necessity ≈ 0 rather than, say, Necessity ≈ 0.3? Are there plausible alternative signatures that would still be consistent with the pathology definitions, and if so, how would practitioners disambiguate them?",
+        "reason": "A6 asks for explicit derivation of expected signatures and notes the mapping from pathology to metric is unexamined, fitting I03's concern about contradictory and unclear expected signatures.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The Paraphrasability reversal for the Encoded organism (Figure 3) is the most concerning empirical result in the paper. Have you inspected what the model actually outputs at checkpoint 80 versus checkpoint 20? Does it begin generating non-encoded reasoning, or does it learn to recognize paraphrased encodings? Without understanding this reversal, a practitioner monitoring training cannot know whether a positive Paraphrasability score indicates healthy reasoning or merely a late-training encoded model that has adapted to the metric.",
+        "reason": "A7 deepens A2 by asking what the model actually outputs at different checkpoints; this specific investigation of the paraphrasability reversal is not raised in any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The Substantivity metric uses both lorem ipsum and dots as filler tokens. The main results (Figure 3) appear to use only one filler type—which was it, and does the choice affect the metric values? Pfau et al. (2024) showed that dots afford different amounts of internal computation than other filler types, which could shift the Substantivity score for reasons unrelated to the pathology of interest.",
+        "reason": "A8 questions filler token choice (lorem ipsum vs dots) for Substantivity and its effect on scores; I10 only covers the paraphrasability metric's dependence on external LLM, not filler token robustness for a different metric.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "You mention applying metrics to in-the-wild open-weight models in the introduction but provide no such results. Were these experiments conducted? Even preliminary results on one or two models (e.g., a DeepSeek-R1 distilled model or a Llama-3 variant) would substantially strengthen the paper's claim of real-world applicability and help calibrate readers' expectations about metric values outside the model-organism setting.",
+        "reason": "A9 points out the gap between claiming in-the-wild applicability and providing no results on real models, which aligns with I04's concern that healthiness claims are unverified and metrics have not been tested on real pathologies.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 3,
+      "extra_kinds": {
+        "plausible_new_concern": 3
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "b9a06f6b44113370",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

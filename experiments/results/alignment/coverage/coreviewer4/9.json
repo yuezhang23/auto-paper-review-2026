@@ -1,0 +1,259 @@
+{
+  "stem": "9",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states the architectural components are standard established techniques transplanted to the event domain and that the paper does not introduce fundamentally new mechanisms, directly matching the concern about limited novelty as a merger of existing techniques.",
+      "evidence_span": "Individual architectural components are standard and the contribution is primarily in orchestration: The Backbone Feature Enhancer (cross-attention with text features), Spatial Encoding (mask-token concatenation), and Mask Feature Enhancer (masked cross-attention) are established techniques transplanted to the event domain. While the integration is carefully executed and the ablation (Table 5) validates each component's contribution, the paper does not introduce fundamentally new architectural mechanisms.",
+      "evidence_verified": true,
+      "span_start": 1818,
+      "span_end": 2328,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review describes the ablation as validating each component's contribution and does not question whether the motivation for each module is unclear, whether all modules are necessary, or whether a simpler approach could work. It accepts rather than challenges the architecture.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review mentions Tables 4 and 5 in passing but does not criticize them as unclear or note that qualitative ablations for Spatial Encoding and Mask Feature Enhancer are missing or poorly explained. It does not raise this concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review discusses class imbalance for fine-grained vehicle subclasses in the context of SEAL++ detection (Table 11), but does not specifically address the narrow 0.7 AP margin on DSEC19-Ins or question whether distilled representations are less robust for fine-grained distinctions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate review directly matches this concern: it states the prompt-free variant SEAL++ is underdeveloped, evaluated on a single dataset, and insufficient for establishing robustness, echoing the committee's point about insufficient validation and reliance on GT-derived prompts.",
+      "evidence_span": "SEAL++ is underdeveloped for a claimed contribution: The prompt-free variant SEAL++ appears only in Appendix B.2 and is evaluated on a single dataset (DSEC-Detection). The integration with DEOE is straightforward (attaching a detection branch to the frozen SEAL backbone), and the class-imbalance issue noted in Table 11 (car vs. other vehicle subclasses) is acknowledged but not addressed. For a variant that addresses a key practical limitation—the requirement for user-provided visual prompts—the analysis is insufficient to establish its robustness.",
+      "evidence_verified": true,
+      "span_start": 3068,
+      "span_end": 3621,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review discusses SAM-generated mask quality for benchmark construction but does not raise the concern that part-level mask labels for DSEC-Part were created by hand, undermining the annotation-free claim.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review mentions poor performance in low-event-rate regions and domain sensitivity, but does not raise the specific concern about artefacts, domain discrepancy, or inaccurate mask correspondence introduced by reconstructing events into images or mapping event data to vision models.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review mentions DSEC-Part only in the context of SAM-generated mask quality, but does not criticize the limited scope of part-level experiments (few categories, small sample, class imbalance) or note the absence of material/action/state evaluations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the lack of an open-vocabulary benchmark, generalization to unseen classes, or evaluation with user-defined text queries. It does not raise this concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not discuss conflicts or consistency between different granularities (e.g., wheel as both 'car' and 'wheel'). This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention EventGPT, EventVL, or any missing related work on event-based vision MLLMs. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not ask whether the proposed open-vocabulary segmentation dataset will be publicly released. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not question whether the comparison with RGB-based models is unfair or whether those models were fine-tuned on the proposed event-image dataset. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not discuss Table 1 presentation or argue that the four benchmark levels should be separated. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review mentions domain sensitivity and cross-dataset performance drops, but does not specifically raise the concern about overfitting risk due to DSEC's repetitive road scenes with low semantic diversity or the lack of color and texture in event streams.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only two of the fifteen canonical issues: limited novelty (I01) and insufficient validation of the prompt-free variant (I05). These are matched with concrete, well-articulated criticism. The remaining thirteen issues are systematically missed — the candidate either does not raise them at all or only tangentially touches the general topic without addressing the specific concern. Major gaps include the missing criticism of unclear architectural motivation, incomplete ablations, modality gap artefacts, DSEC-Part hand-labeling concerns, lack of open-vocabulary benchmarks, and overfitting risk from low scene diversity.",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "MHSG caption quality is unvalidated despite being a core supervision signal: The MHSG module uses Osprey (an MLLM) to generate captions that serve as hierarchical text guidance for training. The paper provides no analysis of caption quality, hallucination rates, or the impact of caption errors on learned representations. While Table 4 shows that adding text guidance (TG) to visual guidance (VG) yields consistent but modest gains (e.g., DDD17-Ins improves from 30.3/37.0 to 32.3/38.2), the paper does not investigate whether these gains are robust to caption noise or whether higher-quality captions would yield larger improvements. This omission is significant because the entire text-supervision pipeline—and the claimed advantage over OpenESS's predefined class lists—depends on these automatically generated captions.",
+        "reason": "Concerns MHSG caption quality, hallucination rates, and robustness to caption noise — a specific supervision-signal validation issue not raised by any canonical human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Individual architectural components are standard and the contribution is primarily in orchestration: The Backbone Feature Enhancer (cross-attention with text features), Spatial Encoding (mask-token concatenation), and Mask Feature Enhancer (masked cross-attention) are established techniques transplanted to the event domain. While the integration is carefully executed and the ablation (Table 5) validates each component's contribution, the paper does not introduce fundamentally new architectural mechanisms. The primary contribution lies in the MHSG supervision framework and the overall system design rather than in novel building blocks.",
+        "reason": "Directly parallels I01: both argue the method combines existing/standard components without fundamentally new architectural mechanisms, with contribution being orchestration rather than novelty.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Benchmark construction depends on SAM-generated masks without quality analysis: All four benchmarks use SAM to generate class-agnostic masks which are then assigned semantic labels. The paper does not report the quality of these SAM-generated masks (e.g., what fraction of ground-truth instances are recovered, over-segmentation rates, missed small objects). Biases in SAM's mask granularity—such as over-segmentation of large regions or failure on small/distant objects—could systematically affect evaluation, particularly on the part-level benchmark (DSEC-Part) where fine-grained masks are critical.",
+        "reason": "Concerns unanalyzed quality of SAM-generated masks used to construct all four benchmarks — a benchmark-integrity issue the human committee did not raise.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "SEAL++ is underdeveloped for a claimed contribution: The prompt-free variant SEAL++ appears only in Appendix B.2 and is evaluated on a single dataset (DSEC-Detection). The integration with DEOE is straightforward (attaching a detection branch to the frozen SEAL backbone), and the class-imbalance issue noted in Table 11 (car vs. other vehicle subclasses) is acknowledged but not addressed. For a variant that addresses a key practical limitation—the requirement for user-provided visual prompts—the analysis is insufficient to establish its robustness.",
+        "reason": "Directly matches I05: both flag that the prompt-free SEAL++ variant is underdeveloped, evaluated on only one dataset, and insufficiently validated to support real-world flexibility claims.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Training requires paired event-image data, limiting applicability: Despite being annotation-free with respect to semantic labels, the method requires event-image pairs (Mixed-24K from DDD17-Seg and DSEC-Semantic). This precludes training on event-only datasets, which are common in the event-vision community. Cross-dataset evaluation (Table 9) shows performance drops when training and testing domains differ, confirming domain sensitivity.",
+        "reason": "Concerns the requirement for paired event-image data during training, which excludes event-only datasets — a specific applicability limitation not in the canonical list.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The MHSG module uses Osprey-generated captions for text guidance. Have you measured caption quality (e.g., through manual spot-checking) or observed cases where hallucinated captions produce incorrect supervision? How would you recommend practitioners validate MHSG caption quality when applying SEAL to new domains?",
+        "reason": "Question-form restatement of A1's concern about MHSG caption quality measurement and hallucination; same underlying issue, no canonical match.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Why was DEOE specifically chosen for the SEAL++ detection branch? Have you experimented with alternative event-based detectors, and is the single RVT layer sufficient because of the strong pretrained SEAL backbone (as suggested in Appendix B.2), or would deeper detection heads help on harder cases like small/distant objects?",
+        "reason": "Asks for motivation behind DEOE choice and whether alternatives were tried — a concrete instantiation of I02's concern about unclear module motivation and unexplored simpler alternatives.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The class-imbalance issue on fine-grained vehicle subclasses (Table 11) appears to affect both SEAL and the baselines. Is this a fundamental limitation of training on driving datasets where 'car' dominates, or could techniques like class-balanced sampling within the MHSG framework mitigate this?",
+        "reason": "Concerns class imbalance on fine-grained vehicle subclasses in detection (Table 11); I08 covers part-level dataset imbalance but not detection-class imbalance, so this is a distinct concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How do you envision extending SEAL to event-only datasets where paired images are unavailable? Would synthetic image generation from events (e.g., E2VID) be viable for MHSG generation, or does the framework fundamentally require real image pairs for the hierarchical guidance?",
+        "reason": "Question-form restatement of A5's concern about extending to event-only datasets; same underlying issue, no canonical match.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "7a5322a5df2ac968",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

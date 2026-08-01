@@ -1,0 +1,309 @@
+{
+  "stem": "546",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not mention the gap between FO gradient low-rankness (used as motivation) and ZO gradient structure. The concern that ZO gradients estimated from single perturbations may not be low-rank is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review directly addresses the fixed-subspace design, noting that u,v are never updated, that cosine similarities are only 0.5-0.9, and that no ablation studying periodic refresh is provided — all of which concretely overlap with the concern about the fixed subspace being unjustified and insufficiently tested.",
+      "evidence_span": "Fixed spatial factor vectors (u, v) are initialized once and never updated during training (Algorithm 1). The paper's own motivation states gradients lie in a 'similar' — not identical — subspace, and Appendix B.1.2 shows cosine similarities typically in the 0.5-0.9 range rather than near 1.0. This design choice may limit TeZO's ability to track evolving gradient directions in longer training runs, yet no ablation studying periodic refresh of u, v is provided.",
+      "evidence_verified": true,
+      "span_start": 1415,
+      "span_end": 1879,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review never discusses whether extending low-rank decomposition from 2D to 3D is a straightforward or incremental modification of LoZO/SubZero. The novelty concern is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not mention the contradiction with prior work on Adam's benefit in ZO, nor the unequal hyperparameter tuning between SGD and Adam variants in Table 7.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate discusses the second-order momentum approximation error but does not raise the core concern about whether accumulating scaled random vectors (κτ) uncorrelated with the true gradient provides meaningful guidance akin to FO Adam.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate mentions TeZO underperforming MeZO on medium-sized models but does not specifically identify that TeZO-SGD underperforms MeZO-SGD, which is the core claim that the low-rank temporal factorization alone is not beneficial.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review says nothing about outdated models (OPT, LLaMA) or the lack of evaluation on modern models and challenging tasks like code, math, or MMLU.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not note that the paper lacks a dedicated limitations section. While the candidate discusses limitations, it does not flag this structural omission.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not discuss the memory-component breakdown or the lack of clarity in how TeZO-Adam achieves memory savings.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate mentions a specific performance gap on BoolQ but does not make the general point that accuracy improvements are marginal (below 0.3%) and that the contribution is primarily efficiency rather than performance.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss runtime cost isolation, per-component breakdown, or wall-clock breakdown for longer sequences.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 1,
+      "reason": "The candidate explicitly raises that benefits are restricted to models above ~3B and that this qualification is buried in the appendix, which directly overlaps with the core concern of I12.",
+      "evidence_span": "Performance on medium-sized models (RoBERTa-large, Figure 3) shows TeZO underperforming MeZO. The paper acknowledges in Appendix B.4 that low-rank ZO methods are beneficial only above ~3B parameters, but this important qualification is buried in the appendix rather than stated in the main text alongside the method's claims.",
+      "evidence_verified": true,
+      "span_start": 1882,
+      "span_end": 2207,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate mentions r_th and r_max requiring per-task tuning as a fairness concern, but does not call for a systematic sensitivity study of ρ, r_th, r_max, nor for sensitivity plots exploring impact on convergence.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review never mentions that layer-wise dynamic rank adaptation is evaluated only on OPT-13B and lacks generality evidence across architectures.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not discuss the theoretical variance bound, its empirical validation, or convergence oscillations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate discusses the fixed subspace from an adaptability standpoint but does not mention numerical stability risks, rounding errors, rank collapse, or the need for orthogonalization/normalization.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not compare TeZO-Adam optimizer dynamics to TeZO-M or TeZO-SGD beyond storage compression; curvature adaptation and effective learning-rate curves are not mentioned.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate review never mentions ZO+LoRA or the claim of negligible benefit; the LoRA hybridization topic is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not point out the lack of a schematic or visualization comparing optimizer-state composition across MeZO, LOZO, and TeZO.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I20",
+      "label": 0,
+      "reason": "The candidate review discusses wall-clock speedup but never mentions convergence in terms of training iterations or whether TeZO converges in fewer steps.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two of the 20 concerns: the fixed-subspace design and insufficient testing of temporal stability (I02), and the restriction of benefits to models above ~3B (I12). It systematically misses the large majority of issues, including critical ones such as the FO-to-ZO gradient relationship gap (I01), the incremental novelty critique (I03), the Adam-vs-SGD tuning imbalance (I04), the disputed value of accumulating uncorrelated random vectors (I05), the TeZO-SGD vs MeZO-SGD underperformance (I06), outdated experimental setup (I07), and all other minor issues. The review is thorough in its own right but addresses a different set of concerns than those raised by the human committee.",
+  "stats": {
+    "n_issues": 20,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The second-order momentum formulation (Eq. 8) — the foundation of TeZO-Adam, the paper's headline result — eliminates a cross-term based on the argument that it has zero expectation and is negligible in practice. While Appendix B.2 provides empirical validation on synthetic samples, no theoretical error bound is given for the accumulated approximation over T steps. The theoretical analysis (Theorem 1-2) covers only the basic estimator, not the Adam variant, so the theory cannot be described as fully rigorous without this qualification.",
+        "reason": "Asks for theoretical error bound on the second-order momentum approximation (Eq. 8) accumulated over T steps — specific to the Adam variant's cross-term elimination. I05 questions conceptual validity of accumulators, not the approximation bound.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Fixed spatial factor vectors (u, v) are initialized once and never updated during training (Algorithm 1). The paper's own motivation states gradients lie in a 'similar' — not identical — subspace, and Appendix B.1.2 shows cosine similarities typically in the 0.5-0.9 range rather than near 1.0. This design choice may limit TeZO's ability to track evolving gradient directions in longer training runs, yet no ablation studying periodic refresh of u, v is provided.",
+        "reason": "Exactly mirrors I02: fixed u,v never updated, cosine similarities 0.5-0.9 contradict 'similar subspace' claim, no ablation on periodic refresh.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Performance on medium-sized models (RoBERTa-large, Figure 3) shows TeZO underperforming MeZO. The paper acknowledges in Appendix B.4 that low-rank ZO methods are beneficial only above ~3B parameters, but this important qualification is buried in the appendix rather than stated in the main text alongside the method's claims.",
+        "reason": "Points out TeZO underperforms MeZO on RoBERTa-large and the ~3B threshold is buried in appendix — same concern as I12.",
+        "matched_issue_id": "I12",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The dynamic layer-wise rank selection (Eq. 6) introduces a threshold percentage r_th (25-30% of top-1 singular value) and a maximum rank r_max, both of which require per-task tuning (Table 7). This partially offsets the claimed benefit of eliminating a global rank hyperparameter and raises a fairness concern: if r_th and r_max are tuned per task, the comparison against baselines with fixed global rank may not be on equal footing.",
+        "reason": "Concerns per-task tuning of r_th and r_max undermining the 'no global rank hyperparameter' claim — identical to I13's call for sensitivity study.",
+        "matched_issue_id": "I13",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The claim of 'SOTA-comparable' performance is not uniformly supported: in Table 3, TeZO-Adam trails full fine-tuning by 4.6 points on BoolQ (71.8 vs 76.4) and by 0.7 points on DROP (30.8 vs 31.5). The gap relative to FT on BoolQ is substantial and the review should note that 'SOTA-comparable' is task-dependent rather than universal.",
+        "reason": "Cites specific FT gaps (BoolQ 4.6pts, DROP 0.7pts) and says 'SOTA-comparable' is task-dependent. I10 is about ZO-vs-ZO marginal gains, not ZO-vs-FT gaps and the 'SOTA-comparable' framing.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The fixed spatial factor vectors u and v are central to the method's efficiency. Have the authors experimented with periodically refreshing or updating u and v (e.g., every few hundred iterations via a new random draw, or via a low-rank update based on accumulated gradient information)? How sensitive is final performance to the quality of the initial random draw — would different random seeds for u, v produce meaningfully different results?",
+        "reason": "Same as A2/I02: asks about periodic refresh of u,v and seed sensitivity of the fixed subspace design.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The dynamic rank selection uses the singular value spectrum of model weights W as a proxy for gradient rank (Eq. 6). Appendix B.1.3 shows correlation but not perfect alignment between weight rank and gradient rank. Could the authors discuss failure modes where this proxy breaks down (e.g., early in training when weights have not yet developed low-rank structure, or for layers where gradient rank exceeds weight rank)?",
+        "reason": "Questions failure modes of using weight-rank as proxy for gradient-rank (early training, layers where gradient rank exceeds weight rank). No human issue addresses this proxy validity concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "For the second-order momentum approximation, can the authors provide a theoretical bound on the accumulated error ‖V_t − V̂_t‖ over T steps (e.g., in expectation or with high probability) under reasonable distributional assumptions on τ, u, v? The empirical validation in Appendix B.2 shows decreasing per-element error with model size, which is encouraging, but a bound would clarify when the approximation is guaranteed to hold.",
+        "reason": "Restates A1 — asks for theoretical bound on accumulated approximation error for the Adam variant. Same missing-theory gap not covered by any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "In Table 3, TeZO-Adam outperforms TeZO-SGD substantially (e.g., BoolQ: 71.8 vs 65.1), while for MeZO the Adam gain is smaller (BoolQ: 70.0 vs 66.1). What property of the TeZO structure causes Adam to benefit disproportionately from the low-rank representation compared to SGD?",
+        "reason": "Asks why Adam disproportionately benefits TeZO vs MeZO. I06 notes TeZO-SGD underperformance and I17 notes missing optimizer dynamics analysis, but neither asks this specific comparative question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "cec1120dcc9e4195",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

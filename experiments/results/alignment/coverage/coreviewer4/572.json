@@ -1,0 +1,267 @@
+{
+  "stem": "572",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never questions whether extending SAM from weight-space to score-space is incremental or mentions prior work like AdaSAP or S2-SAM. It notes a lack of theoretical justification but does not challenge conceptual novelty.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate notes 'no formal analysis—e.g., a bound on mask-flipping probability' but the canonical issue demands a convergence proof, bounds on sharpness reduction, and formal comparison to weight-space methods like AWP. These are different theoretical gaps; the candidate does not raise the same specific concerns.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate explicitly flags missing comparisons to SAM and other sharpness-aware approaches in the pruning context, which matches the canonical demand for experimental comparison with SAM.",
+      "evidence_span": "Comparisons to adaptive SAM, Fisher-penalty, or other sharpness-aware approaches in the pruning context are absent, making it unclear whether S2AP outperforms these as well.",
+      "evidence_verified": true,
+      "span_start": 2404,
+      "span_end": 2577,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not mention whether HARP and HYDRA baselines are fine-tuned with AWP, nor does it question the fairness of Tables 1 and 2 on these grounds.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not address why score-space optimization leads to sharp minima, does not ask for illustrative examples of top-k sensitivity, and does not flag the weak link between score-space sharpness and adversarial robustness as insufficiently justified.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate mentions the ~15% overhead and lack of cheaper-variant experiments, but the canonical issue demands a comprehensive scalability analysis for large models and transformers—a different and more specific concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review never notes that the finetuning stage reuses AWP or that part of the robustness gain is attributable to AWP rather than a novel finetuning contribution.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate does not mention AdvRush or discuss how S2AP's approach to measuring flatness of the robust loss landscape differs from prior work.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate discusses mask stability (the VGG16 anomaly) but never critiques Hamming distance as too coarse or suggests alternatives like gradient similarity or spectral gap analysis.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate mentions 'limited adaptation of AP methods to transformer architectures' in general terms but does not raise the specific point that S2AP is applied only to HYDRA for ViT due to HARP's layer-wise constraints, nor does it mention the fairness/robustness trade-offs noted in the canonical issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention any formatting errors, incorrect citation formats, or missing punctuation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not reference the 'trade-off in generalization' passage, ∆, or page 6 line 319 at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 1,
+      "reason": "The candidate directly flags hyperparameter sensitivity of γ, notes values vary widely across settings, and calls for more systematic analysis—matching the canonical concern exactly.",
+      "evidence_span": "Hyperparameter sensitivity with limited analysis: the perturbation bound γ requires per-model, per-dataset tuning (values range from 0.00075 to 0.01). Only a single γ-selection plot (Figure 5, one model/dataset at 90% sparsity) is provided, and no systematic sensitivity study across sparsity levels or method combinations is reported.",
+      "evidence_verified": true,
+      "span_start": 1364,
+      "span_end": 1699,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention Table 5, clean accuracy results, or any missing clean-accuracy data corresponding to mask robust accuracy.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review never mentions warm-up epochs, their details, or the justification for exactly 5 epochs.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers 2 of the 15 canonical issues: it flags the missing SAM comparison (I03) and the hyperparameter sensitivity of γ (I13). It systematically misses the major concerns about conceptual novelty (I01), lack of theoretical rigor in the min–max formulation (I02), unfair baseline comparisons (I04), weak motivation (I05), scalability analysis (I06), reuse of AWP in finetuning (I07), AdvRush differentiation (I08), and all minor issues except I13. The candidate raises its own valid points (VGG16 anomaly, restricted threat model, etc.) but these do not substitute for the committee's specific concerns.",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Unexplained counterevidence on VGG16 mask stability: Figures 7(a–l) show that for VGG16 at several sparsity levels the original methods exhibit better mask stability than S2AP. This partially contradicts the central narrative that score-space sharpness minimization improves stability and is not adequately explained in the paper.",
+        "reason": "Concern about VGG16 mask stability counterevidence in Figure 7 where S2AP underperforms original methods. I09 is about Hamming distance being a coarse metric, not about contradictory results within the paper's own data. No canonical issue flags this internal contradiction.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "No theoretical justification for score-space over weight-space perturbations: while Table 13 empirically favors score-space perturbation, the paper provides no formal analysis—e.g., a bound on mask-flipping probability under score vs. weight perturbation—to explain why one should be more effective.",
+        "reason": "Asks for formal theoretical analysis comparing score-space to weight-space perturbations (e.g., mask-flipping bounds). I02 explicitly notes 'no formal comparison to weight-space methods like AWP' — a tight semantic match.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Hyperparameter sensitivity with limited analysis: the perturbation bound γ requires per-model, per-dataset tuning (values range from 0.00075 to 0.01). Only a single γ-selection plot (Figure 5, one model/dataset at 90% sparsity) is provided, and no systematic sensitivity study across sparsity levels or method combinations is reported.",
+        "reason": "Complains that γ tuning is per-model/per-dataset with only one selection plot and no systematic sensitivity study. I13 identically flags that γ varies significantly across settings and sensitivity is not discussed as a limitation.",
+        "matched_issue_id": "I13",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Restricted threat model: all adversarial evaluations use only ℓ∞ PGD-10 with ε=8/255 and AutoAttack. No results are reported for other norms (e.g., ℓ2), attack strengths, or adaptive attacks that might specifically target the pruning mask, which limits confidence in the robustness claims.",
+        "reason": "Points out all evaluations use only ℓ∞ PGD-10 and AutoAttack, with no ℓ2, varied strengths, or adaptive attacks targeting the mask. No canonical issue raises the restricted threat model or missing attack variants.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Computational overhead without concrete mitigation: the ~15% overhead (Table 7) is acknowledged but only a brief suggestion about future single-step approximations is offered. No experiments or analysis are provided to show whether cheaper variants preserve the benefits.",
+        "reason": "Asks for experiments on cheaper approximation variants to mitigate the ~15% overhead. I06 only demands better scalability analysis of the existing method, not experiments on cost-reducing variants — a distinct, forward-looking concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Missing comparisons to other flat-minima methods beyond AWP: the paper compares only to weight-space AWP during pruning and finetuning. Comparisons to adaptive SAM, Fisher-penalty, or other sharpness-aware approaches in the pruning context are absent, making it unclear whether S2AP outperforms these as well.",
+        "reason": "Requests comparisons to adaptive SAM, Fisher-penalty, and other sharpness-aware pruning methods beyond AWP. I03 only asks for SAM and AWP comparisons; I08 is about conceptual clarification of AdvRush, not missing experimental baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The mask stability anomaly on VGG16 (Figure 7) shows S2AP underperforming the original methods at several sparsity levels. Can the authors provide a concrete explanation—e.g., is this due to VGG16's lack of skip connections making score-space gradients noisier, or to layer-wise norm disparities that the per-layer projection does not fully address?",
+        "reason": "Follow-up to A1 asking for concrete explanations of the VGG16 mask stability anomaly. Same underlying concern not captured by any canonical issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The γ hyperparameter varies substantially across settings. Is there a heuristic—e.g., relating γ to network depth, width, or the initial score magnitude—that practitioners could use to set γ without an exhaustive grid search? A rank-correlation study or sensitivity heatmap across sparsity × method for one architecture would be informative.",
+        "reason": "Asks for practical heuristics to set γ without exhaustive grid search. This is the same core hyperparameter sensitivity concern as I13, just framed as a constructive question.",
+        "matched_issue_id": "I13",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "All experiments use TRADES loss. How does S2AP behave with other robust objectives such as standard PGD-AT or MART? Is the score-space sharpness-minimization effect agnostic to the choice of robust loss, or does it interact with the loss formulation?",
+        "reason": "Asks how S2AP behaves with non-TRADES robust losses (PGD-AT, MART). No canonical issue mentions the exclusive use of TRADES or requests evaluation with other robust objectives.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Has S2AP been evaluated against adaptive attacks that target the pruning mask specifically—e.g., attacks that exploit knowledge of which weights are pruned—or against other perturbation norms such as ℓ2? This would strengthen confidence that the reported robustness gains are not an artifact of the specific threat model.",
+        "reason": "Follow-up to A4 asking about adaptive mask-targeting attacks and ℓ2 norms — same restricted-threat-model concern not raised by the human committee.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 7
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "aa7688749ead577c",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

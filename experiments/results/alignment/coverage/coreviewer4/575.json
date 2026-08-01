@@ -1,0 +1,181 @@
+{
+  "stem": "575",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states SURE+ is 'a composition of known techniques' with 'limited conceptual novelty' and notes the lack of design rationale, directly matching the concern about engineering combination lacking methodological novelty.",
+      "evidence_span": "The SURE+ method, while well-ablated, is a composition of known techniques (RegMixup, PixMix, EMA, F-SAM) with the removal of CRL and the cosine-similarity classifier from SURE. The design rationale for this specific combination is not articulated beyond empirical ablation—there is no hypothesis about interaction effects between components (e.g., why RegPixMix complements RegMixup rather than replacing it, or why EMA is preferable to SWA in this context).",
+      "evidence_verified": true,
+      "span_start": 1646,
+      "span_end": 2105,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review notes missing related work on joint scoring functions but does not state that prior works already addressed joint evaluation of OOD detection and failure prediction. It raises a different concern (missing related work) rather than asserting the unified framework claim is not novel.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate review directly challenges the theoretical justification, calling the dominance proofs 'trivial' and 'not informative,' and notes that the min-aggregation in DS-AURC implies an unrealistic oracle access. This matches the concern about lack of theoretical justification and unconvincing motivation.",
+      "evidence_span": "The mathematical guarantee that DS-F1 ≥ F1 and DS-AURC ≤ AURC follows trivially from optimizing over a larger feasible set (two thresholds instead of one). The paper correctly relegates these proofs to the appendix and does not claim them as theoretical contributions, but even as consistency properties they are not informative—any composite metric constructed this way will dominate its single-threshold counterpart by construction.",
+      "evidence_verified": true,
+      "span_start": 777,
+      "span_end": 1211,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review notes the absence of analysis on class imbalance robustness, which raises the same underlying concern about class imbalance potentially undermining the metrics. However, the candidate only flags it as a missing analysis rather than asserting the metrics inherit the problem.",
+      "evidence_span": "there is no analysis of whether the framework is robust to class imbalance in the ID/OOD mixture ratio, which would vary across deployments",
+      "evidence_verified": true,
+      "span_start": 4606,
+      "span_end": 4745,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review mentions MSP as the ID score in the summary but never questions whether using only MSP is insufficient or whether a broader set of ID scores is needed. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review acknowledges the near-OOD limitation and asks practical questions about it, but never states that this observation is already well-known from prior work or that re-confirming it is not a contribution. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 1,
+      "reason": "The candidate review explicitly asks why EMA is preferable to SWA, why RegPixMix complements rather than replaces RegMixup, and questions hyperparameter sensitivity, directly matching the concern about missing sensitivity analysis for component choices.",
+      "evidence_span": "The design rationale for this specific combination is not articulated beyond empirical ablation—there is no hypothesis about interaction effects between components (e.g., why RegPixMix complements RegMixup rather than replacing it, or why EMA is preferable to SWA in this context).",
+      "evidence_verified": true,
+      "span_start": 1824,
+      "span_end": 2105,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 1,
+      "reason": "The candidate review directly addresses the claim that DS metrics never worsen evaluation, stating the mathematical guarantee is 'trivial' and the consistency properties are 'not informative,' matching the concern about unclear justification.",
+      "evidence_span": "The mathematical guarantee that DS-F1 ≥ F1 and DS-AURC ≤ AURC follows trivially from optimizing over a larger feasible set (two thresholds instead of one). The paper correctly relegates these proofs to the appendix and does not claim them as theoretical contributions, but even as consistency properties they are not informative",
+      "evidence_verified": true,
+      "span_start": 777,
+      "span_end": 1105,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers five of eight canonical issues well: SURE+ as an engineering combination (I01), triviality of DS metric guarantees (I03, I08), missing class-imbalance analysis (I04), and lack of component-choice sensitivity/rationale (I07). It systematically misses: the non-novelty of the unified evaluation framework claim (I02), the insufficiency of using only MSP as ID score (I05), and the fact that near-OOD marginal benefits are already well-known (I06).",
+  "stats": {
+    "n_issues": 8,
+    "n_covered": 5,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 5,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The mathematical guarantee that DS-F1 ≥ F1 and DS-AURC ≤ AURC follows trivially from optimizing over a larger feasible set (two thresholds instead of one). The paper correctly relegates these proofs to the appendix and does not claim them as theoretical contributions, but even as consistency properties they are not informative—any composite metric constructed this way will dominate its single-threshold counterpart by construction.",
+        "reason": "A1 argues the dominance-proofs (DS-F1 ≥ F1, DS-AURC ≤ AURC) are trivial and uninformative. I08 only says the claim is 'not clearly justified' (a clarity issue). I03 says metrics lack theoretical justification. Neither human concern makes the specific critique that the proofs are trivially true by construction and therefore uninformative as consistency properties.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The DS-AURC metric uses a min-aggregation operator at each coverage level (Eq. 7), which captures an optimistic bound: it implicitly assumes oracle access to select the best threshold pair independently for each coverage bin. In deployment, a single (τ_OOD, τ_ID) pair must be chosen. The paper does not discuss how to select a fixed operating point or how the ranking of methods changes under a single-threshold-pair constraint.",
+        "reason": "A2 critiques the min-aggregation in DS-AURC as an optimistic bound assuming oracle access to select the best threshold pair per coverage bin, and notes the paper never discusses how to choose a fixed (τ_OOD, τ_ID) for deployment. No human issue addresses the optimism of the aggregation operator or the missing deployment-practice discussion.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The SURE+ method, while well-ablated, is a composition of known techniques (RegMixup, PixMix, EMA, F-SAM) with the removal of CRL and the cosine-similarity classifier from SURE. The design rationale for this specific combination is not articulated beyond empirical ablation—there is no hypothesis about interaction effects between components (e.g., why RegPixMix complements RegMixup rather than replacing it, or why EMA is preferable to SWA in this context).",
+        "reason": "A3 states SURE+ is a composition of known techniques and the design rationale for this specific combination is not articulated beyond empirical ablation. I01 says exactly the same: 'engineering combination of existing techniques... motivation for each component choice is not presented.' Concrete semantic match.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The paper lacks comparison to learned abstention or selective classification methods beyond SIRC. Relevant approaches such as ConfidNet (Corbière et al., 2019), which trains an auxiliary confidence branch, or methods that learn joint scoring functions for OOD and failure prediction, are not discussed in the related work (Section 2) or evaluated. This omission is notable given that the paper advocates for joint treatment of these two tasks.",
+        "reason": "A4 points out missing comparison to learned abstention/selective classification methods like ConfidNet, which are absent from both related work and experiments. No human issue mentions ConfidNet or the broader class of learned abstention methods. I02 is about prior joint-evaluation works, not about missing selective-classification baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper's four enumerated contributions (Section 1, final paragraph) are partially substantiated: contribution 1 (unified perspective) is well-argued; contribution 2 (metrics) is clearly delivered but the dominance property is trivial; contribution 3 (OpenOOD experiments) is thorough; contribution 4 (SURE+) is an incremental recipe with strong empirical results but limited conceptual novelty. The paper would benefit from a more circumspect framing of what is genuinely new.",
+        "reason": "A5 is a meta-assessment of all four claimed contributions, concluding the paper needs 'more circumspect framing of what is genuinely new.' Parts echo I01 (SURE+ incremental), I02/I03, but as a holistic framing critique it does not concretely match any single human issue. The human committee criticises individual contributions but does not make the meta-point about overclaiming in the framing.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The min-aggregation in DS-AURC (Eq. 7) selects the best threshold pair independently at each coverage level. How do the rankings change if you instead require a single (τ_OOD, τ_ID) pair across all coverage levels—i.e., compute AURC from one fixed operating point? This would better reflect deployment constraints.",
+        "reason": "A6 is a restatement of A2: it asks how rankings change under a single (τ_OOD, τ_ID) pair across all coverage levels rather than per-bin oracle selection. Same concern about deployment constraints vs. the optimistic min-aggregation. No human issue covers this.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "In Table 1, double scoring provides negligible gains on near-OOD for both CIFAR-100 and ImageNet—DS-F1 values remain nearly identical to MSP alone. Does this imply that the double-scoring framework is primarily useful for far-OOD settings, or are there near-OOD scenarios where it meaningfully changes model rankings? What practical guidance should practitioners take away?",
+        "reason": "A7 asks for practical guidance given that double scoring gives negligible gains on near-OOD. I06 only states that the near-OOD limitation is 'already well-known and not a contribution' — a novelty critique. A7 asks a follow-on practical question (when is double scoring actually useful? what should practitioners do?) that I06 does not address.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The SURE+ recipe combines five changes from the SURE baseline. The ablation shows RegPixMix contributes most of the gain, but how sensitive are results to the specific hyperparameters (λ₁=λ₂=1.0 for the loss weights, EMA momentum τ, F-SAM's ρ_f)? Was any hyperparameter search conducted, or were these values inherited from prior work?",
+        "reason": "A8 asks about hyperparameter sensitivity (λ₁=λ₂=1.0, EMA momentum τ, F-SAM's ρ_f) and whether any search was conducted. I07 requests sensitivity analysis for component choices (EMA vs SWA, RegPixMix vs RegMixup) — which is about which components to include, not about tuning the hyperparameters of the chosen components. Related topic but different granularity and focus.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 8,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 7
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "9e39b90be4aa23d3",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

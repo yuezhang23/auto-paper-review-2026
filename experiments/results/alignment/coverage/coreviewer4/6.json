@@ -1,0 +1,278 @@
+{
+  "stem": "6",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly criticizes the synthetic-only benchmark and absence of real-document evaluation, matching the core concern that generalization is untested.",
+      "evidence_span": "Synthetic-only degradation in Blur-OCR with no real-document validation: The benchmark relies entirely on synthetic degradations (Gaussian blur, noise, stains, etc.). While prior work is cited to argue these mimic real degradation, there is no evaluation on actual degraded documents (e.g., historical scans, faxes, low-quality photographs).",
+      "evidence_verified": true,
+      "span_start": 973,
+      "span_end": 1314,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern that standard UQ baselines (softmax, entropy, calibration methods) are missing; it only notes in passing that the method 'outperforms' them.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review nowhere mentions that only Qwen2.5-VL is used or that other model families like Donut or TrOCR should be tested.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not mention OmniDocBench, MinerU, or any established document understanding benchmark.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate review directly states the pseudo-labeling procedure tags the base model's own errors and that this produces systematic untagged mistakes, capturing the core concern about conflating model errors with unreadable regions.",
+      "evidence_span": "The pseudo-labeling procedure tags the base model’s own errors (Section 5.1), which means the cold start reinforces the base model’s systematic biases. Errors the base model makes confidently (e.g., consistently misreading certain characters) will never be tagged during cold start, potentially biasing what the final model learns to flag as uncertain.",
+      "evidence_verified": true,
+      "span_start": 2787,
+      "span_end": 3139,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not call for visual examples or error-type breakdowns showing which errors UNC tags catch vs. miss.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate mentions the distribution shift is unquantified but does not request internal benchmark statistics like severity distribution or fraction of unreadable text.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not mention any imbalance between metrics discussion and data pipeline justification.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate acknowledges the narrow OCR focus in the limitations summary but does not raise it as a criticism of novelty or significance.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention the VLM vs. LLM terminology issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not request concrete examples for tag validity/alignment or character-vs-word granularity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention the λ hyperparameter or request sensitivity analysis.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate mentions the narrow OCR scope in limitations but does not specifically call for experiments on code transcription or speech recognition.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not raise the question of whether GRPO causes under-tagging.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate asks about cross-model pseudo-labeling but does not raise the idea of LLM-generated uncertainty labels for semi-supervised learning.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate mentions users over-trusting untagged regions but does not specifically ask whether the model tags hallucinations on clean, non-degraded images.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review thoroughly covers two of the committee's major concerns: the lack of real-document evaluation (I01) and the cold-start pseudo-labeling circularity (I05). However, it systematically misses many other important issues, including missing UQ baselines (I02), single-model-family limitation (I03), absence of established benchmark comparisons (I04), and essentially all minor concerns (I06-I16). The candidate review raises its own distinct concerns (UNC gap-handling rule, missing variance estimates, English-only evaluation) that do not overlap with the committee's canonical issues.",
+  "stats": {
+    "n_issues": 16,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Synthetic-only degradation in Blur-OCR with no real-document validation: The benchmark relies entirely on synthetic degradations (Gaussian blur, noise, stains, etc.). While prior work is cited to argue these mimic real degradation, there is no evaluation on actual degraded documents (e.g., historical scans, faxes, low-quality photographs). At minimum, qualitative results on a small set of real degraded pages would substantiate the claim of practical utility. The distribution shift from synthetic to real degradation—particularly for degradation patterns like uneven lighting, bleed-through, or non-uniform aging—remains unquantified.",
+        "reason": "Directly matches I01: both raise the concern that Blur-OCR uses only synthetic degradations with no evaluation on real-world degraded documents, leaving generalization unquantified.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The UNC gap-handling rule (implicit adjacent-gap coverage) is untested and may inflate metrics: Under the current rule (Section 3), missing characters/words adjacent to an explicit UNC span are counted as implicitly inside UNC. This means a model that outputs a single short UNC tag near a boundary can “cover” large adjacent gaps, inflating recall and F1 without genuinely localizing errors. While the length-mismatch damping η partially mitigates extreme truncation, the rule’s contribution to reported metrics under normal-length outputs is never isolated or ablated. This weakens the claim of “rigorous formalization” and makes the gap between the method and baselines harder to interpret.",
+        "reason": "No human issue addresses the UNC gap-handling rule or its potential to inflate metrics by allowing implicit adjacent-gap coverage; this is a specific, checkable concern about the evaluation protocol.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "No human evaluation or downstream-task validation: The paper’s core motivation is making OCR “more trustworthy,” yet trustworthiness is assessed only through proxy metrics (UNC F1, accuracy, gap). There is no evidence that UNC-tagged output actually helps users (e.g., faster error correction) or improves downstream NLP tasks (e.g., NER, information retrieval). This is a significant gap between the stated goal and the empirical evaluation.",
+        "reason": "No human issue mentions the absence of human evaluation or downstream-task validation; I04 is about document benchmarks like OmniDocBench, not user studies or NLP downstream tasks.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Cold-start circularity concern: The pseudo-labeling procedure tags the base model’s own errors (Section 5.1), which means the cold start reinforces the base model’s systematic biases. Errors the base model makes confidently (e.g., consistently misreading certain characters) will never be tagged during cold start, potentially biasing what the final model learns to flag as uncertain. The paper does not analyze whether this occurs in practice.",
+        "reason": "Directly matches I05: both flag that the pseudo-labeling procedure tags the base model's own errors, reinforcing systematic biases rather than identifying truly unreadable regions.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Absence of variance estimates: Tables 1–3 report single-point metrics without error bars, standard deviations, or confidence intervals. Given the relatively small evaluation set (2,048 images), differences between configurations (e.g., the F1 gap between Char-CS/Char-reward at 0.363 and Char-CS/Word-reward at 0.574 in Table 2) cannot be assessed for statistical significance.",
+        "reason": "No human issue mentions missing error bars, standard deviations, or statistical significance testing; this is a specific, checkable methodological concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "English-only evaluation: All experiments use English text from Project Gutenberg. The approach’s behavior on non-Latin scripts (e.g., Arabic with its connected letter forms, Chinese with character-level boundaries differing from the whitespace-tokenized word granularity used here) is unexplored. The UNC tag semantics and the word-level evaluation protocol may not transfer without modification.",
+        "reason": "No human issue raises English-only evaluation or non-Latin script generalization; I03 is about model families, I13 about non-OCR modalities, neither about language/script diversity.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The paper shows that character-level cold start + word-level reward works best. Can the authors elaborate on the mechanism? Is it because the word-level reward provides denser credit signals that compensate for sparse character-level feedback, or because precise character-level tag boundaries from the cold start survive GRPO while the word-level reward broadens coverage?",
+        "reason": "This is a clarification question asking authors to elaborate on a mechanism behind their results, not a concrete flaw; it is the kind of open-ended discussion prompt that could be asked of any ablation study.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "What happens when the base model used for cold start differs from the model being fine-tuned? For example, if a stronger model (e.g., GPT-4o) generates the cold-start pseudo-labels for Qwen-2.5-VL-7B, would performance improve (by flagging errors the 7B model would miss) or degrade (due to distribution mismatch)?",
+        "reason": "No human issue discusses cross-model cold-start scenarios or whether a stronger model's pseudo-labels would help or hurt; this is a specific, testable methodological question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The cross-model comparison in Table 4 uses prompted general VLMs. How sensitive are these baselines to the specific prompt phrasing and decoding temperature (0.2)? Were alternative prompts tested, and was temperature tuned per model?",
+        "reason": "No human issue addresses prompt sensitivity or temperature tuning for the prompted general VLM baselines; this is a specific, checkable concern about experimental rigor.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Do the authors have any qualitative results on real (non-synthetic) degraded documents—even a small set of historical scans or low-quality photographs? This would substantially strengthen the case for practical deployment beyond the synthetic Blur-OCR benchmark.",
+        "reason": "Functionally identical to A1 and matches I01: requesting qualitative results on real degraded documents to support the synthetic-only benchmark claims.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 6,
+        "generic_boilerplate": 1
+      }
+    }
+  },
+  "rating": 8.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "8152af8c85c029b9",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

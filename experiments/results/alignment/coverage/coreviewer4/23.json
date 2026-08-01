@@ -1,0 +1,299 @@
+{
+  "stem": "23",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that Lawrence et al. established the core finding and that the paper should more clearly delineate what is new versus what confirms/extends Lawrence et al. — directly raising the novelty concern relative to that prior work.",
+      "evidence_span": "The paper would be strengthened by more clearly delineating what is new versus what confirms and extends Lawrence et al.",
+      "evidence_verified": true,
+      "span_start": 2705,
+      "span_end": 2825,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review explicitly identifies the gap in model-level experiments and calls for a systematic study across diverse architectures (SchNet, DimeNet++, Equiformer, Allegro) comparing original versus randomly rotated benchmarks — the same missing-experiment concern.",
+      "evidence_span": "A systematic study across diverse architectures (e.g., SchNet, DimeNet++, Equiformer, Allegro) and property types (scalar, vectorial, tensorial) is needed to assess when and how severely orientation bias matters in practice.",
+      "evidence_verified": true,
+      "span_start": 2070,
+      "span_end": 2294,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review never questions whether the observed orientation bias is a coordinate/alignment artifact versus physically meaningful conformational preferences — it does not raise the artifact-vs-realism distinction.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern that most SOTA architectures are E(3)-equivariant and therefore insensitive to rotations; it focuses on non-equivariant architectures without questioning practical relevance for equivariant models.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review never calls out the misleading claim that Section 3.3 provides 'empirical proof that canonical orientation alone holds information about a molecule's properties' for invariant properties.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not mention that only a subset of cherry-picked properties appears in Table 1 or that results on all target properties are missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review actually describes KL divergence and KS test as metrics the paper introduces, rather than raising the concern that a single-number summary metric is missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not ask for explanations of why QMugs and OMol25 dataset generation led to orientation bias, beyond the CORINA explanation for QM9.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention missing citations for two-sample classifier tests (Lopez-Paz & Oquab 2017) or non-parametric hypothesis tests for distributional group symmetry.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate asks what geometric cues the pico model exploits, but does not ask whether a simpler model trained only on principal eigenvectors could decode orientation or what the minimal architecture is — a different question.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review never mentions the absence of code or reproducibility concerns.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not raise concerns about hard-to-discern densities, plotting-order artifacts, or color-blind friendly palettes in the Mollweide plots.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate discusses sign-ambiguity and symmetries in the context of the θ=π peak but does not ask how degeneracies in principal component ranking (from reflection symmetries) are handled in Equation 3 — a distinct concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention functional symmetry breaking versus distributional symmetry breaking or the distinction between them.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not raise any concern about the clarity of how random rotation is applied in Section 3.3.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not question the novelty of PCA-based visualizations or the finding that chemically similar molecules share orientations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not suggest directly testing model equivariance error as a more robust alternative to the randomly rotated test set recommendation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate review never mentions that Figure 6 needs larger font labels for chemical properties.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not ask whether this work implicates any specific prior publications that used symmetry-breaking or non-equivariant methods on these benchmarks.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two major concerns well: the novelty gap relative to Lawrence et al. (I01) and the missing model-level experiments comparing architectures on original vs. rotated benchmarks (I02). However, it systematically misses nearly all minor issues — clarity concerns about artifact vs. realism (I03), the misleading 'empirical proof' claim (I05), missing citations (I09), missing code (I11), presentation nits (I12, I18), and specific methodological questions about degeneracies (I13) and equivariance testing (I17). The review is thorough in its own right but targets different weaknesses than the committee's canonical list.",
+  "stats": {
+    "n_issues": 19,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Gap between demonstrating bias exists and showing it meaningfully inflates realistic model performance: The property-from-PCs experiment (Sec. 3.3) demonstrates correlation between orientation and properties, but uses only principal components as input — removing all chemical information by design. This establishes that orientation and properties covary, which is a necessary condition for models to exploit bias, but is not sufficient to show that state-of-the-art models trained on full geometries achieve artificially inflated metrics. The Graphormer experiment (App. E.5) begins to close this gap but yields mixed evidence: for QM9 ZPVE, the canonical-trained non-equivariant model achieves better MSE (0.000045 vs. 0.000062) but worse MAE (0.0049 vs. 0.0031) compared to the randomized-trained model, making the direction of effect ambiguous; the PC1 regression (Table 6c) does show a clearer canonical-training advantage (MSE 0.3442 vs. 0.3604), but predicting PC1 from geometry is itself an artificial proxy task. A systematic study across diverse architectures (e.g., SchNet, DimeNet++, Equiformer, Allegro) and property types (scalar, vectorial, tensorial) is needed to assess when and how severely orientation bias matters in practice.",
+        "reason": "Both A1 and I02 argue the paper fails to demonstrate that orientation bias meaningfully affects realistic model performance; I02 says no such experiments exist, while A1 acknowledges the Graphormer experiment but finds it insufficient and calls for more systematic studies across diverse architectures — the core concern is identical.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Incremental contribution relative to Lawrence et al. (2025a): The core finding that molecular datasets exhibit orientation bias was established by prior work. The present paper's additions — the Mollweide visualization, the KL/KS non-uniformity metrics, and the property-from-PCs regression — are genuine contributions, but the conceptual step beyond detection to quantification and visualization is modest. The paper would be strengthened by more clearly delineating what is new versus what confirms and extends Lawrence et al.",
+        "reason": "A2 directly addresses novelty relative to Lawrence et al. (2025a), exactly matching I01 which identifies the same prior work and asks the authors to clarify novelty.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Recommendations remain generic: 'Use data augmentation' and 'evaluate on randomly rotated test sets' are standard advice. The paper could provide more specific guidance grounded in its own analysis — for instance, what KL-divergence threshold should trigger concern, which subsets of OMol25 (beyond the visually obvious ones in Fig. 7a-f) are problematic, and whether different architecture classes (message-passing vs. transformers vs. tensor field networks) exhibit different vulnerability profiles.",
+        "reason": "A3 criticizes the recommendations as generic and asks for specific thresholds (KL-divergence), problematic subsets, and architecture-specific vulnerability profiles. No human issue raises this concern about actionability of recommendations.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Potential methodological concern with the KS test: The test is applied to distance-matrix rows where entries are not independent (distances satisfy symmetry and triangle-inequality constraints). The paper uses a split-sample procedure (App. C.2) to select the reference orientation independently, which mitigates some dependence, but the p-values in Table 2 may still be miscalibrated. A brief discussion or a permutation-based alternative would strengthen the statistical claims.",
+        "reason": "A4 flags that the KS test is applied to distance-matrix rows with non-independent entries, questioning p-value calibration. No human issue addresses the statistical validity of the KS test's independence assumption.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The sign-ambiguity peak at θ = π in Fig. 4 is noted but not fully interrogated: The paper attributes it to principal components with flipped signs relative to the reference, which is plausible given the sign-disambiguation rule (Eq. 3). However, this peak could also partly reflect genuine symmetries in molecular shapes (e.g., near-planar molecules with 180° rotational symmetries). A more thorough disentanglement would be valuable.",
+        "reason": "Both A5 and I13 concern the handling of sign ambiguity and molecular symmetries in the PCA-alignment framework. I13 asks how Eq. 3 handles degeneracies; A5 asks whether the observed θ=π peak reflects sign ambiguity or genuine molecular symmetries — two sides of the same methodological gap.",
+        "matched_issue_id": "I13",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The classifier experiments (Fig. 3, App. E.2) show that even a 238-parameter 'pico' model detects orientation bias with high accuracy. This suggests the bias is encoded in simple, local geometric features rather than requiring global shape analysis. Can the authors characterize what specific geometric cues these minimal networks exploit — e.g., bond alignment with Cartesian axes (visible in Fig. 2), preferred bond-angle orientations, or substructure pose preferences? A feature-attribution analysis could make this actionable for practitioners.",
+        "reason": "Both A6 and I10 ask what minimal information/architecture suffices to decode orientation bias. I10 asks about simple models trained on principal eigenvectors and minimal architecture; A6 asks what geometric cues the pico classifier exploits — the same core question about minimal sufficient features.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The Graphormer experiment (Table 6) shows that for QM9 ZPVE the canonical-trained model is better on MSE but worse on MAE compared to the randomized-trained model. What explains this divergence? Is the canonical model fitting outliers better (reducing MSE) while sacrificing typical-case accuracy (increasing MAE)? This pattern could be diagnostic of when orientation bias is distorting model behavior.",
+        "reason": "A7 asks a specific diagnostic question about the MSE-vs-MAE divergence in the Graphormer ZPVE result — a granular interpretation question not present in any human issue. I02 asks for experiments but does not interrogate specific metric patterns.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The OMol25 subset analysis (Fig. 7) reveals a spectrum from strongly aligned (geom_orca6, ani2x) to nearly uniform (SPICE). If the authors were to rank subsets by 'risk' to non-equivariant models, which subsets beyond the visually obvious would they flag, and what KL-divergence or KS-statistic threshold would they recommend? This would make the quantitative metrics immediately useful to practitioners.",
+        "reason": "A8 asks for specific KL-divergence/KS-statistic thresholds and a risk ranking of OMol25 subsets beyond visually obvious ones. No human issue requests actionable quantitative thresholds for practitioners.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The paper focuses on scalar properties. How would orientation bias interact with vectorial or tensorial targets (dipole moments, polarizability tensors, forces)? The PC1 regression in Table 6c hints that vector-like quantities may be more affected. Could the authors elaborate on whether equivariance errors in force predictions, for instance, could be systematically biased by canonical orientations in ways that scalar predictions are not?",
+        "reason": "A9 asks how orientation bias would interact with vectorial/tensorial targets (dipole moments, forces, polarizability). No human issue discusses non-scalar properties or the interaction of orientation bias with property type.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "0ea76ecfa9aea9eb",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

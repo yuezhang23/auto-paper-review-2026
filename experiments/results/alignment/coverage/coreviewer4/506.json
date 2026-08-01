@@ -1,0 +1,229 @@
+{
+  "stem": "506",
+  "arm": "coreviewer4",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that evaluation is on a self-collected dataset only, with no public benchmark used, which directly matches the concern about missing standard benchmarks.",
+      "evidence_span": "Evaluation is conducted exclusively on a self-collected dataset with only 3 of 6 acting sequences providing held-out evaluation views. No public benchmark or existing dataset is used, making it difficult to assess generalizability across environments, clothing, or interaction types, or to independently reproduce the comparisons.",
+      "evidence_verified": true,
+      "span_start": 1773,
+      "span_end": 2103,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate raises the same concern about needing separate scan videos, noting the increased capture burden compared to single-video methods.",
+      "evidence_span": "the method requires separate human-scan and scene-scan videos in addition to the acting video, increasing the capture burden compared to single-video approaches",
+      "evidence_verified": true,
+      "span_start": 4469,
+      "span_end": 4629,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate notes that only 3 of 6 sequences have held-out views but never states that all frames are used for both training and testing, nor that the metrics are invalid due to no train/test split. This is a different, weaker concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate does not criticize the number of baselines as insufficient, nor does it flag that ExAvatar being both a component and a baseline is methodologically unsound. It only lists the baselines without critique.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate directly raises the concern about the foot-ground planar contact assumption being a limitation, matching the core issue even though the framing of which activities are affected differs slightly.",
+      "evidence_span": "The contact model is limited to foot-ground planar contact, as the paper itself states in §4.4.3. However, the abstract and introduction claim the method reconstructs “physically plausible human-scene interactions” without qualification.",
+      "evidence_verified": true,
+      "span_start": 1370,
+      "span_end": 1607,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "The candidate clearly states that the technical contribution is largely integration of existing building blocks rather than novel advances, and that core components are adopted from prior work, directly matching the novelty concern.",
+      "evidence_span": "The technical contribution is largely one of integration and loss design rather than novel representational or architectural advances. The core building blocks — 3DGS scene reconstruction (Kerbl et al., 2023), SMPL-based Gaussian avatars (Moon et al., 2024a), and joint human-scene optimization (Xue et al., 2024) — are adopted from prior work.",
+      "evidence_verified": true,
+      "span_start": 911,
+      "span_end": 1255,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate mentions generalizability concerns in passing but never raises the specific issue of limited scene/motion complexity, static camera, or the same turning-and-walking action in all videos.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate points out missing hyperparameters and architectural details but does not mention runtime, efficiency, optimization time, model size, or real-time capability — the core of this concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate notes under-specified architectural details but does not mention undefined variables, dense equations, unclear notation, or typos — the specific clarity issues raised by the committee.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate never asks or mentions which losses apply during each of the three optimization stages.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 1,
+      "reason": "The candidate directly asks about failure modes when ExAvatar produces a poor avatar and how errors propagate, and also notes the cascading failure risk from the chain of off-the-shelf models, covering sensitivity to prior quality.",
+      "evidence_span": "The pipeline depends heavily on ExAvatar for the human prior. If ExAvatar produces a poor avatar (e.g., due to loose clothing, heavy occlusion, or unusual poses in the scan video), how does that propagate into the joint optimization? Have you characterized any failure modes or minimum quality requirements for the priors?",
+      "evidence_verified": true,
+      "span_start": 3204,
+      "span_end": 3526,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate never asks how the scene scan is constructed or whether it may contain the human, which is the specific concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate covers several major concerns well: missing public benchmarks (I01), the three-video requirement (I02), the planar contact limitation (I05), lack of novelty (I06), and sensitivity to prior quality (I11). However, it systematically misses or only weakly touches on: the invalid train/test protocol (I03), insufficient baseline comparisons (I04), limited scene/motion complexity (I07), missing runtime/efficiency details (I08), unclear notation/typos (I09), per-stage loss assignment (I10), and scene scan construction details (I12).",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 5,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 5,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The technical contribution is largely one of integration and loss design rather than novel representational or architectural advances. The core building blocks — 3DGS scene reconstruction (Kerbl et al., 2023), SMPL-based Gaussian avatars (Moon et al., 2024a), and joint human-scene optimization (Xue et al., 2024) — are adopted from prior work. The paper would benefit from a clearer articulation of which specific component is entirely new versus adapted.",
+        "reason": "Concerns that the method mainly combines existing building blocks (3DGS, SMPL avatars, joint optimization) with only integration and loss-design contributions, which directly matches I06's critique that the method lacks novelty and mainly combines existing models.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The contact model is limited to foot-ground planar contact, as the paper itself states in §4.4.3. However, the abstract and introduction claim the method reconstructs “physically plausible human-scene interactions” without qualification. Real-world interactions (sitting, leaning, grasping) are not handled, and this gap between the claimed scope and actual capability should be explicitly discussed.",
+        "reason": "Core concern is the planar foot-ground contact limitation, same as I05; the added point about overclaiming 'physically plausible interactions' in the abstract is a specific manifestation of the same underlying limitation.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Evaluation is conducted exclusively on a self-collected dataset with only 3 of 6 acting sequences providing held-out evaluation views. No public benchmark or existing dataset is used, making it difficult to assess generalizability across environments, clothing, or interaction types, or to independently reproduce the comparisons.",
+        "reason": "Directly matches I01: evaluation only on a self-collected dataset, no public benchmarks, limited generalizability assessment.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Key architectural and optimization details are under-specified: (a) the architecture or parameterization of ΔV_pose(θ) and ΔV_cloth is never described; (b) the Huber loss in §4.4.4 is stated but no equation or hyperparameter values are provided; (c) the SfM-to-optimization handoff for camera poses is mentioned only in passing (§4.2). These omissions hinder reproducibility.",
+        "reason": "Lists missing implementation/architectural details (ΔV parameterization, Huber loss specification, SfM handoff), matching I08's complaint about missing implementation details and hyperparameters.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper lacks a dedicated limitations section. Important constraints — the planar contact assumption, the requirement for separate human-scan and scene-scan videos (increasing capture burden), and the reliance on a chain of off-the-shelf models (ExAvatar, SAM, Depth-Anything v2, Sapiens, SfM) whose failures can cascade — are never collected and discussed in one place.",
+        "reason": "No human issue mentions the absence of a dedicated limitations section; while individual limitations listed (planar contact, separate videos, off-the-shelf dependencies) map to I05, I02, and I11 respectively, the meta-concern about not collecting them in one place is a distinct, checkable organizational critique.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The contact loss (§4.4.3, Eq. 7) assumes foot-ground planar contact. How would the method extend to non-planar contacts (e.g., sitting on a chair, leaning against a wall)? Is the planar assumption fundamental to the optimization, or could a signed-distance-field-based contact model replace it without restructuring the framework?",
+        "reason": "Explores the same planar foot-ground contact limitation as I05, asking about extensibility to non-planar contacts; the core subject is identical to I05.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The pipeline depends heavily on ExAvatar for the human prior. If ExAvatar produces a poor avatar (e.g., due to loose clothing, heavy occlusion, or unusual poses in the scan video), how does that propagate into the joint optimization? Have you characterized any failure modes or minimum quality requirements for the priors?",
+        "reason": "Asks about sensitivity to poor ExAvatar priors and failure mode characterization, directly matching I11's concern that sensitivity to errors in priors and SMPL fitting is not analyzed.",
+        "matched_issue_id": "I11",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Only 3 of 6 acting sequences have held-out evaluation views. Why were the other 3 not used for quantitative evaluation? Providing results on all 6 would substantially strengthen the empirical claims and give a better picture of variance across scenes.",
+        "reason": "Questions why only 3 of 6 sequences have held-out views, which is a specific sub-concern about the limited/insufficient evaluation dataset; maps to I01's broader complaint about evaluation being on a small self-collected dataset only.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The regularization loss in §4.4.4 is described as a Huber loss between optimized and prior Gaussian colors/scales, but no equation, weight, or sensitivity analysis is provided. What is the exact formulation, what hyperparameter(s) control it, and how sensitive are the results to the regularization weight?",
+        "reason": "Asks for exact formulation, hyperparameters, and sensitivity of the Huber regularization loss, directly matching I09's explicit statement that 'the regularization loss is vaguely described and lacks supporting mathematical formulation.'",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 1,
+      "extra_kinds": {
+        "plausible_new_concern": 1
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "eccfe964f18b4e8c",
+    "arm": "coreviewer4",
+    "reverse": true
+  }
+}

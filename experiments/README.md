@@ -27,7 +27,13 @@ go through attribute assignment on a `ReviewPipeline` instance and new cache key
 | arm | overall | major |
 |---|---|---|
 | `pipeline` (current Stage 9a) | 18.9% [15.1, 22.8] | 30.2% [24.7, 35.3] |
+| `coreviewer2` (chain, 2 agents) | 19.5% [15.1, 24.3] | 32.0% [24.9, 40.0] |
+| `coreviewer4` (chain, 4 agents) | 21.0% [16.1, 26.2] | 34.9% [28.3, 43.0] |
 | `human_holdout` (one real reviewer) | 10.4% [5.9, 15.5] | 13.1% [7.0, 20.3] |
+
+Coverage rises monotonically along the Co-Reviewer chain, though the paired deltas against
+the baseline (+0.6% and +2.1%) have intervals spanning zero — the chain's clear wins at this
+sample size are informativeness and calibration, not coverage.
 
 The holdout arm is why those numbers mean anything. Read alone, 18.9% looks like poor
 coverage. Against the human ceiling — what one real reviewer covers of their colleagues'
