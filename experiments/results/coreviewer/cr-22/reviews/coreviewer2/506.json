@@ -1,0 +1,110 @@
+{
+  "review": {
+    "summary": "This paper proposes a framework for monocular 4D human-scene reconstruction that leverages two complementary priors — a static 3DGS scene prior and an SMPL-based Gaussian avatar prior — extracted from separate scan videos. These priors are jointly optimized with an acting video via photometric, normal, contact, and regularization losses to recover time-varying geometry, appearance, and camera poses. Three targeted solutions address scale ambiguity (optimizable scale + contact loss), clothing deformations (pose-dependent offsets + normal loss), and appearance discrepancies (geometry-frozen scene optimization). The method is evaluated on a self-collected dataset of 6 scenes, 4 human scans, and 6 acting videos (3 with novel-view ground truth), achieving 23.57 dB PSNR on novel views and outperforming baselines (HSR, ExAvatar, 4D Gaussian) by approximately 3 dB.",
+    "strengths": [
+      "Well-motivated problem formulation: the paper correctly frames monocular 4D human-scene reconstruction as an ill-posed inverse problem and uses prior-based regularization (citing Bertero et al., 1988) to make it tractable. This theoretical grounding is a genuine strength.",
+      "Systematic decomposition of challenges: the three practical issues (scale ambiguity, clothing deformations, appearance discrepancies) are clearly identified and each is addressed with a targeted, technically coherent solution — scale parameter + contact loss, pose-dependent offsets + normal supervision, and geometry-frozen scene appearance optimization.",
+      "Convincing ablation studies: Figures 3-6 and Tables 2-3 provide strong qualitative and quantitative evidence for each loss component. Removing the normal loss increases Mean Normal Angle Error from 23.64° to 36.03°, and removing contact loss drops Mask IoU from 0.91 to 0.78. The regularization loss ablation (Fig. 3) clearly shows reduced artifacts in both training and novel views.",
+      "Significant quantitative improvement: the method achieves 23.57 dB PSNR vs. 20.46 dB (HSR), 20.38 dB (ExAvatar), and 16.72 dB (4D Gaussian) on novel view synthesis — a meaningful ~3 dB gain that is corroborated by consistent D-SSIM and LPIPS improvements. The normal-angle and Mask IoU metrics further support that the gains are not purely photometric but reflect better geometry and spatial localization.",
+      "Novel-view synthesis capability: unlike several prior methods that degrade sharply outside the training trajectory, the proposed approach explicitly targets faithful rendering from held-out viewpoints and demonstrates this quantitatively on separately recorded evaluation videos — a practically important capability for AR/telepresence applications."
+    ],
+    "weaknesses": [
+      "Limited dataset scale and diversity: evaluation uses only a self-collected dataset with 6 scenes and 6 acting videos, of which only 3 have held-out novel-view ground truth. No public benchmark is used (though the paper notes that none exists for this exact task with separate scan videos). This makes it difficult to assess generalization across diverse environments, clothing types, lighting conditions, and interaction patterns.",
+      "Planar-contact assumption restricts applicability: the contact loss (§4.4.3) models only foot-ground planar contact. The paper acknowledges this simplification ('this work considers a simplified but commonly encountered scenario where the avatar's feet are assumed to remain in contact with the ground'), yet the introduction and abstract claim 'physically plausible human-scene interactions' without qualification. Sitting, leaning, stair-climbing, and object manipulation are not addressed, which limits the practical scope.",
+      "Insufficient architectural and optimization details: the architectures for the clothing offset ΔV_cloth and the pose-dependent deformation ΔV_pose(θ) are not described. The Huber loss in §4.4.4 is stated but no equation, hyperparameter values, or sensitivity analysis is provided. The SfM-to-optimization handoff for camera poses (§4.2) is sketched but critical details (bundle-adjustment scope, how refined poses feed back into the Gaussian optimization loop) are missing. These gaps affect reproducibility.",
+      "No analysis of upstream model error propagation: the pipeline depends on ExAvatar, Depth-Anything v2, Segment Anything, Sapiens (normals), and SfM — each of which can produce errors. There is no discussion or experiment characterizing how failures in avatar prior quality, normal estimation, or segmentation affect downstream reconstruction. This is concerning given the claim of in-the-wild applicability.",
+      "Writing quality issues: Appendix A and Appendix B are nearly identical (both discuss scale ambiguity), indicating incomplete editing. The paper also lacks a dedicated limitations section, which is a notable omission for a conference submission."
+    ],
+    "questions": [
+      "The contact loss handles only foot-ground planar contact, and the paper acknowledges this as a simplification. How would the method extend to more complex interactions (sitting, leaning, object manipulation)? Is the planar assumption fundamental to the optimization, or could the plane model π be replaced with a signed distance field or mesh-based contact model without restructuring the loss?",
+      "The paper relies on ExAvatar for the human prior. If ExAvatar produces a poor avatar reconstruction (e.g., due to loose clothing, heavy occlusion, or fast motion in the scan video), how does this affect the downstream joint optimization? Have you observed or characterized any such failure modes?",
+      "Only 3 of 6 acting videos have held-out novel-view evaluation. What prevents using all 6? Providing evaluation on all sequences — even via a cross-validation-style protocol — would substantially strengthen the empirical claims.",
+      "The paper claims camera pose recovery alongside reconstruction, yet the evaluation focuses entirely on novel-view synthesis quality. How accurate are the recovered camera trajectories compared to, e.g., COLMAP or the SfM initialization? A brief quantitative assessment (ATE/RPE) would clarify whether the joint optimization actually improves pose estimates.",
+      "What are the architectures for ΔV_cloth and ΔV_pose(θ)? Are these learned MLPs, linear blend shape models, or something else? Providing these details (and the Huber loss hyperparameters from §4.4.4) is important for reproducibility."
+    ],
+    "limitations_and_societal_impact": "The paper does not include a dedicated limitations section, which is a meaningful omission. Limitations disclosed in the main text include the planar-contact simplification (§4.4.3). Additional implicit limitations: (1) the method requires separate human-scan and scene-scan videos, increasing capture burden compared to single-video approaches; (2) reliance on multiple off-the-shelf models (SMPL-X regressor, ExAvatar, SAM, Depth-Anything v2, Sapiens, SfM) creates a complex dependency chain where upstream failures cascade; (3) the evaluation is restricted to a small self-collected dataset with only 3 novel-view test sequences. Regarding societal impact: the ability to reconstruct humans in 3D environments from monocular video has positive applications in AR/VR, assistive robotics, and sports analytics. However, it also raises privacy concerns if deployed for surveillance or unauthorized recording. The authors do not discuss these ethical dimensions, and a brief statement would strengthen the submission.",
+    "rating": 7,
+    "confidence": 3,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [
+      "crit",
+      "revise"
+    ],
+    "context_mode": "full",
+    "draft_rating": 5,
+    "final_rating": 7,
+    "critique": {
+      "thoroughness": {
+        "notes": "The draft covers the main components (summary, strengths, weaknesses, questions) but engagement with the paper's actual technical content is shallow. It calls the novelty 'incremental' without analyzing which specific claims or components are genuinely new vs. borrowed, and never examines the related-work section, the experimental protocol, or the quality of the figures. The critique of missing technical details is itself underspecified — it says architectures for ΔV_pose and ΔV_cloth are 'not described at all' but doesn't say why those architectures matter to reproducibility or whether the paper gives enough to implement them. The draft also misstates a fact: it claims the planar-contact limitation is 'neither acknowledged nor discussed,' but the paper explicitly says in §4.4.3, 'this work considers a simplified but commonly encountered scenario where the avatar's feet are assumed to remain in contact with the ground.'",
+        "rating": 2
+      },
+      "internal_coherence": {
+        "notes": "There is a sharp tension between the praise and the score. The strengths section credits the paper with 'significant quantitative improvement' (~3 dB gain), 'solid ablation studies,' 'well-motivated problem formulation,' and a novel-view synthesis capability that 'many prior methods' lack — then assigns 5/10 (borderline reject). The review never explains why these strengths don't translate into a higher score. Additionally, the summary claims the method achieves 'physically plausible human-scene interactions' but the weaknesses section calls the contact model 'oversimplified' and limited to foot-ground planar contact. These two characterizations cannot both stand without qualification.",
+        "rating": 2
+      },
+      "score_comment_consistency": {
+        "notes": "A 5/10 implies a paper with serious flaws that likely warrant rejection. The written critique describes a paper with meaningful quantitative gains (+3 dB over the best baseline), convincing ablations (normal loss: 23.64°→36.03°; contact loss: IoU 0.91→0.78), and a clear problem decomposition. The weaknesses listed — incremental framing, small dataset, planar contact, missing architectural details — are real but typical of an early conference submission, not a paper that is fundamentally unsound. The review never argues that the weaknesses outweigh the strengths; the score simply appears. Either the score should rise or the critique must explain what is fatally wrong.",
+        "rating": 2
+      },
+      "vague_statements": [
+        "\"represents an engineering contribution rather than a conceptual breakthrough\" — no criteria given for what would qualify as conceptual; any paper combining existing components could be dismissed this way.",
+        "\"details of the joint optimization procedure are thin\" — which details? Camera pose refinement? Learning-rate schedules? The paper gives a loss function and an optimization section; the draft doesn't say what is missing.",
+        "\"makes it difficult to assess how the method generalizes across diverse environments, clothing types, and interaction patterns\" — this is a generalizability concern any self-collected dataset faces; it isn't tied to specific missing conditions or failure modes."
+      ],
+      "coverage_gaps": [
+        "The draft never assesses Section 2 (Related Works), which is extensive. It does not say whether the literature review is accurate, complete, or fairly positions the paper.",
+        "The draft never evaluates the figures or whether they support the claims. Figure 7 is described qualitatively in the paper but the draft never comments on whether the visual evidence is convincing.",
+        "The draft does not assess the paper's claimed contribution of 'camera tracking' alongside human-scene reconstruction. The evaluation focuses on novel-view synthesis but the paper also claims to recover camera poses — this is never discussed.",
+        "The draft flags missing limitations but never checks whether the paper signals its own limitations implicitly in the main text (e.g., the planar assumption is disclosed in §4.4.3).",
+        "The draft does not evaluate the experimental protocol: frame rate (10 Hz), train/test split (all frames used for both), or whether the evaluation-view setup introduces leakage."
+      ],
+      "hedging_issues": [
+        "\"This fundamental limitation is neither acknowledged nor discussed\" — stated with unwarranted certainty. The paper acknowledges the planar simplification directly in §4.4.3: 'this work considers a simplified but commonly encountered scenario where the avatar's feet are assumed to remain in contact with the ground.' The draft's claim is factually wrong.",
+        "\"no public benchmark is used\" — presented as a definitive weakness without considering whether a suitable public benchmark exists for this exact task (monocular 4D human-scene reconstruction with separate scan videos).",
+        "\"represents an engineering contribution rather than a conceptual breakthrough\" — a contestable aesthetic judgment delivered as settled fact, with no argumentation."
+      ],
+      "tone_issues": [
+        "The 'engineering contribution rather than conceptual breakthrough' framing is dismissive without substantiation and reads as a template criticism. It is particularly jarring alongside the detailed praise for quantitative gains and ablation quality.",
+        "Flagging the duplicated appendix sections as evidence of 'incomplete editing' is fair but is given disproportionate weight relative to the technical assessment — it reads as nitpicking rather than substantive critique."
+      ],
+      "improvement_requirements": [
+        "Resolve the score-critique mismatch. Either raise the score to reflect the acknowledged quantitative gains and solid ablations (e.g., 7/10), or explain explicitly why the weaknesses — incremental novelty, small dataset, planar contact — are fatal despite the +3 dB improvement. The current 5/10 is not supported by the review's own evidence.",
+        "Correct the factual error about the planar-contact limitation. The paper acknowledges the simplification in §4.4.3. The draft must either retract the claim that it is 'neither acknowledged nor discussed' or explain why that acknowledgment is insufficient.",
+        "Replace or substantiate the 'engineering contribution rather than conceptual breakthrough' judgment. If the draft is going to use this framing, it must define what would constitute a conceptual contribution in this subfield and show that this paper falls short of that standard, citing specific missing elements.",
+        "Specify which missing technical details block reproducibility. Instead of saying 'details are thin,' name the 2–3 most critical missing equations or architectural descriptions (e.g., the network architecture for ΔV_pose, the Huber loss hyperparameters, the SfM-to-optimization handoff) and explain why each matters.",
+        "Assess the paper's own disclosures. The draft should note that the planar assumption is disclosed, then evaluate whether that disclosure is adequate or whether the paper overclaims 'physically plausible interactions' despite it. Currently the draft attacks a straw man."
+      ]
+    },
+    "flags": null,
+    "draft": {
+      "summary": "This paper proposes a framework for monocular 4D human-scene reconstruction that leverages two complementary priors — a static 3DGS scene prior and an SMPL-based Gaussian avatar prior — extracted from separate scan videos. These priors are jointly optimized with an acting video via photometric, normal, contact, and regularization losses to recover time-varying geometry, appearance, and physically plausible human-scene interactions. Three targeted solutions address scale ambiguity (optimizable scale + contact loss), clothing deformations (pose-dependent offsets + normal loss), and appearance discrepancies (geometry-frozen scene optimization). The method is evaluated on a self-collected dataset of 6 scenes and 6 acting videos, achieving 23.57 dB PSNR on novel views and outperforming baselines (HSR, ExAvatar, 4D Gaussian) by ~3 dB.",
+      "strengths": [
+        "Well-motivated problem formulation: the paper correctly frames monocular 4D human-scene reconstruction as an ill-posed inverse problem and uses prior-based regularization (citing Bertero et al., 1988) to make it tractable. This theoretical grounding is a strength.",
+        "Systematic decomposition of challenges: the three issues (scale ambiguity, clothing deformations, appearance discrepancies) are clearly identified and each is addressed with a targeted solution (scale parameter + contact loss, pose-dependent offsets + normal loss, and geometry-frozen appearance optimization respectively).",
+        "Solid ablation studies: Figures 3-6 and Tables 2-3 provide convincing qualitative and quantitative evidence for each loss component. Notably, removing the normal loss increases Mean Normal Angle Error from 23.64° to 36.03°, and removing contact loss drops Mask IoU from 0.91 to 0.78.",
+        "Significant quantitative improvement: the method achieves 23.57 dB PSNR vs. 20.46 dB (HSR), 20.38 dB (ExAvatar), and 16.72 dB (4D Gaussian) on novel view synthesis — a meaningful ~3 dB gain over the best baseline.",
+        "Novel-view synthesis capability: unlike many prior methods that only work well on training views, the proposed method explicitly targets and demonstrates faithful rendering from viewpoints outside the input camera trajectory, which is practically important."
+      ],
+      "weaknesses": [
+        "Incremental novelty: the core components — 3DGS scene reconstruction, SMPL-based Gaussian avatars, and joint optimization — are all adopted from prior work (Kerbl et al., 2023; Moon et al., 2024a; Xue et al., 2024). The primary contribution lies in the specific combination and loss design, which, while effective, represents an engineering contribution rather than a conceptual breakthrough.",
+        "Dataset limitations raise generalizability concerns: the evaluation uses only a self-collected dataset with 6 scenes, 4 human scans, and 6 acting videos (only 3 have evaluation views). No public benchmark is used (e.g., no comparison on established human-scene datasets). This makes it difficult to assess how the method generalizes across diverse environments, clothing types, and interaction patterns.",
+        "Oversimplified contact model: the contact loss (Eq. 7) assumes foot-ground contact on a planar surface. Real-world interactions involve sitting on chairs, leaning on walls, grasping objects, etc. This fundamental limitation is neither acknowledged nor discussed, despite being a core claim of the paper (\"physically plausible human-scene interactions\").",
+        "Technical details are insufficient: the architectures for ΔV_pose(θ) and ΔV_cloth are not described at all. The Huber loss formulation in Section 4.4.4 is stated but not specified with equations. Camera pose optimization via SfM is mentioned but details of the joint optimization procedure are thin.",
+        "Heavy reliance on off-the-shelf models without error analysis: the pipeline depends on ExAvatar, Depth-Anything v2, Segment Anything, Sapiens, and SfM — any of which can introduce errors. There is no discussion of how upstream failures propagate, which is concerning for a method claiming robustness in the wild.",
+        "Writing quality issues: Sections A and B in the appendix are nearly identical (both discuss scale ambiguity), suggesting incomplete editing. The LLM usage disclosure in Appendix C is appreciated but the repetition reinforces concerns about polish."
+      ],
+      "questions": [
+        "The contact loss only handles foot-ground planar contact. How would the method extend to more complex interactions (sitting, leaning, object manipulation)? Is the planar assumption fundamental to the optimization, or could it be replaced with a more general contact model?",
+        "The paper relies heavily on ExAvatar for the human prior. If ExAvatar produces a poor avatar reconstruction (e.g., due to challenging clothing or occlusion), how does this affect the downstream joint optimization? Have you characterized failure modes?",
+        "Why is the evaluation limited to only 3 sequences with held-out novel views? Given that you collect 6 acting videos, what prevents using all 6 for quantitative evaluation? This would significantly strengthen the empirical claims.",
+        "The regularization loss in Section 4.4.4 is described qualitatively but no equation is provided for the Huber loss. Can you specify the exact formulation and the hyperparameter(s) used? Additionally, was the regularization weight tuned and how sensitive are results to it?"
+      ],
+      "limitations_and_societal_impact": "The authors do not include a dedicated limitations section, which is a notable omission for a conference submission. Implicit limitations include: (1) the planar contact assumption restricts applicability to simple standing/walking scenarios; (2) the method requires separate human-scan and scene-scan videos, increasing capture burden compared to single-video methods; (3) reliance on multiple off-the-shelf models (SMPL-X regressor, ExAvatar, SAM, Depth-Anything v2, Sapiens, SfM) creates a complex dependency chain where any upstream failure cascades. Regarding societal impact: the ability to reconstruct humans in 3D environments from monocular video has positive applications in AR/VR, assistive robotics, and sports analytics. However, it also raises privacy concerns if deployed for surveillance without consent. The authors do not discuss these ethical dimensions.",
+      "rating": 5,
+      "confidence": 3,
+      "ethics_flag": false
+    }
+  }
+}

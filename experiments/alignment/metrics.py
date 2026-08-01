@@ -257,6 +257,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         from experiments.common.mdfmt import fmt_estimate
         print(f"  {arm:<16} overall {fmt_estimate(s['overall_coverage'], pct=True):<28} "
               f"major {fmt_estimate(s['major_coverage'], pct=True)}")
+        thin = [c for c, e in s["by_category"].items() if e.get("underpowered")]
+        if thin:
+            print(f"  {'':<16} (categories suppressed as too thin: {', '.join(thin)})")
     for name, cmp in result["summary"]["paired"].items():
         from experiments.common.mdfmt import fmt_estimate
         print(f"  paired {name}: Δoverall {fmt_estimate(cmp['delta_overall'], pct=True, signed=True)}")

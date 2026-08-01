@@ -38,7 +38,14 @@ def call_tool_json(
     last: Exception | None = None
     for attempt in range(1, max(1, retries) + 1):
         try:
-            return _base(vendor, tool, system, user, max_tokens=max_tokens, **chat_kwargs)
+            result = _base(vendor, tool, system, user, max_tokens=max_tokens, **chat_kwargs)
+            if not isinstance(result, dict):
+                # Occasionally the arguments parse as a bare JSON string or list rather than
+                # the object the schema demands. Caught here rather than downstream, because
+                # a caller caching the malformed value poisons every later reuse of it.
+                raise ValueError(
+                    f"tool call returned {type(result).__name__}, expected an object")
+            return result
         except _RETRYABLE as exc:
             last = exc
             if attempt < max(1, retries):

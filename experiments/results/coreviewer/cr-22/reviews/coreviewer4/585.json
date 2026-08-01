@@ -1,0 +1,169 @@
+{
+  "review": {
+    "summary": "This paper introduces PEARL, a black-box framework for detecting LLM memorization grounded in the Input Perturbation Sensitivity Hypothesis (IPSH) — the idea that memorized data points exhibit fragile performance under controlled input perturbations. The method perturbs inputs via bit-flips or synonym substitution across multiple intensity levels and quantifies sensitivity using a Generalization Failure Density (GFD) metric. Experiments on open-source Pythia models (where training-data membership is known) provide controlled validation, and case studies on GPT-4o examine memorization across Bible passages, HumanEval code, and NYT articles. The framework requires calibration data known to be outside the training set but does not need model internals or access to the full training corpus.",
+    "strengths": [
+      "The central hypothesis (IPSH) is well-motivated and provides a principled framing for distinguishing memorization from robust generalization. The connection to sharp vs. flat minima in the loss landscape (Appendix A.1) is theoretically grounded.",
+      "The black-box nature of PEARL is a genuine practical strength. Unlike prior memorization detection methods that require training data or white-box access, PEARL operates solely on input-output behavior, making it applicable to commercial API-accessed models.",
+      "The controlled experiments on Pythia models with known training data (Pile vs. RefinedWeb) provide convincing validation of the IPSH. The increasing GFD over fine-tuning epochs for the Pile dataset while RefinedWeb stays flat (Figure 4) is a clean demonstration.",
+      "The comparison between memorization detection and membership inference (Table 4, Figure 13) addresses an under-explored distinction in prior work. The finding that not all training members are memorized, and that the intersection evolves over training, is a meaningful conceptual contribution, even though the specific MIA method used (perplexity thresholding) has known limitations.",
+      "The application to GPT-4o yields suggestive case studies, particularly the finding that HumanEval samples show strong perturbation sensitivity while NYT articles largely do not, which has implications for ongoing discussions about benchmark contamination."
+    ],
+    "weaknesses": [
+      "Threshold calibration is ad hoc and limits the method's generality. The sensitivity threshold tau_b is calibrated separately for each model, task, and dataset combination using held-out data. The choice of tau_b = 0.2 is justified only by an inflection point in a figure, with no systematic calibration methodology. Thresholds vary substantially across experiments (0.14 to 0.29 for GPT-4o in Table 3). This makes PEARL more a relative-comparison tool than an absolute detector.",
+      "The perturbation strategies lack quantitative semantic-preservation validation. While the authors claim bit-flips and synonym substitution preserve semantics (Section 3), no quantitative measure of semantic drift (e.g., BERTScore, embedding cosine similarity) is reported. Bit-flips at k=5% produce clearly corrupted text (Table 8: 'Inro end, we will remember not theMS of our enemies'), making it unclear whether performance drops reflect memorization sensitivity or the model encountering out-of-distribution inputs.",
+      "Several claims are overstated relative to the evidence presented. The abstract claims PEARL 'provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set,' yet only 5/100 NYT samples were flagged at the most lenient threshold (tau_b=0.14), a result the paper itself interprets as showing minimal memorization. The ACR comparison is limited to 100 FamousQuotes samples with 50% overlap, and the 50% disagreement — which could indicate PEARL and ACR capture different phenomena — is left entirely undiscussed. The GPT-4o experiments use only 100 samples per dataset, making distribution-level claims unreliable.",
+      "The task-dependence analysis (RQ3) is underdeveloped. While Figure 6 shows summarization yields lower sensitivity than completion, the paper provides no ablations or controlled experiments to support its speculation that 'the input context itself contains the necessary information, allowing GPT-4o to generalize effectively.' Without ablations varying context length or information content, this explanation remains conjecture.",
+      "Important methodological details are missing or unclear: Normalized Compression Distance (NCD) is never formally defined or referenced in the paper; prompt templates for completion vs. summarization tasks are not provided; the size and source of the synonym dictionary are unspecified; and the computational cost in terms of API calls or GPU hours is never discussed, which matters for a method positioned as practical for black-box API models.",
+      "The formal definitions in Section 2 are incomplete. The memorization advantage equation appears truncated in the manuscript after 'the memorization advantage of theta* over theta° is,' making it impossible to assess whether the mathematical setup is coherent. Furthermore, Appendix A.1 describes three important theoretical failure cases (boundary of competence, robust memorization, mismatched task-metric pair) that are never empirically tested or even discussed in relation to the experimental results."
+    ],
+    "questions": [
+      "How do you justify bit-flip perturbations as semantically-preserving? At k=5%, your Table 8 shows clearly corrupted text. Have you measured, e.g., BERTScore or embedding cosine similarity between original and perturbed inputs across your full datasets? Can you rule out the possibility that performance drops at higher k are due to out-of-distribution effects rather than memorization fragility?",
+      "The 50% disagreement between PEARL and ACR on FamousQuotes is a significant result that the paper does not discuss. Can you provide a qualitative error analysis of the instances where the two methods disagree — are PEARL-only detections robustly generalized instances that happen to be sensitive, or are ACR-only detections false negatives for PEARL? Extending the ACR comparison to at least one additional dataset (e.g., HumanEval or Bible) would substantially strengthen the evaluation.",
+      "How should a practitioner choose tau_b for a new model/dataset combination without ground truth? Is there a way to calibrate more systematically, perhaps by modeling the null distribution of GFD scores on known non-memorized data and setting a statistical threshold? The current procedure requires per-experiment tuning with held-out data that may not always be available.",
+      "In Table 4, the MIA column for Pile at epoch 0 shows 99.1% membership but only 11% memorization. How was the perplexity threshold of 60 chosen, and how do you respond to recent work (e.g., Duan et al., 2024, which you cite) questioning MIA effectiveness on LLMs? A justification of this threshold and a discussion of the MIA method's reliability would clarify whether Table 4's conclusions about the membership-memorization gap are robust.",
+      "Appendix A.1 describes three theoretical failure cases — boundary of competence (false positives), robust memorization (false negatives), and mismatched task-metric pairs. Do any of your experiments provide evidence for or against these failure modes? For instance, could the summarization-task results (RQ3) be an instance of the mismatched task-metric failure case?"
+    ],
+    "limitations_and_societal_impact": "The authors acknowledge that PEARL requires calibration data known to be outside the training set. However, the practical difficulty is understated: for models trained on web-scale data (e.g., GPT-4o), finding truly held-out, distribution-matched data is non-trivial. The LBPP dataset used for GPT-4o calibration is code-focused, which may be inappropriate for calibrating on text datasets like the Bible. The paper's framing around NYT articles in the abstract should be qualified: detecting 5/100 flagged samples at the most lenient threshold does not constitute strong evidence of training-set inclusion, and the abstract's claim should be revised to reflect the actual finding (minimal memorization of NYT articles). More broadly, PEARL provides a valuable transparency tool for auditing commercial LLMs, but its binary classification of 'memorized vs. not' oversimplifies a nuanced phenomenon. False positives could lead to spurious accusations of data misuse, particularly in legal settings. The authors should carefully qualify their claims about NYT and discuss responsible use of the tool.",
+    "rating": 4,
+    "confidence": 4,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [
+      "crit",
+      "flag",
+      "revise"
+    ],
+    "context_mode": "full",
+    "draft_rating": 6,
+    "final_rating": 4,
+    "critique": {
+      "thoroughness": {
+        "notes": "The draft engages with the paper's core contributions — IPSH, GFD metric, Pythia validation, GPT-4o case studies, MIA comparison, and ACR comparison — and raises specific concerns about threshold calibration, perturbation semantic preservation, sample sizes, and missing experimental details. However, it never assesses the formal definitions in Section 2 (the memorization advantage equation appears truncated in the paper), ignores the theoretical failure-cases analysis in Appendix A.1 entirely, does not evaluate the reproducibility statement or code, and barely touches the related-work section. The review also never addresses whether PEARL's computational cost or API-rate-limit issues are discussed, which matters for a method claiming black-box practicality.",
+        "rating": 3
+      },
+      "internal_coherence": {
+        "notes": "The draft contains a tension between its summary and its critique: the summary states PEARL can detect memorization 'without requiring access to training data,' but the weaknesses and limitations sections correctly note that calibration requires held-out data known to be outside the training set — which is, in practice, partial knowledge of training data boundaries. Additionally, the strengths praise the MIA comparison as 'valuable and under-explored,' yet the questions section casts doubt on the reliability of that very MIA approach by citing Duan et al. (2024). These are not outright contradictions but they pull the review in conflicting directions without resolution.",
+        "rating": 3
+      },
+      "score_comment_consistency": {
+        "notes": "A 6/10 signals a marginally-acceptable paper. The critique lists seven substantial weaknesses: ad hoc calibration that 'undermines the method's claimed generality,' unvalidated perturbation semantics, overstated claims, a shallow task-dependence analysis, a limited ACR comparison with unexplained 50% disagreement, and missing experimental details that 'hurt reproducibility.' Several of these (unvalidated perturbations, missing details, overstated claims) are the kind of issues that typically push a score toward 4–5, not 6. The strengths — while real — do not counterbalance weaknesses this severe. The score reads as inflated relative to the text.",
+        "rating": 2
+      },
+      "vague_statements": [
+        "\"a more thorough comparison across multiple datasets and with other black-box methods (e.g., Golchin & Surdeanu, 2024; Zhou et al., 2024) is needed\" — does not specify what aspect of those methods should be compared or what 'more thorough' means concretely.",
+        "\"the paper does not systematically explore why or provide guidance on task selection\" — 'systematically explore' and 'provide guidance' are open-ended; the reviewer should specify what kind of ablation or analysis would satisfy this.",
+        "\"The task-dependence analysis (RQ3) is shallow\" — the word 'shallow' is a judgment, not an actionable description; the sentence that follows partially redeems it, but the critique never states what a 'deep' analysis would include."
+      ],
+      "coverage_gaps": [
+        "The review never assesses the formal definitions in Section 2, including whether the memorization advantage formulation is coherent or even complete (the equation appears truncated after 'the memorization advantage of...').",
+        "Appendix A.1 (Theoretical Analysis of the IPSH, including three formal failure cases) is never evaluated — the review mentions the appendix only in passing in strengths as 'theoretically grounded' but never examines whether those failure cases are addressed in experiments or whether they undermine the method.",
+        "The review does not assess the reproducibility statement or linked code repository at all, despite listing missing experimental details as a weakness.",
+        "The review does not address whether PEARL's computational cost, number of API calls, or rate-limit constraints are discussed — a critical omission for a method positioned as practical for black-box API models.",
+        "The related-work section (both main paper and Appendix A.2) is never assessed for completeness or accuracy.",
+        "The review never notes that NCD (Normalized Compression Distance) is never formally defined or referenced in the paper, which is a significant methodological gap."
+      ],
+      "hedging_issues": [
+        "\"The threshold calibration procedure is ad hoc and undermines the method's claimed generality\" — stated with unwarranted certainty. Whether ad hoc calibration 'undermines' generality versus merely constraining it is a debatable interpretative claim, not an established fact.",
+        "\"This makes PEARL more of a relative comparison tool than an absolute detector\" — presented as a definitive conclusion rather than as a contested judgment the authors might push back on."
+      ],
+      "tone_issues": [
+        "The NYT discussion is internally inconsistent: the weaknesses section criticizes the abstract's claim about NYT articles as 'overstated,' but the limitations section then warns that the same low-memorization result 'could be misinterpreted' and 'could be misused in legal contexts.' The review simultaneously says the paper overstates and that its result could be misread — it should pick one critique and make it coherently.",
+        "\"The claim's direction reverses (low memorization of NYT is actually presented as evidence of non-memorization in Table 3)\" — this parenthetical is confusingly written and reads as though the reviewer lost track of what the paper actually claims; the abstract says NYT articles 'were likely included' while Table 3 shows low memorization, so the reviewer's point is valid but the phrasing makes it sound like the paper contradicts itself rather than that the review's interpretation is muddled."
+      ],
+      "improvement_requirements": [
+        "Resolve the score-comment mismatch: either lower the rating to 4–5 to match the severity of the weaknesses, or substantially soften the critiques (e.g., calibrate language like 'undermines the method's claimed generality') to justify a 6. The current gap makes the review self-undermining.",
+        "Evaluate the formal definitions in Section 2 and the theoretical failure cases in Appendix A.1. The review currently ignores them entirely. At minimum, state whether the three failure cases are acknowledged and whether the experiments are designed to detect them, and whether the truncated memorization-advantage equation fatally weakens the formal setup.",
+        "Address the uncovered gap around perturbation semantic validity. The review correctly asks about BERTScore/cosine similarity in the questions section, but this concern should also appear as a concrete weakness — demand that the authors report a quantitative semantic-drift measure across k-levels, not merely ask whether they have one.",
+        "Make the ACR comparison critique actionable. Instead of saying 'a more thorough comparison...is needed,' specify: (a) demand a qualitative error analysis of the 8 instances where ACR and PEARL disagree; (b) ask for ACR comparison on at least one additional dataset (e.g., HumanEval or Bible) to test generalizability of the 50% overlap.",
+        "Fix the contradictory NYT discussion. The weaknesses section says the abstract overstates, the limitations section warns the result could be misused in court. Reconcile these into a single clear position on what the paper should claim about NYT and what qualification is needed."
+      ]
+    },
+    "flags": {
+      "flags": [
+        {
+          "kind": "score_critique_mismatch",
+          "evidence": "The review gives a 6/10 but lists seven substantial weaknesses: ad hoc calibration that 'undermines the method's claimed generality,' unvalidated perturbation semantics ('no quantitative evaluation of semantic drift is provided'), overstated claims ('the claim is overstated given that only 5/100 samples were flagged'), shallow task-dependence analysis ('does not systematically explore why'), limited ACR comparison with '50% disagreement' unexplained, missing experimental details that 'hurt reproducibility,' and only 100 samples per dataset for GPT-4o. The evaluator's critique itself states: 'Several of these (unvalidated perturbations, missing details, overstated claims) are the kind of issues that typically push a score toward 4–5, not 6. The strengths — while real — do not counterbalance weaknesses this severe. The score reads as inflated relative to the text.'",
+          "severity": "high",
+          "required_fix": "Either lower the rating to 4–5 to match the severity of the weaknesses documented in the critique, or substantially soften the language used to describe those weaknesses (e.g., replace 'undermines the method's claimed generality' with a more measured characterization) to justify keeping a 6. The current gap makes the review self-undermining."
+        },
+        {
+          "kind": "logical_fallacy",
+          "evidence": "The summary states PEARL can detect memorization 'without requiring access to training data or model internals.' But the weaknesses and limitations sections concede that calibration requires held-out data known to be outside the training set — which is, practically, partial knowledge of training-data boundaries. The evaluator catches this: 'the summary states PEARL can detect memorization \"without requiring access to training data,\" but the weaknesses and limitations sections correctly note that calibration requires held-out data known to be outside the training set.'",
+          "severity": "medium",
+          "required_fix": "Reconcile the summary and the weakness by qualifying the 'without requiring access to training data' claim — e.g., acknowledge that calibration data (known non-training data) is still needed, or adjust the summary to reflect this dependency."
+        },
+        {
+          "kind": "logical_fallacy",
+          "evidence": "The strengths section praises the MIA comparison as 'valuable and under-explored' and 'an important conceptual contribution.' But the questions section then casts doubt on the reliability of that very MIA approach: 'Could you clarify how the perplexity threshold of 60 was chosen and whether this MIA approach is reliable given recent work questioning MIA effectiveness on LLMs (e.g., Duan et al., 2024)?' The review simultaneously endorses and undermines the same piece of evidence.",
+          "severity": "medium",
+          "required_fix": "Either drop the MIA comparison from the strengths section, or reframe the question to acknowledge the value of the comparison while probing its robustness, rather than implying the MIA approach may be unreliable."
+        },
+        {
+          "kind": "logical_fallacy",
+          "evidence": "The weaknesses section says the abstract's NYT claim is 'overstated': 'the claim that PEARL \"provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set\" (abstract) is overstated given that only 5/100 samples were flagged.' But the limitations section then warns the same result 'could be misinterpreted' and 'could be misused in legal contexts' — treating the low-memorization finding as both an overstatement to claim inclusion AND as evidence that might be misread to imply inclusion. The evaluator flags: 'the review simultaneously says the paper overstates and that its result could be misread — it should pick one critique and make it coherently.'",
+          "severity": "medium",
+          "required_fix": "Unify the NYT discussion into a single clear position. If the abstract overstates, say so and recommend a specific correction. If the concern is potential misinterpretation by readers, phrase it as a qualification the authors should add, not as a contradiction in the paper's own claims."
+        },
+        {
+          "kind": "missing_section",
+          "evidence": "The evaluator notes: 'The review never assesses the formal definitions in Section 2, including whether the memorization advantage formulation is coherent or even complete (the equation appears truncated after \"the memorization advantage of...\").' The review also 'never assesses the formal definitions in Section 2' and 'ignores the theoretical failure-cases analysis in Appendix A.1 entirely.'",
+          "severity": "high",
+          "required_fix": "Add an assessment of the formal definitions in Section 2 (including whether the truncated memorization-advantage equation is coherent) and evaluate the theoretical failure cases in Appendix A.1 — at minimum note whether the three failure cases are acknowledged and whether experiments are designed to detect them."
+        },
+        {
+          "kind": "missing_section",
+          "evidence": "The evaluator states: 'The review does not assess the reproducibility statement or linked code repository at all, despite listing missing experimental details as a weakness.' The paper includes a reproducibility statement and anonymous code link; the review never examines them.",
+          "severity": "medium",
+          "required_fix": "Add a brief assessment of the reproducibility statement and linked code — at minimum whether the code is accessible and appears to cover the described experiments."
+        },
+        {
+          "kind": "tone_inconsistency",
+          "evidence": "The review states 'The threshold calibration procedure is ad hoc and undermines the method's claimed generality' as a definitive conclusion. The evaluator flags this as 'stated with unwarranted certainty,' noting it is 'a debatable interpretative claim, not an established fact.'",
+          "severity": "low",
+          "required_fix": "Soften the language from definitive ('undermines') to measured ('limits' or 'constrains'), or acknowledge that this is a judgment about which reasonable reviewers could disagree."
+        }
+      ],
+      "rating_verdict": {
+        "justification": "The written critique documents seven serious, specific weaknesses: (1) ad hoc calibration that undermines generality, (2) perturbation strategies with no quantitative semantic-preservation validation, (3) small GPT-4o sample sizes (100 per dataset), (4) overstated claims about NYT evidence, (5) limited ACR comparison with unexplained 50% disagreement, (6) shallow task-dependence analysis lacking ablations, and (7) missing experimental details that hurt reproducibility. These are not minor quibbles — they go to the core validity and reproducibility of the method. A 6/10 is typically a marginally-acceptable paper with moderate but addressable weaknesses. The weaknesses documented here are structural: unvalidated perturbations, missing calibration methodology, and unexplained disagreement with prior work are the kind of issues that make a paper not yet ready for acceptance. The strengths (well-motivated hypothesis, black-box practicality, clean Pythia validation) are real but do not compensate for weaknesses that strike at the method's reliability and the paper's completeness. The score should be lower.",
+        "direction": "lower",
+        "suggested_rating": 4
+      },
+      "missing_sections": [
+        "Assessment of formal definitions in Section 2 (memorization advantage equation, epsilon-neighborhood, GFD formulation)",
+        "Assessment of theoretical failure-case analysis in Appendix A.1 (three formal failure cases)",
+        "Assessment of reproducibility statement and linked code repository",
+        "Assessment of computational cost / API rate-limit discussion (or note that paper omits it)",
+        "Assessment of related-work section (Appendix A.2) for completeness and accuracy"
+      ]
+    },
+    "draft": {
+      "summary": "This paper introduces PEARL, a black-box framework for detecting LLM memorization grounded in the Input Perturbation Sensitivity Hypothesis (IPSH) — the idea that memorized data points exhibit fragile performance under controlled input perturbations. The method perturbs inputs via bit-flips or synonym substitution across multiple intensity levels and quantifies sensitivity using a Generalization Failure Density (GFD) metric. Experiments are conducted on open-source Pythia models (where training data membership is known) and on GPT-4o across diverse datasets including the Bible, HumanEval, and NYT articles. The authors claim that PEARL can detect memorization without requiring access to training data or model internals, and that memorization is distinct from membership inference.",
+      "strengths": [
+        "The central hypothesis (IPSH) is well-motivated and provides a principled framing for distinguishing memorization from robust generalization. The connection to sharp vs. flat minima in the loss landscape (Appendix A.1) is theoretically grounded.",
+        "The black-box nature of PEARL is a genuine practical strength. Unlike prior memorization detection methods (Carlini et al., 2023; Schwarzschild et al., 2024) that require training data or white-box access, PEARL operates solely on input-output behavior, making it applicable to commercial API-accessed models.",
+        "The controlled experiments on Pythia models with known training data (Pile vs. RefinedWeb) provide convincing validation of the IPSH. The increasing GFD over fine-tuning epochs for the Pile dataset while RefinedWeb stays flat (Figure 4) is a clean demonstration.",
+        "The comparison between memorization detection and membership inference (Table 4, Figure 13) is valuable and under-explored in prior work. The finding that not all training members are memorized, and that the intersection evolves over training, is an important conceptual contribution.",
+        "The application to GPT-4o yields interesting case studies, particularly the discovery that HumanEval samples show strong perturbation sensitivity while NYT articles largely do not, which has implications for ongoing legal discussions about training data contamination."
+      ],
+      "weaknesses": [
+        "The threshold calibration procedure is ad hoc and undermines the method's claimed generality. The sensitivity threshold tau_b is calibrated separately for each model, task, and dataset combination using held-out data (RefinedWeb for Pythia, LBPP for GPT-4o). The choice of tau_b = 0.2 is justified by 'an inflection point around 0.2' in Figure 10, but no systematic calibration methodology is provided, and the thresholds used across experiments vary substantially (0.14 to 0.29 for GPT-4o in Table 3). This makes PEARL more of a relative comparison tool than an absolute detector.",
+        "The perturbation strategies (bit-flips and synonym substitution) are poorly characterized in terms of semantic preservation. While the authors claim these preserve semantics (Section 3), no quantitative evaluation of semantic drift is provided. Bit-flips at k=5% can produce nonsensical text (as shown in Table 8, e.g., 'Inro end, we will remember not theMS of our enemies'), making it unclear whether performance drops reflect genuine memorization sensitivity or simply the model encountering out-of-distribution inputs.",
+        "The experimental evaluation on GPT-4o uses only 100 samples per dataset, which is small. The claim that PEARL 'provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set' (abstract) is overstated given that only 5/100 samples were flagged at the most lenient threshold (tau_b=0.14), and the claim's direction reverses (low memorization of NYT is actually presented as evidence of non-memorization in Table 3).",
+        "The comparison against ACR (Schwarzschild et al., 2024) is limited to 100 samples from FamousQuotes and only shows 50% overlap. The paper does not discuss the 50% disagreement, which could indicate that PEARL and ACR capture different phenomena. A more thorough comparison across multiple datasets and with other black-box methods (e.g., Golchin & Surdeanu, 2024; Zhou et al., 2024) is needed.",
+        "The task-dependence analysis (RQ3) is shallow. While Figure 6 shows that summarization yields lower sensitivity than completion, the paper does not systematically explore why or provide guidance on task selection. The claim that 'the input context itself contains the necessary information, allowing GPT-4o to generalize effectively' is speculative without supporting ablations.",
+        "Several important experimental details are missing or unclear: the size of the synonym dictionary, how prompts were constructed for completion vs. summarization tasks, exact prompt templates, how NCD was computed (reference needed), and whether temperature sampling parameters were consistent across all GPT-4o experiments. These omissions hurt reproducibility."
+      ],
+      "questions": [
+        "How do you justify using bit-flip perturbations as a semantically-preserving transformation? At k=5%, some of your examples (Table 8) produce clearly corrupted text. Have you measured, e.g., BERTScore or embedding cosine similarity between original and perturbed inputs across your full dataset to quantify semantic drift? Could performance drops at higher k be attributed to the model encountering OOD inputs rather than revealing memorization fragility?",
+        "The 50% disagreement between PEARL and ACR on FamousQuotes is concerning. Can you characterize the types of instances where the two methods disagree? For example, are the PEARL-only detections false positives (robustly generalized instances that happen to be sensitive) or are the ACR-only detections false negatives for PEARL? A qualitative error analysis would significantly strengthen the paper.",
+        "Your threshold selection procedure varies across experiments (tau_b=0.2 for Pythia, tau_b values of 0.14/0.24/0.29 for GPT-4o). How should a practitioner choose tau_b for a new model/dataset combination without ground truth? Is there a way to calibrate more systematically, perhaps by modeling the null distribution of GFD scores on known non-memorized data?",
+        "In Table 4, the MIA column for Pile at epoch 0 shows 99.1% membership, but only 11% memorization. This seems to suggest that nearly everything is classified as a 'member' initially. Could you clarify how the perplexity threshold of 60 was chosen and whether this MIA approach is reliable given recent work questioning MIA effectiveness on LLMs (e.g., Duan et al., 2024, which you cite)?"
+      ],
+      "limitations_and_societal_impact": "The authors acknowledge the key limitation that PEARL requires calibration data known to be outside the training set. However, they understate the practical difficulty: for models trained on web-scale data (e.g., GPT-4o), finding truly held-out data that matches the distribution of the target data is non-trivial. The LBPP dataset used for calibration is code-focused, which may not be appropriate for calibrating on text datasets like the Bible. Regarding societal impact, the paper's framing around NYT articles could be misinterpreted: detecting 5/100 flagged samples does not constitute 'evidence of training set inclusion' as stated in the abstract, and this overstatement could be misused in legal contexts. More broadly, PEARL provides a valuable transparency tool for auditing commercial LLMs, but its binary classification of 'memorized vs. not' oversimplifies a nuanced phenomenon. False positives could lead to spurious accusations of data misuse, particularly in legal settings. The authors should more carefully qualify their claims about NYT and discuss the responsible use of their tool.",
+      "rating": 6,
+      "confidence": 4,
+      "ethics_flag": false
+    }
+  }
+}

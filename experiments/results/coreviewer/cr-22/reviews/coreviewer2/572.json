@@ -1,0 +1,108 @@
+{
+  "review": {
+    "summary": "This paper proposes S2AP, a plug-in method that minimizes sharpness in the importance-score loss landscape during adversarial pruning. Instead of perturbing weights as in prior sharpness-aware training, S2AP perturbs the continuous importance scores that determine the binary pruning mask and minimizes the corresponding robust loss. Experiments across multiple architectures (ResNet18, VGG16, WRN28-4, ResNet50, ViT), datasets (CIFAR-10, SVHN, ImageNet), sparsity levels (80%–99%), and pruning methods (HARP, HYDRA, RLTH) are provided. The authors further measure score-space sharpness via largest Hessian eigenvalues and a loss-difference metric, and introduce a mask-stability analysis based on Hamming distance between pruning masks across epochs.",
+    "strengths": [
+      "Novel conceptual contribution: extending sharpness-aware principles from weight space to the importance-score domain is genuinely new and well-motivated by the sensitivity of mask selection to small score variations near the top-k threshold.",
+      "The experimental design spans a reasonable breadth—CNNs and a ViT, three datasets at different scales, four sparsity levels, and three pruning methods. While individual gains are sometimes modest (e.g., 0.3–2 pp robust accuracy on CIFAR-10; Table 1), the direction of improvement is consistent in most configurations.",
+      "Well-targeted ablation studies: Table 5 isolates mask quality before finetuning, confirming S2AP's gains are not solely attributable to the finetuning objective. Table 13 directly compares weight-space (AWP) versus score-space (S2AP) perturbations and shows score-space perturbation is more effective for mask search.",
+      "The multi-faceted analysis of sharpness (Hessian eigenvalue, loss-difference) and mask stability (Hamming distance) goes beyond standard accuracy reporting and provides mechanistic evidence for the method's claimed effect. The mask-stability metric is a useful diagnostic for pruning dynamics."
+    ],
+    "weaknesses": [
+      "Computational overhead (~15%; Table 7) is non-trivial, and the paper offers only a pointer to future single-step approximations without any concrete mitigation or analysis of how overhead scales with model size.",
+      "Hyperparameter γ requires per-model, per-dataset tuning (values range from 0.00075 to 0.01, Sect. 4.1) with only a single sensitivity plot (Figure 5, one architecture at one sparsity). No guidance is provided for practitioners facing new settings, and cross-sparsity sensitivity is not analyzed.",
+      "The mask-stability analysis on VGG16 partially contradicts the paper's central narrative: Figures 7(a–l) show that at several sparsity levels (especially 80% and 90%), the original methods exhibit better stability than S2AP. This anomaly is briefly noted in Appendix C.3 but neither explained nor addressed in the main text, and it weakens the claim that sharpness minimization uniformly stabilizes mask selection.",
+      "The threat model is narrow: all adversarial evaluations use ℓ∞ attacks with ε=8/255. No results are reported for ℓ2 attacks, alternative ε values, or adaptive attacks that might exploit knowledge of the pruning mask. This limits confidence in the robustness claims.",
+      "The paper provides no formal or rigorous justification for why score-space perturbation should outperform weight-space perturbation during mask search; the discussion in Appendix B.5 remains speculative. Comparisons to other flat-minima methods beyond AWP (e.g., adaptive SAM, Fisher penalties) in the pruning context are absent.",
+      "The Δ metric (clean–robust generalization-gap difference) confounds clean-accuracy and robust-accuracy changes, making it an ambiguous summary statistic. For example, the +18.44 Δ on VGG16/SVHN/HYDRA at 90% sparsity (Table 2) is driven partly by a 7.25 pp drop in clean accuracy, and the actual robust-accuracy gain is 11.19 pp—still large, but the Δ overstates the case. Several Δ values are negative, indicating cases where S2AP's clean–robust trade-off is worse than the original."
+    ],
+    "questions": [
+      "The VGG16 mask-stability anomaly (Appendix C.3, Figures 7a–l) shows S2AP producing less stable masks than the original methods at several sparsity levels. Is this related to VGG16's lack of residual connections, making score-space gradients noisier and sharpness minimization less effective? Could the authors provide a diagnostic (e.g., gradient norm statistics per layer) that explains when S2AP's stability benefit holds and when it breaks down?",
+      "The γ hyperparameter is tuned per architecture/dataset. Is there a systematic relationship between γ and network depth, width, or score-initialization scale (e.g., γ ∝ 1/√d)? Without such a heuristic, applying S2AP to a new architecture requires an expensive grid search. Can the authors propose a practical selection rule?",
+      "Figures 1b and 4 show a spike in Hamming distance right after the warm-up phase when S2AP begins, followed by convergence. Does this indicate that S2AP's benefit comes primarily from regularizing early pruning decisions, and that continued sharpness minimization in later epochs contributes marginally? An epoch-by-epoch ablation (e.g., applying S2AP only in the first K epochs after warm-up) would clarify this.",
+      "All experiments use the TRADES loss. Do the authors expect the score-space sharpness-minimization effect to be agnostic to the choice of robust objective (e.g., standard PGD-AT, MART)? A single experiment with an alternative loss would substantially strengthen the generality claim."
+    ],
+    "limitations_and_societal_impact": "The paper acknowledges the computational overhead (~15%) and the limited adaptation of AP methods to transformer architectures. However, it does not acknowledge the narrow ℓ∞-only threat model, the absence of adaptive attacks targeting the pruning mask, or the unexplained VGG16 mask-stability anomaly. These omissions should be addressed. The work is purely defensive and aims to improve robustness of compressed models. The broader impact is likely positive for resource-constrained safety-critical deployments, though the paper does not discuss risks of over-reliance on compressed models whose robustness has only been validated under a single threat model. No ethical concerns requiring committee review are identified.",
+    "rating": 6,
+    "confidence": 4,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [
+      "crit",
+      "revise"
+    ],
+    "context_mode": "full",
+    "draft_rating": 7,
+    "final_rating": 6,
+    "critique": {
+      "thoroughness": {
+        "notes": "The draft engages with the paper's main contributions — the S2AP method, the experiments, and the sharpness/stability analyses — at a descriptive level. However, it rarely moves beyond summary to critical evaluation. The strengths section largely restates what the paper does ('Comprehensive experimental validation,' 'Multi-faceted analysis') without assessing whether those things are done well or sufficiently. The weaknesses are real but under-explored: e.g., the VGG16 mask-stability anomaly is noted but not treated as a potential threat to the central claim, and the review never asks whether the robustness gains (sometimes <0.5 pp, e.g., Table 1 HYDRA 80% on ResNet18: +0.01 pp Δ) are practically meaningful. The draft also fails to assess the paper's related-work positioning, writing clarity, or figure/table readability.",
+        "rating": 3
+      },
+      "internal_coherence": {
+        "notes": "The draft mischaracterizes the Δ metric when citing numerical gains. It states '+1.95 pp on ResNet18/CIFAR10/HYDRA at 95% sparsity' and '+18.44 pp on VGG16/SVHN/HYDRA at 90% sparsity' as robust accuracy gains. In fact, these are Δ values (the change in the clean–robust generalization gap), not raw robust-accuracy improvements. The actual robust-accuracy difference for the first case is 44.21 − 42.95 = 1.26 pp. The draft thus conflates two different quantities in its summary of evidence, which undermines its own assessment of how large the gains are. Otherwise, the strengths and weaknesses sections are internally consistent — the draft does not directly contradict itself on substantive judgments.",
+        "rating": 2
+      },
+      "score_comment_consistency": {
+        "notes": "A 7/10 implies a solid paper with minor, addressable weaknesses. But the draft lists: (i) 15% computational overhead with no mitigation, (ii) hyperparameter γ requiring per-model/per-dataset tuning with no systematic sensitivity analysis, (iii) no theoretical justification for score-space over weight-space perturbations, (iv) contradictory mask-stability results on VGG16 that go unexplained, (v) a restricted single-norm threat model, and (vi) missing comparisons to other flat-minima methods. Several of these (iii, iv, v) are non-trivial. The score of 7 is too generous for this set of unresolved concerns. A rating of 5 or 6 would be more consistent with the written critique.",
+        "rating": 2
+      },
+      "vague_statements": [
+        "\"The evaluation spans 5 architectures (including a ViT, which is novel for adversarial pruning), 3 datasets at different scales, 4 sparsity levels, and 3 pruning methods\" — this is a catalogue, not an evaluation. Does this coverage answer all relevant questions? Are there missing configurations that matter? The draft never says.",
+        "\"Sensitivity analysis across sparsity levels and method combinations is lacking\" — does not specify what kind of analysis would suffice (e.g., a heatmap, a rank-correlation study, a recommendation heuristic). An author could not act on this.",
+        "\"The paper provides no formal analysis of why perturbing scores should be more effective\" — 'formal analysis' is vague. Does the reviewer want a bound, a convergence proof, a PAC-Bayes argument? The expectation is unclear."
+      ],
+      "coverage_gaps": [
+        "The draft never assesses the paper's related-work section: does S2AP correctly position itself relative to SAM, AWP, and prior pruning+sharpness work (Na et al., Bair et al., Ji et al.)? This is a key claim in Sect. 5.",
+        "The draft never evaluates the clarity of the method exposition — Algorithm 1, the score-space perturbation logic, the layer-wise projection, or the warm-up scheme are accepted at face value without comment on whether they are clearly explained.",
+        "The draft does not examine reproducibility beyond a cursory mention. Are hyperparameters, random seeds, and compute infrastructure adequately documented? The draft takes the paper's reproducibility statement as given rather than auditing it.",
+        "The draft ignores the paper's own limitations section (Sect. 6). It notes computational overhead and ViT adaptation as issues, but the paper already acknowledges both. The review should assess whether the paper's self-identified limitations are honest and sufficient, not just repeat them."
+      ],
+      "hedging_issues": [
+        "\"The paper introduces the idea of score-space sharpness minimization... This is genuinely new and well-motivated\" — stated with unwarranted certainty. The draft does not cite prior work to substantiate the novelty claim; it takes the paper's word for it.",
+        "\"Results consistently show robust accuracy gains\" — the hedge 'consistently' is overstated. Table 1 shows several negative Δ values for HYDRA (e.g., VGG16 at 80%: Δ = −1.28; WRN28-4 at 90%: Δ = −0.82). The draft acknowledges none of these counterexamples in the strengths paragraph.",
+        "\"The broader impact is positive\" — the draft states this without qualification. A review should at least consider whether compressing models might inadvertently reduce their adversarial robustness in deployment, or whether the method could be misused to prune safety-critical models beyond safe limits."
+      ],
+      "tone_issues": [
+        "The strengths section reads as promotional rather than evaluative: 'genuinely new and well-motivated,' 'go beyond standard accuracy reporting and provide mechanistic insight,' 'establishing broader utility beyond adversarial robustness.' These are advocacy statements, not critical judgments.",
+        "The questions section shifts to a deferential, almost coaching tone ('Can the authors provide an explanation...' 'How would the authors recommend...') rather than treating the identified gaps as weaknesses that must be addressed. This blunts the critical force of the observations."
+      ],
+      "improvement_requirements": [
+        "Fix the numerical conflation: the draft cites Δ (generalization-gap difference) as if it were a robust-accuracy gain. Re-audit every cited number against the paper's tables and report the correct quantity, or clearly distinguish the two metrics. This error alone undermines the draft's credibility.",
+        "Either lower the rating to 5–6 to match the written critique, or strengthen the justification for 7 by explaining why the six listed weaknesses are collectively minor. The current mismatch signals a rushed or uncalibrated assessment.",
+        "Move the VGG16 mask-stability anomaly from the questions section into weaknesses. The draft currently asks the authors to explain it, but a reviewer should flag that this partially contradicts the central narrative and press for resolution, not treat it as a curiosity.",
+        "Specify what 'formal analysis' or 'sensitivity analysis' means concretely — e.g., 'Provide a bound on score-perturbation magnitude relative to mask flipping probability' or 'Report γ sensitivity as a heatmap across all sparsity × method combinations for at least one architecture.' Without this, the criticism is unactionable.",
+        "Assess the paper's own limitations section explicitly. Does the paper fairly characterise its shortcomings? Are there gaps the paper does not acknowledge (e.g., the single-norm threat model, the absence of adaptive attacks targeting the mask)? The draft should distinguish between limitations the paper owns and those it omits."
+      ]
+    },
+    "flags": null,
+    "draft": {
+      "summary": "This paper introduces S2AP (Score-space Sharpness-aware Adversarial Pruning), a plug-in method that minimizes sharpness in the importance-score loss landscape during adversarial pruning. Rather than perturbing network weights as in prior sharpness-aware approaches (e.g., SAM, AWP), S2AP perturbs the continuous importance scores that determine the binary pruning mask and minimizes the corresponding robust loss. The authors demonstrate across multiple architectures (ResNet18, VGG16, WRN28-4, ResNet50, ViT), datasets (CIFAR-10, SVHN, ImageNet), sparsity levels (80%–99%), and pruning methods (HARP, HYDRA, RLTH) that S2AP consistently improves adversarial robustness, reduces score-space sharpness (measured via largest Hessian eigenvalue and loss-difference), and enhances mask selection stability (quantified by Hamming distance between pruning masks across epochs).",
+      "strengths": [
+        "Novel conceptual contribution: The paper introduces the idea of score-space sharpness minimization, extending sharpness-aware training principles from weight space to the importance-score domain. This is genuinely new and well-motivated by the observation that mask selection in adversarial pruning is critically sensitive to small score variations near the top-k threshold.",
+        "Comprehensive experimental validation: The evaluation spans 5 architectures (including a ViT, which is novel for adversarial pruning), 3 datasets at different scales, 4 sparsity levels, and 3 pruning methods (HARP, HYDRA, RLTH). Results consistently show robust accuracy gains (e.g., +1.95 pp on ResNet18/CIFAR10/HYDRA at 95% sparsity; +18.44 pp on VGG16/SVHN/HYDRA at 90% sparsity).",
+        "Well-designed ablation studies: Table 5 shows mask-only robust accuracy (before finetuning), confirming S2AP's gains are independent of the finetuning objective. Table 13 directly compares weight-space (AWP) vs. score-space (S2AP) perturbations, demonstrating the superiority of score-space perturbation.",
+        "Multi-faceted analysis of sharpness and stability: Sharpness is measured via both largest Hessian eigenvalue (Figures 1c, 2) and loss-difference under score perturbation (Figure 3, Table 14). Mask stability is quantified via normalized Hamming distance (Figures 1b, 4, 6, 7). These analyses go beyond standard accuracy reporting and provide mechanistic insight.",
+        "Plug-in design and generality: S2AP wraps existing AP methods without modifying their core logic. The paper further demonstrates applicability to structured pruning (Table 9), standard clean pruning (Table 11), and corruption robustness (Table 12), establishing broader utility beyond adversarial robustness."
+      ],
+      "weaknesses": [
+        "Computational overhead: S2AP adds ~15% overhead (Table 7), which is non-trivial for large-scale settings. The paper acknowledges this limitation but offers no concrete mitigation strategy beyond a brief suggestion about single-step approximations (Ji et al., 2024).",
+        "Hyperparameter sensitivity: The γ parameter requires per-model, per-dataset tuning (values range from 0.00075 to 0.01 across settings, Sect. 4.1). Only a brief γ-selection plot is provided (Figure 5) for one setting. Sensitivity analysis across sparsity levels and method combinations is lacking.",
+        "Limited theoretical analysis: While the empirical evidence for score-space over weight-space perturbation is clear (Table 13), the paper provides no formal analysis of why perturbing scores should be more effective than perturbing weights during mask search. The discussion in Appendix B.5 remains speculative.",
+        "Inconsistent mask stability on VGG16: Figures 7(a-l) show that for VGG16 models at certain sparsity levels, the original methods exhibit better mask stability than S2AP. This is briefly noted but not explained, and it appears to contradict the paper's central narrative that sharpness minimization improves stability.",
+        "Restricted threat model: All adversarial evaluations use ℓ∞ PGD-10 with ε=8/255 and AutoAttack. No results are provided for other perturbation norms (e.g., ℓ2), attack strengths, or adaptive attacks that might target the pruning mask specifically.",
+        "Missing comparison to other flat-minima methods: The paper compares only to weight-space AWP during pruning (Table 13) and finetuning. Comparisons to other sharpness-aware methods (e.g., adaptive SAM, Fisher-penalty) in the pruning context are absent."
+      ],
+      "questions": [
+        "The mask stability analysis reveals that for VGG16 models, S2AP sometimes performs worse than the original methods (Figure 7). Can the authors provide an explanation for this architecture-dependent behavior? Is it related to VGG16's lack of skip connections, making score-space optimization inherently noisier?",
+        "The γ hyperparameter is tuned per architecture/dataset combination. How would the authors recommend practitioners set γ in a new setting without an extensive grid search? Is there a relationship between γ and the network depth, width, or the score initialization scale?",
+        "The paper argues that S2AP improves mask stability by reducing score-space sharpness. However, Figures 1b and 4 show spikes in Hamming distance right after the warm-up phase. Could this indicate that S2AP primarily helps by regularizing the early pruning decisions rather than continuously improving stability throughout training?",
+        "The evaluation uses TRADES loss exclusively. How does S2AP behave with other robust training objectives (e.g., standard PGD-AT, MART)? Is the sharpness-minimization effect in score space agnostic to the choice of robust loss?"
+      ],
+      "limitations_and_societal_impact": "The authors acknowledge the computational overhead (~15%) and note that single-step approximations could mitigate this in future work. They also recognize that AP methods are not yet well-adapted to transformer architectures, though they provide preliminary ViT results. The paper does not identify significant ethical concerns; the work is purely defensive, aimed at improving the robustness of compressed models. The broader impact is positive, as more robust and compact models are beneficial for resource-constrained deployment scenarios (e.g., edge devices, mobile applications) where adversarial vulnerabilities could have safety implications.",
+      "rating": 7,
+      "confidence": 4,
+      "ethics_flag": false
+    }
+  }
+}

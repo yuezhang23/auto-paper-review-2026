@@ -21,7 +21,8 @@ from typing import Callable, Sequence
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
+from sklearn.model_selection import (RepeatedStratifiedKFold, StratifiedKFold,
+                                     cross_val_score)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -30,6 +31,9 @@ from experiments.common import stats as S
 SEED = 42
 N_SPLITS = 5
 N_REPEATS = 20
+N_PERMUTATIONS = 200
+#: Permutation testing runs on this model only — see evaluate_arms.
+PERMUTATION_MODEL = "logreg"
 
 
 def make_models() -> dict[str, Callable[[], Pipeline]]:
@@ -99,14 +103,25 @@ def evaluate_arms(arms: dict[str, tuple[np.ndarray, Callable[[], Pipeline] | Non
             entry[model_name] = {
                 "accuracy": evaluate(X, y, use, cv=cv, scoring="accuracy"),
                 "macro_f1": evaluate(X, y, use, cv=cv, scoring="f1_macro"),
-                "permutation_p": S.permutation_test(
-                    lambda labels, _X=X, _f=use: float(
-                        cross_val_score(_f(), _X, labels,
-                                        cv=RepeatedStratifiedKFold(n_splits=N_SPLITS, n_repeats=2,
-                                                                   random_state=SEED),
-                                        scoring="accuracy").mean()),
-                    y, n_perm=200, seed=SEED),
             }
+        # The permutation test answers one question — is this above chance at all — so it
+        # runs on the cheap linear model only, over a single non-repeated split. Running it
+        # for the 300-tree forest as well would mean thousands of extra fits for an answer
+        # the logistic regression already gives.
+        perm_model = PERMUTATION_MODEL if PERMUTATION_MODEL in models else next(iter(models))
+        perm_factory = ((lambda f=custom, m=models[perm_model]: f(m)) if custom
+                        else models[perm_model])
+        entry["permutation"] = {
+            "model": perm_model,
+            "n_perm": N_PERMUTATIONS,
+            "p": S.permutation_test(
+                lambda labels, _X=X, _f=perm_factory: float(
+                    cross_val_score(_f(), _X, labels,
+                                    cv=StratifiedKFold(n_splits=N_SPLITS, shuffle=True,
+                                                       random_state=SEED),
+                                    scoring="accuracy").mean()),
+                y, n_perm=N_PERMUTATIONS, seed=SEED),
+        }
         results[arm] = entry
 
     if base and base in results:

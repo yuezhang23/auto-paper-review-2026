@@ -1,0 +1,108 @@
+{
+  "review": {
+    "summary": "This paper addresses conformal prediction under corrupted (noisy/missing) training labels when privileged information (PI) is available only during training. It contributes: (1) a theoretical analysis of how inaccurate weight estimates affect the validity of Privileged Conformal Prediction (PCP) and Weighted Conformal Prediction (WCP), identifying conditions under which coverage remains valid despite weight errors; (2) Uncertain Imputation (UI), a calibration method that imputes corrupted labels with uncertainty-preserving residuals sampled from a reference set, bypassing weight estimation; and (3) a TriplyRobust scheme that unions Naive CP, PCP, and UI intervals to guarantee validity when at least one component's assumptions hold. Experiments on synthetic and real benchmarks demonstrate the methods, though real-data evaluations rely on artificially induced corruptions and a somewhat artificial PI construction.",
+    "strengths": [
+      "The robustness analysis of PCP/WCP to weight inaccuracies (Theorems 2–3) is novel and yields a practically useful insight: when Naive CP over-covers, PCP tolerates large weight errors across most of the parameter space, whereas when Naive CP under-covers, weight estimates must be accurate within a narrow interval for validity to hold. The synthetic experiments in Figures 2 and 8 corroborate this structure.",
+      "Uncertain Imputation (UI) is a creative and well-motivated approach. The core idea — imputing corrupted labels by adding sampled residuals from a reference set conditioned on PI — preserves label uncertainty in a principled way and is supported by a genuine theoretical guarantee (Theorem 4). Across the five real benchmarks (Figure 5) and the NSLM causal inference task (Figure 11), UI consistently achieves nominal coverage where PCP with estimated weights and Naive CP do not.",
+      "The TriplyRobust union scheme (Section 3.3, Theorem 5) neatly composes the complementary validity conditions of Naive CP, PCP, and UI. The synthetic oracle/degenerate experiment (Figure 3) demonstrates that the union is not excessively conservative when at least one component is reliable.",
+      "The paper is clearly written, well-organized, and situates itself thoroughly in the conformal prediction, privileged information, and noisy-label literatures. The theoretical appendices are detailed, and the code is publicly released."
+    ],
+    "weaknesses": [
+      "The assumptions for Theorem 4 are stringent, and the paper's own empirical check (Appendix F.5, Table 4) reports partial correlations of ~0.18 between interval endpoints and residual errors for the House dataset, alongside non-negligible values for other datasets. These correlations indicate violations of the independence condition (R ⊥ C^UI | Z). The paper does not reconcile this: if the guarantee's premises are violated in practice, the claim that UI is \"theoretically grounded\" in the contexts where it is actually applied is weakened. The authors argue the method is robust to mild violations (Appendix F.5), but no formal robustness analysis is provided to quantify how much violation can be tolerated.",
+      "All real-dataset experiments use artificially induced label corruptions (Appendix E.1). While the corruption mechanism is carefully designed, it remains synthetic: corruption probabilities are engineered as a deterministic function of Z rather than drawn from a naturally occurring process. There is no evaluation on datasets with genuine label noise or missingness (e.g., crowdsourced annotations, sensor failures). This limits confidence that the methods transfer to real-world corruption regimes, where the missingness mechanism may be unknown or misspecified.",
+      "The PI construction in real-data experiments — selecting the feature most correlated with Y and removing it from X — is artificial. True privileged information typically arises from a different data modality (e.g., clinical reports alongside images, annotator metadata alongside labels). The current construction guarantees that Z is strongly predictive of Y by design, which may inflate UI's apparent effectiveness and does not test the method under more realistic PI configurations where Z is only modestly informative.",
+      "The robustness analysis (Theorems 2–3) characterizes validity regions in terms of unknown quantities (the true weights, the relationship between k^CP and k^WCP). Since neither is available to a practitioner at test time, the analysis provides retrospective insight but no diagnostic or bound that can be estimated from data. The paper acknowledges this (Section 5) but does not propose any remedy.",
+      "The paper does not empirically compare UI against existing conformal prediction methods designed for noisy labels, such as Einbinder et al. (2023) or Sesia et al. (2024). The only baselines are Naive CP, PCP, and a naive mean-imputation scheme. Without comparisons to these directly relevant methods, the empirical case for UI's advantage is incomplete.",
+      "The TriplyRobust union, while theoretically clean, inflates intervals noticeably on real data when PCP uses estimated weights (Figure 16). The paper does not quantify whether this inflation is prohibitive relative to the coverage benefit, nor does it explore alternatives such as adaptive weighting or selection among the three components."
+    ],
+    "questions": [
+      "The UI method requires a reference set with clean labels to estimate the residual distribution E|Z. In settings where all labels have some degree of corruption (e.g., symmetric label noise rather than missingness), how should practitioners proceed? Can the reference set be constructed from the least-corrupted samples, or does UI fundamentally require a fully clean subset?",
+      "Theorem 4 assumes the density of Y|X,Z is peaked inside C^UI. Could the authors provide concrete examples where this assumption would be violated (e.g., multimodal conditionals with modes outside the interval), and discuss whether such failures could be detected from the available data or mitigated by widening intervals?",
+      "For the real-data experiments, the PI is constructed by removing the feature most correlated with Y from X. How would UI perform if PI were a genuinely different modality (e.g., text reports for medical images) with weaker or more complex predictive relationships? The weak-PI experiment in Figure 15 is a start, but results on a dataset with naturally separate modalities would be more informative.",
+      "The robustness analysis (Theorems 2–3) yields validity regions in terms of unobservable quantities. Have the authors considered developing a data-driven diagnostic — for instance, estimating the relationship between k^CP and k^WCP from a held-out set or using bootstrap methods — that could guide practitioners on whether their estimated weights are likely safe?"
+    ],
+    "limitations_and_societal_impact": "The authors acknowledge several limitations in Section 5: the strong ignorability-type assumption (X,Y) ⟂ M | Z, the need for accurate estimation of either M|Z or Y|Z, and the dependence of label variability on PI. They also note that the robustness validity conditions for WCP/PCP cannot currently be estimated from data. These acknowledgments are candid but somewhat cursory — the paper would benefit from a more detailed discussion of when the UI assumptions are likely to fail and what practitioners should do in those cases. No significant negative societal impacts are identified; the work aims to improve reliability of uncertainty quantification in high-stakes settings with imperfect data, which is a positive contribution. No specific ethical red flags are present.",
+    "rating": 5,
+    "confidence": 3,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [
+      "crit",
+      "revise"
+    ],
+    "context_mode": "full",
+    "draft_rating": 7,
+    "final_rating": 5,
+    "critique": {
+      "thoroughness": {
+        "notes": "The draft identifies the paper's three contributions and summarizes each, but it never engages with the paper's actual technical argumentation at depth. It does not assess whether the theoretical proofs in the appendix are correct or even note that proof verification was not performed. It does not evaluate whether the paper adequately compares against relevant baselines from the noisy-label conformal prediction literature (e.g., Einbinder et al. 2023, Sesia et al. 2024) beyond Naive CP and Naive Imputation. The review also fails to assess whether the experimental protocol is reproducible — it notes that code is released but does not comment on whether hyperparameter choices, dataset splits, and corruption mechanisms are fully specified. The 'Strengths' section is largely a re-description of the paper's claims rather than an independent appraisal of their soundness.",
+        "rating": 2
+      },
+      "internal_coherence": {
+        "notes": "There is a significant unresolved tension: the review praises UI as 'theoretically grounded (Theorem 4)' and 'empirically effective across multiple benchmarks' in Strengths, but Weaknesses then reports that the empirical check of Theorem 4's assumptions shows 'non-trivial violations' with partial correlations of ~0.18 for House. The review never reconciles this — does the violation matter or not? Similarly, the experimental evaluation is called 'thorough' but then faulted for using only synthetic corruptions and a 'somewhat contrived' PI construction. These tensions are left dangling rather than synthesized into a coherent judgment.",
+        "rating": 2
+      },
+      "score_comment_consistency": {
+        "notes": "A 7/10 with confidence 4/5 is too high for a review whose Weaknesses section identifies: (1) Theorem 4 assumptions are 'quite stringent' with empirical evidence of violations, (2) all real-data corruptions are synthetic, (3) PI construction is 'contrived,' (4) the robustness analysis offers 'limited actionable guidance,' and (5) TriplyRobust shows 'noticeable interval inflation.' The review never explains why these substantial concerns — which touch both theory and empirics — do not pull the score toward the 4-5 range. The confidence of 4/5 also seems inflated given the reviewer did not verify the proofs.",
+        "rating": 1
+      },
+      "vague_statements": [
+        "\"The assumptions for Theorem 4 (UI validity) are quite stringent\" — the review does not explain what makes them stringent relative to standard assumptions in the conformal prediction or missing-data literature, nor which specific assumption is the least likely to hold in practice.",
+        "\"limited ecological validity\" — this is not tied to any concrete requirement; the review should state what a realistic corruption would look like and how it would differ from the paper's setup.",
+        "\"somewhat contrived\" — the review does not specify what a non-contrived PI construction would be or why the paper's approach undermines the conclusions.",
+        "\"limited actionable guidance for practitioners\" — the review does not say what would constitute actionable guidance, e.g., a diagnostic test or a bound that could be estimated from data.",
+        "\"raising concerns about practical efficiency\" — the review does not quantify the inflation, compare it to acceptable bounds, or suggest whether it is prohibitive."
+      ],
+      "coverage_gaps": [
+        "The review never assesses whether the paper's theoretical proofs (Appendix A) are correct or notes that proof verification was omitted.",
+        "The review does not evaluate whether the paper's baseline comparisons are adequate — for example, does the paper compare UI against methods from Einbinder et al. (2023) or Sesia et al. (2024) beyond Naive CP?",
+        "The review does not assess the paper's own discussion of limitations (Section 5) — it mentions that the authors acknowledge limitations but does not judge whether those acknowledgments are sufficient or whether important limitations are omitted.",
+        "The review does not assess the paper's related-work coverage: are there missing references, or does the paper adequately distinguish its contribution?",
+        "The review does not evaluate whether the experimental protocol is fully reproducible — e.g., are all hyperparameters, dataset splits, and corruption-mechanism details sufficient?"
+      ],
+      "hedging_issues": [
+        "\"The partial correlations reported (e.g., ~0.18 for House) suggest non-trivial violations\" — the review asserts this with unwarranted certainty; it does not establish what threshold of partial correlation would constitute a 'non-trivial' violation or whether 0.18 is large enough to invalidate the guarantee.",
+        "\"somewhat aspirational in practice\" — this is evasive; the review should state directly whether it believes Theorem 4's guarantee is likely to hold in practice or not, given the reported correlations."
+      ],
+      "tone_issues": [
+        "The Strengths section reads as a paper summary rather than a critical appraisal — phrases like 'is a creative alternative,' 'elegantly unifies,' and 'convincingly demonstrates' are promotional rather than evaluative, especially given the substantive weaknesses identified later."
+      ],
+      "improvement_requirements": [
+        "Reconcile the tension between praising UI as theoretically grounded and empirically effective while reporting that its key assumptions show non-trivial empirical violations (partial correlation ~0.18). The revision must state explicitly whether the reviewer believes Theorem 4's guarantee is reliable in practice and, if so, why the reported correlations do not undermine it.",
+        "Justify the 7/10 rating given the identified weaknesses, or lower it. The revision must explain why concerns about assumption violations, synthetic-only corruptions, contrived PI, limited practical guidance, and interval inflation collectively warrant a score of 7 rather than a substantially lower one.",
+        "Either verify the theoretical proofs in Appendix A and report the result, or explicitly note that proof verification was not performed and adjust the confidence score accordingly. A confidence of 4/5 is inconsistent with unverified proofs.",
+        "Replace vague criticisms with specific, actionable ones. For example, instead of calling the PI construction 'somewhat contrived,' state precisely what experimental design would have been more realistic and whether the current design likely biases results in a particular direction.",
+        "Assess whether the paper's baseline comparisons are adequate — specifically, should the paper have compared UI against methods from Einbinder et al. (2023) or Sesia et al. (2024), and if so, does their absence weaken the empirical claims?"
+      ]
+    },
+    "flags": null,
+    "draft": {
+      "summary": "This paper studies conformal prediction under corrupted (noisy/missing) training labels when privileged information (PI) is available only at training time. It makes three contributions: (1) a theoretical analysis of how inaccurate weight estimates affect the validity of Privileged Conformal Prediction (PCP) and Weighted Conformal Prediction (WCP), identifying precise conditions under which coverage remains valid despite weight errors; (2) Uncertain Imputation (UI), a novel calibration method that imputes corrupted labels with uncertainty-preserving residuals sampled from a reference set, bypassing the need for weight estimation; and (3) a TriplyRobust scheme that unions Naive CP, PCP, and UI intervals to guarantee validity when at least one component's assumptions hold. Theoretical guarantees are provided for each method, and experiments on synthetic and real benchmarks demonstrate the practical effectiveness of UI and the robustness analysis.",
+      "strengths": [
+        "The theoretical analysis of PCP/WCP robustness to weight inaccuracies (Theorems 2 and 3) is novel and provides concrete, interpretable conditions — e.g., the insight that when Naive CP over-covers, PCP tolerates large weight errors, but when Naive CP under-covers, weights must be accurate (Section 3.1.2, Figures 2 and 8).",
+        "Uncertain Imputation (UI) is a creative alternative to weight-based approaches. The core idea — imputing corrupted labels by adding sampled residuals from a reference set to preserve label uncertainty — is well-motivated, theoretically grounded (Theorem 4), and empirically effective across multiple benchmarks (Figures 1, 5, 11).",
+        "The TriplyRobust scheme (Section 3.3, Theorem 5) elegantly unifies complementary validity conditions, ensuring coverage when at least one of Y|X, M|Z, or Y|Z is well-estimated. The synthetic experiment (Figure 3) convincingly demonstrates robustness without excessive conservatism.",
+        "The experimental evaluation is thorough, spanning two synthetic setups, five real-world regression benchmarks (Facebook1/2, Bio, House, MEPS19), and a causal inference task (NSLM), with 30 random splits and careful ablation of error sampling methods (Figures 12-14).",
+        "Code is publicly released, and the paper is well-situated in the broader conformal prediction and privileged information literature (Sections 1-2, Appendix B)."
+      ],
+      "weaknesses": [
+        "The assumptions for Theorem 4 (UI validity) are quite stringent: independence of residual errors from both the predictor output ĝ and the constructed interval C^UI, conditional on Z, plus the density-peak condition. The authors acknowledge this (Section 3.2) and provide a brief empirical check (Appendix F.5, Table 4), but the partial correlations reported (e.g., ~0.18 for House) suggest non-trivial violations, making the theoretical guarantee somewhat aspirational in practice.",
+        "All real-dataset experiments use artificially induced label corruptions rather than naturally occurring noisy or missing labels. The corruption mechanism (Appendix E.1) is carefully designed but remains synthetic, limiting ecological validity. Results on datasets with real corruption, such as crowdsourced labels, would strengthen the empirical case.",
+        "The PI construction in real-data experiments — selecting the feature most correlated with Y and removing it from X — is somewhat contrived. True privileged information typically arises from different modalities (e.g., clinical reports accompanying images), not from removing a correlated covariate. This weakens the realism of the experimental setup.",
+        "The robustness analysis for inaccurate weights (Theorems 2, 3) determines validity regions in terms of the unknown true weights and the relationship between k^CP and k^WCP. Since neither is available in practice, the analysis provides retrospective insight but limited actionable guidance for practitioners trying to verify whether their estimated weights fall in the safe region.",
+        "The TriplyRobust method, while theoretically appealing, is simply the union of three intervals. Although Figure 3 suggests limited efficiency loss when only one component is oracle, Figure 16 shows noticeable interval inflation on real data when PCP uses estimated weights, raising concerns about practical efficiency."
+      ],
+      "questions": [
+        "The UI method requires a reference set with clean labels to estimate the residual distribution E|Z. How should practitioners proceed when all labels have some degree of corruption (e.g., label noise rather than missingness), making a clean reference set unavailable?",
+        "Theorem 4's assumption that the density of Y|X,Z is peaked inside the interval C^UI is stated to be 'relatively mild' (Section 3.2). Could the authors elaborate on when this assumption would fail in practice, and whether violations could be detected or mitigated?",
+        "The real-data experiments use the feature most correlated with Y as PI. Would the authors expect UI to remain competitive if PI were a genuinely different modality (e.g., text reports), potentially with weaker predictive power for Y? The weak-PI experiment in Figure 15 is a start, but more realistic scenarios would be informative.",
+        "For the TriplyRobust approach: have the authors considered adaptive weighting of the three methods rather than a hard union, perhaps using calibration data to estimate which component is most reliable?"
+      ],
+      "limitations_and_societal_impact": "The authors explicitly acknowledge key limitations: the requirement that (X,Y) is independent of M given Z (similar to strong ignorability in causal inference), the need for accurate estimation of either M|Z or Y|Z, and the assumption that label variability depends only on PI (Section 5). The paper does not discuss potential negative societal impacts in detail, though the general concerns about ML deployment in high-stakes settings are noted. The methods could improve reliability of prediction sets in sensitive applications (healthcare, criminal justice) where data quality is imperfect, which is a positive contribution. No specific ethical red flags are present.",
+      "rating": 7,
+      "confidence": 4,
+      "ethics_flag": false
+    }
+  }
+}

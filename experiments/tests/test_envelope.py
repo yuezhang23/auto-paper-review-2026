@@ -84,10 +84,13 @@ def test_table_escapes_pipes_and_flattens_newlines():
     assert "x\\|y" in out and "line1 line2" in out
 
 
-def test_fmt_estimate_never_shows_a_bare_underpowered_number():
-    est = {"value": 0.4, "ci_low": 0.1, "ci_high": 0.7, "n": 3,
+def test_fmt_estimate_marks_underpowered_but_still_shows_the_effect():
+    """Hiding an effect size loses information; the interval already shows the uncertainty."""
+    est = {"value": 0.4, "ci_low": 0.1, "ci_high": 0.7, "n": 22,
            "method": "bootstrap", "underpowered": True}
-    assert mdfmt.fmt_estimate(est) == "n/a (n=3)"
+    assert mdfmt.fmt_estimate(est) == "0.400 [0.100, 0.700] †"
+    # Suppression stays available for cells so thin the number would mislead.
+    assert mdfmt.fmt_estimate(est, suppress_underpowered=True) == "n/a (n=22)"
     ok = {**est, "n": 200, "underpowered": False}
     assert mdfmt.fmt_estimate(ok) == "0.400 [0.100, 0.700]"
     assert mdfmt.fmt_estimate(None) == "—"

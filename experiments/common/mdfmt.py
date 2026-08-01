@@ -57,17 +57,26 @@ def fmt_num(value: float | None, digits: int = 3, *, pct: bool = False,
     return f"+{s}" if signed and v > 0 else s
 
 
+#: Appended to an underpowered estimate. Marking beats hiding: an effect size with a wide
+#: interval is information, and the interval already shows the uncertainty. Suppression is
+#: reserved for cells so thin the number would be actively misleading (see `fmt_rate`, and
+#: `suppress_underpowered=True` for rates broken out by a sparse category).
+UNDERPOWERED_MARK = " †"
+
+
 def fmt_estimate(est: Estimate | None, *, digits: int = 3, pct: bool = False,
-                 signed: bool = False, show_n: bool = False, dash: str = "—") -> str:
+                 signed: bool = False, show_n: bool = False, dash: str = "—",
+                 suppress_underpowered: bool = False) -> str:
     """``0.376 [0.310, 0.445]`` — never a bare point estimate.
 
-    An underpowered estimate renders as ``n/a (n=3)`` so a reader cannot mistake a
-    three-observation cell for a result.
+    An underpowered estimate keeps its value but gains a ``†``, so a reader sees both the
+    effect and the warning. Pass ``suppress_underpowered=True`` where even showing the
+    number would mislead — a coverage rate over three issues, say.
     """
     if not est or est.get("value") is None:
         n = (est or {}).get("n", 0)
         return f"n/a (n={n})" if n else dash
-    if est.get("underpowered"):
+    if est.get("underpowered") and suppress_underpowered:
         return f"n/a (n={est.get('n', 0)})"
     body = fmt_num(est["value"], digits, pct=pct, signed=signed)
     lo, hi = est.get("ci_low"), est.get("ci_high")
@@ -75,6 +84,8 @@ def fmt_estimate(est: Estimate | None, *, digits: int = 3, pct: bool = False,
         body += f" [{fmt_num(lo, digits, pct=pct)}, {fmt_num(hi, digits, pct=pct)}]"
     if show_n:
         body += f" (n={est.get('n', 0)})"
+    if est.get("underpowered"):
+        body += UNDERPOWERED_MARK
     return body
 
 
