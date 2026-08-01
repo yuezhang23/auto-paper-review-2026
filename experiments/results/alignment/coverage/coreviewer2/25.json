@@ -1,0 +1,229 @@
+{
+  "stem": "25",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that the core insight is from prior work (DAPO, SPEED, GRESO) and that the conceptual advance over existing filtering strategies is modest, directly matching the limited-novelty concern.",
+      "evidence_span": "PCL's primary novelty is the value-model-based filtering mechanism, which is a genuine practical improvement—replacing costly rollouts with a learned estimator—but the conceptual advance over existing filtering strategies is modest.",
+      "evidence_verified": true,
+      "span_start": 1045,
+      "span_end": 1277,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review never mentions missing prior works on active batch selection or curriculum RL (Mindermann, Ash, Parker-Holder, Ye, Muldrew, Kawaguchi, MoPPS) and does not flag inadequate related-work coverage as a concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly cites specific marginal gaps (0.2–0.6 points) between PCL and baselines, matching the concern that gains are often under 1%.",
+      "evidence_span": "Several performance gaps between PCL and the next-best method are within 0.2–0.6 points on MATH500 (e.g., PCL 83.4 vs. GRPO 83.0 on Qwen3-4B; Table 1).",
+      "evidence_verified": true,
+      "span_start": 2381,
+      "span_end": 2532,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate explicitly notes that evaluation is restricted to math benchmarks and that claims of generality are untested for code generation, dialogue, and other domains, directly matching the concern.",
+      "evidence_span": "Evaluation is restricted to mathematical reasoning benchmarks (MATH, DeepScaleR with MATH500, OlympiadBench, Minerva, AMC, AIME). The authors acknowledge this (Appendix J) but the paper's claims of generality are untested for code generation, multi-step tool use, or dialogue",
+      "evidence_verified": true,
+      "span_start": 1387,
+      "span_end": 1662,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review never mentions binary rewards, partial/continuous reward settings, creative writing, or how intermediate difficulty would be defined outside the binary case.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "The candidate raises the specific concern about the value model lagging behind the policy, limited empirical validation, and lack of diagnostics for prediction degradation — directly overlapping with the committee's concern about value-model reliability.",
+      "evidence_span": "The value model is always one step behind the policy (V^{π_{t-1}} used at step t). The authors argue π_t ≈ π_{t+1} and cite Wang et al. (2025b) for stability of difficulty rankings, but the empirical validation is limited to a brief mention that importance-sampling correction did not help (Section 7). No diagnostic is provided to quantify how much the value predictions degrade due to this lag over the course of training.",
+      "evidence_verified": true,
+      "span_start": 2794,
+      "span_end": 3218,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not discuss scarcity of intermediate-difficulty prompts early or late in training; the questions about distributional drift address value-model training coverage, not the scarcity of ≈50%-success prompts themselves.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 1,
+      "reason": "The candidate questions whether training exclusively on intermediate prompts causes catastrophic forgetting on easy/hard regions and whether prompt-level generalization holds — directly matching the concern about reduced diversity and regression.",
+      "evidence_span": "could PCL lead to catastrophic forgetting on certain difficulty regions?",
+      "evidence_verified": true,
+      "span_start": 4191,
+      "span_end": 4263,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the doubled memory footprint from maintaining a second, comparably sized value model.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 1,
+      "reason": "The candidate explicitly calls out the absence of error bars, confidence intervals, and multi-seed statistics, matching the concern about unreported variance and statistical significance.",
+      "evidence_span": "The paper reports no error bars, confidence intervals, or multi-seed statistics, making it unclear whether these small margins are statistically significant or within noise.",
+      "evidence_verified": true,
+      "span_start": 2533,
+      "span_end": 2706,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review never discusses implicit label rebalancing, dataset average reward being far from 0.5, or how filtering near 0.5 interacts with label imbalance.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review never mentions LLM-as-judge methods or the missing connection between value-model-based difficulty estimation and LLM-as-judge.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers the core concerns about limited novelty (I01), marginal gains (I03), math-only evaluation (I04), value-model reliability (I06), reduced diversity/forgetting (I08), and missing variance reporting (I10). It systematically misses concerns about missing related work citations (I02), binary-reward assumptions (I05), scarcity of intermediate-difficulty prompts (I07), doubled memory footprint (I09), implicit label rebalancing (I11), and LLM-as-judge connections (I12).",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 6,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 6,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The core insight that intermediate-difficulty prompts are most effective for RL training is established in prior work (DAPO, SPEED, GRESO). PCL's primary novelty is the value-model-based filtering mechanism, which is a genuine practical improvement—replacing costly rollouts with a learned estimator—but the conceptual advance over existing filtering strategies is modest. The batch-size finding (Section 3.1) is more novel but is not the centerpiece of the PCL algorithm itself.",
+        "reason": "Directly echoes I01: the core insight comes from prior work (DAPO, SPEED, GRESO), the primary novelty (value-model filtering) is a practical improvement but the conceptual advance is modest.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Evaluation is restricted to mathematical reasoning benchmarks (MATH, DeepScaleR with MATH500, OlympiadBench, Minerva, AMC, AIME). The authors acknowledge this (Appendix J) but the paper's claims of generality are untested for code generation, multi-step tool use, or dialogue, where the implicit assumption of prompt-level generalization (training on intermediate prompts improves performance on easy/hard ones) may not hold due to weaker structural similarities between prompts.",
+        "reason": "Mirrors I04: evaluation is confined to math reasoning, and the candidate explicitly notes generalization to code, tool use, and dialogue is untested.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Baseline comparisons have important asymmetries: SPEED runs crashed within a few hours on most settings (Section 5.1), and GRESO could not be evaluated on DeepScaleR due to its reliance on multi-epoch dictionary accumulation. While these failures partly reflect real-world robustness issues with those methods, they weaken the empirical comparison—PCL's convergence-time advantage over SPEED (which crashed) is not informative, and the summary's 18–47% figure should only reference properly-running baselines.",
+        "reason": "No human issue addresses the specific baseline-comparison asymmetry: SPEED crashing and GRESO being unevaluable on DeepScaleR, which undermines the empirical comparison in a way distinct from I02 (missing citations/comparisons) or I03 (marginal gains).",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Several performance gaps between PCL and the next-best method are within 0.2–0.6 points on MATH500 (e.g., PCL 83.4 vs. GRPO 83.0 on Qwen3-4B; Table 1). The paper reports no error bars, confidence intervals, or multi-seed statistics, making it unclear whether these small margins are statistically significant or within noise. For DeepScaleR, the average across six benchmarks likewise lacks variance estimates.",
+        "reason": "The primary thrust is the absence of error bars, confidence intervals, and multi-seed statistics to assess whether small margins (0.2–0.6 points) are significant — this is I10, not I03 (which only flags marginal gains without raising the variance-reporting issue).",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The value model is always one step behind the policy (V^{π_{t-1}} used at step t). The authors argue π_t ≈ π_{t+1} and cite Wang et al. (2025b) for stability of difficulty rankings, but the empirical validation is limited to a brief mention that importance-sampling correction did not help (Section 7). No diagnostic is provided to quantify how much the value predictions degrade due to this lag over the course of training.",
+        "reason": "Directly matches I06: the concern that the value model lags one step behind the policy, with limited empirical validation of how much predictions degrade, echoes R2's point about value-model accuracy when rollouts and policy updates happen simultaneously.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The value model is trained exclusively on filtered prompts near τ=0.5 (Eq. 2). As training progresses and the policy improves, prompts that were previously too hard become intermediate. Could the value model, having never seen these prompts in its training data, systematically misestimate their difficulty, causing PCL to miss the very prompts it should be selecting? How does PCL guard against this distributional drift—does the k× oversampling of the candidate pool (k=4) provide sufficient coverage, or would periodic unfiltered value-model training help?",
+        "reason": "Raises a specific mechanism not in the human list: the value model is trained only on filtered prompts near τ=0.5, so as the policy improves and harder prompts become intermediate, the value model may systematically misestimate them due to distributional drift in its own training data.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The paper's central assumption is prompt-level generalization: training on intermediate-difficulty prompts improves performance on both easier and harder ones. Have the authors tested this explicitly—e.g., by measuring held-out accuracy on prompts deliberately excluded from training (very easy or very hard bins) throughout a PCL run? If generalization degrades for out-of-distribution prompts, could PCL lead to catastrophic forgetting on certain difficulty regions?",
+        "reason": "Matches I08: the candidate asks whether filtering for intermediate prompts causes catastrophic forgetting on excluded difficulty regions, which is the same concern about reduced diversity causing regression on easy/hard tasks.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The optimal batch size finding (Section 3.1) depends on the sublinear-to-linear transition in generation time, which is hardware- and implementation-dependent. What practical guidance can the authors offer for practitioners to identify this sweet spot without replicating the full ~100K GPU-hour ablation? Is there a simple diagnostic (e.g., measuring generation time at a few batch sizes and fitting a curve) that generalizes across setups?",
+        "reason": "No human issue addresses the hardware-dependence of the optimal-batch-size finding or the need for practical diagnostic guidance to find the sweet spot without a ~100K GPU-hour ablation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Figure 18 shows the 1.7B value model substantially underperforming 4B/8B on DeepScaleR even after 100+ steps. Is this purely a capacity issue, or would the 1.7B model catch up given more training? If capacity is the bottleneck, what is the recommended minimum value-model-to-policy size ratio?",
+        "reason": "No human issue specifically asks about the minimum value-model-to-policy size ratio based on the 1.7B vs. 4B/8B underperformance observation; I06 is about general reliability, not capacity scaling, and I09 is about memory cost, not whether smaller models suffice.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "a7b9eefc9aeb0c93",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

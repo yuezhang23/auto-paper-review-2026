@@ -1,0 +1,255 @@
+{
+  "stem": "532",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review mentions the STS loss weights (α=2, β=5, γ=0.5) but does not raise the concern that the PRO temperature τ, per-dataset K⁺/K⁻, and task-specific instruction prompts are unreported. The core reproducibility concern — that exact values for these hyperparameters are missing — is not addressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review directly questions the undefined scheduling mechanism of the dynamic sampler: it asks about dataset scheduling policy across iterations, dataset ordering effects, and handling when datasets exceed GPUs. This is the same concern as I02 — that the sampler's iteration-level decision logic is unclear.",
+      "evidence_span": "How does the dynamic sampler handle the case where the number of datasets exceeds the number of GPUs? What is the dataset scheduling policy across iterations, and could dataset ordering during training affect final performance?",
+      "evidence_verified": true,
+      "span_start": 4774,
+      "span_end": 5001,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not engage with the novelty concern at all. It never characterizes the techniques as incremental adaptations, never mentions ListNet/ListMLE/RocketQA connections, and never argues that unified formats and instruction-conditioned routing are already standard. The review focuses on missing baselines, not limited novelty.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review explicitly calls out missing comparisons to NV-Embed and Jina-v3/Task-LoRA as key multi-task baselines, directly matching the concern that these strong generalist models are absent from experiments.",
+      "evidence_span": "Missing comparisons against key multi-task baselines: The paper does not empirically compare against instruction-based multi-task approaches (e.g., TART/Instructor-style methods) or adapter-based methods (e.g., Task LoRA from Jina-embeddings-v3), despite citing both as motivation. These are directly relevant to the paper's claim of achieving multi-task performance without extra components. Comparison against a two-stage pipeline (e.g., NV-Embed-style IR pre-training followed by mixed fine-tuning) is also absent despite being criticized in the introduction.",
+      "evidence_verified": true,
+      "span_start": 1079,
+      "span_end": 1641,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not address the asymmetric loss design (three STS losses vs. one IR loss), the resulting IR cost for STS gains, or the absence of a Pareto control mechanism. This concern is entirely absent from the candidate.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review never discusses whether the term 'unified framework' is misleading, nor does it suggest 'decoupled framework' as alternative terminology. The terminology concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not ask for a mechanistic analysis of the synergistic IR→STS gain, nor does it probe whether the gain comes from the expanded negative pool, extended InfoNCE, or another factor. The geometric analysis is not critiqued in this way.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate mentions baseline fairness in terms of hyperparameter tuning budgets and training steps, but does not raise the specific concern about unreported wall-clock training time or computational cost of CoDiEmb relative to baselines. These are different concerns.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "The candidate review directly criticizes the narrow task scope, noting that experiments beyond IR+STS are limited and that clustering, reranking, and classification are not analyzed — exactly the concern that only IR and STS are addressed while MTEB covers many more categories.",
+      "evidence_span": "Generality claims are only partially validated: The framework is positioned as broadly applicable, but experiments beyond IR+STS are limited to one Pair Classification extension on a single backbone (Appendix A.3) and one full-CMTEB run with a different backbone (Appendix A.7), making cross-comparison difficult. Clustering, reranking, and classification task behavior under the framework's task-routing logic is not analyzed.",
+      "evidence_verified": true,
+      "span_start": 3387,
+      "span_end": 3814,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review never mentions that reported gains are modest or potentially attributable to evaluation noise/variance. This concern is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate mentions a sensitivity analysis in Appendix A.10 but uses it to argue that weight selection is ad-hoc, not that hyperparameter sensitivity is unexplored. It does not raise the specific concern that sensitivity to loss weights, temperatures, or learning rates beyond batch size is missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review never requests a 2×2 ablation crossing instruction prompting with the sampling method (w/ vs w/o instructions × Mixed vs CoDiEmb). This specific controlled experiment is not mentioned.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not request an IR:STS data-mixture ratio sweep to disentangle mixture effects from method effects. The concern about sweeping sampling ratios is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three of the thirteen canonical issues: the undefined dynamic sampler scheduling (I02), missing comparisons to NV-Embed and Jina-v3 (I04), and the narrow IR+STS task scope (I09). It systematically misses the other ten concerns, including major reproducibility gaps (unreported hyperparameters, training cost), novelty critiques, asymmetric loss design, modest gains, and several requested ablation experiments. The review is thorough on its own terms but does not overlap with most of the committee's specific worries.",
+  "stats": {
+    "n_issues": 13,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Missing comparisons against key multi-task baselines: The paper does not empirically compare against instruction-based multi-task approaches (e.g., TART/Instructor-style methods) or adapter-based methods (e.g., Task LoRA from Jina-embeddings-v3), despite citing both as motivation. These are directly relevant to the paper's claim of achieving multi-task performance without extra components. Comparison against a two-stage pipeline (e.g., NV-Embed-style IR pre-training followed by mixed fine-tuning) is also absent despite being criticized in the introduction.",
+        "reason": "Directly matches I04: both flag missing comparisons against NV-Embed, Jina-v3 (Task-LoRA), and instruction-based multi-task baselines like INSTRUCTOR.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The 'Mixed' baseline confounds two factors: The Mixed condition changes both the per-iteration data composition (allowing different GPUs to process different task types) and the gradient signal (mixed-task gradients). CoDiEmb additionally introduces task-specific loss routing. The improvement over Mixed cannot therefore be cleanly attributed to the single-source sampler alone, yet the paper treats the sampler as a causal contributor.",
+        "reason": "No human issue identifies the confound that the Mixed baseline simultaneously changes data composition and gradient signal, preventing clean attribution of gains to the sampler.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Baseline fairness is not established: The paper does not report whether the InfoNCE, CoSENT, and Mixed baselines received comparable hyperparameter tuning budgets, training steps, or total compute. Without this information, the performance gaps attributed to CoDiEmb's design could partly reflect unequal optimization effort.",
+        "reason": "No human issue questions whether baselines received comparable hyperparameter tuning budgets, training steps, or compute; I08 is about reporting CoDiEmb's own overhead, not baseline fairness.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Zero-shot generalization evidence is not individually examined: The paper flags three IR tasks (CovidRetrieval, MMarcoRetrieval, MedicalRetrieval) as zero-shot evaluations specifically positioned to demonstrate generalization. The main text and per-task tables report only aggregate averages; individual zero-shot results are neither highlighted nor discussed, leaving this claim unexamined.",
+        "reason": "No human issue flags that zero-shot IR results are reported only as aggregates without per-task breakdown or discussion; this is a specific, checkable reporting gap.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Loss-weight selection is ad-hoc and the ablation of STS losses is incomplete: The weights α=2, β=5, γ=0.5 are used throughout with the only justification being that they 'empirically proved sufficient.' The ablation (Table 9) removes each loss component in isolation but does not test whether a simpler two-component combination (e.g., Pearson + PRO) performs comparably, which matters because all three losses are ranking-oriented. The sensitivity analysis (Appendix A.10) shows the default configuration was non-optimal, underscoring the lack of a principled selection method.",
+        "reason": "Both concern the STS loss weights α, β, γ and their specification/justification; I01 flags them as unreported or insufficiently specified.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Generality claims are only partially validated: The framework is positioned as broadly applicable, but experiments beyond IR+STS are limited to one Pair Classification extension on a single backbone (Appendix A.3) and one full-CMTEB run with a different backbone (Appendix A.7), making cross-comparison difficult. Clustering, reranking, and classification task behavior under the framework's task-routing logic is not analyzed.",
+        "reason": "Matches I09: both criticize the narrow IR+STS scope and ask about extending to classification, clustering, and other MTEB categories.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The Mixed baseline changes both sampler behavior and gradient composition simultaneously. Could the authors provide an ablation where the single-source sampler is used but all tasks share a unified loss (e.g., only InfoNCE), to isolate the sampler's contribution from the loss-routing contribution?",
+        "reason": "A variant of A2's confound concern, proposing a specific ablation (unified-loss + single-source sampler); no human issue isolates sampler contribution from loss routing in this way.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper claims three IR tasks (CovidRetrieval, MMarcoRetrieval, MedicalRetrieval) are evaluated zero-shot, serving as generalization evidence. How does CoDiEmb's advantage over baselines hold on these tasks individually? Reporting per-task zero-shot results would strengthen the generalization argument.",
+        "reason": "Same as A4: requests per-task zero-shot results for the three IR tasks; no human issue makes this specific reporting demand.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The RankKL loss discards absolute score magnitudes in favor of rank consistency. Are there failure cases—e.g., where two sample pairs have the same rank ordering but meaningfully different absolute similarity levels—where this normalization hurts? More broadly, when would one expect rank-based losses to outperform score-based ones?",
+        "reason": "Asks about failure cases of RankKL and when rank-based losses outperform score-based ones; I07 asks for mechanistic analysis of IR→STS synergy but not this specific conceptual question about RankKL.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "How does the dynamic sampler handle the case where the number of datasets exceeds the number of GPUs? What is the dataset scheduling policy across iterations, and could dataset ordering during training affect final performance?",
+        "reason": "Directly matches I02: both ask how the dynamic sampler schedules datasets across GPUs and iterations when datasets outnumber GPUs, and whether ordering affects performance.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "For tasks like clustering or classification that lack explicit pairwise labels, how would the unified data format and task-specific loss routing adapt? What are the practical limits of generalizing the current design to new task families?",
+        "reason": "Matches I09: both ask how the framework adapts to clustering/classification tasks lacking pairwise labels and what the practical limits of generalization are.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "a2956c66396f64e7",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "stem": "16",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate explicitly calls the Theorem 4 assumptions 'stringent' and points to the paper's own empirical evidence of violations of the independence condition. This directly matches the concern that the assumption is unclear about when it holds and may be unrealistic. The candidate also notes the absence of a formal robustness analysis, echoing the reviewers' request for clarification of approximate validity under violations.",
+      "evidence_span": "The assumptions for Theorem 4 are stringent, and the paper's own empirical check (Appendix F.5, Table 4) reports partial correlations of ~0.18 between interval endpoints and residual errors for the House dataset, alongside non-negligible values for other datasets. These correlations indicate violations of the independence condition (R ⊥ C^UI | Z).",
+      "evidence_verified": true,
+      "span_start": 949,
+      "span_end": 1298,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate discusses Theorems 2–3 and their dependence on unknown quantities, which is about practical utility rather than the specific clarity concerns: difficulty following Section 3.1 theorems, inability to connect them to a robustness guarantee, and questions about Q(Z_i), the WCP threshold, and whether Theorem 1 holds for any beta. None of these specific points is raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly names the key robustness assumptions (the ignorability condition (X,Y)⟂M|Z, need for accurate estimation of M|Z or Y|Z) and explicitly states that no formal robustness analysis is provided to quantify tolerated violations. This matches the request for sensitivity analysis under assumption violations.",
+      "evidence_span": "no formal robustness analysis is provided to quantify how much violation can be tolerated",
+      "evidence_verified": true,
+      "span_start": 1570,
+      "span_end": 1659,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate argues that the robustness analysis depends on 'unknown quantities (the true weights, the relationship between k^CP and k^WCP)' that are unavailable to practitioners. This directly matches the concern that conditional assessment of weight error implicitly requires clean labels.",
+      "evidence_span": "The robustness analysis (Theorems 2–3) characterizes validity regions in terms of unknown quantities (the true weights, the relationship between k^CP and k^WCP). Since neither is available to a practitioner at test time, the analysis provides retrospective insight but no diagnostic or bound that can be estimated from data.",
+      "evidence_verified": true,
+      "span_start": 2753,
+      "span_end": 3077,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not discuss when to prefer UI over PCP. It asks about UI performance under different PI modalities but never addresses the comparative guidance question (e.g., characteristics like correlation of Z with Y).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "The candidate notes that the TriplyRobust union 'inflates intervals noticeably' and that 'the paper does not quantify whether this inflation is prohibitive.' This directly overlaps with the concern that prediction set lengths for TriplyRobust are omitted and should be reported for a complete comparison.",
+      "evidence_span": "The TriplyRobust union, while theoretically clean, inflates intervals noticeably on real data when PCP uses estimated weights (Figure 16). The paper does not quantify whether this inflation is prohibitive relative to the coverage benefit",
+      "evidence_verified": true,
+      "span_start": 3509,
+      "span_end": 3746,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not mention the ambiguous notation at line 318 about whether the residual E_i is computed on uncorrupted samples only or all samples.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not discuss the inequality symbol at lines 343–344 or whether '≥' should be '≤'.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the repeated word 'indicator' at line 176.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not discuss whether line 190 confuses training and calibration distributions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not raise the computational overhead of the Triply Robust scheme.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not ask which predictive models were used in the experiments.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not discuss the constant-noise-on-weights setup, its realism, or whether results extend to more general weight estimation errors.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention exchangeability vs. i.i.d. or ask for clarification of which assumption is used.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not request more implementation detail for estimating w(Z) or residual noise in UI, though it asks a related question about constructing reference sets when all labels are corrupted.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not suggest additional diagnostics such as calibration error, conditional coverage metrics, or more intuitive visualizations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 1,
+      "reason": "The candidate explicitly states the paper lacks empirical comparison against existing conformal prediction methods for noisy labels and names two specific prior works. This directly matches the concern about missing discussion of prior work on conformal prediction with ambiguous ground truth.",
+      "evidence_span": "The paper does not empirically compare UI against existing conformal prediction methods designed for noisy labels, such as Einbinder et al. (2023) or Sesia et al. (2024).",
+      "evidence_verified": true,
+      "span_start": 3153,
+      "span_end": 3323,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers the major soundness concerns well: the unrealistic independence assumption in Theorem 4 (I01), the lack of sensitivity analysis for key robustness assumptions (I03), the dependence on unobservable quantities for weight-error assessment (I04), and the missing comparison to prior conformal-prediction-with-noisy-labels work (I17). It also notes the omission of TriplyRobust interval quantification (I06). However, it systematically misses all the minor clarity and presentation issues (I02, I07–I10, I14), most experimental detail requests (I11, I12, I15, I16), and the specific theoretical concerns about constant-noise-on-weights (I13) and UI-vs-PCP selection guidance (I05).",
+  "stats": {
+    "n_issues": 17,
+    "n_covered": 5,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 5,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The assumptions for Theorem 4 are stringent, and the paper's own empirical check (Appendix F.5, Table 4) reports partial correlations of ~0.18 between interval endpoints and residual errors for the House dataset, alongside non-negligible values for other datasets. These correlations indicate violations of the independence condition (R ⊥ C^UI | Z). The paper does not reconcile this: if the guarantee's premises are violated in practice, the claim that UI is \"theoretically grounded\" in the contexts where it is actually applied is weakened. The authors argue the method is robust to mild violations (Appendix F.5), but no formal robustness analysis is provided to quantify how much violation can be tolerated.",
+        "reason": "Specifically addresses Theorem 4's independence condition (R ⊥ C^UI | Z), presents empirical evidence of its violation from Appendix F.5, and notes the lack of formal robustness analysis for when the assumption is violated — all core elements of I01.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "All real-dataset experiments use artificially induced label corruptions (Appendix E.1). While the corruption mechanism is carefully designed, it remains synthetic: corruption probabilities are engineered as a deterministic function of Z rather than drawn from a naturally occurring process. There is no evaluation on datasets with genuine label noise or missingness (e.g., crowdsourced annotations, sensor failures). This limits confidence that the methods transfer to real-world corruption regimes, where the missingness mechanism may be unknown or misspecified.",
+        "reason": "Concern that all experiments use artificially induced label corruptions rather than naturally occurring noise; no canonical human issue raises the synthetic-vs-real corruption distinction.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The PI construction in real-data experiments — selecting the feature most correlated with Y and removing it from X — is artificial. True privileged information typically arises from a different data modality (e.g., clinical reports alongside images, annotator metadata alongside labels). The current construction guarantees that Z is strongly predictive of Y by design, which may inflate UI's apparent effectiveness and does not test the method under more realistic PI configurations where Z is only modestly informative.",
+        "reason": "Points out that constructing PI by removing the most Y-correlated feature from X is artificial and inflates UI's apparent effectiveness; no canonical issue addresses the artificiality of the PI construction itself.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The robustness analysis (Theorems 2–3) characterizes validity regions in terms of unknown quantities (the true weights, the relationship between k^CP and k^WCP). Since neither is available to a practitioner at test time, the analysis provides retrospective insight but no diagnostic or bound that can be estimated from data. The paper acknowledges this (Section 5) but does not propose any remedy.",
+        "reason": "Directly matches I04's concern that the theoretical analysis depends on unobservable quantities (true weights, relationship between k^CP and k^WCP) that are unavailable to practitioners, making conditional error assessment infeasible in practice.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper does not empirically compare UI against existing conformal prediction methods designed for noisy labels, such as Einbinder et al. (2023) or Sesia et al. (2024). The only baselines are Naive CP, PCP, and a naive mean-imputation scheme. Without comparisons to these directly relevant methods, the empirical case for UI's advantage is incomplete.",
+        "reason": "Both I17 and A5 identify the same gap: missing comparisons to prior work on conformal prediction with noisy/ambiguous labels; the specific paper names may differ but the semantic concern is identical.",
+        "matched_issue_id": "I17",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The TriplyRobust union, while theoretically clean, inflates intervals noticeably on real data when PCP uses estimated weights (Figure 16). The paper does not quantify whether this inflation is prohibitive relative to the coverage benefit, nor does it explore alternatives such as adaptive weighting or selection among the three components.",
+        "reason": "Shares the core concern of I06 — TriplyRobust interval lengths are missing from comparison and may be inflated; A6 adds the observation of noticeable inflation in Figure 16 but the underlying gap is the same.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The UI method requires a reference set with clean labels to estimate the residual distribution E|Z. In settings where all labels have some degree of corruption (e.g., symmetric label noise rather than missingness), how should practitioners proceed? Can the reference set be constructed from the least-corrupted samples, or does UI fundamentally require a fully clean subset?",
+        "reason": "Raises a practical operational constraint (UI requires a clean reference set, unclear how to proceed when all labels are corrupted) that is not addressed by any canonical human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Theorem 4 assumes the density of Y|X,Z is peaked inside C^UI. Could the authors provide concrete examples where this assumption would be violated (e.g., multimodal conditionals with modes outside the interval), and discuss whether such failures could be detected from the available data or mitigated by widening intervals?",
+        "reason": "Asks for concrete examples where the peaked-density assumption of Theorem 4 is violated and how to detect or mitigate such failures; I08 only questions a potential typo in the inequality symbol, not the substantive interpretation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "For the real-data experiments, the PI is constructed by removing the feature most correlated with Y from X. How would UI perform if PI were a genuinely different modality (e.g., text reports for medical images) with weaker or more complex predictive relationships? The weak-PI experiment in Figure 15 is a start, but results on a dataset with naturally separate modalities would be more informative.",
+        "reason": "Requests experiments with genuinely separate modality PI (e.g., text reports for medical images) rather than the artificial feature-removal construction; no canonical issue asks for this specific experimental validation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The robustness analysis (Theorems 2–3) yields validity regions in terms of unobservable quantities. Have the authors considered developing a data-driven diagnostic — for instance, estimating the relationship between k^CP and k^WCP from a held-out set or using bootstrap methods — that could guide practitioners on whether their estimated weights are likely safe?",
+        "reason": "Proposes a specific remedy (data-driven diagnostic via held-out set or bootstrap) for the unobservable-quantities problem; I04 questions feasibility but does not propose or request specific solution approaches.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "2d8c21d74b51d457",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

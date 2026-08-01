@@ -1,0 +1,219 @@
+{
+  "stem": "32",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not raise the specific concern about lack of formal theoretical justification for the most-attended-token drift heuristic, nor does it ask for AUROC of the drift test or discuss failure modes like diffuse attention or multi-focus regimes. The candidate's theoretical critique targets different assumptions (Assumption A.5 in Theorems A.8/A.9) rather than the drift heuristic itself.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate directly raises the concern that γ varies across modalities (0.9 vs. 0.7) without explanation or systematic guidance, asking whether the method requires per-modality manual tuning. This is concrete semantic overlap with the committee's concern about inadequate hyperparameter sensitivity characterization and lack of systematic guidance.",
+      "evidence_span": "Unexplained hyperparameter divergence across modalities: γ=0.9 is used for text-only models while γ=0.7 is needed for LLaDA-V (Table 9). The paper does not explain whether this stems from fundamentally different KV dynamics in multimodal models, lower prediction confidence in the visual domain, or simply insufficient tuning. This raises questions about whether the method requires per-modality manual tuning or can be applied with a single default.",
+      "evidence_verified": true,
+      "span_start": 2640,
+      "span_end": 3090,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate does not raise the concern about missing broader baselines (consistency models, DeepCache, learned-threshold policies). It actually notes Dream-7B was evaluated, which contradicts the committee's claim that only LLaDA variants were tested, but it does not flag the absence of the other acceleration methods.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate does not raise concerns about missing profiling of computational overhead of the drift test, memory bandwidth, cache footprint, DRAM traffic, or multi-GPU scalability. A question about throughput in Table 11 is about explaining an unexpected result, not about profiling gaps.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not mention the modest 29.7 t/s speedup on LLaDA-V or the missing original LLaDA-V baseline in Table 3. This concern is entirely absent from the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not discuss sliding-window decoding mechanics at all — no mention of whether the window advances token-by-token or in full blocks of β tokens.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not specifically raise the concern that block-caching of distant MASK tokens may degrade predictions for long-range constraints like closing brackets. The question about code vs. math degradation is too broad and does not address the specific long-range-constraint failure mode.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review makes no mention of the incorrect formatting template issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not raise the concern about missing evaluation under extreme KV drift conditions such as adversarial inputs or highly ambiguous prompts. The general remark about 'no systematic analysis of failure conditions' is too vague to count.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not mention block diffusion decoding schemes or applicability to them at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not raise concerns about testing with different denoising schedules, bidirectional attention variants, or missing caveats for multimodal diffusion decoders.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate covers only one of the eleven canonical issues: the unexplained hyperparameter divergence across modalities (I02), which maps directly to the committee's concern about inadequate γ sensitivity characterization. All other concerns are absent — the candidate does not flag the missing drift-heuristic justification (I01), the narrow baseline set (I03), the unprofiled computational overhead (I04), the modest LLaDA-V speedup (I05), the sliding-window mechanics (I06), long-range-constraint degradation (I07), the wrong template (I08), extreme-drift evaluation (I09), block diffusion applicability (I10), or alternative denoising schedules (I11). The review raises its own distinct concerns (code regression, novelty claims, theoretical assumptions) but systematically misses the committee's specific issues.",
+  "stats": {
+    "n_issues": 11,
+    "n_covered": 1,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 1,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Accuracy regression on code generation tasks: On HumanEval with LLaDA-1.5 (256 tokens, Table 3), Elastic-Cache achieves 36.59% compared to 43.29% for the no-cache baseline and 42.68% for confidence-aware decoding without KV caching — a 6.1-point drop relative to the confidence-aware baseline. While Elastic-Cache outperforms Fast-dLLM (34.75%) on this benchmark, the regression against the non-cached confidence-aware baseline is not discussed. The paper's claim of 'maintaining or improving accuracy' does not hold uniformly and should be qualified.",
+        "reason": "Flags a specific 6.1-point accuracy regression on HumanEval (code generation) not discussed in the paper; the human issues mention failure modes generally (I01) but never identify this particular benchmark regression or the discrepancy with the 'maintaining or improving accuracy' claim.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Contested novelty claim: The paper states Elastic-Cache is 'the first adaptive, layer-aware KV refresh policy for diffusion LLMs.' However, dLLM-Cache (Liu et al., 2025, cited in the paper) also proposes adaptive caching for diffusion LLMs. The comparison in Table 2 is limited to one benchmark (GSM8K, 512 tokens, LLaDA-1.5). The paper does not clearly delineate what specific aspect of adaptivity is novel nor provide a head-to-head comparison across the full benchmark suite, making the 'first' claim difficult to assess.",
+        "reason": "Contests the 'first adaptive, layer-aware KV refresh policy' novelty claim by pointing to dLLM-Cache as prior work; the human issues (I03) ask for broader baseline comparisons but never challenge the novelty claim itself or mention dLLM-Cache.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Strong theoretical assumptions not validated: Theorem A.8 relies on Assumption A.5, which states that shallow-layer representations stabilize while deep-layer representations continue evolving — essentially encoding the conclusion the theorem purports to prove. The bound in Theorem A.9 includes an error term O(√(d_k)/(R_ℓ√N)) claimed to be 'negligible' without quantitative validation for the actual transformer dimensions used (d_k=128, N≈256–1024, R_ℓ unspecified). The theory is suggestive rather than probative.",
+        "reason": "Critiques the theoretical assumptions in Theorem A.8 as circular and the error-term claim in Theorem A.9 as unvalidated; this directly matches I01's concern that the drift heuristic 'lacks formal theoretical justification' and formal bounds.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Unexplained hyperparameter divergence across modalities: γ=0.9 is used for text-only models while γ=0.7 is needed for LLaDA-V (Table 9). The paper does not explain whether this stems from fundamentally different KV dynamics in multimodal models, lower prediction confidence in the visual domain, or simply insufficient tuning. This raises questions about whether the method requires per-modality manual tuning or can be applied with a single default.",
+        "reason": "Asks why γ=0.9 for text vs γ=0.7 for multimodal and whether per-modality tuning is required; I02 explicitly flags the same γ divergence across tasks and asks for systematic guidance on setting γ.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "No systematic analysis of failure conditions: Appendix E provides qualitative examples but there is no quantitative analysis of when and why Elastic-Cache degrades accuracy. For instance, does accuracy loss correlate with KV drift magnitude, sequence length relative to window size, or task type? Such analysis would help practitioners anticipate failure modes and is particularly relevant given the HumanEval regression.",
+        "reason": "Requests quantitative analysis correlating accuracy loss with drift magnitude, sequence length, and task type; I01 asks 'when the heuristic fails' and for 'AUROC of the drift test in predicting accuracy deltas,' which is the same request for systematic failure characterization.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "On HumanEval-256 with LLaDA-1.5, Elastic-Cache (36.59%) underperforms the confidence-aware baseline without caching (42.68%) by ~6 points, while Fast-dLLM drops even further (34.75%). Can you characterize what causes cache staleness to affect code generation more severely than math reasoning, and whether this is due to longer-range token dependencies in code or higher sensitivity to precise token-level information in the KV states?",
+        "reason": "Follows up A1 by asking specifically why code generation suffers more from cache staleness than math reasoning; no human issue isolates this code-vs-math sensitivity pattern or asks for its mechanistic explanation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "For LLaDA-V, γ=0.7 is used instead of γ=0.9 (Table 9). If you apply γ=0.9 to multimodal tasks, what are the accuracy and throughput? Conversely, if γ=0.7 is applied to text-only GSM8K/MATH, does performance degrade? This would clarify whether the method is modality-agnostic or requires per-modality threshold tuning.",
+        "reason": "Proposes a cross-modality ablation: apply γ=0.9 to multimodal and γ=0.7 to text-only tasks; I02 explicitly requests cross-task robustness ablations and asks how γ should be set across tasks.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Table 11 shows that Top-15 with γ=0.8 achieves higher throughput (167.4 t/s) than Top-1 with γ=0.9 (117.2 t/s) at comparable accuracy. This is unexpected since tracking more tokens should increase overhead. Can you explain this result — does the higher γ=0.9 trigger more frequent full-cache recomputations that dominate the cost, making Top-k overhead negligible by comparison?",
+        "reason": "Identifies a counterintuitive throughput result (Top-15 + γ=0.8 faster than Top-1 + γ=0.9) and asks for explanation; no human issue points to this specific anomaly in Table 11 or asks about the interaction between γ and Top-k overhead.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How is the cache invalidation for the hidden states H̃ handled in Algorithm 1 when l* is triggered? The pseudo-code at line 15 calls get_cached_state but the mechanism for maintaining and updating cached hidden states across layers is not fully specified. Could you provide the missing detail?",
+        "reason": "Asks for missing detail on how cached hidden states H̃ are maintained and invalidated across layers in Algorithm 1; I06 addresses sliding-window mechanics and I07 addresses block-caching of MASK tokens, but neither covers the hidden-state caching mechanism at this level of implementation detail.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "d0d977c4b628636b",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

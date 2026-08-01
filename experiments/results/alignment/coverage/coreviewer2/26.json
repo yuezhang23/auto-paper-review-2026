@@ -1,0 +1,249 @@
+{
+  "stem": "26",
+  "arm": "coreviewer2",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate explicitly states the contribution over Lu et al. (2025a) is incremental, noting the RL pipeline, GNN architecture, and grouping mechanism are adopted nearly intact, and that the DP proofs and belief mechanism are extensions, not a fundamentally new paradigm. This directly matches the core concern.",
+      "evidence_span": "Incremental novelty relative to EPG (Lu et al., 2025a): the RL training pipeline — cross-graph SAC with a KL-divergence regularizer toward a DP reference policy, the GNN architecture with self-attention and pointer networks, and the grouping mechanism for multi-pursuer scaling — is adopted nearly intact from EPG. The paper contributes the asynchronous-move optimality proofs and the belief preservation mechanism, which are meaningful extensions but do not constitute a fundamentally new learning paradigm.",
+      "evidence_verified": true,
+      "span_start": 875,
+      "span_end": 1383,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate notes missing baselines (MT-PSRO, Grasper) but these are not the partial-observability MARL baselines (QMIX, MAVEN, RODE) that the committee requested. The concern about narrow baselines for partial observability specifically is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not mention the DP-guided teacher signal, its potential dominance over the SAC reward, or request any ablation to disentangle its contribution.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not address belief encoding methods, belief update frequency, or any ablation on belief representation alternatives.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate raises the scalability concern by identifying the O(n²) self-attention bottleneck and asking at what graph size it becomes dominant, which directly addresses the core issue of scaling beyond the tested graph sizes.",
+      "evidence_span": "The inference-time analysis reports ~0.01s for RL on graphs up to n=2065, but the GNN encoder uses self-attention over all n nodes (O(n²) per layer, 6 layers). At what graph size does the quadratic attention term begin dominating, and would a local-attention or message-passing alternative extend scalability further?",
+      "evidence_verified": true,
+      "span_start": 4069,
+      "span_end": 4386,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not discuss the assumption of a known evader policy with global observation or question whether this holds in real-world partially observable or non-stationary adversary settings.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not mention the no-exit modelling assumption, its departure from real-world reach-avoid settings, or its implications for practical relevance.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not address sensitivity analyses on observation range, sub-optimality bounds under reduced observation windows, or any quantifiable bounds relative to the DP baseline.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention that the related work section is underdeveloped or insufficient.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not raise any concerns about undefined abbreviations, confusing structure, misplaced time-complexity analysis, or insufficient clarity for Equation (3).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss the binary reward definition (0/1) or question whether it is too simplistic for nuanced pursuit outcomes.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review mentions training/test distribution overlap (Google Maps graphs) but does not address the lack of methodological detail for how nodes and edges were extracted, what granularity was used, or what processing steps were applied.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not discuss how belief nodes are expanded and pruned or how the algorithm manages exponential growth of observation histories during tree construction.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention any typographical errors, 'worst-case' wording issues, or math-mode formatting problems for 'Pos' and 'belief'.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review catches two major concerns well: the incremental novelty over Lu et al. (2025a) and the scalability bottleneck from quadratic self-attention on larger graphs. However, it systematically misses the majority of the committee's issues — including missing partial-observability MARL baselines (QMIX/MAVEN/RODE), missing DP-teacher ablations, missing belief-representation ablations, the evader global-observation assumption, the no-exit assumption, sensitivity analyses, and all minor clarity/presentation issues. The review is generally high-quality but does not cover most of the specific concerns raised by the committee.",
+  "stats": {
+    "n_issues": 14,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Incremental novelty relative to EPG (Lu et al., 2025a): the RL training pipeline — cross-graph SAC with a KL-divergence regularizer toward a DP reference policy, the GNN architecture with self-attention and pointer networks, and the grouping mechanism for multi-pursuer scaling — is adopted nearly intact from EPG. The paper contributes the asynchronous-move optimality proofs and the belief preservation mechanism, which are meaningful extensions but do not constitute a fundamentally new learning paradigm. A more precise framing of what is inherited vs. novel would help.",
+        "reason": "A1 describes the RL pipeline as nearly intact from EPG and frames the contribution as incremental extensions, which directly mirrors I01's concern that the DP formulation and EPG-based approach are slight extensions to partial observability without fundamentally novel techniques.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Missing baseline comparisons: the paper cites MT-PSRO (Li et al., 2023) and Grasper (Li et al., 2024) as related methods addressing policy generalization in PEGs, yet compares only against vanilla PSRO. Given that MT-PSRO specifically targets few-shot generalization to unseen opponents — a closely related setting — its absence weakens the empirical contribution.",
+        "reason": "A2 argues the baseline set is too narrow by citing MT-PSRO and Grasper as missing baselines; this is the same core concern as I02, which states that comparing only against PSRO is insufficient — the different named baselines are instantiations of the same narrow-comparison problem.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Low absolute success rates on structurally challenging graphs: against DP_async, the RL policy achieves only 0.20 (Sagrada Familia), 0.25 (The Bund), and 0.38 (Hollywood Walk of Fame). Against BR_async these drop further to 0.10–0.23. These are not marginal failures; they mean the policy loses 75–80% of encounters on these graphs. This substantially limits the 'worst-case robust' claim for graph classes lacking small cycles or containing poor-connectivity links.",
+        "reason": "A3 highlights low absolute success rates (0.10–0.38) on specific challenging graphs and questions the 'worst-case robust' claim; no canonical issue addresses these specific low success rates or the structural failure patterns on named graphs.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Training/test distribution overlap is unaddressed: the training set includes 150 random urban locations from Google Maps, and the test set includes several Google-Maps-derived graphs (Downtown Map, Times Square, etc.). Without an analysis of whether random urban sampling produces topologically distinct graphs from the famous-location test graphs, the zero-shot generalization claim is partially unverified.",
+        "reason": "A4 questions whether training and test graphs from Google Maps are topologically distinct, raising a concern about unverified zero-shot generalization; no canonical issue discusses training/test distribution overlap or topological distinctness verification.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The PSRO comparison may not be compute-fair. PSRO is run for 10 iterations × 10,000 episodes on the test graphs (100,000 episodes per graph, 1M total), while the proposed method trains for 100,000 total episodes across 300 graphs, but requires expensive DP preprocessing on all 300 training graphs. Neither total wall-clock time nor total environment steps are reported, making it impossible to assess whether the outperformance reflects algorithmic superiority or a larger effective compute budget.",
+        "reason": "A5 raises compute-fairness concerns — DP preprocessing cost and missing wall-clock/environment-step reporting — which no canonical issue addresses; I02 covers narrow baselines but not whether comparisons are compute-fair.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The belief update (Eq. 7) defaults to a uniform evader transition model. Table 4 shows that knowing the true opponent policy improves success rates substantially (e.g., Scotland-Yard from 0.73 to 0.99 against BR_async). Would it be feasible to learn an online estimate of ν during an episode — perhaps via counts of where the evader is eventually found — and would this close the gap without requiring prior opponent knowledge?",
+        "reason": "A6 points out the uniform evader transition model default and the performance gap when the true policy is unknown, which concretely instantiates I06's concern that assuming a known/approximable evader policy may not hold in real settings.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "On the graphs where performance is weakest (Sagrada Familia, The Bund, Hollywood), what specific failure modes dominate? Does the evader exploit large cycles to loop indefinitely, do the pursuers' belief distributions become too diffuse to guide action selection, or do structural bottlenecks allow the evader to slip past? Characterizing these patterns would help readers assess when the approach is and is not applicable.",
+        "reason": "A7 asks for characterization of specific failure modes on the weakest-performing graphs; no canonical issue requests failure-mode analysis or asks what structural properties cause the policy to fail.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The inference-time analysis reports ~0.01s for RL on graphs up to n=2065, but the GNN encoder uses self-attention over all n nodes (O(n²) per layer, 6 layers). At what graph size does the quadratic attention term begin dominating, and would a local-attention or message-passing alternative extend scalability further?",
+        "reason": "A8 questions the O(n²) self-attention scalability limit and whether local attention would help, which is a concrete technical instantiation of I05's concern about GNN scalability beyond ~230-node graphs and memory bottlenecks.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The paper claims to be the first approach for worst-case robust real-time pursuit under partial observability. Horák & Bošanský (2017) also addresses partially observable PEGs via DP. Could the authors clarify what specific capability — zero-shot cross-graph generalization, real-time GNN inference, or the async-move analysis — distinguishes their work as 'first'?",
+        "reason": "A9 identifies a specific missing reference (Horák & Bošanský, 2017) that also addresses partially observable PEGs via DP and questions the 'first approach' claim; this directly instantiates I09's concern about underdeveloped related work by naming a concrete omitted work.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "c02f230ae26a130b",
+    "arm": "coreviewer2",
+    "reverse": true
+  }
+}

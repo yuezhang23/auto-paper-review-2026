@@ -1,0 +1,30 @@
+{
+  "review": {
+    "summary": "The paper detects memorization via input perturbation.",
+    "strengths": [
+      "Timely problem.",
+      "Tests open and closed models."
+    ],
+    "weaknesses": [
+      "No n-gram overlap baseline is reported, so the gain is unattributable.",
+      "The Pythia setup induces memorization by fine-tuning."
+    ],
+    "questions": [
+      "How does it scale?"
+    ],
+    "limitations_and_societal_impact": "",
+    "rating": 4,
+    "confidence": 3,
+    "ethics_flag": false
+  },
+  "status": "ok",
+  "rating_raw": 4.0,
+  "decision": "Reject",
+  "n_simulated_reviewers": 2,
+  "input_truncated": true,
+  "orig_input_tokens": 17430,
+  "mapping_notes": [
+    "DeepReviewer emits no reviewer confidence; defaulted to 3",
+    "no limitations/societal-impact field in the output; left empty rather than fabricated"
+  ]
+}
