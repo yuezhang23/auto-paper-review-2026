@@ -1,0 +1,64 @@
+{
+  "review": {
+    "summary": "This paper studies conformal prediction under corrupted (noisy/missing) training labels when privileged information (PI) is available only at training time. It makes three contributions: (1) a theoretical analysis of how inaccurate weight estimates affect the validity of Privileged Conformal Prediction (PCP) and Weighted Conformal Prediction (WCP), identifying precise conditions under which coverage remains valid despite weight errors; (2) Uncertain Imputation (UI), a novel calibration method that imputes corrupted labels with uncertainty-preserving residuals sampled from a reference set, bypassing the need for weight estimation; and (3) a TriplyRobust scheme that unions Naive CP, PCP, and UI intervals to guarantee validity when at least one component's assumptions hold. Theoretical guarantees are provided for each method, and experiments on synthetic and real benchmarks demonstrate the practical effectiveness of UI and the robustness analysis.",
+    "strengths": [
+      "The theoretical analysis of PCP/WCP robustness to weight inaccuracies (Theorems 2 and 3) is novel and provides concrete, interpretable conditions — e.g., the insight that when Naive CP over-covers, PCP tolerates large weight errors, but when Naive CP under-covers, weights must be accurate (Section 3.1.2, Figures 2 and 8).",
+      "Uncertain Imputation (UI) is a creative alternative to weight-based approaches. The core idea — imputing corrupted labels by adding sampled residuals from a reference set to preserve label uncertainty — is well-motivated, theoretically grounded (Theorem 4), and empirically effective across multiple benchmarks (Figures 1, 5, 11).",
+      "The TriplyRobust scheme (Section 3.3, Theorem 5) elegantly unifies complementary validity conditions, ensuring coverage when at least one of Y|X, M|Z, or Y|Z is well-estimated. The synthetic experiment (Figure 3) convincingly demonstrates robustness without excessive conservatism.",
+      "The experimental evaluation is thorough, spanning two synthetic setups, five real-world regression benchmarks (Facebook1/2, Bio, House, MEPS19), and a causal inference task (NSLM), with 30 random splits and careful ablation of error sampling methods (Figures 12-14).",
+      "Code is publicly released, and the paper is well-situated in the broader conformal prediction and privileged information literature (Sections 1-2, Appendix B)."
+    ],
+    "weaknesses": [
+      "The assumptions for Theorem 4 (UI validity) are quite stringent: independence of residual errors from both the predictor output ĝ and the constructed interval C^UI, conditional on Z, plus the density-peak condition. The authors acknowledge this (Section 3.2) and provide a brief empirical check (Appendix F.5, Table 4), but the partial correlations reported (e.g., ~0.18 for House) suggest non-trivial violations, making the theoretical guarantee somewhat aspirational in practice.",
+      "All real-dataset experiments use artificially induced label corruptions rather than naturally occurring noisy or missing labels. The corruption mechanism (Appendix E.1) is carefully designed but remains synthetic, limiting ecological validity. Results on datasets with real corruption, such as crowdsourced labels, would strengthen the empirical case.",
+      "The PI construction in real-data experiments — selecting the feature most correlated with Y and removing it from X — is somewhat contrived. True privileged information typically arises from different modalities (e.g., clinical reports accompanying images), not from removing a correlated covariate. This weakens the realism of the experimental setup.",
+      "The robustness analysis for inaccurate weights (Theorems 2, 3) determines validity regions in terms of the unknown true weights and the relationship between k^CP and k^WCP. Since neither is available in practice, the analysis provides retrospective insight but limited actionable guidance for practitioners trying to verify whether their estimated weights fall in the safe region.",
+      "The TriplyRobust method, while theoretically appealing, is simply the union of three intervals. Although Figure 3 suggests limited efficiency loss when only one component is oracle, Figure 16 shows noticeable interval inflation on real data when PCP uses estimated weights, raising concerns about practical efficiency."
+    ],
+    "questions": [
+      "The UI method requires a reference set with clean labels to estimate the residual distribution E|Z. How should practitioners proceed when all labels have some degree of corruption (e.g., label noise rather than missingness), making a clean reference set unavailable?",
+      "Theorem 4's assumption that the density of Y|X,Z is peaked inside the interval C^UI is stated to be 'relatively mild' (Section 3.2). Could the authors elaborate on when this assumption would fail in practice, and whether violations could be detected or mitigated?",
+      "The real-data experiments use the feature most correlated with Y as PI. Would the authors expect UI to remain competitive if PI were a genuinely different modality (e.g., text reports), potentially with weaker predictive power for Y? The weak-PI experiment in Figure 15 is a start, but more realistic scenarios would be informative.",
+      "For the TriplyRobust approach: have the authors considered adaptive weighting of the three methods rather than a hard union, perhaps using calibration data to estimate which component is most reliable?"
+    ],
+    "limitations_and_societal_impact": "The authors explicitly acknowledge key limitations: the requirement that (X,Y) is independent of M given Z (similar to strong ignorability in causal inference), the need for accurate estimation of either M|Z or Y|Z, and the assumption that label variability depends only on PI (Section 5). The paper does not discuss potential negative societal impacts in detail, though the general concerns about ML deployment in high-stakes settings are noted. The methods could improve reliability of prediction sets in sensitive applications (healthcare, criminal justice) where data quality is imperfect, which is a positive contribution. No specific ethical red flags are present.",
+    "rating": 7,
+    "confidence": 4,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [],
+    "context_mode": "full",
+    "draft_rating": 7,
+    "final_rating": 7,
+    "critique": null,
+    "flags": null,
+    "draft": {
+      "summary": "This paper studies conformal prediction under corrupted (noisy/missing) training labels when privileged information (PI) is available only at training time. It makes three contributions: (1) a theoretical analysis of how inaccurate weight estimates affect the validity of Privileged Conformal Prediction (PCP) and Weighted Conformal Prediction (WCP), identifying precise conditions under which coverage remains valid despite weight errors; (2) Uncertain Imputation (UI), a novel calibration method that imputes corrupted labels with uncertainty-preserving residuals sampled from a reference set, bypassing the need for weight estimation; and (3) a TriplyRobust scheme that unions Naive CP, PCP, and UI intervals to guarantee validity when at least one component's assumptions hold. Theoretical guarantees are provided for each method, and experiments on synthetic and real benchmarks demonstrate the practical effectiveness of UI and the robustness analysis.",
+      "strengths": [
+        "The theoretical analysis of PCP/WCP robustness to weight inaccuracies (Theorems 2 and 3) is novel and provides concrete, interpretable conditions — e.g., the insight that when Naive CP over-covers, PCP tolerates large weight errors, but when Naive CP under-covers, weights must be accurate (Section 3.1.2, Figures 2 and 8).",
+        "Uncertain Imputation (UI) is a creative alternative to weight-based approaches. The core idea — imputing corrupted labels by adding sampled residuals from a reference set to preserve label uncertainty — is well-motivated, theoretically grounded (Theorem 4), and empirically effective across multiple benchmarks (Figures 1, 5, 11).",
+        "The TriplyRobust scheme (Section 3.3, Theorem 5) elegantly unifies complementary validity conditions, ensuring coverage when at least one of Y|X, M|Z, or Y|Z is well-estimated. The synthetic experiment (Figure 3) convincingly demonstrates robustness without excessive conservatism.",
+        "The experimental evaluation is thorough, spanning two synthetic setups, five real-world regression benchmarks (Facebook1/2, Bio, House, MEPS19), and a causal inference task (NSLM), with 30 random splits and careful ablation of error sampling methods (Figures 12-14).",
+        "Code is publicly released, and the paper is well-situated in the broader conformal prediction and privileged information literature (Sections 1-2, Appendix B)."
+      ],
+      "weaknesses": [
+        "The assumptions for Theorem 4 (UI validity) are quite stringent: independence of residual errors from both the predictor output ĝ and the constructed interval C^UI, conditional on Z, plus the density-peak condition. The authors acknowledge this (Section 3.2) and provide a brief empirical check (Appendix F.5, Table 4), but the partial correlations reported (e.g., ~0.18 for House) suggest non-trivial violations, making the theoretical guarantee somewhat aspirational in practice.",
+        "All real-dataset experiments use artificially induced label corruptions rather than naturally occurring noisy or missing labels. The corruption mechanism (Appendix E.1) is carefully designed but remains synthetic, limiting ecological validity. Results on datasets with real corruption, such as crowdsourced labels, would strengthen the empirical case.",
+        "The PI construction in real-data experiments — selecting the feature most correlated with Y and removing it from X — is somewhat contrived. True privileged information typically arises from different modalities (e.g., clinical reports accompanying images), not from removing a correlated covariate. This weakens the realism of the experimental setup.",
+        "The robustness analysis for inaccurate weights (Theorems 2, 3) determines validity regions in terms of the unknown true weights and the relationship between k^CP and k^WCP. Since neither is available in practice, the analysis provides retrospective insight but limited actionable guidance for practitioners trying to verify whether their estimated weights fall in the safe region.",
+        "The TriplyRobust method, while theoretically appealing, is simply the union of three intervals. Although Figure 3 suggests limited efficiency loss when only one component is oracle, Figure 16 shows noticeable interval inflation on real data when PCP uses estimated weights, raising concerns about practical efficiency."
+      ],
+      "questions": [
+        "The UI method requires a reference set with clean labels to estimate the residual distribution E|Z. How should practitioners proceed when all labels have some degree of corruption (e.g., label noise rather than missingness), making a clean reference set unavailable?",
+        "Theorem 4's assumption that the density of Y|X,Z is peaked inside the interval C^UI is stated to be 'relatively mild' (Section 3.2). Could the authors elaborate on when this assumption would fail in practice, and whether violations could be detected or mitigated?",
+        "The real-data experiments use the feature most correlated with Y as PI. Would the authors expect UI to remain competitive if PI were a genuinely different modality (e.g., text reports), potentially with weaker predictive power for Y? The weak-PI experiment in Figure 15 is a start, but more realistic scenarios would be informative.",
+        "For the TriplyRobust approach: have the authors considered adaptive weighting of the three methods rather than a hard union, perhaps using calibration data to estimate which component is most reliable?"
+      ],
+      "limitations_and_societal_impact": "The authors explicitly acknowledge key limitations: the requirement that (X,Y) is independent of M given Z (similar to strong ignorability in causal inference), the need for accurate estimation of either M|Z or Y|Z, and the assumption that label variability depends only on PI (Section 5). The paper does not discuss potential negative societal impacts in detail, though the general concerns about ML deployment in high-stakes settings are noted. The methods could improve reliability of prediction sets in sensitive applications (healthcare, criminal justice) where data quality is imperfect, which is a positive contribution. No specific ethical red flags are present.",
+      "rating": 7,
+      "confidence": 4,
+      "ethics_flag": false
+    }
+  }
+}

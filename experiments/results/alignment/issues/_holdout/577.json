@@ -1,0 +1,477 @@
+{
+  "stem": "577",
+  "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+  "decision": "Reject",
+  "average_rating": 3.5,
+  "reviewers": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "excluded_reviewers": [
+    "R4"
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "statement": "The contributions are incremental over prior work, particularly LM-TS and AgentOccam, and one component (URL-based backtracking) closely resembles WebRollback.",
+      "detail": "Reviewers note that the method primarily combines existing heuristics and engineering improvements rather than introducing a fundamentally new algorithmic concept. The individual techniques (tree-search, observation pruning, backtracking) have been explored in prior works, and the paper does not clearly articulate what distinguishes its conceptual contributions. URL-based backtracking is noted as closely resembling prior work WebRollback (arxiv 2504.11788).",
+      "severity": "major",
+      "category": "novelty",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Improvements are iterative compared to LM-TS.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "The method primarily combines existing heuristics and engineering improvements rather than introducing a fundamentally new algorithmic concept. Theoretical depth is limited; for instance, the URL-based backtracking closely resembles prior work such as WebRollback (https://arxiv.org/abs/2504.11788).",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The approach is not original in any one of the many techniques the paper uses. Tree-search for web-agents has been explored in prior works as mentioned in the paper, and it is unclear what percentage gains are brought about by WebOperator's novelties on top of existing works like AgentOccam [1] and Tree-search [2].",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The paper attempts to solve issues with backtracking to enable tree-search, but the techniques used are still heuristics to optimize the search instead of a clear solution for backtracking based exploration.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I02",
+      "statement": "No ablation study isolates the contribution of individual components (instruction reformulation, action merging, backtracking, destructive-action detection, RAG, hyperparameters).",
+      "detail": "Reviewers request a detailed ablation of all heuristics and techniques, including instruction reframing, tree-search hyperparameters (branching factor, search depth), JavaScript alert handling in axtree, and action merging. Table 2 is noted as not helping separate gains from model choice versus agent design.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The absence of ablation analysis prevents understanding of how much each module contributes to overall performance.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "It would help to have a detailed ablation study of all heuristics/techniques used in WebOperator, like instruction reframing, hyperparameters used in the tree search (like branching factor, search depth etc.), handling JavaScript alerts in the axtree, and action merging. Right now it is not clear which of these heuristics brings the most improvement.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The experiments in Table 2 do not help ablate gains from models v/s agent designs.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I03",
+      "statement": "The impact of backtracking and destructive-action handling — presented as key innovations — is not empirically validated with dedicated experiments or metrics.",
+      "detail": "No experiments, subsets, or metrics (efficiency, success rate) directly isolate and measure the contribution of backtracking and destructive-action handling. Additionally, the Error Analysis in Section 3.3 makes claims without supporting quantitative results.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Although backtracking and destructive-action handling are presented as key innovations, their actual impact is not empirically validated. No dedicated experiments, subsets, or metrics (e.g., efficiency, success rate) directly measure these components' contributions.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "No quantitative results are provided to back the claims made in Error Analysis (Section 3.3).",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I04",
+      "statement": "Inference latency, computational cost, and overall efficiency of the tree-search approach are not measured or discussed.",
+      "detail": "Tree-search-based reasoning likely increases inference latency and computational cost, but the paper provides no measurements or discussion of runtime, search cost, or latency, nor fair comparisons under equal model capacity.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Tree-search–based reasoning likely increases inference latency and computational cost, raising concerns about practical usability. The paper lacks measurements or discussions of efficiency (e.g., runtime, search cost, latency).",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "What is the cost/latency of running this agent? How does it compare to other baseline agents?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I05",
+      "statement": "The WebVoyager evaluation is insufficient: results are not close to state-of-the-art and AgentOccam is the only baseline compared.",
+      "detail": "The paper claims SOTA on WebVoyager (e.g., L484) but this is incorrect per the WebVoyager leaderboard. Only AgentOccam is used as a baseline, which is not the previous SOTA on WebVoyager. It remains unproven that WebOperator's gains generalize beyond WebArena.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "The results WebOperator attains on WebVoyager are not close to state-of-the-art. Since AgentOccam is the only baseline used for WebVoyager, it is not proven that WebOperator's gains generalize to benchmarks apart from WebArena.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "The claim that benchmark attains state-of-the-art performance on WebVoyager (eg, L484) is incorrect. (ref: https://github.com/sagekit/webvoyager)",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "Can the authors determine the performance of other baseline agent frameworks on WebVoyager? AgentOccam is not previous state-of-the-art on WebVoyager to warrant a fair comparison.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I06",
+      "statement": "Safety is treated as a central concept but the related-work coverage and empirical evaluation do not sufficiently focus on safety.",
+      "detail": "The paper lacks sufficient discussion of related work on LLM agent safety (e.g., post-hoc inference methods, alignment-based approaches) and does not evaluate safety aspects empirically.",
+      "severity": "major",
+      "category": "related_work",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Safety is a central concept in the paper, but the related works as well as empirical evaluation do not sufficiently focus on this aspect. I think this needs to be improved before acceptance.",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Are there additional related works focussing on LLM agent safety in other ways, e.g., post-hoc to inference or via alignment? Could we use these too and could these perform better?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I07",
+      "statement": "The writing style and organization are inconsistent, making the paper difficult to follow; key components such as Rephrase Instruction and Optimized Observation are insufficiently described.",
+      "detail": "The introduction fails to clearly convey motivation, problem statement, and core contributions. Conceptual clarity is weakened by insufficient descriptions of important modules.",
+      "severity": "major",
+      "category": "clarity",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The paper's writing style and organization are inconsistent, making it difficult to follow the main narrative. The introduction fails to clearly convey the motivation, problem statement, and core contributions. Key components—such as Rephrase Instruction and Optimized Observation—are insufficiently described, weakening conceptual clarity.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I08",
+      "statement": "No comparison is provided against world model-based planning approaches such as WebDreamer, and no justification is given for using heuristic rules instead of a learned world model for action validation or destructiveness detection.",
+      "detail": "The paper motivates tree-search exploration but does not compare against world model-based planning (e.g., WebDreamer, arxiv 2411.06559). A learned world model could offer more general and adaptive validation than heuristic rules for destructive action detection (e.g., arxiv 2410.13232).",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The motivation emphasizes the necessity of tree search–based exploration, yet no direct comparison is provided against World Model–based planning approaches such as WebDreamer (https://arxiv.org/abs/2411.06559). The trade-offs between these paradigms should be clearly presented.",
+          "verified": true
+        },
+        {
+          "reviewer": "R2",
+          "text": "Even if world model has more inference time, heuristic has lots of risk in the partially observable web environment. It is well done to classify the type of an action, isn't it better to predict the following state with world model for action classification? Why doesn't the paper use a world model for action validation or destructiveness detection, as in prior work (https://arxiv.org/abs/2410.13232)?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I09",
+      "statement": "The paper provides little qualitative insight — no example traces, success/failure case studies, or interpretive discussions.",
+      "detail": "This omission limits readers' understanding of why the system succeeds or fails under specific conditions.",
+      "severity": "major",
+      "category": "presentation",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "The paper provides little qualitative insight into model behavior—no example traces, success/failure case studies, or interpretive discussions. This omission limits readers' understanding of why the system succeeds or fails under specific conditions.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I10",
+      "statement": "The practicality, feasibility, and challenges of deploying WebOperator on real websites (outside simulation) are not addressed.",
+      "detail": "Humans navigate the web using browser-based navigation rather than isolated simulations. The paper does not discuss how WebOperator would function or what challenges it would face on real websites.",
+      "severity": "major",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Humans navigate the web by using browser-based navigation instead of relying on isolated simulations on the environment. The practicality, feasibility or challenges of using WebOperator on real websites is not addressed in the paper.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I11",
+      "statement": "The destructive-action heuristics may make the agent overly conservative; this limitation is not discussed.",
+      "detail": "Reviewer R1 asks whether there are cases where the heuristics could make the agent too conservative about taking actions, and this potential drawback is not analyzed.",
+      "severity": "minor",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R1",
+          "text": "Are there cases where the heuristics could make the agent too conservative?",
+          "verified": true
+        },
+        {
+          "reviewer": "R1",
+          "text": "Also provided methods for dealing with destructive actions are heuristics to sort-of shape rewards towards safe actions, so more generalized solutions are still needed.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I12",
+      "statement": "Table 5 shows an unexplained performance peak when Rephrased Instruction is disabled and Retrieved examples = 0, suggesting unclear component interactions.",
+      "detail": "The anomalous result in Table 5 is not explained and warrants clarification about the roles and interactions among the system's components.",
+      "severity": "minor",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Table 5 issue: The performance peak when Rephrased is disabled and Retrieved examples = 0 is unexplained. This suggests unclear roles and interactions among the system's components and warrants further clarification.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I13",
+      "statement": "The method for selecting past trajectories for the RAG retrieval is not described (L212).",
+      "detail": "It is unclear how past trajectories are chosen for the retrieval-augmented examples used in candidate action generation and validation.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "How are past trajectories selected for the RAG examples? (L212)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I14",
+      "statement": "The instruction rephrasing mechanism (L197-198) is not clearly described — whether it is multi-turn or single-turn is ambiguous.",
+      "detail": "Both R2 and R3 note that the Rephrase Instruction component is insufficiently described, including the interaction format used.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R2",
+          "text": "Key components—such as Rephrase Instruction and Optimized Observation—are insufficiently described, weakening conceptual clarity.",
+          "verified": true
+        },
+        {
+          "reviewer": "R3",
+          "text": "How are the instructions rephrased (L197-198)? Is this a multi-turn interaction or single turn?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I15",
+      "statement": "Table 4: the Cambridge Dict maximum result is bolded incorrectly; bold font for ties misrepresents the ablation study.",
+      "detail": "A formatting error in Table 4 where a tied result is bolded may mislead readers about the ablation study column.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "In table 4, Cambridge Dict max result is bolded incorrectly. The bold font for ties misrepresents the ablation study column.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I16",
+      "statement": "Figure 5 contains an unexplained 'Tool' category.",
+      "detail": "The meaning of the 'Tool' label in Figure 5 is not defined.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "In Figure 5, what is Tool?",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I17",
+      "statement": "Appendix Section C (L897) is empty.",
+      "detail": "The appendix contains an empty section, which appears to be missing content.",
+      "severity": "minor",
+      "category": "presentation",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Appendix Section C (L897) is empty",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "issue_id": "I18",
+      "statement": "The term 'Dynamic Environment' in Table 1 is not defined.",
+      "detail": "The meaning of the 'Dynamic Environment' label used in Table 1 is unclear and needs clarification.",
+      "severity": "minor",
+      "category": "clarity",
+      "raised_by": [
+        "R3"
+      ],
+      "quotes": [
+        {
+          "reviewer": "R3",
+          "text": "Can we clarify what we mean by Dynamic Environment in Table 1?",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "praise": [
+    {
+      "praise_id": "P01",
+      "statement": "The methodological improvements over LM-TS are well-motivated.",
+      "category": "soundness",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P02",
+      "statement": "The evaluation is sufficiently thorough with a focus on WebArena.",
+      "category": "experiments",
+      "raised_by": [
+        "R1"
+      ]
+    },
+    {
+      "praise_id": "P03",
+      "statement": "WebOperator achieves strong results on WebArena (55.68%) using an open-source model, outperforming baselines that use larger commercial models such as AgentSymbiotic and ScribeAgent.",
+      "category": "experiments",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P04",
+      "statement": "The system demonstrates high engineering maturity and real-world robustness, functioning reliably in real browser environments with simulation tabs and URL-based backtracking.",
+      "category": "soundness",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P05",
+      "statement": "WebOperator achieves competitive and generalized performance across multiple benchmarks (WebArena and WebVoyager), outperforming or matching proprietary baselines.",
+      "category": "experiments",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P06",
+      "statement": "The paper acknowledges the risk of destructive actions and classifies action types to mitigate potential harm, showing awareness of safety considerations.",
+      "category": "ethics",
+      "raised_by": [
+        "R2"
+      ]
+    },
+    {
+      "praise_id": "P07",
+      "statement": "The paper implements novel techniques to tackle typical challenges of tree-search algorithms for web agents, such as improving backtracking via action simulation and detecting destructive actions.",
+      "category": "novelty",
+      "raised_by": [
+        "R3"
+      ]
+    },
+    {
+      "praise_id": "P08",
+      "statement": "On WebVoyager, WebOperator achieves a higher success rate (63.57%) compared to AgentOccam (48.84%).",
+      "category": "experiments",
+      "raised_by": [
+        "R3"
+      ]
+    }
+  ],
+  "stats": {
+    "n_issues": 18,
+    "n_major": 10,
+    "n_minor": 8,
+    "n_praise": 8,
+    "quote_verified_rate": 1.0,
+    "n_quotes": 31
+  },
+  "_meta": {
+    "kind": "issues",
+    "prompt_version": "1",
+    "input_hash": "a6ee00e909449185",
+    "excluded_reviewers": [
+      "R4"
+    ]
+  }
+}

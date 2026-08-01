@@ -150,6 +150,162 @@
       }
     }
   },
-  "papers": {},
+  "papers": {
+    "14": {
+      "baseline": {
+        "stem": "14",
+        "ok": true,
+        "seconds": 35.81
+      }
+    },
+    "6": {
+      "baseline": {
+        "stem": "6",
+        "ok": true,
+        "seconds": 37.04
+      }
+    },
+    "9": {
+      "baseline": {
+        "stem": "9",
+        "ok": true,
+        "seconds": 38.27
+      }
+    },
+    "23": {
+      "baseline": {
+        "stem": "23",
+        "ok": true,
+        "seconds": 32.55
+      }
+    },
+    "25": {
+      "baseline": {
+        "stem": "25",
+        "ok": true,
+        "seconds": 34.52
+      }
+    },
+    "16": {
+      "baseline": {
+        "stem": "16",
+        "ok": true,
+        "seconds": 37.22
+      }
+    },
+    "26": {
+      "baseline": {
+        "stem": "26",
+        "ok": true,
+        "seconds": 34.41
+      }
+    },
+    "30": {
+      "baseline": {
+        "stem": "30",
+        "ok": true,
+        "seconds": 32.07
+      }
+    },
+    "31": {
+      "baseline": {
+        "stem": "31",
+        "ok": true,
+        "seconds": 36.35
+      }
+    },
+    "505": {
+      "baseline": {
+        "stem": "505",
+        "ok": true,
+        "seconds": 30.1
+      }
+    },
+    "32": {
+      "baseline": {
+        "stem": "32",
+        "ok": true,
+        "seconds": 37.09
+      }
+    },
+    "506": {
+      "baseline": {
+        "stem": "506",
+        "ok": true,
+        "seconds": 37.66
+      }
+    },
+    "532": {
+      "baseline": {
+        "stem": "532",
+        "ok": true,
+        "seconds": 39.52
+      }
+    },
+    "546": {
+      "baseline": {
+        "stem": "546",
+        "ok": true,
+        "seconds": 38.32
+      }
+    },
+    "557": {
+      "baseline": {
+        "stem": "557",
+        "ok": true,
+        "seconds": 28.68
+      }
+    },
+    "539": {
+      "baseline": {
+        "stem": "539",
+        "ok": true,
+        "seconds": 74.62,
+        "error": "recovered after 2 attempts"
+      }
+    },
+    "558": {
+      "baseline": {
+        "stem": "558",
+        "ok": true,
+        "seconds": 37.04
+      }
+    },
+    "566": {
+      "baseline": {
+        "stem": "566",
+        "ok": true,
+        "seconds": 27.49
+      }
+    },
+    "572": {
+      "baseline": {
+        "stem": "572",
+        "ok": true,
+        "seconds": 29.57
+      }
+    },
+    "585": {
+      "baseline": {
+        "stem": "585",
+        "ok": true,
+        "seconds": 0.01
+      }
+    },
+    "575": {
+      "baseline": {
+        "stem": "575",
+        "ok": true,
+        "seconds": 30.78
+      }
+    },
+    "577": {
+      "baseline": {
+        "stem": "577",
+        "ok": true,
+        "seconds": 28.68
+      }
+    }
+  },
   "summary": {}
 }

@@ -1,0 +1,147 @@
+{
+  "stem": "575",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "Candidate directly states SURE+ is an engineering combination of off-the-shelf techniques rather than a new method, matching the core concern about lack of fundamental novelty.",
+      "evidence_span": "more like an engineering combination, not a new method",
+      "evidence_verified": true,
+      "span_start": 927,
+      "span_end": 981,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "Candidate notes that SURE+ is 'not well related to the paper's main contribution and claims,' capturing the concern that the work mixes distinct elements (metrics vs. pipeline tweaks) without a clear unifying thread.",
+      "evidence_span": "this method is not well related to the paper's main contribution and claims",
+      "evidence_verified": true,
+      "span_start": 850,
+      "span_end": 925,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "Candidate explicitly states the significance of double-scoring needs further justification and that the value of a joint metric remains unclear, directly matching the concern about lack of theoretical justification for DS-F1 and DS-AURC.",
+      "evidence_span": "The significance of double-scoring needs further justification: while separate scores and be adopted to evaluate the model's performance on failure prediction and OOD detection, the significance of calculating a joint metric remains unclear.",
+      "evidence_verified": true,
+      "span_start": 436,
+      "span_end": 677,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "Candidate review never mentions the influence of absolute ID/OOD sample counts, class imbalance, or how these factors can obscure detection effectiveness in the proposed metrics.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "Candidate does not mention any prior works that have addressed joint evaluation of OOD detection and failure prediction, nor does it challenge the novelty of the unified evaluation claim.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "Candidate review does not discuss the finding that OOD-based methods provide only marginal benefits under near-OOD conditions, nor does it address whether this finding is already well-known.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "Candidate asks for motivation behind each SURE+ technique but does not request a sensitivity analysis or ablation study comparing specific component choices like EMA vs. SWA or RegPixMix vs. RegMixup.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three concerns well: the engineering/combinatorial nature of SURE+ (I01), the unfocused mixing of contributions (I02), and the weak theoretical justification for the double-scoring metrics (I03). It systematically misses the metric vulnerability to class imbalance (I04), the lack of novelty in joint evaluation claims (I05), the already-known near-OOD findings (I06), and the need for component-level ablation studies (I07).",
+  "stats": {
+    "n_issues": 7,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The significance of double-scoring needs further justification: while separate scores and be adopted to evaluate the model's performance on failure prediction and OOD detection, the significance of calculating a joint metric remains unclear.",
+        "reason": "Questions the significance and justification of joint/double-scoring metrics, directly echoing I03's criticism that DS-F1 and DS-AURC lack theoretical justification and the motivation for double scoring is unconvincing.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Lacking soundness of the proposed SURE+: the authors propose to adopt several off-the-shelf techniques to improve the baseline SURE. Though achieving higher performance, this method is not well related to the paper's main contribution and claims, more like an engineering combination, not a new method.",
+        "reason": "Describes SURE+ as an engineering combination of off-the-shelf techniques rather than a new method and notes it is poorly connected to the paper's main contribution — a direct match to I01's criticism that SURE+ lacks fundamental novelty and is a collection of component replacements.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The experiments are not sufficient to validate the effectiveness of the metrics: the authors only use the MSP score as the ID score, which is also a kind of OOD score, making it a special case. By definition, the ID scores can be any scores that measure the failure likelihood. Therefore, adopting only the MSP as the ID score doesn't thoroughly examine the proposed new metrics.",
+        "reason": "Points out that only MSP is used as the ID score, which is also an OOD score making it a special case, and that other ID scores should be tested to thoroughly validate the metrics. No canonical issue raises this specific experimental limitation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The motivation for adding each technique to SURE is not presented.",
+        "reason": "Asks for the motivation behind each technique added to SURE+, which is closely related to I07's request for sensitivity analysis and ablation of component choices — both concern insufficient justification of the individual SURE+ modifications.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "At around line 348, why do the two metrics never worsen the evaluation by producing scores that are at least as high as F1 score and as low as AURC. I don't see a direct correlation between the score scale and evaluation quality.",
+        "reason": "Questions the mathematical property claimed at line 348 about metrics never worsening evaluation and the correlation between score scale and evaluation quality, which falls under I03's broader criticism that the metrics lack theoretical justification and mathematical rationale.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 5,
+      "n_extra": 1,
+      "extra_kinds": {
+        "plausible_new_concern": 1
+      }
+    }
+  },
+  "rating": 4.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "b018407d6a50b4c2",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

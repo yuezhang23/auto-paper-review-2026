@@ -1,0 +1,303 @@
+{
+  "stem": "577",
+  "arm": "human_holdout",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly argues that the paper is 'a holistic engineering stack' with 'Limited technical novelty,' that individual components are already widely explored in prior work (citing WebRollback [4] among others), and that it is 'hard to tell what is fundamentally new.' This directly matches the concern about incremental contributions and resemblance to prior work.",
+      "evidence_span": "Limited technical novelty: The paper seems much more like a holistic engineering stack than a focused research contribution. The claimed contribution is presented as a large bundle (“holistic exploration strategy”) with many different parts (retrieval, instruction rewriting, candidate action generation, WebShepherd-style scoring, validation, safety tagging, destructive-action deferral, simulation-based backtracking, etc.), but the paper does not cleanly isolates one core idea or the concept of the proposed framework. Furthermore, each of the individual components proposed in this paper(e.g., retrieval of similar trajectories, action-space pruning, checklist-based action scoring, simulation backtracking) has already been widely explored (e.g., [1], [2], [3], [4], [5], [6]) not only in general agent domain but also in web navigation tasks. As a result, it’s hard to tell what is fundamentally new, which specific mechanism is essential, or where the performance actually comes from.",
+      "evidence_verified": true,
+      "span_start": 659,
+      "span_end": 1653,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review mentions that components are not isolated conceptually, but it never calls for an ablation study or experiments to isolate the contribution of individual components. There is no mention of 'ablation,' instruction reformulation, action merging, or specific hyperparameters like branching factor.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not raise the specific concern that backtracking and destructive-action handling lack dedicated empirical validation. It mentions these components as part of the bundle but never requests dedicated experiments or metrics for them.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review explicitly flags the missing cost/latency analysis, noting the pipeline is 'clearly more expensive' and that 'the paper does not report any experiments or analysis related to this.' This directly matches the concern.",
+      "evidence_span": "Missing cost/latency analysis despite a clearly more expensive pipeline: Because WebOperator stitches together many stages (multiple candidate expansions per step, action validation, backtracking, prioritized search, etc.), one would expect significantly higher inference cost and latency compared to simpler baselines. However, the paper does not report any experiments or analysis related to this.",
+      "evidence_verified": true,
+      "span_start": 2179,
+      "span_end": 2580,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not critique the WebVoyager evaluation specifically — it does not mention that results are not close to SOTA, that only AgentOccam is compared, or that the SOTA claim is incorrect.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review mentions safety-related components (safety tagging, destructive-action deferral) but does not raise the concern that safety-related work coverage or empirical safety evaluation is insufficient.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not critique writing style, organization, or insufficient description of Rephrase Instruction and Optimized Observation modules.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review cites world-model papers [5] and [6] only as examples of prior component-level work, not as missing baselines. It does not argue that WebDreamer-style learned world models should be compared against, nor does it question the use of heuristic rules over learned models.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention missing qualitative insights, example traces, success/failure case studies, or interpretive discussions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 1,
+      "reason": "The candidate review argues the paper over-claims generalizability and that all evaluation is in WebArena/WebVoyager, not truly open uncontrolled settings — directly matching the concern about deployment on real websites.",
+      "evidence_span": "Over-claiming robustness / generalizability: The paper sometimes suggests robustness “in the wild,” but all evaluation is still within WebArena/WebVoyager-style environments. It’s not convincingly shown that the full framework generalizes to truly open, uncontrolled web settings.",
+      "evidence_verified": true,
+      "span_start": 3682,
+      "span_end": 3964,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss whether destructive-action heuristics could make the agent overly conservative; this potential limitation is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention Table 5 or the unexplained performance peak when Rephrased Instruction is disabled with Retrieved examples = 0.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not raise the specific concern that the method for selecting past trajectories for RAG retrieval is undescribed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not mention that the instruction rephrasing mechanism is ambiguous (multi-turn vs. single-turn).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not mention the Table 4 bolding error or the formatting problem with tied results.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not mention the unexplained 'Tool' category in Figure 5.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate review does not mention the empty Appendix Section C.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate review does not mention the undefined 'Dynamic Environment' term in Table 1.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three of the 18 canonical concerns: incremental novelty (I01), missing cost/latency analysis (I04), and over-claiming generalizability without real-website evaluation (I10). However, it systematically misses many major experimental issues — no ablation request (I02), no demand for empirical validation of backtracking/destructive-action (I03), no critique of the WebVoyager evaluation (I05), and no mention of missing world-model comparisons (I08). It also skips all minor presentation/clarity issues (I11–I18) and does not address safety-related work or qualitative insights.",
+  "stats": {
+    "n_issues": 18,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "**Limited technical novelty**: The paper seems much more like a holistic engineering stack than a focused research contribution. The claimed contribution is presented as a large bundle (“holistic exploration strategy”) with many different parts (retrieval, instruction rewriting, candidate action generation, WebShepherd-style scoring, validation, safety tagging, destructive-action deferral, simulation-based backtracking, etc.), but the paper does not cleanly isolates one core idea or the concept of the proposed framework. Furthermore, each of the individual components proposed in this paper(e.g., retrieval of similar trajectories, action-space pruning, checklist-based action scoring, simulation backtracking) has already been widely explored (e.g., [1], [2], [3], [4], [5], [6]) not only in general agent domain but also in web navigation tasks. As a result, it’s hard to tell what is fundamentally new, which specific mechanism is essential, or where the performance actually comes from.",
+        "reason": "Argues the paper is a holistic engineering stack bundling many existing techniques (retrieval, action-space pruning, checklist scoring, backtracking) without one core novel idea — directly matches the incremental-novelty concern of I01.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "**Heavy dependence on WebShepherd-style process reward**: The framework appears to lean critically on an off-the-shelf checklist/reward model (WebShepherd) for action scoring. However, it is unclear (i) whether other baselines would also gain large improvements if given the same reward model, and (ii) how much of WebOperator’s gains remain if that reward model is removed or weakened. In other words, is WebOperator itself responsible for the improvement, or is it mainly “strong process reward + safety heuristics”?",
+        "reason": "Asks whether gains come from WebShepherd process reward rather than WebOperator itself, and whether gains vanish when ablated — this is a component-isolation/ablation concern squarely within the scope of I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "**Missing cost/latency analysis despite a clearly more expensive pipeline**: Because WebOperator stitches together many stages (multiple candidate expansions per step, action validation, backtracking, prioritized search, etc.), one would expect significantly higher inference cost and latency compared to simpler baselines. However, the paper does not report any experiments or analysis related to this. Furthermore, if the proposed framework requires substantially more computation than existing baselines, it remains unclear whether the performance gain is large enough to justify such additional cost and latency, or whether the method is actually more efficient in practice. Additional experiments or clarification from the authors regarding cost and efficiency would strengthen the submission.",
+        "reason": "Points out that stitching many stages must increase inference cost/latency and that no measurements are provided — exactly the missing cost/latency analysis of I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "**Lack of specified explanation of the baselines and fairness of the comparison**: The paper claims to outperform proprietary-model baselines on WebArena using only an open-source backbone, but some of those baselines are not using the same reasoning backbone (i.e, GPT-OSS-20B vs non-reasoning proprietary models), which makes the comparison hard to interpret. It is not clear whether baselines were re-run with equivalent prompting, retrieval, instruction rewriting, WebShepherd-scoring, or action validation — or whether only WebOperator benefits from those enhancements. Without this, it’s difficult to attribute gains to the proposed framework itself rather than stronger scaffolding around it.",
+        "reason": "Questions fairness because baselines use different reasoning backbones and may lack equivalent scaffolding; this mirrors I02's note that Table 2 does not separate gains from model choice vs. agent design.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "**Over-claiming robustness / generalizability**: The paper sometimes suggests robustness “in the wild,” but all evaluation is still within WebArena/WebVoyager-style environments. It’s not convincingly shown that the full framework generalizes to truly open, uncontrolled web settings. Given how heuristic and component-heavy the method is, it’s not obvious that it would seamlessly transfer. (e.g., to claim generalizability in the wild, shouldn’t WebOperator demonstrate that it performs well even in environments that are more in the wild than existing WebArena-like settings such as [7], [8], and [9]? The current benchmarks it compares against are not truly in-the-wild—they are benchmarks on which most other web navigation methods are already shown to work, and thus cannot fully support the claimed generalization.) [1] HiAgent: Hierarchical Working Memory Management for Solving Long-Horizon Agent Tasks with Large Language Model, ACL’25 [2] AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents, arXiv’25 [3] Web-Shepherd: Advancing PRMs for Reinforcing Web Agents, NeurIPS’25 [4] WebRollback: Enhancing Web Agents with Explicit Rollback Mechanisms, arXiv’25 [5] Is Your LLM Secretly a World Model of the Internet? Model-Based Planning for Web Agents, arXiv’25 [6] Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation, ICLR’25 [7] ASSISTANTBENCH: Can Web Agents Solve Realistic and Time-Consuming Tasks?, EMNLP’24 [8] Online Mind2web: An Illusion of Progress? Assessing the Current State of Web Agents, arXiv’25 [9] WorkArena++: Towards Compositional Planning and Reasoning-based Common Knowledge Work Tasks, NeurIPS’24",
+        "reason": "Contends the paper over-claims robustness 'in the wild' but evaluates only on WebArena/WebVoyager-style benchmarks, not truly open uncontrolled settings — matches I10's concern about missing discussion of real-website deployment.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Key contribution",
+        "reason": "Fragmentary note ('Key contribution') that flags the paper's failure to clearly articulate its core contribution — subsumed by I01's point that the paper does not clearly distinguish its conceptual contributions.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "What is the conceptual novelty that the author wants to mainly claim, beyond “a holistic stack that works well”?",
+        "reason": "Asks what conceptual novelty is claimed beyond a holistic stack — a direct restatement of I01's core concern about incremental contributions and unclear articulation.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Claims about Process reward / WebShepherd in line 46",
+        "reason": "Brief note pointing to unclear claims about process reward/WebShepherd at a specific line — relates to I07's concern about insufficient description and inconsistent writing style.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The intro argues that off-the-shelf step-level usefulness models (like WebShepherd-style process rewards) are inherently short-sighted and imperfect, yet WebOperator still uses exactly such a model to score and prioritize actions. I’m a little confused in this sentence, since the weboperator itself adopts the webshephered. Can you further clarify this statements or provide concrete evidence that your framework actually mitigates that myopia (e.g., cases where WebShepherd gave a misleading score but the search / destructive-action deferral / backtracking logic recovered)? Or quantitative results showing meaningful gains even when that reward model is ablated?",
+        "reason": "Identifies a specific tension: the intro dismisses off-the-shelf reward models as short-sighted yet WebOperator still relies on WebShepherd, and asks for evidence the framework mitigates that myopia. This is essentially a call to empirically validate the backtracking/destructive-action-deferral claim, which is exactly what I03 demands.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Cost and scalability.",
+        "reason": "Terse note ('Cost and scalability.') that points to the unmeasured computational burden — fully covered by I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "Can you please provide per-task end-to-end time of web operator and the compared baselines, or any kind of latency/computation analysis? Is WebOperator actually practical at scale, or are we trading significantly higher inference cost for higher success rate?",
+        "reason": "Requests per-task end-to-end time, latency/computation analysis, and questions whether the inference-cost tradeoff is justified — directly matches I04's call for latency and cost measurements.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 0,
+      "extra_kinds": {}
+    }
+  },
+  "rating": 4.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "d36ebd021d56f8b9",
+    "arm": "human_holdout",
+    "reverse": true
+  }
+}

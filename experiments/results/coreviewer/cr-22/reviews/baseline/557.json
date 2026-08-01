@@ -1,0 +1,64 @@
+{
+  "review": {
+    "summary": "This paper proposes LLM-HFR-RL, a framework for heart failure risk prediction from EHR data that integrates three components: (1) LLM-based summarization of longitudinal lab test trends, (2) cross-modal fine-grained alignment among structured graphs, LLM summaries, and clinical notes, and (3) a PPO-based reinforcement learning agent for cost-aware test selection. Experiments on MIMIC-III and eICU show improvements over several baselines on AUC, F1, and accuracy metrics. The paper addresses an important clinical problem at the intersection of multimodal learning and clinical decision support.",
+    "strengths": [
+      "Addresses a clinically meaningful problem — heart failure risk prediction — with a clear motivation grounded in real EHR challenges (heterogeneous data, longitudinal dynamics, translation to actionable decisions).",
+      "The cross-modal alignment loss (Eqs. 24–26) that projects text embeddings into graph embedding space and enforces cosine similarity at each visit is a sensible design for bridging heterogeneous modalities.",
+      "The inclusion of an RL component moves beyond pure prediction toward decision support, reflecting a genuine attempt to close the loop between risk estimation and clinical action.",
+      "Performance improvements over baselines on both MIMIC-III (AUC: 88.3%, F1: 76.4%) and eICU (AUC: 93.9%, F1: 83.7%) are non-trivial, suggesting the combined architecture has empirical merit."
+    ],
+    "weaknesses": [
+      "The RL component is almost entirely unevaluated. The paper reports only prediction metrics (AUC, F1, ACC) and provides zero metrics on the quality of the learned policy — no cost-savings analysis, no comparison of action selection against clinical guidelines or random baselines, no examination of which tests the agent actually selects. This makes the RL contribution unsubstantiated.",
+      "The ablation study (referenced as Table 3) is missing from the manuscript. Section 5.1 discusses ablation results (Without Lab Text, Without Notes Text, Without Full Text, Without L_sim, Without PPO, Without Q-Learning) but no corresponding table appears. This is a critical omission that prevents independent assessment of each component's contribution.",
+      "The hybrid RL architecture combining PPO with a separate Q-network and experience replay (Section 4.4) is unusual and poorly motivated. No justification is given for why both are needed, and the interaction between the two value-learning mechanisms is unclear.",
+      "The reward function (Eq. 20) contains arbitrary design choices: R_early uses a hard threshold (ŷ > 0.7) with no sensitivity analysis or clinical justification. The relative weighting of R_acc, R_cost, and R_early is not discussed, yet these implicit weights critically determine policy behavior.",
+      "Several baselines that should be included are absent: SM-DDPO (Yu et al., 2023) is cited in related work as directly relevant (RL for cost-effective lab test selection) but is never compared against. No recent LLM-based EHR baselines are included despite the paper's emphasis on LLM-driven innovation.",
+      "Clarity and presentation issues: equation spacing is broken (e.g., 'S i g m o i d', 'c a t'), the LLM prompt templates are not provided, the DeepSeek model version is unspecified, and Figure 3 is discussed before its content is properly contextualized in the ablation section."
+    ],
+    "questions": [
+      "Where is Table 3 (the ablation study)? The text discusses six ablation variants but the corresponding table appears to be missing. Please provide complete ablation results including all metrics (AUC, F1, ACC) for each variant.",
+      "How do you evaluate the RL policy beyond prediction metrics? Specifically, what is the average testing cost per patient under the learned policy vs. a full-test policy vs. random selection? Without this, the RL contribution cannot be assessed.",
+      "Why combine PPO with a separate Q-network and experience replay buffer? In standard actor-critic frameworks, the critic already estimates value. What does the additional Q-network provide that the PPO critic does not? An ablation comparing PPO-only vs. PPO+Q would help justify this design.",
+      "What is the sensitivity of the learned policy to the arbitrary reward threshold (ŷ > 0.7) and the implicit weights between R_acc, R_cost, and R_early? Have you explored different weightings or adaptive reward schemes?"
+    ],
+    "limitations_and_societal_impact": "The authors acknowledge that the action space is limited to lab tests (excluding medications and imaging) and that the reward function needs refinement. These are honest limitations. However, additional limitations go unmentioned: (1) the model is trained and tested on retrospective ICU data, and its behavior under prospective deployment with distribution shift is unknown; (2) using LLMs to summarize lab trends introduces potential hallucination risks that are not discussed or measured; (3) the cost weights in Table 4 appear to be author-assigned rather than derived from actual clinical costs, which could lead to policies misaligned with real-world resource constraints. On societal impact: if deployed, automated test recommendation could either reduce unnecessary testing (positive) or, if miscalibrated, miss critical diagnostic information (negative). The paper does not discuss failure modes, fairness across demographic subgroups, or regulatory considerations for clinical deployment. These deserve attention before any real-world use.",
+    "rating": 4,
+    "confidence": 4,
+    "ethics_flag": false
+  },
+  "chain": {
+    "agents": [],
+    "context_mode": "full",
+    "draft_rating": 4,
+    "final_rating": 4,
+    "critique": null,
+    "flags": null,
+    "draft": {
+      "summary": "This paper proposes LLM-HFR-RL, a framework for heart failure risk prediction from EHR data that integrates three components: (1) LLM-based summarization of longitudinal lab test trends, (2) cross-modal fine-grained alignment among structured graphs, LLM summaries, and clinical notes, and (3) a PPO-based reinforcement learning agent for cost-aware test selection. Experiments on MIMIC-III and eICU show improvements over several baselines on AUC, F1, and accuracy metrics. The paper addresses an important clinical problem at the intersection of multimodal learning and clinical decision support.",
+      "strengths": [
+        "Addresses a clinically meaningful problem — heart failure risk prediction — with a clear motivation grounded in real EHR challenges (heterogeneous data, longitudinal dynamics, translation to actionable decisions).",
+        "The cross-modal alignment loss (Eqs. 24–26) that projects text embeddings into graph embedding space and enforces cosine similarity at each visit is a sensible design for bridging heterogeneous modalities.",
+        "The inclusion of an RL component moves beyond pure prediction toward decision support, reflecting a genuine attempt to close the loop between risk estimation and clinical action.",
+        "Performance improvements over baselines on both MIMIC-III (AUC: 88.3%, F1: 76.4%) and eICU (AUC: 93.9%, F1: 83.7%) are non-trivial, suggesting the combined architecture has empirical merit."
+      ],
+      "weaknesses": [
+        "The RL component is almost entirely unevaluated. The paper reports only prediction metrics (AUC, F1, ACC) and provides zero metrics on the quality of the learned policy — no cost-savings analysis, no comparison of action selection against clinical guidelines or random baselines, no examination of which tests the agent actually selects. This makes the RL contribution unsubstantiated.",
+        "The ablation study (referenced as Table 3) is missing from the manuscript. Section 5.1 discusses ablation results (Without Lab Text, Without Notes Text, Without Full Text, Without L_sim, Without PPO, Without Q-Learning) but no corresponding table appears. This is a critical omission that prevents independent assessment of each component's contribution.",
+        "The hybrid RL architecture combining PPO with a separate Q-network and experience replay (Section 4.4) is unusual and poorly motivated. No justification is given for why both are needed, and the interaction between the two value-learning mechanisms is unclear.",
+        "The reward function (Eq. 20) contains arbitrary design choices: R_early uses a hard threshold (ŷ > 0.7) with no sensitivity analysis or clinical justification. The relative weighting of R_acc, R_cost, and R_early is not discussed, yet these implicit weights critically determine policy behavior.",
+        "Several baselines that should be included are absent: SM-DDPO (Yu et al., 2023) is cited in related work as directly relevant (RL for cost-effective lab test selection) but is never compared against. No recent LLM-based EHR baselines are included despite the paper's emphasis on LLM-driven innovation.",
+        "Clarity and presentation issues: equation spacing is broken (e.g., 'S i g m o i d', 'c a t'), the LLM prompt templates are not provided, the DeepSeek model version is unspecified, and Figure 3 is discussed before its content is properly contextualized in the ablation section."
+      ],
+      "questions": [
+        "Where is Table 3 (the ablation study)? The text discusses six ablation variants but the corresponding table appears to be missing. Please provide complete ablation results including all metrics (AUC, F1, ACC) for each variant.",
+        "How do you evaluate the RL policy beyond prediction metrics? Specifically, what is the average testing cost per patient under the learned policy vs. a full-test policy vs. random selection? Without this, the RL contribution cannot be assessed.",
+        "Why combine PPO with a separate Q-network and experience replay buffer? In standard actor-critic frameworks, the critic already estimates value. What does the additional Q-network provide that the PPO critic does not? An ablation comparing PPO-only vs. PPO+Q would help justify this design.",
+        "What is the sensitivity of the learned policy to the arbitrary reward threshold (ŷ > 0.7) and the implicit weights between R_acc, R_cost, and R_early? Have you explored different weightings or adaptive reward schemes?"
+      ],
+      "limitations_and_societal_impact": "The authors acknowledge that the action space is limited to lab tests (excluding medications and imaging) and that the reward function needs refinement. These are honest limitations. However, additional limitations go unmentioned: (1) the model is trained and tested on retrospective ICU data, and its behavior under prospective deployment with distribution shift is unknown; (2) using LLMs to summarize lab trends introduces potential hallucination risks that are not discussed or measured; (3) the cost weights in Table 4 appear to be author-assigned rather than derived from actual clinical costs, which could lead to policies misaligned with real-world resource constraints. On societal impact: if deployed, automated test recommendation could either reduce unnecessary testing (positive) or, if miscalibrated, miss critical diagnostic information (negative). The paper does not discuss failure modes, fairness across demographic subgroups, or regulatory considerations for clinical deployment. These deserve attention before any real-world use.",
+      "rating": 4,
+      "confidence": 4,
+      "ethics_flag": false
+    }
+  }
+}
