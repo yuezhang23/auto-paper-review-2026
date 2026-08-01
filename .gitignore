@@ -13,6 +13,13 @@ review_pipeline/step_outputs/
 step_outputs/
 related_pdfs/
 
+# Prior-work source PDFs: ~30 MB of published papers, all retrievable from the links in
+# prior_work/README.md. The index is tracked; the binaries are not.
+prior_work/*.pdf
+
+# git worktrees created for side-by-side experiments (a full second checkout)
+.claude/worktrees/
+
 # Python / OS cruft
 __pycache__/
 *.pyc
