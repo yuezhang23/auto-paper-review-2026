@@ -1,0 +1,40 @@
+"""**p01 · use case 2.2 (score check)** — is the originality score backed by evidence?
+
+DeepReviewer 2.0's most transferable idea is not its review format; it is the insistence that
+a claim about a paper be *checkable against something*. Its novelty gate does that for the
+one judgement peer review is worst at: it refuses to accept "this is novel" until each of the
+paper's own novelty claims has been put next to concrete prior work **in a matched setting** —
+same task, same data regime, comparable constraints — and survived.
+
+Our pipeline emits an `originality` score between 1 and 10 with a rationale and nothing else
+behind it. This package builds the evidence the score never had:
+
+1. **Claims** — extract what the paper actually claims is new, verbatim, with the setting each
+   claim is made in. Once per paper, independent of any arm.
+2. **Adjudication** — put every claim next to a candidate pool of prior work and label it
+   ``novel``, ``narrowed`` (true only under a restriction the paper does not foreground) or
+   ``anticipated`` (a listed work already does this in a matched setting). Once per paper.
+3. **Check** — ask whether each arm's originality score tracks that evidence, with the human
+   committee's originality score as the control.
+
+**No pseudo-score is manufactured.** It would be easy to map "70% of claims survived" onto a
+7/10 and report a tidy error, and it would be meaningless — the mapping, not the evidence,
+would be doing the work. Instead the evidence stays on its own scale and the check is a
+relationship: does a higher originality score correspond to claims that actually held up?
+Plus two failure counts a human can act on — papers scored ≥8 on originality whose claims
+mostly did not survive, and the reverse.
+
+**The candidate pool's limitation is the honest headline.** It is built from the paper's own
+cited references, optionally widened with Module 3's retrieved neighbours where a cached run
+exists. A paper does not cite the work that scoops it, so this pool systematically finds
+*self-acknowledged* overlap and misses genuine blind spots. That makes ``anticipated`` a
+lower bound and the gate conservative in one specific, statable direction — which is worth
+more than a wider pool of unknown provenance.
+"""
+
+EXPERIMENT = "p01_e2_novelty_gate"
+
+#: Bumped when a prompt changes, so cached artifacts recompute instead of going stale.
+PROMPT_VERSIONS = {"claims": "claims_v1", "adjudicate": "adjudicate_v1"}
+
+__all__ = ["EXPERIMENT", "PROMPT_VERSIONS"]

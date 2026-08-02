@@ -1,42 +1,68 @@
-# `experiments/` — prior work turned into experiments
+# `experiments/` — prior work, put to use
 
-**The question this layer answers:** does combining a prior work with our pipeline produce
-reviews that better contain what human reviewers actually said, and scores that better
-predict the real accept/reject decision?
+**The question this layer answers:** does combining a prior work with **v0** produce reviews
+that better contain what human reviewers actually said, and scores that better predict the
+real accept/reject decision?
 
-Everything here is one of three things — a system that produces reviews (**an arm**), a way
-of measuring them (**a protocol**), or an analysis that explains them (**a diagnostic**) —
-and all arms are measured the same way so they land in one comparison.
-
-The baseline is **read-only**. `review_pipeline/` is imported, never modified: module swaps
-go through attribute assignment on a `ReviewPipeline` instance and new cache keys through
+**v0** is `review_pipeline/` unmodified. It is imported, never edited: module swaps go
+through attribute assignment on a `ReviewPipeline` instance, new cache keys through
 `common/cache.py`.
 
-## Paper → package → arm
+## The four uses a prior work can be put to
 
-Directories carry their paper's index, so the mapping is readable off a directory listing.
-`python -m experiments.registry` prints it live, including which arms exist on disk.
+A paper is filed by **what we use it for**, not by its topic. Two families, four slots:
 
-| # | Prior work | Contributes | Package | Arms it produces |
+| use case 1 — *generating* reviews | use case 2 — *evaluating* reviews |
+|---|---|
+| **1.1 external baseline** — run the paper's own model as its own arm | **2.1 review metric** — a new measure of review quality |
+| **1.2 hybrid stage** — swap one v0 stage for the paper's method | **2.2 score check** — a technique that verifies a dimension score |
+
+Use case 1 adds a **row** to the comparison. Use case 2 adds a **column**, applied to every
+row at once — including arms added later.
+
+**One paper routinely fills several slots.** That is the normal case, and hiding it was the
+main defect of the previous layout: Co-Reviewer's metrics sat inside its generation package
+and were only ever computed for its own arms, and DeepReviewer's novelty gate was not built
+at all. Each package now holds exactly one use and is named `pNN_<slot>_<what it does>`, so
+the directory listing *is* the matrix.
+
+## The matrix
+
+`python -m experiments.registry` prints this live, including which arms exist on disk.
+
+| paper | 1.1 external baseline | 1.2 hybrid stage | 2.1 review metric | 2.2 score check |
 |---|---|---|---|---|
-| p01 | DeepReviewer 2.0 | **protocol** | `p01_coverage_protocol/` | *(measures every arm)* |
-| p01 | *(same paper)* | **external baseline** | `p01_model_baseline/` | `deepreviewer14b_standard`, `deepreviewer7b_standard` |
-| p02 | Co-RevieweR | **pipeline ablation** | `p02_coreviewer_chain/` | `coreviewer2`, `coreviewer4` |
-| p03 | LLM-REVal | **diagnostic + mitigation** | `p03_bias_audit/` | `debias_prompt` |
-| — | *(the pipeline itself)* | reference | `common/run_baseline.py` | `pipeline` |
-| — | *(real reviewers)* | reference ceiling | `common/arms.py` | `human_holdout` |
+| **p01** DeepReviewer 2.0 | **held** — `p01_g1_deepreviewer_model/`, needs a GPU | **deferred** — its ledger needs page anchors our OCR'd markdown lacks | **shipped** — `p01_e1_issue_coverage/` | **shipped** — `p01_e2_novelty_gate/` |
+| **p02** Co-RevieweR | — no released system | **shipped** — `p02_g2_coreviewer_chain/` | **shipped** — `p02_e1_review_quality/` | **shipped** — `p02_e2_score_recovery/` |
+| **p03** LLM-REVal | — no released system | **shipped** — `p03_g2_debias_prompt/` | — its features describe the paper, not the review | **shipped** — `p03_e2_style_bias_check/` |
 
-Supporting: `common/` (corpus, run envelope, per-arm cache, driver, statistics, markdown),
-`registry.py` (the table above, as code), `compare/` (cross-experiment comparison + charts).
+Empty slots are **declared, with a reason**, not omitted — so a later reader can tell "we
+looked and there is nothing there" from "we never looked". `registry.check()` enforces that,
+along with the naming rule and the requirement that a shipped generation slot register its
+arms.
+
+### Arms (the rows)
+
+| arm id | origin | what it is |
+|---|---|---|
+| `human_holdout` | reference ceiling | one real reviewer judged against their colleagues' concerns |
+| `v0` | reference | `review_pipeline` as it stands — every comparison is paired against this |
+| `coreviewer2`, `coreviewer4` | p02 · 1.2 | truncations of generate → critique → flag → refine |
+| `debias_prompt` | p03 · 1.2 | Stage 9a plus a fairness clause |
+| `deepreviewer14b_standard`, `deepreviewer7b_standard` | p01 · 1.1 | open-weight external models (held for GPU) |
+
+Supporting code: `common/` (corpus, run envelope, per-arm cache, driver, arm loaders,
+statistics, markdown, dimension-score lookup), `v0_pipeline/` (the reference arm's runner),
+`compare/` (cross-experiment comparison + charts), `registry.py` (the matrix, as code).
 
 ## Results — 22 papers, 10 accept / 12 reject, 334 canonical human issues
 
 Full tables, charts and caveats: `results/compare/compare-22/comparison.md`.
 
-| system | major coverage | leniency vs human | rating AUC |
+| system | major coverage (p01 · 2.1) | leniency vs human (p02 · 2.1) | rating AUC |
 |---|---|---|---|
 | Human (held-out reviewer) | 13.1% [7.0, 20.3] | — | 0.704 |
-| Pipeline (baseline) | 30.2% [24.7, 35.3] | +2.02 | **0.717** |
+| v0 | 30.2% [24.7, 35.3] | +2.02 | **0.717** |
 | p02 chain, 2 agents | 32.0% [24.9, 40.0] | +1.38 | 0.642 |
 | p02 chain, 4 agents | **34.9% [28.3, 43.0]** | **+1.15** | 0.608 |
 | p03 bias-controlled prompt | 27.3% [20.5, 33.7] | +2.02 | 0.683 |
@@ -49,8 +75,8 @@ alone, "30% coverage" sounds poor; against the ceiling it is not.
 
 **Alignment and prediction move in opposite directions here.** The Co-Reviewer chain raises
 coverage (30.2% → 34.9%) and cuts leniency by a statistically clear margin
-(−0.864 [−1.274, −0.408]), but its rating AUC *drops* (0.717 → 0.608). Making the review
-more thorough and better calibrated did not make its rating a better accept/reject signal —
+(−0.864 [−1.274, −0.408]), but its rating AUC *drops* (0.717 → 0.608). Making the review more
+thorough and better calibrated did not make its rating a better accept/reject signal —
 plausibly because the chain compresses ratings toward the middle, which is good calibration
 and bad separation. That is exactly why the two axes are plotted against each other rather
 than averaged into one score.
@@ -73,17 +99,17 @@ In `results/compare/compare-22/charts/`, regenerated by `python -m experiments.c
 | `coverage_distribution.png` | Per-paper coverage by system — violin + box + every observation |
 | `coverage_severity.png` | Major vs minor coverage side by side |
 | `rating_distributions.png` | Each arm's ratings against the human committee's spread |
-| `paired_coverage_major.png` | Coverage effect vs baseline, with 95% intervals |
-| `paired_leniency.png` | Leniency effect vs baseline |
+| `paired_coverage_major.png` | Coverage effect vs v0, with 95% intervals |
+| `paired_leniency.png` | Leniency effect vs v0 |
 | `alignment_vs_prediction.png` | The headline: coverage against accept/reject AUC |
 | `dimension_deltas.png` | Where each arm is more generous than the committee, per dimension |
 | `informativeness.png` | Co-Reviewer's R_info by arm |
 
 Charts follow the project data-viz method: fixed-order categorical hues never cycled, the
 human reference in neutral ink rather than a hue, direct value labels on every mark, and raw
-points drawn alongside every violin — at n=22 a smooth density alone would overclaim.
-The scatter carries identity by direct labels because the palette does not clear the
-all-pairs separation floors at five series.
+points drawn alongside every violin — at n=22 a smooth density alone would overclaim. The
+scatter carries identity by direct labels because the palette does not clear the all-pairs
+separation floors at five series.
 
 ## Running things
 
@@ -91,43 +117,49 @@ Corpus flags are shared (`--samples-dir --ids --limit`); `--samples-dir` is the 
 point it at a 300-file directory and nothing else changes.
 
 ```bash
-python -m experiments.registry                       # the paper → arm map
+python -m experiments.registry                       # the matrix, live
 
-# 1 · reviews from the unmodified pipeline (the reference arm)
-python -m experiments.common.run_baseline --dry-run
-python -m experiments.common.run_baseline
+# ── use case 1: produce reviews (each adds a row) ─────────────────────────────
+python -m experiments.v0_pipeline.run --dry-run      # price it first
+python -m experiments.v0_pipeline.run                # v0, the reference arm
+python -m experiments.p02_g2_coreviewer_chain.run    # 1.2 · the 4-agent chain
+python -m experiments.p03_g2_debias_prompt.run       # 1.2 · bias-controlled prompt
+python -m experiments.p01_g1_deepreviewer_model.build_notebook   # 1.1 · GPU, see its README
 
-# 2 · an arm from a prior work
-python -m experiments.p02_coreviewer_chain.run       # p02: the 4-agent chain
-python -m experiments.p03_bias_audit.run_arm         # p03: bias-controlled prompt
-
-# 3 · measure any arm with the shared protocol (p01)
-python -m experiments.p01_coverage_protocol issues                     # once per corpus
-python -m experiments.p01_coverage_protocol coverage --arm <arm> \
+# ── use case 2: measure them (each adds a column, over every arm) ─────────────
+python -m experiments.p01_e1_issue_coverage issues                   # 2.1 · once per corpus
+python -m experiments.p01_e1_issue_coverage coverage --arm <arm> \
     --arm-kind structured_json --reviews-dir <dir>
-python -m experiments.p01_coverage_protocol render  --arms <arm> ...   # side-by-side md
-python -m experiments.p01_coverage_protocol metrics --arms <arm> ...
+python -m experiments.p01_e1_issue_coverage render  --arms <arm> ...  # side-by-side markdown
+python -m experiments.p01_e1_issue_coverage metrics --arms <arm> ...
+python -m experiments.p02_e1_review_quality.run                      # 2.1 · 0 API calls
+python -m experiments.p01_e2_novelty_gate.run                        # 2.2 · 2 calls/paper
+python -m experiments.p02_e2_score_recovery.run                      # 2.2 · 1 call/paper/arm
+python -m experiments.p03_e2_style_bias_check.run --debias --reviews-dir <dir>   # 2.2
 
-# 4 · diagnostics (p03) and the cross-experiment comparison
-python -m experiments.p03_bias_audit.run --debias --reviews-dir <dir>
+# ── the cross-experiment comparison ───────────────────────────────────────────
 python -m experiments.compare.run
-
-# 5 · the GPU baseline (p01) — see p01_model_baseline/notebook/README.md
-python -m experiments.p01_model_baseline.build_notebook
 ```
 
-`--dry-run` prices a run before spending. `compare`, `render` and `metrics` make no API calls
-at all; `p02_coreviewer_chain.run --metrics-only <run>` recomputes every metric for free.
+`--dry-run` prices a run before spending. `compare`, `render`, `metrics`,
+`p02_e1_review_quality.run`, `p01_e2_novelty_gate.run --check-only` and
+`p02_e2_score_recovery.run --report-only` make no API calls at all.
 
 ## Conventions that are load-bearing
 
-**Every arm gets its own cache.** The baseline `StageCache` keys only on paper stem, so two
-arms sharing it would silently read each other's results and the ablation would measure
-nothing. `common/cache.py` puts the arm in the path; stages genuinely identical across arms
-live in a shared layer, which is why three chain arms cost ~5 LLM calls per paper, not 9.
+**A use-case-2 harness pays per paper, never per arm, wherever it can.** The p01 issue list,
+the p01 novelty claims and their adjudication are all properties of the paper, so they are
+computed once and every arm — including arms added later — is measured against them for
+free. Only the p01 coverage judge and the p02 score-recovery judge are necessarily per-arm,
+because they read the arm's own review.
 
-**Arm comparisons are paired.** At n=22 two independent 95% intervals overlap even when the
-paired difference clearly does not.
+**Every arm gets its own cache.** v0's `StageCache` keys only on paper stem, so two arms
+sharing it would silently read each other's results and the ablation would measure nothing.
+`common/cache.py` puts the arm in the path; stages genuinely identical across arms live in a
+shared layer, which is why three chain arms cost ~5 LLM calls per paper, not 9.
+
+**Arm comparisons are paired, against `v0`.** At n=22 two independent 95% intervals overlap
+even when the paired difference clearly does not.
 
 **Rates bootstrap over papers, not items.** The ~15 issues in one paper are correlated;
 resampling issues would roughly halve the interval and overstate confidence.
@@ -136,6 +168,10 @@ resampling issues would roughly halve the interval and overstate confidence.
 Underpowered estimates carry a `†` rather than being hidden — an effect size with a wide
 interval is information. Suppression is reserved for cells too thin to mean anything.
 
+**No pseudo-scores.** Where a check produces evidence on its own scale — the novelty gate's
+`novelty_support`, for instance — it stays on that scale and the comparison is a
+relationship. Mapping it onto 1-10 would make the mapping, not the evidence, do the work.
+
 **Rendered markdown is deterministic** — no timestamps, fixed ordering, no re-wrapping — so
 re-rendering unchanged inputs produces no diff.
 
@@ -143,7 +179,7 @@ re-rendering unchanged inputs produces no diff.
 "score–critique consistency" without defining them; our operationalization is recorded in
 the results JSON under `operationalization` rather than presented as theirs.
 
-## Known baseline issues, deliberately not fixed here
+## Known v0 issues, deliberately not fixed here
 
 1. `review_pipeline/eval/review_scoring.py:259` hardcodes `entries = meta[200:]`, making
    `--limit` dead — why `data/human_ds.json` covers 266/300 papers and misses stem `32`.
@@ -163,4 +199,4 @@ the results JSON under `operationalization` rather than presented as theirs.
 `pip install -r experiments/requirements.txt`. Every optional package is probed once and
 recorded in each run's envelope, so a run on a machine missing one is still valid and
 self-describing. Colab-only GPU dependencies live in
-`p01_model_baseline/notebook/requirements-colab.txt`, deliberately out of the local set.
+`p01_g1_deepreviewer_model/notebook/requirements-colab.txt`, deliberately out of the local set.

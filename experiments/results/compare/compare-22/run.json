@@ -45,12 +45,12 @@
     "params": {
       "arms": [
         "human_holdout",
-        "pipeline",
+        "v0",
         "coreviewer2",
         "coreviewer4",
         "debias_prompt"
       ],
-      "base": "pipeline",
+      "base": "v0",
       "bootstrap": 1000
     },
     "vendors": {},
@@ -2609,7 +2609,7 @@
           "n_with_dimensions": 0
         }
       },
-      "pipeline": {
+      "v0": {
         "arm_id": "pipeline",
         "label": "Pipeline (baseline Stage 9a)",
         "origin": "baseline",

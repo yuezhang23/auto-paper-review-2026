@@ -230,3 +230,19 @@ def _split_lines(text: str) -> list[str]:
 
 def load_arm_reviews(loader: ArmLoader, papers: Sequence[PaperRecord]) -> dict[str, ArmReview]:
     return {p.stem: loader.load(p) for p in papers}
+
+
+def loader_for(arm) -> ArmLoader | None:
+    """The loader a registry :class:`~experiments.registry.Arm` declares, or ``None``.
+
+    Takes the arm structurally rather than importing the registry, which keeps ``common``
+    free of any dependency on what happens to be registered. Every use-case-2 harness goes
+    through this one function, so adding an arm kind is a change in exactly one place.
+    """
+    if getattr(arm, "kind", None) == "human_holdout":
+        return HumanHoldoutArm(name=arm.arm_id)
+    if arm.reviews_dir is None:
+        return None
+    if arm.kind == "structured_json":
+        return StructuredJsonArm(name=arm.arm_id, reviews_dir=Path(arm.reviews_dir))
+    return PipelineReviewArm(name=arm.arm_id, reviews_dir=Path(arm.reviews_dir))

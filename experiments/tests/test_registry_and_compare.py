@@ -1,4 +1,4 @@
-"""The registry (paper → contribution → arm) and the comparison collector."""
+"""The registry (prior work → use case → arm) and the comparison collector."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,17 +12,31 @@ from experiments.compare import charts
 
 # ── registry ──────────────────────────────────────────────────────────────────────
 
-def test_every_prior_work_names_a_pdf_and_a_package():
+def test_the_declarations_are_self_consistent():
+    """`check()` is the registry's own invariant list — a package that does not exist, a
+    slot left undeclared, or a deferral with no reason all show up here."""
+    assert R.check() == []
+
+
+def test_every_prior_work_names_a_pdf_and_declares_all_four_slots():
     root = Path(__file__).resolve().parents[2]
     for work in R.PRIOR_WORK:
         assert work.index.startswith("p") and work.index[1:].isdigit()
         assert work.pdf.startswith(work.index), (
             f"{work.pdf} should be prefixed with its paper index for a one-glance mapping")
-        assert work.contributions
+        declared = {u.slot for u in work.uses}
+        assert declared == set(R.SLOT_ORDER), (
+            f"{work.index} must declare every slot, including the empty ones with a reason")
         for package in work.packages:
-            assert package.startswith(work.index), (
-                f"package {package} should carry the {work.index} prefix")
             assert (root / "experiments" / package).is_dir(), f"missing experiments/{package}"
+
+
+def test_a_package_name_encodes_its_paper_and_its_slot():
+    """`ls experiments/` is meant to be the matrix; that only holds if names carry both."""
+    for work in R.PRIOR_WORK:
+        for use in work.uses:
+            if use.package:
+                assert use.package.startswith(f"{work.index}_{use.slot.value}_"), use.package
 
 
 def test_paper_indices_are_unique_and_ordered():
@@ -34,27 +48,57 @@ def test_arm_ids_are_unique_and_every_origin_is_known():
     arms = R.all_arms()
     ids = [a.arm_id for a in arms]
     assert len(set(ids)) == len(ids)
-    known = {w.index for w in R.PRIOR_WORK} | {"baseline", "human"}
+    known = {w.index for w in R.PRIOR_WORK} | {"v0", "human"}
     assert all(a.origin in known for a in arms)
 
 
-def test_every_prior_work_contribution_is_reachable_from_an_arm_or_a_protocol():
-    """A paper must show up somewhere: as an arm, or as a protocol/diagnostic package."""
-    origins = {a.origin for a in R.all_arms()}
+def test_the_reference_arms_are_v0_and_the_human_ceiling():
+    """Neither comes from a paper, so neither may occupy a prior-work slot."""
+    references = {a.arm_id for a in R.all_arms() if a.is_reference}
+    assert references == {"v0", "human_holdout"}
+    assert R.BASE_ARM == "v0"
+    assert all(a.slot is not None for a in R.all_arms() if not a.is_reference)
+
+
+def test_every_generation_slot_that_shipped_has_its_arms_registered():
+    """A hybrid or external-baseline use is only real if its arms exist in the registry."""
+    known = {a.arm_id for a in R.all_arms()}
     for work in R.PRIOR_WORK:
-        produces_arm = work.index in origins
-        is_measurement = R.Contribution.PROTOCOL in work.contributions
-        assert produces_arm or is_measurement, f"{work.index} contributes nothing reachable"
+        for slot in (R.Slot.EXTERNAL_BASELINE, R.Slot.HYBRID_STAGE):
+            use = work.use(slot)
+            if use and use.built:
+                assert use.arms, f"{work.index}/{use.info.number} is built but names no arm"
+                assert set(use.arms) <= known, f"{work.index}: unregistered arm in {use.arms}"
+
+
+def test_evaluation_slots_produce_harnesses_not_arms():
+    """A metric or a score check measures arms; it must not smuggle one in."""
+    arm_origins = {a.origin for a in R.all_arms() if not a.is_reference}
+    for work, use in R.eval_packages():
+        assert not use.arms, f"{use.package} is an eval harness but declares arms"
+    assert arm_origins <= {w.index for w in R.PRIOR_WORK}
+
+
+def test_a_paper_is_expected_to_fill_more_than_one_slot():
+    """The organising claim of this layer. If it ever stops holding, the taxonomy is wrong."""
+    multi = [w.index for w in R.PRIOR_WORK if sum(u.built for u in w.uses) > 1]
+    assert multi, "no prior work is used more than once — the 2x2 is buying nothing"
+
+
+def test_a_built_use_needs_a_package_and_an_unbuilt_one_needs_a_reason():
+    ok = R.Use(R.Slot.REVIEW_METRIC, R.Status.SHIPPED, "x", package="p01_e1_issue_coverage")
+    assert ok.built
+    assert not R.Use(R.Slot.HYBRID_STAGE, R.Status.DEFERRED, "x", reason="y").built
+    assert not R.Use(R.Slot.EXTERNAL_BASELINE, R.Status.NOT_APPLICABLE, "x", reason="y").built
 
 
 def test_availability_requires_a_directory_except_for_the_human_ceiling():
-    ghost = R.Arm("ghost", "Ghost", "p01", R.Contribution.EXTERNAL_BASELINE,
+    ghost = R.Arm("ghost", "Ghost", "p01", R.Slot.EXTERNAL_BASELINE,
                   Path("/nonexistent/path"))
     assert not ghost.available
-    no_dir = R.Arm("ghost2", "Ghost2", "p01", R.Contribution.EXTERNAL_BASELINE, None)
+    no_dir = R.Arm("ghost2", "Ghost2", "p01", R.Slot.EXTERNAL_BASELINE, None)
     assert not no_dir.available, "a missing directory means the run has not happened"
-    human = R.Arm("h", "Human", "human", R.Contribution.REFERENCE_CEILING, None,
-                  kind="human_holdout")
+    human = R.Arm("h", "Human", "human", None, None, kind="human_holdout")
     assert human.available, "the human ceiling is reconstructed from the corpus"
 
 
@@ -91,6 +135,16 @@ def test_describe_maps_papers_to_packages_and_arms():
         for package in work.packages:
             assert f"experiments/{package}/" in text
     assert "arms (systems that produce reviews)" in text
+    assert "harnesses (they measure every arm above)" in text
+
+
+def test_the_matrix_shows_every_paper_against_every_slot():
+    text = R.matrix()
+    for work in R.PRIOR_WORK:
+        assert work.index in text
+    for slot in R.SLOT_ORDER:
+        assert R.SLOTS[slot].number in text
+    assert "use case 1" in text and "use case 2" in text
 
 
 # ── charts ────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,3591 @@
+{
+  "config": {
+    "run_id": "cr-22",
+    "experiment": "coreviewer",
+    "arm": "coreviewer2+coreviewer4",
+    "timestamp": "2026-08-01T23:23:30Z",
+    "git_sha": "eea869c",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 22,
+      "n_accept": 1,
+      "n_reject": 0,
+      "n_human_reviews": 4,
+      "n_with_human_dims": 1,
+      "n_missing_markdown": 0,
+      "stems": [
+        "6",
+        "9",
+        "14",
+        "16",
+        "23",
+        "25",
+        "26",
+        "30",
+        "31",
+        "32",
+        "505",
+        "506",
+        "532",
+        "539",
+        "546",
+        "557",
+        "558",
+        "566",
+        "572",
+        "575",
+        "577",
+        "585"
+      ],
+      "note": "descriptor rebuilt from the papers recorded in this run"
+    },
+    "params": {
+      "arms": [
+        {
+          "experiment": "coreviewer",
+          "arm": "coreviewer2",
+          "params": {
+            "agents": [
+              "crit",
+              "revise"
+            ],
+            "context_mode": "full",
+            "venue": "ICLR",
+            "related_work": false
+          },
+          "module_overrides": [
+            "target_understanding"
+          ],
+          "private_stages": [
+            "cr_final",
+            "cr_flags"
+          ],
+          "env": {},
+          "venue": "ICLR",
+          "skip_related": true,
+          "skip_ocr_related": true,
+          "score_dimensions": false,
+          "fingerprint": "56b7149f"
+        },
+        {
+          "experiment": "coreviewer",
+          "arm": "coreviewer4",
+          "params": {
+            "agents": [
+              "crit",
+              "flag",
+              "revise"
+            ],
+            "context_mode": "full",
+            "venue": "ICLR",
+            "related_work": false
+          },
+          "module_overrides": [
+            "target_understanding"
+          ],
+          "private_stages": [
+            "cr_final",
+            "cr_flags"
+          ],
+          "env": {},
+          "venue": "ICLR",
+          "skip_related": true,
+          "skip_ocr_related": true,
+          "score_dimensions": false,
+          "fingerprint": "a47bf4bd"
+        }
+      ],
+      "context_mode": "full",
+      "related_work": false
+    },
+    "vendors": {
+      "default": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "query": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "relevance": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "plan": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "summary": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "review": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "score": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "finished_at": "2026-08-01T23:26:31Z"
+  },
+  "papers": {
+    "16": {
+      "coreviewer2": {
+        "stem": "16",
+        "ok": true,
+        "seconds": 67.82
+      },
+      "coreviewer4": {
+        "stem": "16",
+        "ok": true,
+        "seconds": 71.89
+      },
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.32885155238740077,
+            "r_sec": 0.5833333333333334,
+            "r_asp": 1.0,
+            "h": 0.5731523378582202
+          },
+          "conviction": 0.5588235294117647,
+          "hedge": {
+            "n_tokens": 832,
+            "n_sentences": 34,
+            "n_hedges": 20,
+            "hedge_rate": 0.02403846153846154,
+            "hedged_sentence_ratio": 0.4411764705882353
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.09322058823529412,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 5945,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4746666666666667,
+              "mean": 0.4144475172647197
+            },
+            "rouge2": {
+              "max": 0.10013351134846461,
+              "mean": 0.07991089877256179
+            },
+            "rougeL": {
+              "max": 0.1601143674052895,
+              "mean": 0.14624962284730458
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": -1.0,
+          "informativeness": {
+            "value": 0.47517811818926703,
+            "r_sec": 0.6666666666666666,
+            "r_asp": 1.0,
+            "h": 0.33860045146726864
+          },
+          "conviction": 0.7708333333333334,
+          "hedge": {
+            "n_tokens": 1078,
+            "n_sentences": 48,
+            "n_hedges": 16,
+            "hedge_rate": 0.014842300556586271,
+            "hedged_sentence_ratio": 0.22916666666666666
+          },
+          "balance_index": -0.2,
+          "sentiment": 0.03231666666666667,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7466,
+          "rouge": {
+            "rouge1": {
+              "max": 0.46418338108882523,
+              "mean": 0.3934114559854449
+            },
+            "rouge2": {
+              "max": 0.0986804360298336,
+              "mean": 0.0849887578084405
+            },
+            "rougeL": {
+              "max": 0.15358166189111747,
+              "mean": 0.13965274704442118
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": -1.0,
+          "informativeness": {
+            "value": 0.3783136586287836,
+            "r_sec": 0.5,
+            "r_asp": 1.0,
+            "h": 0.2788844621513944
+          },
+          "conviction": 0.7222222222222222,
+          "hedge": {
+            "n_tokens": 1233,
+            "n_sentences": 54,
+            "n_hedges": 16,
+            "hedge_rate": 0.012976480129764802,
+            "hedged_sentence_ratio": 0.2777777777777778
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.07950925925925925,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 8592,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4255096706743335,
+              "mean": 0.3627185758872674
+            },
+            "rouge2": {
+              "max": 0.09209837781266353,
+              "mean": 0.07111746186709998
+            },
+            "rougeL": {
+              "max": 0.1423841059602649,
+              "mean": 0.12761026249432414
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 5
+        }
+      }
+    },
+    "6": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.4525069376890697,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.35763411279229707
+          },
+          "conviction": 0.7659574468085106,
+          "hedge": {
+            "n_tokens": 966,
+            "n_sentences": 47,
+            "n_hedges": 13,
+            "hedge_rate": 0.013457556935817806,
+            "hedged_sentence_ratio": 0.23404255319148937
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.0915936170212766,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 7138,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5578102878716374,
+              "mean": 0.36529618560522914
+            },
+            "rouge2": {
+              "max": 0.1747756258856873,
+              "mean": 0.08870521381500622
+            },
+            "rougeL": {
+              "max": 0.20292590844738082,
+              "mean": 0.15063545129710412
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.5141690745876079,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.22988505747126436
+          },
+          "conviction": 0.813953488372093,
+          "hedge": {
+            "n_tokens": 1021,
+            "n_sentences": 43,
+            "n_hedges": 10,
+            "hedge_rate": 0.009794319294809012,
+            "hedged_sentence_ratio": 0.18604651162790697
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.03719767441860465,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7435,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5410362219165521,
+              "mean": 0.3440936121164735
+            },
+            "rouge2": {
+              "max": 0.1523634694814135,
+              "mean": 0.07366587559349995
+            },
+            "rougeL": {
+              "max": 0.1916552040348464,
+              "mean": 0.135322161383223
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 8,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.48804911981089044,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.282021151586369
+          },
+          "conviction": 0.8043478260869565,
+          "hedge": {
+            "n_tokens": 1067,
+            "n_sentences": 46,
+            "n_hedges": 13,
+            "hedge_rate": 0.01218369259606373,
+            "hedged_sentence_ratio": 0.1956521739130435
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.03752826086956522,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7858,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5350602947744527,
+              "mean": 0.33636239544474755
+            },
+            "rouge2": {
+              "max": 0.14930710773357175,
+              "mean": 0.07427725687950848
+            },
+            "rougeL": {
+              "max": 0.19026351049575704,
+              "mean": 0.13665625809420318
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "9": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.3304543877313295,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.19099590723055934
+          },
+          "conviction": 0.8679245283018868,
+          "hedge": {
+            "n_tokens": 962,
+            "n_sentences": 53,
+            "n_hedges": 7,
+            "hedge_rate": 0.007276507276507277,
+            "hedged_sentence_ratio": 0.1320754716981132
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.0052792452830188645,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7295,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3433048433048433,
+              "mean": 0.30113347688159586
+            },
+            "rouge2": {
+              "max": 0.07845934379457918,
+              "mean": 0.060507203801777
+            },
+            "rougeL": {
+              "max": 0.12794117647058822,
+              "mean": 0.11759191548435734
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.5870222556200536,
+            "r_sec": 0.7,
+            "r_asp": 1.0,
+            "h": 0.176017601760176
+          },
+          "conviction": 0.9014084507042254,
+          "hedge": {
+            "n_tokens": 1148,
+            "n_sentences": 71,
+            "n_hedges": 8,
+            "hedge_rate": 0.006968641114982578,
+            "hedged_sentence_ratio": 0.09859154929577464
+          },
+          "balance_index": 0.0,
+          "sentiment": -0.01063098591549296,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 8661,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3108682452944748,
+              "mean": 0.26850625214800555
+            },
+            "rouge2": {
+              "max": 0.06808510638297872,
+              "mean": 0.049102702317813496
+            },
+            "rougeL": {
+              "max": 0.11414693381906497,
+              "mean": 0.10403394325910671
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.3148019116227919,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.23952095808383234
+          },
+          "conviction": 0.782608695652174,
+          "hedge": {
+            "n_tokens": 1118,
+            "n_sentences": 46,
+            "n_hedges": 10,
+            "hedge_rate": 0.008944543828264758,
+            "hedged_sentence_ratio": 0.21739130434782608
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.1393304347826087,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 8532,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3149905123339659,
+              "mean": 0.27464839752031067
+            },
+            "rouge2": {
+              "max": 0.06966434452184928,
+              "mean": 0.05621399746870965
+            },
+            "rougeL": {
+              "max": 0.12397216951296647,
+              "mean": 0.11330224946096595
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 4
+        }
+      }
+    },
+    "14": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 4.6667,
+          "leniency": 2.3333000000000004,
+          "informativeness": {
+            "value": 0.2520629926932277,
+            "r_sec": 0.2857142857142857,
+            "r_asp": 1.0,
+            "h": 0.12531328320802004
+          },
+          "conviction": 0.9056603773584906,
+          "hedge": {
+            "n_tokens": 1049,
+            "n_sentences": 53,
+            "n_hedges": 5,
+            "hedge_rate": 0.004766444232602479,
+            "hedged_sentence_ratio": 0.09433962264150944
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.12291698113207547,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7573,
+          "rouge": {
+            "rouge1": {
+              "max": 0.48475120385232745,
+              "mean": 0.3836022516788425
+            },
+            "rouge2": {
+              "max": 0.13604713444027852,
+              "mean": 0.0891036266308813
+            },
+            "rougeL": {
+              "max": 0.18191546281433923,
+              "mean": 0.14261451509186238
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 4.6667,
+          "leniency": 2.3333000000000004,
+          "informativeness": {
+            "value": 0.21857630327102134,
+            "r_sec": 0.2857142857142857,
+            "r_asp": 1.0,
+            "h": 0.26785714285714285
+          },
+          "conviction": 0.813953488372093,
+          "hedge": {
+            "n_tokens": 937,
+            "n_sentences": 43,
+            "n_hedges": 9,
+            "hedge_rate": 0.0096051227321238,
+            "hedged_sentence_ratio": 0.18604651162790697
+          },
+          "balance_index": 0.1111111111111111,
+          "sentiment": 0.0971953488372093,
+          "n_strengths": 5,
+          "n_weaknesses": 4,
+          "n_questions": 4,
+          "review_chars": 7043,
+          "rouge": {
+            "rouge1": {
+              "max": 0.48004496908375494,
+              "mean": 0.38614207210649715
+            },
+            "rouge2": {
+              "max": 0.11254924029262803,
+              "mean": 0.08007948077682044
+            },
+            "rougeL": {
+              "max": 0.17762788083192804,
+              "mean": 0.14519189717838557
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 4.6667,
+          "leniency": 2.3333000000000004,
+          "informativeness": {
+            "value": 0.2456846773317584,
+            "r_sec": 0.2857142857142857,
+            "r_asp": 1.0,
+            "h": 0.1509433962264151
+          },
+          "conviction": 0.8723404255319149,
+          "hedge": {
+            "n_tokens": 1064,
+            "n_sentences": 47,
+            "n_hedges": 6,
+            "hedge_rate": 0.005639097744360902,
+            "hedged_sentence_ratio": 0.1276595744680851
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.05159574468085107,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 7964,
+          "rouge": {
+            "rouge1": {
+              "max": 0.48713910761154844,
+              "mean": 0.3841714649915959
+            },
+            "rouge2": {
+              "max": 0.12401471361008934,
+              "mean": 0.08378818437774795
+            },
+            "rougeL": {
+              "max": 0.1910761154855643,
+              "mean": 0.14514221482488252
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "23": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.2558361429137695,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.44692737430167595
+          },
+          "conviction": 0.7358490566037736,
+          "hedge": {
+            "n_tokens": 913,
+            "n_sentences": 53,
+            "n_hedges": 17,
+            "hedge_rate": 0.018619934282584884,
+            "hedged_sentence_ratio": 0.2641509433962264
+          },
+          "balance_index": 0.1111111111111111,
+          "sentiment": 0.035862264150943395,
+          "n_strengths": 5,
+          "n_weaknesses": 4,
+          "n_questions": 4,
+          "review_chars": 6580,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5025079799361605,
+              "mean": 0.40250213608577
+            },
+            "rouge2": {
+              "max": 0.11592879963486992,
+              "mean": 0.08430759546677588
+            },
+            "rougeL": {
+              "max": 0.15595075239398087,
+              "mean": 0.14202428885281185
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.3656702772284575,
+            "r_sec": 0.5,
+            "r_asp": 1.0,
+            "h": 0.3128760529482551
+          },
+          "conviction": 0.8,
+          "hedge": {
+            "n_tokens": 1048,
+            "n_sentences": 60,
+            "n_hedges": 15,
+            "hedge_rate": 0.01431297709923664,
+            "hedged_sentence_ratio": 0.2
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.09261499999999999,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 7705,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4862112855324565,
+              "mean": 0.37390476623640584
+            },
+            "rouge2": {
+              "max": 0.10360934182590233,
+              "mean": 0.07391594492971504
+            },
+            "rougeL": {
+              "max": 0.15273652948663555,
+              "mean": 0.13452980961100572
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.40656363728705713,
+            "r_sec": 0.6,
+            "r_asp": 1.0,
+            "h": 0.38918918918918916
+          },
+          "conviction": 0.7571428571428571,
+          "hedge": {
+            "n_tokens": 1160,
+            "n_sentences": 70,
+            "n_hedges": 20,
+            "hedge_rate": 0.017241379310344827,
+            "hedged_sentence_ratio": 0.24285714285714285
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.01241,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 8636,
+          "rouge": {
+            "rouge1": {
+              "max": 0.49497790277219766,
+              "mean": 0.36570542395151556
+            },
+            "rouge2": {
+              "max": 0.1045436268596703,
+              "mean": 0.07288743974824237
+            },
+            "rougeL": {
+              "max": 0.14463640016070708,
+              "mean": 0.13093772767226414
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "25": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 5.6,
+          "leniency": 1.4000000000000004,
+          "informativeness": {
+            "value": 0.3124104792362998,
+            "r_sec": 0.4117647058823529,
+            "r_asp": 1.0,
+            "h": 0.2761341222879684
+          },
+          "conviction": 0.8108108108108107,
+          "hedge": {
+            "n_tokens": 710,
+            "n_sentences": 37,
+            "n_hedges": 7,
+            "hedge_rate": 0.009859154929577466,
+            "hedged_sentence_ratio": 0.1891891891891892
+          },
+          "balance_index": 0.1111111111111111,
+          "sentiment": 0.14284054054054054,
+          "n_strengths": 5,
+          "n_weaknesses": 4,
+          "n_questions": 4,
+          "review_chars": 5177,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5035971223021584,
+              "mean": 0.4522152781260867
+            },
+            "rouge2": {
+              "max": 0.14623655913978495,
+              "mean": 0.11101164577650997
+            },
+            "rougeL": {
+              "max": 0.211882605583393,
+              "mean": 0.1830104437358258
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 5.6,
+          "leniency": 0.40000000000000036,
+          "informativeness": {
+            "value": 0.3463323738218203,
+            "r_sec": 0.4117647058823529,
+            "r_asp": 1.0,
+            "h": 0.17305315203955499
+          },
+          "conviction": 0.8444444444444444,
+          "hedge": {
+            "n_tokens": 1070,
+            "n_sentences": 45,
+            "n_hedges": 7,
+            "hedge_rate": 0.0065420560747663555,
+            "hedged_sentence_ratio": 0.15555555555555556
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.09860222222222223,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 7775,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4373274434014357,
+              "mean": 0.3858205724357021
+            },
+            "rouge2": {
+              "max": 0.1111111111111111,
+              "mean": 0.09253843412039317
+            },
+            "rougeL": {
+              "max": 0.17780231916068467,
+              "mean": 0.1521766786874385
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 5.6,
+          "leniency": 0.40000000000000036,
+          "informativeness": {
+            "value": 0.5414875959675591,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.17811704834605596
+          },
+          "conviction": 0.8431372549019608,
+          "hedge": {
+            "n_tokens": 1048,
+            "n_sentences": 51,
+            "n_hedges": 8,
+            "hedge_rate": 0.007633587786259542,
+            "hedged_sentence_ratio": 0.1568627450980392
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.09864117647058823,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7593,
+          "rouge": {
+            "rouge1": {
+              "max": 0.44519392917369305,
+              "mean": 0.39514812560259155
+            },
+            "rouge2": {
+              "max": 0.1324340895156346,
+              "mean": 0.10061727578907118
+            },
+            "rougeL": {
+              "max": 0.19105939987752601,
+              "mean": 0.16360413768157347
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 4
+        }
+      }
+    },
+    "26": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 5.6,
+          "leniency": 1.4000000000000004,
+          "informativeness": {
+            "value": 0.39753960666285304,
+            "r_sec": 0.45454545454545453,
+            "r_asp": 1.0,
+            "h": 0.13400335008375208
+          },
+          "conviction": 0.9047619047619048,
+          "hedge": {
+            "n_tokens": 809,
+            "n_sentences": 42,
+            "n_hedges": 4,
+            "hedge_rate": 0.004944375772558714,
+            "hedged_sentence_ratio": 0.09523809523809523
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.1350309523809524,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 5866,
+          "rouge": {
+            "rouge1": {
+              "max": 0.44393592677345534,
+              "mean": 0.39123590398015595
+            },
+            "rouge2": {
+              "max": 0.10695187165775401,
+              "mean": 0.08747543593999224
+            },
+            "rougeL": {
+              "max": 0.17543859649122803,
+              "mean": 0.15399672103559095
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 5.6,
+          "leniency": 0.40000000000000036,
+          "informativeness": {
+            "value": 0.27940148338047494,
+            "r_sec": 0.36363636363636365,
+            "r_asp": 1.0,
+            "h": 0.26350461133069825
+          },
+          "conviction": 0.8627450980392157,
+          "hedge": {
+            "n_tokens": 991,
+            "n_sentences": 51,
+            "n_hedges": 10,
+            "hedge_rate": 0.010090817356205853,
+            "hedged_sentence_ratio": 0.13725490196078433
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.07284901960784314,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 7160,
+          "rouge": {
+            "rouge1": {
+              "max": 0.40073982737361286,
+              "mean": 0.3451308043936593
+            },
+            "rouge2": {
+              "max": 0.09220779220779221,
+              "mean": 0.07824334757519677
+            },
+            "rougeL": {
+              "max": 0.16212710765239952,
+              "mean": 0.14019715199344465
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 5.6,
+          "leniency": -0.5999999999999996,
+          "informativeness": {
+            "value": 0.22552895221142016,
+            "r_sec": 0.2727272727272727,
+            "r_asp": 1.0,
+            "h": 0.19002375296912113
+          },
+          "conviction": 0.8653846153846154,
+          "hedge": {
+            "n_tokens": 1091,
+            "n_sentences": 52,
+            "n_hedges": 10,
+            "hedge_rate": 0.00916590284142988,
+            "hedged_sentence_ratio": 0.1346153846153846
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.053151923076923076,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7711,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3934807916181607,
+              "mean": 0.32631483565507424
+            },
+            "rouge2": {
+              "max": 0.09657701711491441,
+              "mean": 0.0821367752376962
+            },
+            "rougeL": {
+              "max": 0.15018315018315018,
+              "mean": 0.13325615009583064
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 2
+        }
+      }
+    },
+    "30": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.3285211615256323,
+            "r_sec": 0.5263157894736842,
+            "r_asp": 0.75,
+            "h": 0.22130013831258644
+          },
+          "conviction": 0.8421052631578947,
+          "hedge": {
+            "n_tokens": 934,
+            "n_sentences": 57,
+            "n_hedges": 9,
+            "hedge_rate": 0.009635974304068522,
+            "hedged_sentence_ratio": 0.15789473684210525
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.11438947368421053,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6720,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4617467840216655,
+              "mean": 0.3574186810468586
+            },
+            "rouge2": {
+              "max": 0.11525423728813558,
+              "mean": 0.07741312698703216
+            },
+            "rougeL": {
+              "max": 0.16790792146242384,
+              "mean": 0.13962435133422174
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.36325372351949664,
+            "r_sec": 0.5789473684210527,
+            "r_asp": 0.75,
+            "h": 0.21611001964636542
+          },
+          "conviction": 0.8148148148148149,
+          "hedge": {
+            "n_tokens": 1290,
+            "n_sentences": 54,
+            "n_hedges": 11,
+            "hedge_rate": 0.008527131782945736,
+            "hedged_sentence_ratio": 0.18518518518518517
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.18738148148148148,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 9087,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4103114930182599,
+              "mean": 0.30223661705320803
+            },
+            "rouge2": {
+              "max": 0.11290322580645162,
+              "mean": 0.077068878698372
+            },
+            "rougeL": {
+              "max": 0.1514500537056928,
+              "mean": 0.12563177666127687
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 6.0,
+          "leniency": -1.0,
+          "informativeness": {
+            "value": 0.3999120762849205,
+            "r_sec": 0.5263157894736842,
+            "r_asp": 1.0,
+            "h": 0.2746566791510612
+          },
+          "conviction": 0.7884615384615384,
+          "hedge": {
+            "n_tokens": 1073,
+            "n_sentences": 52,
+            "n_hedges": 13,
+            "hedge_rate": 0.012115563839701771,
+            "hedged_sentence_ratio": 0.21153846153846154
+          },
+          "balance_index": -0.1111111111111111,
+          "sentiment": 0.13887884615384616,
+          "n_strengths": 4,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 7615,
+          "rouge": {
+            "rouge1": {
+              "max": 0.44200244200244204,
+              "mean": 0.31985020142742215
+            },
+            "rouge2": {
+              "max": 0.10391198044009779,
+              "mean": 0.07095804670584668
+            },
+            "rougeL": {
+              "max": 0.16117216117216115,
+              "mean": 0.1296251422392832
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "31": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": 0.0,
+          "informativeness": {
+            "value": 0.5785029289273518,
+            "r_sec": 0.7058823529411765,
+            "r_asp": 1.0,
+            "h": 0.1990049751243781
+          },
+          "conviction": 0.9,
+          "hedge": {
+            "n_tokens": 758,
+            "n_sentences": 50,
+            "n_hedges": 6,
+            "hedge_rate": 0.0079155672823219,
+            "hedged_sentence_ratio": 0.1
+          },
+          "balance_index": 0.0,
+          "sentiment": -0.012152000000000001,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 5720,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5310206804536358,
+              "mean": 0.40683224231095466
+            },
+            "rouge2": {
+              "max": 0.11890447561790246,
+              "mean": 0.08183558349995904
+            },
+            "rougeL": {
+              "max": 0.18278852568378923,
+              "mean": 0.15503605460597078
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": -1.0,
+          "informativeness": {
+            "value": 0.6099885323575535,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.058997050147492625
+          },
+          "conviction": 0.9318181818181819,
+          "hedge": {
+            "n_tokens": 865,
+            "n_sentences": 44,
+            "n_hedges": 3,
+            "hedge_rate": 0.003468208092485549,
+            "hedged_sentence_ratio": 0.06818181818181818
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.15042272727272726,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6576,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5095384615384615,
+              "mean": 0.38847887863731245
+            },
+            "rouge2": {
+              "max": 0.10844115834873691,
+              "mean": 0.07753823323412101
+            },
+            "rougeL": {
+              "max": 0.17230769230769233,
+              "mean": 0.14801763014328062
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 4,
+          "confidence": 3,
+          "human_average_rating": 6.0,
+          "leniency": -2.0,
+          "informativeness": {
+            "value": 0.5039299184579679,
+            "r_sec": 0.6470588235294118,
+            "r_asp": 1.0,
+            "h": 0.25
+          },
+          "conviction": 0.8421052631578947,
+          "hedge": {
+            "n_tokens": 754,
+            "n_sentences": 38,
+            "n_hedges": 8,
+            "hedge_rate": 0.010610079575596816,
+            "hedged_sentence_ratio": 0.15789473684210525
+          },
+          "balance_index": -0.2,
+          "sentiment": -0.026873684210526317,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 5710,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5128205128205128,
+              "mean": 0.41175042030657666
+            },
+            "rouge2": {
+              "max": 0.1,
+              "mean": 0.07270035727954267
+            },
+            "rougeL": {
+              "max": 0.17273954116059378,
+              "mean": 0.14982022141480267
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 7
+        }
+      }
+    },
+    "32": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 3,
+          "human_average_rating": 5.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.35798530872176465,
+            "r_sec": 0.45454545454545453,
+            "r_asp": 1.0,
+            "h": 0.23880597014925373
+          },
+          "conviction": 0.8461538461538461,
+          "hedge": {
+            "n_tokens": 899,
+            "n_sentences": 52,
+            "n_hedges": 9,
+            "hedge_rate": 0.010011123470522803,
+            "hedged_sentence_ratio": 0.15384615384615385
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.09004423076923077,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 6792,
+          "rouge": {
+            "rouge1": {
+              "max": 0.455470737913486,
+              "mean": 0.3625030164214558
+            },
+            "rouge2": {
+              "max": 0.16400580551523947,
+              "mean": 0.10456154218648223
+            },
+            "rougeL": {
+              "max": 0.22608695652173913,
+              "mean": 0.15961265408363032
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 5.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.2399107949754515,
+            "r_sec": 0.2727272727272727,
+            "r_asp": 1.0,
+            "h": 0.1282051282051282
+          },
+          "conviction": 0.8936170212765957,
+          "hedge": {
+            "n_tokens": 996,
+            "n_sentences": 47,
+            "n_hedges": 5,
+            "hedge_rate": 0.0050200803212851405,
+            "hedged_sentence_ratio": 0.10638297872340426
+          },
+          "balance_index": 0.0,
+          "sentiment": -0.011029787234042555,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 7467,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4243498817966903,
+              "mean": 0.33348749158734825
+            },
+            "rouge2": {
+              "max": 0.1268357810413885,
+              "mean": 0.09032414932813163
+            },
+            "rougeL": {
+              "max": 0.16933333333333334,
+              "mean": 0.1341409825846651
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 5.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.3956021481060866,
+            "r_sec": 0.45454545454545453,
+            "r_asp": 1.0,
+            "h": 0.13888888888888887
+          },
+          "conviction": 0.8867924528301887,
+          "hedge": {
+            "n_tokens": 1216,
+            "n_sentences": 53,
+            "n_hedges": 7,
+            "hedge_rate": 0.005756578947368421,
+            "hedged_sentence_ratio": 0.11320754716981132
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.027624528301886796,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 8968,
+          "rouge": {
+            "rouge1": {
+              "max": 0.39416058394160586,
+              "mean": 0.30284595272556303
+            },
+            "rouge2": {
+              "max": 0.1392111368909513,
+              "mean": 0.09112071968733833
+            },
+            "rougeL": {
+              "max": 0.19814600231749713,
+              "mean": 0.1368317559409748
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 4
+        }
+      }
+    },
+    "505": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 4.4,
+          "leniency": 1.5999999999999996,
+          "informativeness": {
+            "value": 0.41882473172321644,
+            "r_sec": 0.6,
+            "r_asp": 1.0,
+            "h": 0.3594771241830065
+          },
+          "conviction": 0.8108108108108107,
+          "hedge": {
+            "n_tokens": 759,
+            "n_sentences": 37,
+            "n_hedges": 11,
+            "hedge_rate": 0.014492753623188406,
+            "hedged_sentence_ratio": 0.1891891891891892
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.08161891891891891,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 5776,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4921259842519685,
+              "mean": 0.38271146955906243
+            },
+            "rouge2": {
+              "max": 0.11038107752956636,
+              "mean": 0.07741388012529123
+            },
+            "rougeL": {
+              "max": 0.16797900262467189,
+              "mean": 0.14476202641650052
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 4.4,
+          "leniency": 1.5999999999999996,
+          "informativeness": {
+            "value": 0.26974540804012753,
+            "r_sec": 0.4666666666666667,
+            "r_asp": 0.75,
+            "h": 0.29813664596273287
+          },
+          "conviction": 0.725,
+          "hedge": {
+            "n_tokens": 1009,
+            "n_sentences": 40,
+            "n_hedges": 12,
+            "hedge_rate": 0.011892963330029732,
+            "hedged_sentence_ratio": 0.275
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.013517500000000002,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7567,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4471101417666303,
+              "mean": 0.331966352403655
+            },
+            "rouge2": {
+              "max": 0.09825327510917031,
+              "mean": 0.06689614000854369
+            },
+            "rougeL": {
+              "max": 0.1515812431842966,
+              "mean": 0.12709880019441125
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 4.4,
+          "leniency": 0.5999999999999996,
+          "informativeness": {
+            "value": 0.4958102368047009,
+            "r_sec": 0.6666666666666666,
+            "r_asp": 1.0,
+            "h": 0.29609690444145353
+          },
+          "conviction": 0.775,
+          "hedge": {
+            "n_tokens": 889,
+            "n_sentences": 40,
+            "n_hedges": 12,
+            "hedge_rate": 0.013498312710911136,
+            "hedged_sentence_ratio": 0.225
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.006292500000000002,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 6794,
+          "rouge": {
+            "rouge1": {
+              "max": 0.506713368359603,
+              "mean": 0.3695307816038157
+            },
+            "rouge2": {
+              "max": 0.11689070718877848,
+              "mean": 0.07289624796099328
+            },
+            "rougeL": {
+              "max": 0.1681260945709282,
+              "mean": 0.13710539512037648
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 3
+        }
+      }
+    },
+    "506": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 3.5,
+          "leniency": 1.5,
+          "informativeness": {
+            "value": 0.3544033966036953,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.12102874432677761
+          },
+          "conviction": 0.9111111111111111,
+          "hedge": {
+            "n_tokens": 825,
+            "n_sentences": 45,
+            "n_hedges": 4,
+            "hedge_rate": 0.0048484848484848485,
+            "hedged_sentence_ratio": 0.08888888888888889
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.010144444444444446,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6099,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4305135951661632,
+              "mean": 0.40068185548887497
+            },
+            "rouge2": {
+              "max": 0.11951588502269288,
+              "mean": 0.09069243877365284
+            },
+            "rougeL": {
+              "max": 0.16459627329192544,
+              "mean": 0.15481376153445903
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 7,
+          "confidence": 3,
+          "human_average_rating": 3.5,
+          "leniency": 3.5,
+          "informativeness": {
+            "value": 0.48473207803799473,
+            "r_sec": 0.6,
+            "r_asp": 1.0,
+            "h": 0.21333333333333332
+          },
+          "conviction": 0.8431372549019608,
+          "hedge": {
+            "n_tokens": 966,
+            "n_sentences": 51,
+            "n_hedges": 8,
+            "hedge_rate": 0.008281573498964804,
+            "hedged_sentence_ratio": 0.1568627450980392
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.027341176470588233,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 7285,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3946308724832215,
+              "mean": 0.3661824165927503
+            },
+            "rouge2": {
+              "max": 0.12365591397849462,
+              "mean": 0.08674868676169979
+            },
+            "rougeL": {
+              "max": 0.1512820512820513,
+              "mean": 0.1440305847288082
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.5081235715429627,
+            "r_sec": 0.6,
+            "r_asp": 1.0,
+            "h": 0.16620498614958448
+          },
+          "conviction": 0.85,
+          "hedge": {
+            "n_tokens": 898,
+            "n_sentences": 40,
+            "n_hedges": 6,
+            "hedge_rate": 0.0066815144766146995,
+            "hedged_sentence_ratio": 0.15
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.0325525,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 6706,
+          "rouge": {
+            "rouge1": {
+              "max": 0.41287613715885235,
+              "mean": 0.37876805518113094
+            },
+            "rouge2": {
+              "max": 0.11772950245269798,
+              "mean": 0.09061523614949957
+            },
+            "rougeL": {
+              "max": 0.1708542713567839,
+              "mean": 0.15615343549724645
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 4
+        }
+      }
+    },
+    "532": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 3.5,
+          "informativeness": {
+            "value": 0.3107841489873195,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.25236593059936907
+          },
+          "conviction": 0.75,
+          "hedge": {
+            "n_tokens": 807,
+            "n_sentences": 36,
+            "n_hedges": 10,
+            "hedge_rate": 0.012391573729863693,
+            "hedged_sentence_ratio": 0.25
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.007983333333333335,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 5942,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5029781601588352,
+              "mean": 0.4183852277111192
+            },
+            "rouge2": {
+              "max": 0.11893203883495145,
+              "mean": 0.10129763324949334
+            },
+            "rougeL": {
+              "max": 0.18266048974189275,
+              "mean": 0.1629155453190519
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.3269977244797073,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.20151133501259444
+          },
+          "conviction": 0.7674418604651163,
+          "hedge": {
+            "n_tokens": 968,
+            "n_sentences": 43,
+            "n_hedges": 10,
+            "hedge_rate": 0.010330578512396695,
+            "hedged_sentence_ratio": 0.23255813953488372
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.03809767441860465,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7343,
+          "rouge": {
+            "rouge1": {
+              "max": 0.46843657817109147,
+              "mean": 0.3858059596087884
+            },
+            "rouge2": {
+              "max": 0.11681222707423582,
+              "mean": 0.10015406968822946
+            },
+            "rougeL": {
+              "max": 0.17448200654307525,
+              "mean": 0.15574969788905596
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.3018029757412917,
+            "r_sec": 0.4,
+            "r_asp": 1.0,
+            "h": 0.28169014084507044
+          },
+          "conviction": 0.7,
+          "hedge": {
+            "n_tokens": 961,
+            "n_sentences": 40,
+            "n_hedges": 14,
+            "hedge_rate": 0.014568158168574402,
+            "hedged_sentence_ratio": 0.3
+          },
+          "balance_index": 0.0,
+          "sentiment": -0.0702525,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 7108,
+          "rouge": {
+            "rouge1": {
+              "max": 0.47922937989163156,
+              "mean": 0.39536215226055454
+            },
+            "rouge2": {
+              "max": 0.12124582869855395,
+              "mean": 0.09810752139323684
+            },
+            "rougeL": {
+              "max": 0.16857314870559906,
+              "mean": 0.15191743663574425
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "539": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 4.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.1352900605906192,
+            "r_sec": 0.16666666666666666,
+            "r_asp": 1.0,
+            "h": 0.20857473928157588
+          },
+          "conviction": 0.8695652173913043,
+          "hedge": {
+            "n_tokens": 1189,
+            "n_sentences": 69,
+            "n_hedges": 10,
+            "hedge_rate": 0.008410428931875526,
+            "hedged_sentence_ratio": 0.13043478260869565
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.13246521739130435,
+          "n_strengths": 6,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 9194,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5227272727272727,
+              "mean": 0.38632398800037876
+            },
+            "rouge2": {
+              "max": 0.1335311572700297,
+              "mean": 0.09775977645849719
+            },
+            "rougeL": {
+              "max": 0.18873517786561267,
+              "mean": 0.14833926934103006
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 3,
+          "human_average_rating": 4.5,
+          "leniency": 1.5,
+          "informativeness": {
+            "value": 0.26373661978839036,
+            "r_sec": 0.3333333333333333,
+            "r_asp": 1.0,
+            "h": 0.234192037470726
+          },
+          "conviction": 0.8214285714285714,
+          "hedge": {
+            "n_tokens": 1069,
+            "n_sentences": 56,
+            "n_hedges": 11,
+            "hedge_rate": 0.01028999064546305,
+            "hedged_sentence_ratio": 0.17857142857142858
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.05790714285714286,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7859,
+          "rouge": {
+            "rouge1": {
+              "max": 0.532690246516613,
+              "mean": 0.4051984243844309
+            },
+            "rouge2": {
+              "max": 0.13090128755364808,
+              "mean": 0.09254155393332547
+            },
+            "rougeL": {
+              "max": 0.18006430868167203,
+              "mean": 0.1444969774386512
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 4.5,
+          "leniency": 1.5,
+          "informativeness": {
+            "value": 0.4478034977866622,
+            "r_sec": 0.5,
+            "r_asp": 1.0,
+            "h": 0.11025358324145533
+          },
+          "conviction": 0.8970588235294118,
+          "hedge": {
+            "n_tokens": 1178,
+            "n_sentences": 68,
+            "n_hedges": 7,
+            "hedge_rate": 0.005942275042444821,
+            "hedged_sentence_ratio": 0.10294117647058823
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.1198485294117647,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 9008,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4967581047381546,
+              "mean": 0.37266564489266896
+            },
+            "rouge2": {
+              "max": 0.12181727408886672,
+              "mean": 0.08651911380963305
+            },
+            "rougeL": {
+              "max": 0.16458852867830426,
+              "mean": 0.13433271445809003
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 6
+        }
+      }
+    },
+    "546": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 4.0,
+          "leniency": 3.0,
+          "informativeness": {
+            "value": 0.21273952744805863,
+            "r_sec": 0.36363636363636365,
+            "r_asp": 0.75,
+            "h": 0.2860858257477243
+          },
+          "conviction": 0.7333333333333334,
+          "hedge": {
+            "n_tokens": 977,
+            "n_sentences": 45,
+            "n_hedges": 12,
+            "hedge_rate": 0.012282497441146366,
+            "hedged_sentence_ratio": 0.26666666666666666
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.11460222222222222,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6801,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5557149689143951,
+              "mean": 0.4603154355354385
+            },
+            "rouge2": {
+              "max": 0.13212063188128292,
+              "mean": 0.11065590485896107
+            },
+            "rougeL": {
+              "max": 0.16722783389450058,
+              "mean": 0.16097232858566785
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 4.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.21954397522402358,
+            "r_sec": 0.2727272727272727,
+            "r_asp": 1.0,
+            "h": 0.21691973969631234
+          },
+          "conviction": 0.7647058823529411,
+          "hedge": {
+            "n_tokens": 1106,
+            "n_sentences": 51,
+            "n_hedges": 12,
+            "hedge_rate": 0.0108499095840868,
+            "hedged_sentence_ratio": 0.23529411764705882
+          },
+          "balance_index": -0.2,
+          "sentiment": 0.08319607843137254,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7605,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5391459074733096,
+              "mean": 0.4264020514151152
+            },
+            "rouge2": {
+              "max": 0.11754229741763135,
+              "mean": 0.09342159038647323
+            },
+            "rougeL": {
+              "max": 0.15471892728210418,
+              "mean": 0.14224942597808765
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 4.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.29711942586935686,
+            "r_sec": 0.36363636363636365,
+            "r_asp": 1.0,
+            "h": 0.20202020202020202
+          },
+          "conviction": 0.7692307692307692,
+          "hedge": {
+            "n_tokens": 927,
+            "n_sentences": 39,
+            "n_hedges": 10,
+            "hedge_rate": 0.010787486515641856,
+            "hedged_sentence_ratio": 0.23076923076923078
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.1277923076923077,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 6503,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5431619786614937,
+              "mean": 0.44861375572202355
+            },
+            "rouge2": {
+              "max": 0.1271844660194175,
+              "mean": 0.10230652155139768
+            },
+            "rougeL": {
+              "max": 0.16391852570320078,
+              "mean": 0.15703322630849975
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 3
+        }
+      }
+    },
+    "557": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 4,
+          "confidence": 4,
+          "human_average_rating": 1.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.35891464578647625,
+            "r_sec": 0.4444444444444444,
+            "r_asp": 1.0,
+            "h": 0.21374045801526717
+          },
+          "conviction": 0.8604651162790697,
+          "hedge": {
+            "n_tokens": 751,
+            "n_sentences": 43,
+            "n_hedges": 7,
+            "hedge_rate": 0.009320905459387484,
+            "hedged_sentence_ratio": 0.13953488372093023
+          },
+          "balance_index": -0.2,
+          "sentiment": 0.06351627906976744,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 5294,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4668470906630582,
+              "mean": 0.3970627098289048
+            },
+            "rouge2": {
+              "max": 0.10995260663507107,
+              "mean": 0.09177905916327572
+            },
+            "rougeL": {
+              "max": 0.18267929634641406,
+              "mean": 0.1602343432331924
+            }
+          },
+          "draft_rating": 4,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 1.5,
+          "leniency": 3.5,
+          "informativeness": {
+            "value": 0.4726487217635062,
+            "r_sec": 0.5555555555555556,
+            "r_asp": 1.0,
+            "h": 0.1616161616161616
+          },
+          "conviction": 0.9285714285714286,
+          "hedge": {
+            "n_tokens": 1169,
+            "n_sentences": 56,
+            "n_hedges": 9,
+            "hedge_rate": 0.007698887938408896,
+            "hedged_sentence_ratio": 0.07142857142857142
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.01796607142857143,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 8465,
+          "rouge": {
+            "rouge1": {
+              "max": 0.43357363542739447,
+              "mean": 0.35726841120842323
+            },
+            "rouge2": {
+              "max": 0.09743252139565504,
+              "mean": 0.08126827721772983
+            },
+            "rougeL": {
+              "max": 0.1585993820803296,
+              "mean": 0.13763224461749027
+            }
+          },
+          "draft_rating": 4,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 1.5,
+          "leniency": 3.5,
+          "informativeness": {
+            "value": 0.38992856584947455,
+            "r_sec": 0.4444444444444444,
+            "r_asp": 1.0,
+            "h": 0.13086150490730641
+          },
+          "conviction": 0.9056603773584906,
+          "hedge": {
+            "n_tokens": 1091,
+            "n_sentences": 53,
+            "n_hedges": 8,
+            "hedge_rate": 0.007332722273143905,
+            "hedged_sentence_ratio": 0.09433962264150944
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.013256603773584905,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7861,
+          "rouge": {
+            "rouge1": {
+              "max": 0.45738942826321466,
+              "mean": 0.37608991789904367
+            },
+            "rouge2": {
+              "max": 0.10621942697414397,
+              "mean": 0.08527328940709014
+            },
+            "rougeL": {
+              "max": 0.162891046386192,
+              "mean": 0.1362150374469299
+            }
+          },
+          "draft_rating": 4,
+          "n_flags": 3
+        }
+      }
+    },
+    "558": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.4891652625900314,
+            "r_sec": 0.7777777777777778,
+            "r_asp": 0.75,
+            "h": 0.21374045801526717
+          },
+          "conviction": 0.8372093023255813,
+          "hedge": {
+            "n_tokens": 807,
+            "n_sentences": 43,
+            "n_hedges": 8,
+            "hedge_rate": 0.009913258983890954,
+            "hedged_sentence_ratio": 0.16279069767441862
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.0587953488372093,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 5990,
+          "rouge": {
+            "rouge1": {
+              "max": 0.389111289031225,
+              "mean": 0.3317760985338816
+            },
+            "rouge2": {
+              "max": 0.10264635124298316,
+              "mean": 0.07548645765253761
+            },
+            "rougeL": {
+              "max": 0.16333066453162529,
+              "mean": 0.1399274144342058
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.6425920423671735,
+            "r_sec": 0.7777777777777778,
+            "r_asp": 1.0,
+            "h": 0.1909307875894988
+          },
+          "conviction": 0.8333333333333334,
+          "hedge": {
+            "n_tokens": 1024,
+            "n_sentences": 48,
+            "n_hedges": 9,
+            "hedge_rate": 0.0087890625,
+            "hedged_sentence_ratio": 0.16666666666666666
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.06967708333333333,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7557,
+          "rouge": {
+            "rouge1": {
+              "max": 0.34557823129251697,
+              "mean": 0.2928659944845937
+            },
+            "rouge2": {
+              "max": 0.08038147138964578,
+              "mean": 0.06207152606403204
+            },
+            "rougeL": {
+              "max": 0.14693877551020407,
+              "mean": 0.12665547204362076
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 2.5,
+          "informativeness": {
+            "value": 0.39097795357558446,
+            "r_sec": 0.5555555555555556,
+            "r_asp": 1.0,
+            "h": 0.3513174404015056
+          },
+          "conviction": 0.75,
+          "hedge": {
+            "n_tokens": 960,
+            "n_sentences": 48,
+            "n_hedges": 15,
+            "hedge_rate": 0.015625,
+            "hedged_sentence_ratio": 0.25
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.08433958333333334,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 7144,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3529411764705882,
+              "mean": 0.3068758173985869
+            },
+            "rouge2": {
+              "max": 0.08908045977011494,
+              "mean": 0.07079541377462228
+            },
+            "rougeL": {
+              "max": 0.1492109038737446,
+              "mean": 0.1256061262959172
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 1
+        }
+      }
+    },
+    "566": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 5,
+          "confidence": 3,
+          "human_average_rating": 3.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.43134835901465896,
+            "r_sec": 0.6666666666666666,
+            "r_asp": 1.0,
+            "h": 0.4353741496598639
+          },
+          "conviction": 0.75,
+          "hedge": {
+            "n_tokens": 928,
+            "n_sentences": 56,
+            "n_hedges": 17,
+            "hedge_rate": 0.018318965517241378,
+            "hedged_sentence_ratio": 0.25
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.1683464285714286,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 5,
+          "review_chars": 6893,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5307364576993305,
+              "mean": 0.4094370446756957
+            },
+            "rouge2": {
+              "max": 0.13772090188909203,
+              "mean": 0.1007685468380517
+            },
+            "rougeL": {
+              "max": 0.15824710894704808,
+              "mean": 0.1438923396406
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 4,
+          "confidence": 3,
+          "human_average_rating": 3.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.6264413813843774,
+            "r_sec": 0.75,
+            "r_asp": 1.0,
+            "h": 0.18001800180018002
+          },
+          "conviction": 0.8448275862068966,
+          "hedge": {
+            "n_tokens": 1294,
+            "n_sentences": 58,
+            "n_hedges": 11,
+            "hedge_rate": 0.008500772797527048,
+            "hedged_sentence_ratio": 0.15517241379310345
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.09801379310344828,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 9249,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4529038555392874,
+              "mean": 0.34021130285253887
+            },
+            "rouge2": {
+              "max": 0.11040547142159259,
+              "mean": 0.08419583293864785
+            },
+            "rougeL": {
+              "max": 0.15324548560273304,
+              "mean": 0.12647534656135342
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 4,
+          "confidence": 3,
+          "human_average_rating": 3.0,
+          "leniency": 1.0,
+          "informativeness": {
+            "value": 0.5086271325353331,
+            "r_sec": 0.6666666666666666,
+            "r_asp": 1.0,
+            "h": 0.2705749718151071
+          },
+          "conviction": 0.7735849056603774,
+          "hedge": {
+            "n_tokens": 1083,
+            "n_sentences": 53,
+            "n_hedges": 14,
+            "hedge_rate": 0.012927054478301015,
+            "hedged_sentence_ratio": 0.22641509433962265
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.11060566037735849,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 4,
+          "review_chars": 8092,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5021929824561404,
+              "mean": 0.38147150336821456
+            },
+            "rouge2": {
+              "max": 0.1251372118551043,
+              "mean": 0.09121716166170571
+            },
+            "rougeL": {
+              "max": 0.1524122807017544,
+              "mean": 0.1399393994925389
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 6
+        }
+      }
+    },
+    "572": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 3.0,
+          "leniency": 4.0,
+          "informativeness": {
+            "value": 0.3696640704776323,
+            "r_sec": 0.5,
+            "r_asp": 1.0,
+            "h": 0.30201342281879195
+          },
+          "conviction": 0.8222222222222222,
+          "hedge": {
+            "n_tokens": 806,
+            "n_sentences": 45,
+            "n_hedges": 9,
+            "hedge_rate": 0.011166253101736972,
+            "hedged_sentence_ratio": 0.17777777777777778
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.06191333333333333,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6086,
+          "rouge": {
+            "rouge1": {
+              "max": 0.46656534954407297,
+              "mean": 0.40195047241057297
+            },
+            "rouge2": {
+              "max": 0.12176560121765602,
+              "mean": 0.10052435995579709
+            },
+            "rougeL": {
+              "max": 0.166533226581265,
+              "mean": 0.1582632241163377
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.0,
+          "leniency": 3.0,
+          "informativeness": {
+            "value": 0.573438179483823,
+            "r_sec": 0.7,
+            "r_asp": 1.0,
+            "h": 0.1994301994301994
+          },
+          "conviction": 0.8409090909090909,
+          "hedge": {
+            "n_tokens": 851,
+            "n_sentences": 44,
+            "n_hedges": 7,
+            "hedge_rate": 0.008225616921269096,
+            "hedged_sentence_ratio": 0.1590909090909091
+          },
+          "balance_index": -0.2,
+          "sentiment": 0.051954545454545455,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6120,
+          "rouge": {
+            "rouge1": {
+              "max": 0.43140132061628755,
+              "mean": 0.37709138286774896
+            },
+            "rouge2": {
+              "max": 0.11903012490815577,
+              "mean": 0.09721714649188828
+            },
+            "rougeL": {
+              "max": 0.15877862595419848,
+              "mean": 0.14832196960504102
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 3.0,
+          "leniency": 3.0,
+          "informativeness": {
+            "value": 0.6680957806653979,
+            "r_sec": 0.8,
+            "r_asp": 1.0,
+            "h": 0.18018018018018017
+          },
+          "conviction": 0.8055555555555556,
+          "hedge": {
+            "n_tokens": 828,
+            "n_sentences": 36,
+            "n_hedges": 7,
+            "hedge_rate": 0.008454106280193236,
+            "hedged_sentence_ratio": 0.19444444444444445
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.016108333333333336,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 6080,
+          "rouge": {
+            "rouge1": {
+              "max": 0.43193916349809885,
+              "mean": 0.3806370944857379
+            },
+            "rouge2": {
+              "max": 0.10205635948210205,
+              "mean": 0.08957759157447664
+            },
+            "rougeL": {
+              "max": 0.16425855513307985,
+              "mean": 0.15298018223537893
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 5
+        }
+      }
+    },
+    "575": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 3.3333,
+          "leniency": 1.6667,
+          "informativeness": {
+            "value": 0.44756035195056076,
+            "r_sec": 0.5714285714285714,
+            "r_asp": 1.0,
+            "h": 0.24432809773123906
+          },
+          "conviction": 0.8108108108108107,
+          "hedge": {
+            "n_tokens": 738,
+            "n_sentences": 37,
+            "n_hedges": 8,
+            "hedge_rate": 0.01084010840108401,
+            "hedged_sentence_ratio": 0.1891891891891892
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.15203783783783784,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 3,
+          "review_chars": 5279,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4397641112047178,
+              "mean": 0.40815537828159815
+            },
+            "rouge2": {
+              "max": 0.11645569620253166,
+              "mean": 0.0993165097811149
+            },
+            "rougeL": {
+              "max": 0.17017691659646164,
+              "mean": 0.16113391495517926
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 3.3333,
+          "leniency": 1.6667,
+          "informativeness": {
+            "value": 0.44623435889814156,
+            "r_sec": 0.5714285714285714,
+            "r_asp": 1.0,
+            "h": 0.24729520865533228
+          },
+          "conviction": 0.7837837837837838,
+          "hedge": {
+            "n_tokens": 845,
+            "n_sentences": 37,
+            "n_hedges": 9,
+            "hedge_rate": 0.010650887573964497,
+            "hedged_sentence_ratio": 0.21621621621621623
+          },
+          "balance_index": 0.0,
+          "sentiment": 0.13276486486486486,
+          "n_strengths": 5,
+          "n_weaknesses": 5,
+          "n_questions": 3,
+          "review_chars": 5999,
+          "rouge": {
+            "rouge1": {
+              "max": 0.40275650842266464,
+              "mean": 0.3806153196406994
+            },
+            "rouge2": {
+              "max": 0.10582822085889569,
+              "mean": 0.08737170848298144
+            },
+            "rougeL": {
+              "max": 0.15773353751914243,
+              "mean": 0.1497471621848462
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 3.3333,
+          "leniency": 1.6667,
+          "informativeness": {
+            "value": 0.4994712251030175,
+            "r_sec": 0.5714285714285714,
+            "r_asp": 1.0,
+            "h": 0.1345895020188425
+          },
+          "conviction": 0.8421052631578947,
+          "hedge": {
+            "n_tokens": 969,
+            "n_sentences": 38,
+            "n_hedges": 6,
+            "hedge_rate": 0.006191950464396285,
+            "hedged_sentence_ratio": 0.15789473684210525
+          },
+          "balance_index": 0.09090909090909091,
+          "sentiment": 0.27660526315789474,
+          "n_strengths": 6,
+          "n_weaknesses": 5,
+          "n_questions": 3,
+          "review_chars": 6827,
+          "rouge": {
+            "rouge1": {
+              "max": 0.3778546712802767,
+              "mean": 0.3582778207952047
+            },
+            "rouge2": {
+              "max": 0.10810810810810809,
+              "mean": 0.09394849394849396
+            },
+            "rougeL": {
+              "max": 0.1494809688581315,
+              "mean": 0.14161914601459136
+            }
+          },
+          "draft_rating": 5,
+          "n_flags": 3
+        }
+      }
+    },
+    "577": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 7,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 3.5,
+          "informativeness": {
+            "value": 0.3485156640695668,
+            "r_sec": 0.47058823529411764,
+            "r_asp": 1.0,
+            "h": 0.3003003003003003
+          },
+          "conviction": 0.76,
+          "hedge": {
+            "n_tokens": 813,
+            "n_sentences": 50,
+            "n_hedges": 12,
+            "hedge_rate": 0.014760147601476014,
+            "hedged_sentence_ratio": 0.24
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.01893,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 6133,
+          "rouge": {
+            "rouge1": {
+              "max": 0.5051311288483467,
+              "mean": 0.43997022413333997
+            },
+            "rouge2": {
+              "max": 0.1078490113840623,
+              "mean": 0.09032753878091632
+            },
+            "rougeL": {
+              "max": 0.14961101137043684,
+              "mean": 0.1362158500506456
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 1.5,
+          "informativeness": {
+            "value": 0.42770857979040144,
+            "r_sec": 0.47058823529411764,
+            "r_asp": 1.0,
+            "h": 0.09554140127388534
+          },
+          "conviction": 0.8947368421052632,
+          "hedge": {
+            "n_tokens": 777,
+            "n_sentences": 38,
+            "n_hedges": 4,
+            "hedge_rate": 0.005148005148005148,
+            "hedged_sentence_ratio": 0.10526315789473684
+          },
+          "balance_index": -0.2,
+          "sentiment": -0.02172368421052631,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 5943,
+          "rouge": {
+            "rouge1": {
+              "max": 0.47362869198312235,
+              "mean": 0.42060775295377373
+            },
+            "rouge2": {
+              "max": 0.09340338587273789,
+              "mean": 0.07868506964136313
+            },
+            "rougeL": {
+              "max": 0.14693877551020407,
+              "mean": 0.13343103058362202
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 3.5,
+          "leniency": 1.5,
+          "informativeness": {
+            "value": 0.3628194955664649,
+            "r_sec": 0.47058823529411764,
+            "r_asp": 1.0,
+            "h": 0.2600780234070221
+          },
+          "conviction": 0.782608695652174,
+          "hedge": {
+            "n_tokens": 901,
+            "n_sentences": 46,
+            "n_hedges": 11,
+            "hedge_rate": 0.01220865704772475,
+            "hedged_sentence_ratio": 0.21739130434782608
+          },
+          "balance_index": -0.2,
+          "sentiment": 0.005263043478260868,
+          "n_strengths": 4,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 6744,
+          "rouge": {
+            "rouge1": {
+              "max": 0.4793307086614173,
+              "mean": 0.4129783528298172
+            },
+            "rouge2": {
+              "max": 0.09518658734451055,
+              "mean": 0.07542899187090854
+            },
+            "rougeL": {
+              "max": 0.15235008103727715,
+              "mean": 0.13438580907521355
+            }
+          },
+          "draft_rating": 7,
+          "n_flags": 5
+        }
+      }
+    },
+    "585": {
+      "metrics": {
+        "v0_replica": {
+          "rating": 6,
+          "confidence": 4,
+          "human_average_rating": 2.0,
+          "leniency": 4.0,
+          "informativeness": {
+            "value": 0.5108558781790161,
+            "r_sec": 0.7142857142857143,
+            "r_asp": 1.0,
+            "h": 0.33519553072625696
+          },
+          "conviction": 0.7818181818181819,
+          "hedge": {
+            "n_tokens": 1074,
+            "n_sentences": 55,
+            "n_hedges": 15,
+            "hedge_rate": 0.013966480446927373,
+            "hedged_sentence_ratio": 0.21818181818181817
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": -0.0007236363636363664,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 7595,
+          "rouge": {
+            "rouge1": {
+              "max": 0.46761313220940554,
+              "mean": 0.3911044923064629
+            },
+            "rouge2": {
+              "max": 0.10213143872113677,
+              "mean": 0.080981004855238
+            },
+            "rougeL": {
+              "max": 0.1543921916592724,
+              "mean": 0.1416928323954011
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer2": {
+          "rating": 5,
+          "confidence": 4,
+          "human_average_rating": 2.0,
+          "leniency": 3.0,
+          "informativeness": {
+            "value": 0.7327540993643193,
+            "r_sec": 0.8571428571428571,
+            "r_asp": 1.0,
+            "h": 0.156794425087108
+          },
+          "conviction": 0.8688524590163934,
+          "hedge": {
+            "n_tokens": 1350,
+            "n_sentences": 61,
+            "n_hedges": 9,
+            "hedge_rate": 0.006666666666666667,
+            "hedged_sentence_ratio": 0.13114754098360656
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.052050819672131154,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 4,
+          "review_chars": 9680,
+          "rouge": {
+            "rouge1": {
+              "max": 0.46577498033044845,
+              "mean": 0.35143285005798947
+            },
+            "rouge2": {
+              "max": 0.09921259842519685,
+              "mean": 0.06994463535764733
+            },
+            "rougeL": {
+              "max": 0.15184893784421713,
+              "mean": 0.13030751036140528
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 0
+        },
+        "coreviewer4": {
+          "rating": 4,
+          "confidence": 4,
+          "human_average_rating": 2.0,
+          "leniency": 2.0,
+          "informativeness": {
+            "value": 0.5725943439187574,
+            "r_sec": 0.7142857142857143,
+            "r_asp": 1.0,
+            "h": 0.22110552763819097
+          },
+          "conviction": 0.8103448275862069,
+          "hedge": {
+            "n_tokens": 1178,
+            "n_sentences": 58,
+            "n_hedges": 11,
+            "hedge_rate": 0.00933786078098472,
+            "hedged_sentence_ratio": 0.1896551724137931
+          },
+          "balance_index": -0.09090909090909091,
+          "sentiment": 0.007151724137931035,
+          "n_strengths": 5,
+          "n_weaknesses": 6,
+          "n_questions": 5,
+          "review_chars": 8435,
+          "rouge": {
+            "rouge1": {
+              "max": 0.47288135593220343,
+              "mean": 0.3782969180943041
+            },
+            "rouge2": {
+              "max": 0.10093299406276506,
+              "mean": 0.07251349786456535
+            },
+            "rougeL": {
+              "max": 0.1559322033898305,
+              "mean": 0.13478809009551193
+            }
+          },
+          "draft_rating": 6,
+          "n_flags": 7
+        }
+      }
+    }
+  },
+  "summary": {
+    "arms": {
+      "v0_replica": {
+        "n_papers": 22,
+        "informativeness": {
+          "value": 0.3628517089049795,
+          "ci_low": 0.32279235448399873,
+          "ci_high": 0.4042408335984553,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "conviction": {
+          "value": 0.8106996758850595,
+          "ci_low": 0.7734358067670092,
+          "ci_high": 0.8412109290579628,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "hedge_rate": {
+          "value": 0.011419861732333019,
+          "ci_low": 0.009588919693979715,
+          "ci_high": 0.013461455774092064,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_mean": {
+          "value": 6.409090909090909,
+          "ci_low": 6.0,
+          "ci_high": 6.7727272727272725,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "leniency": {
+          "value": 2.018181818181818,
+          "ci_low": 1.6119712499999996,
+          "ci_high": 2.4591711363636364,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "n_weaknesses": {
+          "value": 5.454545454545454,
+          "ci_low": 5.181818181818182,
+          "ci_high": 5.7272727272727275,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "sentiment": {
+          "value": 0.0753549200608536,
+          "ci_low": 0.05153464025880772,
+          "ci_high": 0.09892441879761955,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_agreement": {
+          "n": 22,
+          "mae": 2.018181818181818,
+          "bias": 2.018181818181818,
+          "rmse": 2.2783783884397013,
+          "pearson": {
+            "value": 0.6361707667398879,
+            "ci_low": 0.29320402953554026,
+            "ci_high": 0.834069333308518,
+            "n": 22,
+            "method": "pearson-fisherz",
+            "p": 0.0014592597371261063,
+            "underpowered": true
+          },
+          "spearman": {
+            "value": 0.5840283512691795,
+            "ci_low": 0.2154771104254561,
+            "ci_high": 0.8069423463770437,
+            "n": 22,
+            "method": "spearman-fisherz",
+            "p": 0.004318839354746,
+            "underpowered": true
+          }
+        },
+        "sentiment_rating_corr": {
+          "value": 0.03749418191629662,
+          "ci_low": -0.39028381840041454,
+          "ci_high": 0.4519581361255061,
+          "n": 22,
+          "method": "pearson-fisherz",
+          "p": 0.8684280769214154,
+          "underpowered": true
+        },
+        "score_critique_consistency": {
+          "value": 0.30468443995973227,
+          "ci_low": -0.13415755560652495,
+          "ci_high": 0.6436156126908164,
+          "n": 22,
+          "method": "spearman-fisherz",
+          "p": 0.16798094904703956,
+          "underpowered": true
+        },
+        "operationalization": {
+          "informativeness": "R_sec over the paper's own major sections (Module 2 paper_structure) rather than a fixed list; R_asp over four aspect cue-sets (Ghosal et al.); H = min(1, hedge_rate/0.05) since the paper specifies no hedge normalizer.",
+          "conviction": "1 - (hedged sentences / sentences); the paper names but never defines it.",
+          "score_critique_consistency": "Spearman(rating, balance index) across papers, where balance = (|strengths| - |weaknesses|) / (|strengths| + |weaknesses|); the paper does not define it.",
+          "stage_progression": "Reproduced as chain truncations (baseline / coreviewer2 / coreviewer4) rather than the paper's agent-1..agent-4 table: agents 2 and 3 emit critiques, not reviews, so a 'review after agent 2' does not exist as an artifact.",
+          "leniency": "Paired (ai_rating - human average_rating). Absolute values are scale-confounded (human ratings here use ICLR's even 0-10 scale, span 1.5-6.0; our rubric is a uniform 1-10), so the arm-to-arm change is the interpretable quantity."
+        },
+        "rouge1_max": {
+          "value": 0.4785745806143104,
+          "ci_low": 0.4561956226209815,
+          "ci_high": 0.4983944413547423,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rouge2_max": {
+          "value": 0.12134998918880693,
+          "ci_low": 0.11343061508970781,
+          "ci_high": 0.1305768786144001,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rougeL_max": {
+          "value": 0.17314188485114904,
+          "ci_low": 0.16516709718134506,
+          "ci_high": 0.18254569208083507,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        }
+      },
+      "coreviewer2": {
+        "n_papers": 22,
+        "informativeness": {
+          "value": 0.43118527752605407,
+          "ci_low": 0.36274984120315873,
+          "ci_high": 0.4934411231398739,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "conviction": {
+          "value": 0.8347416551931718,
+          "ci_low": 0.8122319205337964,
+          "ci_high": 0.8560957229009316,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "hedge_rate": {
+          "value": 0.008931662251918607,
+          "ci_low": 0.007776441161609825,
+          "ci_high": 0.010117054905528337,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_mean": {
+          "value": 5.7727272727272725,
+          "ci_low": 5.454545454545454,
+          "ci_high": 6.090909090909091,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "leniency": {
+          "value": 1.3818181818181818,
+          "ci_low": 0.8135227272727273,
+          "ci_high": 1.9244303409090908,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "n_weaknesses": {
+          "value": 5.590909090909091,
+          "ci_low": 5.363636363636363,
+          "ci_high": 5.818181818181818,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "sentiment": {
+          "value": 0.04339588577006768,
+          "ci_low": 0.014530776461162794,
+          "ci_high": 0.07093587976930286,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_agreement": {
+          "n": 22,
+          "mae": 1.5636363636363635,
+          "bias": 1.3818181818181818,
+          "rmse": 1.9021779118110425,
+          "pearson": {
+            "value": 0.3518044443120157,
+            "ci_low": -0.08196072221051344,
+            "ci_high": 0.6735146841403199,
+            "n": 22,
+            "method": "pearson-fisherz",
+            "p": 0.10836116914768767,
+            "underpowered": true
+          },
+          "spearman": {
+            "value": 0.3442284578407229,
+            "ci_low": -0.09051663425930716,
+            "ci_high": 0.6687774795721305,
+            "n": 22,
+            "method": "spearman-fisherz",
+            "p": 0.11671488926489365,
+            "underpowered": true
+          }
+        },
+        "sentiment_rating_corr": {
+          "value": 0.14083936944024208,
+          "ci_low": -0.2984933333088878,
+          "ci_high": 0.5309221537428043,
+          "n": 22,
+          "method": "pearson-fisherz",
+          "p": 0.5318637899875028,
+          "underpowered": true
+        },
+        "score_critique_consistency": {
+          "value": 0.5228348102957973,
+          "ci_low": 0.1298492343117147,
+          "ci_high": 0.7738600660391304,
+          "n": 22,
+          "method": "spearman-fisherz",
+          "p": 0.01253911854216594,
+          "underpowered": true
+        },
+        "operationalization": {
+          "informativeness": "R_sec over the paper's own major sections (Module 2 paper_structure) rather than a fixed list; R_asp over four aspect cue-sets (Ghosal et al.); H = min(1, hedge_rate/0.05) since the paper specifies no hedge normalizer.",
+          "conviction": "1 - (hedged sentences / sentences); the paper names but never defines it.",
+          "score_critique_consistency": "Spearman(rating, balance index) across papers, where balance = (|strengths| - |weaknesses|) / (|strengths| + |weaknesses|); the paper does not define it.",
+          "stage_progression": "Reproduced as chain truncations (baseline / coreviewer2 / coreviewer4) rather than the paper's agent-1..agent-4 table: agents 2 and 3 emit critiques, not reviews, so a 'review after agent 2' does not exist as an artifact.",
+          "leniency": "Paired (ai_rating - human average_rating). Absolute values are scale-confounded (human ratings here use ICLR's even 0-10 scale, span 1.5-6.0; our rubric is a uniform 1-10), so the arm-to-arm change is the interpretable quantity."
+        },
+        "rouge1_max": {
+          "value": 0.44782919000305055,
+          "ci_low": 0.42315849842535724,
+          "ci_high": 0.47026160257357336,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rouge2_max": {
+          "value": 0.10816570263333167,
+          "ci_low": 0.10143812439006872,
+          "ci_high": 0.1158194601443694,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rougeL_max": {
+          "value": 0.15949912605534652,
+          "ci_low": 0.1531127833070909,
+          "ci_high": 0.16601907314038233,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        }
+      },
+      "coreviewer4": {
+        "n_papers": 22,
+        "informativeness": {
+          "value": 0.42468399548491986,
+          "ci_low": 0.3794674339655579,
+          "ci_high": 0.47000923674680334,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "conviction": {
+          "value": 0.8102587440501456,
+          "ci_low": 0.7864154698481809,
+          "ci_high": 0.8333254353720919,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "hedge_rate": {
+          "value": 0.010264636583549376,
+          "ci_low": 0.008842919047691746,
+          "ci_high": 0.011639032626009939,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_mean": {
+          "value": 5.545454545454546,
+          "ci_low": 5.181818181818182,
+          "ci_high": 5.954545454545454,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "leniency": {
+          "value": 1.1545454545454545,
+          "ci_low": 0.5511393181818183,
+          "ci_high": 1.7274620454545453,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "n_weaknesses": {
+          "value": 5.590909090909091,
+          "ci_low": 5.409090909090909,
+          "ci_high": 5.7727272727272725,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "sentiment": {
+          "value": 0.05725444426953763,
+          "ci_low": 0.02589588839901092,
+          "ci_high": 0.08639613449619203,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rating_agreement": {
+          "n": 22,
+          "mae": 1.5727272727272725,
+          "bias": 1.1545454545454545,
+          "rmse": 1.8290854368931337,
+          "pearson": {
+            "value": 0.2907604058636416,
+            "ci_low": -0.14912936945123897,
+            "ci_high": 0.6345778326011402,
+            "n": 22,
+            "method": "pearson-fisherz",
+            "p": 0.18926467871207744,
+            "underpowered": true
+          },
+          "spearman": {
+            "value": 0.2465429051290657,
+            "ci_low": -0.1953735629936245,
+            "ci_high": 0.6052399453366636,
+            "n": 22,
+            "method": "spearman-fisherz",
+            "p": 0.2686956766291057,
+            "underpowered": true
+          }
+        },
+        "sentiment_rating_corr": {
+          "value": -0.01866069097374918,
+          "ci_low": -0.43683235711700336,
+          "ci_high": 0.4061430886525276,
+          "n": 22,
+          "method": "pearson-fisherz",
+          "p": 0.9343094641170625,
+          "underpowered": true
+        },
+        "score_critique_consistency": {
+          "value": 0.45521493873913627,
+          "ci_low": 0.04158820205123537,
+          "ci_high": 0.7356379400482197,
+          "n": 22,
+          "method": "spearman-fisherz",
+          "p": 0.03327003385873945,
+          "underpowered": true
+        },
+        "operationalization": {
+          "informativeness": "R_sec over the paper's own major sections (Module 2 paper_structure) rather than a fixed list; R_asp over four aspect cue-sets (Ghosal et al.); H = min(1, hedge_rate/0.05) since the paper specifies no hedge normalizer.",
+          "conviction": "1 - (hedged sentences / sentences); the paper names but never defines it.",
+          "score_critique_consistency": "Spearman(rating, balance index) across papers, where balance = (|strengths| - |weaknesses|) / (|strengths| + |weaknesses|); the paper does not define it.",
+          "stage_progression": "Reproduced as chain truncations (baseline / coreviewer2 / coreviewer4) rather than the paper's agent-1..agent-4 table: agents 2 and 3 emit critiques, not reviews, so a 'review after agent 2' does not exist as an artifact.",
+          "leniency": "Paired (ai_rating - human average_rating). Absolute values are scale-confounded (human ratings here use ICLR's even 0-10 scale, span 1.5-6.0; our rubric is a uniform 1-10), so the arm-to-arm change is the interpretable quantity."
+        },
+        "rouge1_max": {
+          "value": 0.45266382741339034,
+          "ci_low": 0.4268035101542641,
+          "ci_high": 0.4759137917886897,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rouge2_max": {
+          "value": 0.11106142366111843,
+          "ci_low": 0.10385533138194443,
+          "ci_high": 0.11869538208346188,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "rougeL_max": {
+          "value": 0.16310132566913704,
+          "ci_low": 0.15613629885830801,
+          "ci_high": 0.17068693584964936,
+          "n": 22,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": false
+        }
+      }
+    },
+    "paired": {
+      "coreviewer2_vs_baseline": {
+        "n_papers": 22,
+        "delta_informativeness": {
+          "value": 0.06833356862107455,
+          "ci_low": 0.02168899869273244,
+          "ci_high": 0.11586882902568706,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.01690053939819336,
+          "underpowered": false
+        },
+        "delta_conviction": {
+          "value": 0.024041979308112214,
+          "ci_low": -0.007024698765655585,
+          "ci_high": 0.0524860182499139,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.28627872467041016,
+          "underpowered": false
+        },
+        "delta_hedge_rate": {
+          "value": -0.0024881994804144113,
+          "ci_low": -0.00416158820034956,
+          "ci_high": -0.0007622371454978113,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.004343509674072266,
+          "underpowered": false
+        },
+        "delta_rating": {
+          "value": -0.6363636363636364,
+          "ci_low": -0.9545454545454546,
+          "ci_high": -0.18181818181818182,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.002349853515625,
+          "underpowered": false
+        },
+        "delta_leniency": {
+          "value": -0.6363636363636364,
+          "ci_low": -0.9545454545454546,
+          "ci_high": -0.18181818181818182,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.002349853515625,
+          "underpowered": false
+        },
+        "delta_n_weaknesses": {
+          "value": 0.13636363636363635,
+          "ci_low": -0.22727272727272727,
+          "ci_high": 0.45454545454545453,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.34375,
+          "underpowered": false
+        },
+        "delta_sentiment": {
+          "value": -0.03195903429078593,
+          "ci_low": -0.05369939219973039,
+          "ci_high": -0.010216450657821573,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.01690053939819336,
+          "underpowered": false
+        },
+        "delta_rouge1_max": {
+          "value": -0.030745390611259835,
+          "ci_low": -0.039240657565313385,
+          "ci_high": -0.02274658359961105,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 1.0967254638671875e-05,
+          "underpowered": false
+        }
+      },
+      "coreviewer4_vs_baseline": {
+        "n_papers": 22,
+        "delta_informativeness": {
+          "value": 0.061832286579940436,
+          "ci_low": 0.014050666890662625,
+          "ci_high": 0.11068117811685849,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.052478790283203125,
+          "underpowered": false
+        },
+        "delta_conviction": {
+          "value": -0.00044093183491388346,
+          "ci_low": -0.024258086419806365,
+          "ci_high": 0.023915077686160968,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.8318119049072266,
+          "underpowered": false
+        },
+        "delta_hedge_rate": {
+          "value": -0.001155225148783643,
+          "ci_low": -0.0026826964169346284,
+          "ci_high": 0.00033471600083358747,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.28627872467041016,
+          "underpowered": false
+        },
+        "delta_rating": {
+          "value": -0.8636363636363636,
+          "ci_low": -1.2727272727272727,
+          "ci_high": -0.4090909090909091,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.004425048828125,
+          "underpowered": false
+        },
+        "delta_leniency": {
+          "value": -0.8636363636363636,
+          "ci_low": -1.2727272727272727,
+          "ci_high": -0.4090909090909091,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.004425048828125,
+          "underpowered": false
+        },
+        "delta_n_weaknesses": {
+          "value": 0.13636363636363635,
+          "ci_low": -0.1829545454545454,
+          "ci_high": 0.5,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.7744140625,
+          "underpowered": false
+        },
+        "delta_sentiment": {
+          "value": -0.018100475791315976,
+          "ci_low": -0.04284665117531846,
+          "ci_high": 0.009257162787971849,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.13380050659179688,
+          "underpowered": false
+        },
+        "delta_rouge1_max": {
+          "value": -0.025910753200920015,
+          "ci_low": -0.03449111241446482,
+          "ci_high": -0.017770051486828437,
+          "n": 22,
+          "method": "bootstrap-paired-1000",
+          "p": 0.0008554458618164062,
+          "underpowered": false
+        }
+      }
+    },
+    "power": {
+      "n_papers": 22,
+      "note": "n=22 — a correlation needs |r| >= 0.423 to reach p<0.05 uncorrected; after multiplicity correction the bar is substantially higher.",
+      "guidance": "Paired arm-vs-arm deltas are the reliable numbers at this n. Absolute correlations (sentiment/rating, score/critique) are exploratory: n=22 cannot separate the paper's reported 0.23→0.42 progression from noise."
+    }
+  }
+}

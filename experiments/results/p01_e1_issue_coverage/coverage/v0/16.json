@@ -1,0 +1,279 @@
+{
+  "stem": "16",
+  "arm": "v0",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate notes Theorem 4 assumptions are 'quite restrictive' and mentions experiments show UI can work without exact independence, but does not clarify practical scenarios where the condition holds, whether any classifier satisfies it, or whether approximate validity can be guaranteed — it merely gestures at the general topic.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate says the robustness analysis has limited practical utility because true weights are unknown, but this does not address the specific sub-concerns about Q(Z_i), the 1-alpha threshold for WCP, whether Theorem 1 holds for any beta, or the overall lack of an actionable guarantee.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate calls the UI assumptions 'quite restrictive' and notes a gap between theory and practice, but does not request or discuss a sensitivity analysis or ablation study showing how performance degrades under violations of (X,Y)⊥M|Z or accurate conditional modeling Y|Z.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate directly raises the same concern: the theoretical analysis requires knowledge (true weights, whether Naive CP over/under-covers) that is unavailable in practice, mirroring the concern about conditional error assessment implicitly needing clean labels.",
+      "evidence_span": "The theoretical analysis of weight robustness (Theorems 2-3) relies on knowledge of whether Naive CP over- or under-covers, and on the position of true weights relative to empirical quantiles. In practice, the true weights are unknown, so a practitioner cannot determine whether they fall in the validity region.",
+      "evidence_verified": true,
+      "span_start": 1797,
+      "span_end": 2109,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate asks about bounding excess width of the TriplyRobust union, which is about efficiency cost of the combined method, not about when to prefer UI over PCP based on problem characteristics like whether Z is highly correlated with Y.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not mention missing TriplyRobust interval lengths anywhere in the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not mention the ambiguous notation at line 318 regarding which samples the residual E_i is computed on.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate does not mention the potentially incorrect inequality symbol at lines 343–344.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not mention the repeated word 'indicator' at line 176.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not mention the possible confusion between training and calibration distributions at line 190.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not discuss the computational overhead of the Triply Robust scheme.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate discusses the experimental setup but does not ask which predictive models were employed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not question the constant-noise-on-weights setup as unrealistic or ask about extension to data-dependent weight estimation errors.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not mention the exchangeability vs. i.i.d. distinction or ask for clarification of which assumption is used in theoretical results.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate discusses the clustering heuristics for residual sampling and notes they lack theoretical justification, but does not raise the concern that implementation details for estimating w(Z) and residual noise are under-explained for reproducibility.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate does not suggest additional diagnostics such as calibration error, conditional coverage metrics, or more intuitive visualizations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 1,
+      "reason": "The candidate directly raises the same concern: limited comparison to Zaffran et al. works, noting they are only briefly cited without experimental comparison and could serve as natural baselines.",
+      "evidence_span": "The comparison to related work on conformal prediction with missing values (Zaffran et al., 2023; 2024) is notably limited. These works also handle missingness mechanisms and could serve as natural baselines or points of comparison, yet they are only briefly cited in Appendix B without experimental comparison.",
+      "evidence_verified": true,
+      "span_start": 2174,
+      "span_end": 2485,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only 2 of 17 canonical issues (I04 and I17). It picks up the concern about theoretical analysis requiring unavailable knowledge (I04) and the missing comparison to Zaffran et al. (I17). However, it systematically misses the majority of specific concerns: it gestures at the restrictiveness of Theorem 4 assumptions without addressing the practical-scenario clarification requested (I01), does not engage with the specific sub-questions about Section 3.1 theorems (I02), and entirely omits over a dozen minor issues including missing TriplyRobust interval lengths (I06), ambiguous notation (I07), the potential inequality error (I08), and many others.",
+  "stats": {
+    "n_issues": 17,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The assumptions for UI (Theorem 4) are quite restrictive. Assumption 1 requires the residual error R^test to be independent of both g*(X,Z) and the prediction interval C(X) conditional on Z, which may be hard to verify or satisfy in practice. The authors acknowledge this implicitly by providing experiments showing UI can work even when independence is not exact (Appendix F.5), but the gap between theory and practice remains significant.",
+        "reason": "Directly addresses Theorem 4's independence assumption being restrictive and hard to verify in practice, which is the exact concern raised in I01 about the assumption being unclear and potentially unrealistic.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The error-sampling mechanism for UI requires a reference set of conditional residuals E(z). For continuous or high-dimensional Z, this set may be empty or very small. The clustering heuristics (K-means, linear clustering) proposed in Appendix C.3.1 are practical but lack theoretical justification, weakening the overall guarantee.",
+        "reason": "Concerns the theoretical justification of clustering heuristics for error sampling when Z is continuous/high-dimensional. I15 is about under-explained implementation details, not about the theoretical gap weakening the guarantee. No human issue raises this specific soundness concern about the clustering approximation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The theoretical analysis of weight robustness (Theorems 2-3) relies on knowledge of whether Naive CP over- or under-covers, and on the position of true weights relative to empirical quantiles. In practice, the true weights are unknown, so a practitioner cannot determine whether they fall in the validity region. This limits the practical utility of the robustness analysis.",
+        "reason": "Points out that Theorems 2-3 require knowledge of true weights vs. empirical quantiles, which are unavailable in practice — the same core concern as I04 about conditional assessment implicitly requiring clean labels.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The comparison to related work on conformal prediction with missing values (Zaffran et al., 2023; 2024) is notably limited. These works also handle missingness mechanisms and could serve as natural baselines or points of comparison, yet they are only briefly cited in Appendix B without experimental comparison.",
+        "reason": "Explicitly names Zaffran et al. (2023, 2024) and criticizes the lack of comparison, matching I17's request about the same two prior works on conformal prediction with ambiguous ground truth.",
+        "matched_issue_id": "I17",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The experimental setup uses artificially induced corruptions across all datasets, with the PI defined as the feature most correlated with Y. This may not fully represent real-world corruption patterns where the PI-corruption relationship could be more complex.",
+        "reason": "Critiques the experimental design (artificial corruptions, PI defined as most-correlated feature) as not representing real-world corruption patterns. I03 is about assumptions and sensitivity analysis, not experimental design choices. This is a distinct concern about ecological validity of the experiments.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Theorem 4 requires that the residual R^test be independent of both g*(X,Z) and C(X) given Z. Could the authors clarify how this assumption relates to standard causal assumptions like unconfoundedness? Is there a structural causal model interpretation that would help practitioners assess its plausibility?",
+        "reason": "Asks for clarification of Theorem 4's independence assumption via causal/SCM framing — this is the same request for clarifying when the assumption holds that is raised in I01.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The clustering-based error sampling (K-means, linear clustering) is presented as a heuristic. Have the authors considered more principled density estimation approaches (e.g., normalizing flows or conditional density forests, which they briefly mention) and how they would compare theoretically?",
+        "reason": "Asks about more principled density estimation alternatives (normalizing flows, conditional density forests) vs. clustering heuristics. No human issue raises this specific question about alternative estimation methods for the error sampling.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "In the TriplyRobust framework, the prediction set is a union of three potentially very different intervals. Under what conditions can we bound the excess width of this union relative to using the single best method? This would help practitioners understand the efficiency cost of robustness.",
+        "reason": "Asks about bounding the excess width of the TriplyRobust union relative to the single best method. I11 is about computational overhead and I05 is about UI vs. PCP selection — neither addresses the efficiency cost of the union operation itself.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The robustness analysis (Theorems 2-3) is stated conditionally on comparing k^CP and k^WCP (or Q^CP and Q^WCP). Can the authors provide any guidance on estimating these relationships from data, perhaps using held-out validation sets, without requiring the true weights?",
+        "reason": "Asks whether the CP/WCP comparison relationships in Theorems 2-3 can be estimated from held-out data without true weights. This is the same fundamental concern as I04: the analysis requires information (clean labels/true weights) unavailable in practice.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "4bd28128b600c54c",
+    "arm": "v0",
+    "reverse": true
+  }
+}

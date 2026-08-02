@@ -8,9 +8,9 @@
 
 | prior work | contributes | package | arms |
 | --- | --- | --- | --- |
-| Weng et al. (`p01`) | protocol, external_baseline | `p01_coverage_protocol` · `p01_model_baseline` | — |
-| Bharti (`p02`) | pipeline_ablation | `p02_coreviewer_chain` | coreviewer2 · coreviewer4 |
-| Anonymous (`p03`) | diagnostic | `p03_bias_audit` | debias_prompt |
+| Weng et al. (`p01`) | protocol, external_baseline | `p01_e1_issue_coverage` · `p01_g1_deepreviewer_model` | — |
+| Bharti (`p02`) | pipeline_ablation | `p02_g2_coreviewer_chain` | coreviewer2 · coreviewer4 |
+| Anonymous (`p03`) | diagnostic | `p03_e2_style_bias_check` | debias_prompt |
 
 ## Alignment — does the review contain what the humans said?
 

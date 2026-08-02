@@ -1,0 +1,270 @@
+{
+  "stem": "6",
+  "arm": "v0",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that Blur-OCR uses only synthetic corruptions and that no experiment on real degraded documents is provided, directly matching the core concern about lack of evaluation on real-world degraded documents.",
+      "evidence_span": "Reliance on synthetic degradations only: Blur-OCR uses exclusively synthetic corruptions. While the authors cite prior work (Blecher et al., 2023; Guan et al., 2025) to justify this, real-world degradation patterns (e.g., historical document foxing, ink bleed, non-uniform lighting) can differ qualitatively. No experiment on real degraded documents is provided, weakening the practical applicability claim.",
+      "evidence_verified": true,
+      "span_start": 903,
+      "span_end": 1310,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review criticizes the narrow comparison to uncertainty quantification methods, noting only token-level entropy and ensemble are compared while other established UQ approaches are missing. This is the same core concern, even though the specific methods named differ slightly.",
+      "evidence_span": "Limited comparison to uncertainty quantification methods: Only token-level entropy (Manakul et al., 2023) and a simple ensemble baseline are compared. Other established UQ approaches -- conformal prediction, Monte Carlo dropout, Bayesian approximations, or prompting-based self-consistency -- are not evaluated, making it unclear whether the proposed method genuinely outperforms the broader UQ literature.",
+      "evidence_verified": true,
+      "span_start": 1787,
+      "span_end": 2193,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern that experiments are limited to a single model family. In fact, the summary mentions experiments on both Qwen2.5-VL and InternVL2.5, suggesting multiple model families were used. The candidate never criticizes limited model diversity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review never mentions OmniDocBench, MinerU, or any document parsing system. The concern about missing evaluation on established document understanding benchmarks is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate discusses cold-start circularity (systematic errors, overfitting to synthetic patterns) but does not raise the specific concern that pseudo-labels conflate model errors with visually unreadable regions, nor the false-positive/false-negative tag problem described in the canonical issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not mention qualitative analysis of false-positive tags, error-type breakdowns, or character-level vs word-level hallucination detection. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate notes that real-world degradations can differ qualitatively but does not call for quantitative analysis of degradation realism or severity distribution in the Blur-OCR benchmark. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not comment on the relative emphasis between the metrics section and the data construction component. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not criticize the narrow OCR-specific focus as limiting broader significance. The acknowledgment of narrow focus appears in describing what the paper itself states, not as a candidate criticism.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review never raises the terminology issue of using 'VLM' versus 'LLM'. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not request intuitive examples for tag validity/alignment or character-level vs word-level granularity. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention the λ hyperparameter or request a sensitivity analysis. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not criticize the lack of exploration in non-OCR settings like code transcription or speech recognition. The mention of ASR appears only in describing the paper's own future directions section, not as a candidate criticism.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not discuss under-tagging tendency after GRPO fine-tuning. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate asks about iterating the cold-start process for bootstrapping, but this is about multi-round training, not about the LLM generating its own uncertainty labels for semi-supervised learning. The core concern is different.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate asks about the reward function vanishing on clean samples, but this is about reward design, not about testing whether the model can identify hallucinations on clean, non-degraded images. The core concern differs.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two major concerns well: the reliance on synthetic-only degradations without real-world evaluation (I01), and the limited comparison to uncertainty quantification baselines (I02). However, it systematically misses most other issues, including the single-model-family limitation (I03), missing document parsing benchmarks (I04), the cold-start pseudo-label validity problem (I05), and all minor issues (I06–I16). The candidate review is thorough on its own terms but does not align closely with the specific concerns raised by the committee.",
+  "stats": {
+    "n_issues": 16,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Reliance on synthetic degradations only: Blur-OCR uses exclusively synthetic corruptions. While the authors cite prior work (Blecher et al., 2023; Guan et al., 2025) to justify this, real-world degradation patterns (e.g., historical document foxing, ink bleed, non-uniform lighting) can differ qualitatively. No experiment on real degraded documents is provided, weakening the practical applicability claim.",
+        "reason": "Directly mirrors I01: both flag exclusive reliance on synthetic degradations, lack of real-world document evaluation, and question practical applicability.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Cold-start circularity: The pseudo-labeled cold start (Sec. 5.1) tags errors made by the base model. This means the supervision signal is bounded by what the base model gets wrong -- systematic errors shared across all checkpoints may never be tagged. Furthermore, the cold-start data and GRPO training data are generated from the same degradation pipeline, so the model may overfit to the synthetic corruption patterns rather than learning general uncertainty awareness.",
+        "reason": "Core concern matches I05: pseudo-labels capture base model errors rather than visually unreadable regions, with no validation that tags correspond to degradation.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Limited comparison to uncertainty quantification methods: Only token-level entropy (Manakul et al., 2023) and a simple ensemble baseline are compared. Other established UQ approaches -- conformal prediction, Monte Carlo dropout, Bayesian approximations, or prompting-based self-consistency -- are not evaluated, making it unclear whether the proposed method genuinely outperforms the broader UQ literature.",
+        "reason": "Same gap as I02: comparison with UQ methods is too narrow; both note only token-entropy and ensemble baselines are compared, omitting broader UQ literature.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Narrow language and script scope: All experiments use English text. The approach's behavior on scripts with different character sets, word boundary conventions (e.g., Chinese, Arabic), or right-to-left ordering is unexplored. The word-level UNC semantics rely on whitespace tokenization (Sec. 3), which does not transfer straightforwardly.",
+        "reason": "No human issue addresses non-English scripts, character sets, or word-boundary conventions. This is a specific, checkable limitation of the method.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Computational cost: GRPO training takes ~20 hours on 8×H200 GPUs (Appendix B). For a 7B model, this is substantial, and the paper does not discuss whether cheaper alternatives (e.g., DPO with constructed preference pairs) could achieve comparable results.",
+        "reason": "No human issue mentions computational cost or training efficiency vs. cheaper alternatives. Specific to the paper's reported ~20h on 8×H200.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The cold start uses the base model's own errors as supervision. Have you considered iterating this process -- i.e., using the GRPO-trained model to re-generate cold-start labels and training another round? Could this bootstrap better uncertainty awareness over multiple rounds?",
+        "reason": "Asks a speculative 'have you considered iterating?' question about multi-round bootstrapping; does not identify a concrete flaw grounded in paper evidence.",
+        "matched_issue_id": "",
+        "extra_kind": "ungrounded_or_speculative",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The word-level UNC membership rule (Sec. 3) expands granularity via whitespace tokenization. How would you adapt this for scripts without whitespace (e.g., Chinese, Japanese, Thai)? Would you use character-level only, or integrate a word segmenter?",
+        "reason": "Specific technical question about adapting word-level UNC to non-whitespace scripts; no human issue covers implementation details of cross-script transfer.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "In Tab. 4, GPT-4o and Qwen2.5-VL-72B achieve near-zero word F1 for UNC tagging (0.039 and 0.013), suggesting general VLMs largely ignore the instruction to tag uncertainty. Did you experiment with more elaborate prompting strategies (e.g., few-shot examples, chain-of-thought)? Could better prompting close the gap?",
+        "reason": "Specific observation that baseline VLMs achieve near-zero UNC F1 and whether better prompting could close the gap; no human issue addresses prompting strategies for baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The reward function (Eq. 4) multiplies η by e_L, meaning the tagging term is inherently scaled by error rate. For nearly perfect transcripts (e_L≈0), the tagging term vanishes regardless of η. Have you considered alternative formulations that provide a non-vanishing tagging signal on clean samples to reinforce correct non-tagging behavior?",
+        "reason": "Technical concern about reward function design (tagging term vanishing when e_L≈0) not covered by any human issue, including the λ-sensitivity issue I12.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 5,
+        "ungrounded_or_speculative": 1
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "ca1d11c6741d3952",
+    "arm": "v0",
+    "reverse": true
+  }
+}

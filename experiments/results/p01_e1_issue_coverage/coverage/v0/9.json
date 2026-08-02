@@ -1,0 +1,267 @@
+{
+  "stem": "9",
+  "arm": "v0",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "Candidate notes limited architectural novelty ('established building blocks', 'primary contribution lies in how they are assembled') but does NOT raise the specific concern that the method transfers image-domain OV segmentation techniques (OpenSeg, MaskCLIP, MaskCLIP++, OVSeg) to events without justification for the adaptation. This core dimension of the canonical issue is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "Candidate mentions the modules only in passing regarding novelty, never questions whether each module is necessary, whether motivation is unclear, or whether a simpler approach could achieve comparable results.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "Candidate does not mention missing qualitative ablations for Spatial Encoding or Mask Feature Enhancer, and does not flag Tables 4 and 5 as incomprehensible.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "Candidate directly questions why the gap narrows on DSEC19-Ins and speculates it may be due to finer-grained classes being harder to distinguish — this matches the core concern about robustness on fine-grained distinctions.",
+      "evidence_span": "Why does the performance gap between SEAL and Hybrid baselines (e.g., MaskCLIP++) narrow on DSEC19-Ins compared to DDD17-Ins and DSEC11-Ins (Table 1)? Is this due to the finer-grained classes being harder to distinguish from event features alone, or is it related to the training data distribution in Mixed-24K?",
+      "evidence_verified": true,
+      "span_start": 3977,
+      "span_end": 4288,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "Candidate does not address the reliance on GT-derived visual prompts or the insufficient validation of the prompt-free variant.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "Candidate directly states that the annotation-free framing is overstated and notes DSEC-Part uses human annotators for evaluation labels, matching the core concern that hand-created labels undermine annotation-free claims.",
+      "evidence_span": "The 'annotation-free' framing is somewhat overstated. While no human event annotations are used during training, MHSG relies on MLLM (Osprey/LLaMA-based) captions and SAM-generated masks, both of which are products of models trained on large-scale human-annotated datasets. The DSEC-Part benchmark itself uses human annotators for evaluation labels.",
+      "evidence_verified": true,
+      "span_start": 1774,
+      "span_end": 2123,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "Candidate does not question whether reconstructing events into images introduces artefacts, domain discrepancy, or inaccurate mask correspondence due to modality differences.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "Candidate does not raise the concern about DSEC-Part having few categories, small sample size, class imbalance, or lack of evaluation on finer granularities like material/action/state.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "Candidate explicitly states that open-vocabulary claims are evaluated only in closed-set settings and calls for evaluation on truly novel/unseen categories or free-form queries, matching the core concern exactly.",
+      "evidence_span": "The open-vocabulary claims are evaluated only in closed-set settings (using dataset-specific class lists). There is no evaluation with truly novel/unseen categories that were not present in the training event-image pairs, which would better demonstrate genuine open-vocabulary generalization.",
+      "evidence_verified": true,
+      "span_start": 2126,
+      "span_end": 2418,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "Candidate does not discuss conflicts or consistency between different granularities (e.g., wheel being both 'car' and 'wheel').",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "Candidate does not mention missing related work EventGPT or EventVL.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "Candidate does not ask about dataset release plans.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "Candidate does not question whether RGB baselines were fine-tuned or whether comparisons are unfair.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "Candidate does not address the unclear presentation of Table 1 or request separation of benchmark levels.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "Candidate mentions domain gap to indoor scenes in the limitations paragraph but does NOT raise the specific concern about DSEC's repetitive road-only scenes creating a risk of overfitting due to low semantic diversity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review does a decent job catching some concerns: it flags the narrowing gap on DSEC19-Ins (I04), questions the annotation-free claim including DSEC-Part human labels (I06), and calls out the lack of true open-vocabulary evaluation (I09). However, it systematically misses many major issues: it never questions module necessity (I02), never flags missing ablations (I03), ignores the modality-gap concern (I07), and overlooks DSEC overfitting risk (I15), unfair RGB comparisons (I13), and dataset release plans (I12), among others.",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The novelty of the architecture is somewhat limited. The Backbone Feature Enhancer uses standard cross-attention layers, the Spatial Encoding concatenates SAM mask tokens, and the Mask Feature Enhancer is masked cross-attention. These are established building blocks, and the primary contribution lies in how they are assembled and trained with MHSG rather than in fundamentally new architectural ideas.",
+        "reason": "A1 argues the architecture has limited novelty because it assembles established building blocks (cross-attention, SAM mask tokens, masked cross-attention) rather than contributing fundamentally new architectural ideas. This directly echoes I01's assessment that the method is 'essentially a merger of pretrained foundation models' with limited novelty.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The benchmarks, while useful, are derived from existing datasets (DSEC-Semantic, DDD17-Seg) using SAM-generated masks for pseudo ground truth. This introduces potential bias — SAM's segmentation quality directly affects benchmark quality, and instance boundaries may not perfectly match human-annotated ground truth. The paper does not report mask quality metrics (e.g., IoU with manual annotations) for the generated benchmarks.",
+        "reason": "A2 raises that SAM-generated pseudo ground-truth masks may introduce bias into the benchmarks and that no mask quality metrics (e.g., IoU with manual annotations) are reported. No human issue addresses benchmark construction quality or the need for mask-level validation metrics.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The 'annotation-free' framing is somewhat overstated. While no human event annotations are used during training, MHSG relies on MLLM (Osprey/LLaMA-based) captions and SAM-generated masks, both of which are products of models trained on large-scale human-annotated datasets. The DSEC-Part benchmark itself uses human annotators for evaluation labels.",
+        "reason": "A3 argues the 'annotation-free' claim is overstated because MLLM and SAM rely on human-annotated training data, and DSEC-Part uses human annotators for evaluation labels. The DSEC-Part point directly matches I06's concern that hand-created part-level labels undermine the annotation-free claim.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The open-vocabulary claims are evaluated only in closed-set settings (using dataset-specific class lists). There is no evaluation with truly novel/unseen categories that were not present in the training event-image pairs, which would better demonstrate genuine open-vocabulary generalization.",
+        "reason": "A4 notes that open-vocabulary claims are evaluated only in closed-set settings using dataset-specific class lists, with no evaluation on truly unseen categories. This matches I09 verbatim: no benchmark for open-vocabulary generalization to unseen classes.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper lacks analysis of MLLM caption quality in MHSG. Hallucinated or noisy captions could provide misleading supervision, yet no ablation on caption sources or quality filtering is provided. A comparison with simpler captioning strategies (e.g., using class names directly) would strengthen the claim that MLLM captions are necessary.",
+        "reason": "A5 flags the absence of analysis on MLLM caption quality in MHSG — potential hallucinations, no ablation on caption sources or quality filtering. No human issue discusses MLLM caption quality or the need for filtering/ablations on the captioning component.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Cross-dataset generalization (Table 9) is evaluated only in one direction and only against AF-DA baselines. Including Hybrid baselines here would better contextualize SEAL's generalization ability relative to image-pretrained classifiers.",
+        "reason": "A6 notes cross-dataset generalization (Table 9) is evaluated only in one direction and only against AF-DA baselines, missing Hybrid baselines that would better contextualize results. No human issue covers incomplete cross-dataset baseline comparisons.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "What is the quality of SAM-generated masks used for the four benchmarks? Reporting metrics such as boundary IoU or conducting a human verification study would help readers assess benchmark reliability. Are there systematic failure modes (e.g., over-segmentation of distant objects) that could bias evaluation?",
+        "reason": "A7 asks about SAM-generated mask quality for the four benchmarks and suggests reporting boundary IoU or human verification, plus investigating systematic failure modes like over-segmentation. Same concern family as A2; no human issue addresses benchmark mask quality assessment.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "How sensitive is SEAL to the quality of MLLM-generated captions in MHSG? Have the authors experimented with filtering low-confidence captions, using alternative captioning models, or ablating with ground-truth class names? This is important for understanding the robustness of the training framework.",
+        "reason": "A8 asks about SEAL's sensitivity to MLLM caption quality, including low-confidence filtering, alternative captioning models, and ablation with ground-truth class names. Same concern family as A5; no human issue addresses MLLM caption robustness analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The open-vocabulary evaluation uses closed-set class lists from the datasets. Can the authors provide results on a truly open-vocabulary setting — e.g., using a large set of distractor classes or evaluating with free-form queries where the target class is not in any predefined list? This would better substantiate the 'open-vocabulary' claim.",
+        "reason": "A9 asks for results in a truly open-vocabulary setting with distractor classes or free-form queries, echoing I09's demand for evaluation showing generalization to unseen classes and user-defined text queries.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Why does the performance gap between SEAL and Hybrid baselines (e.g., MaskCLIP++) narrow on DSEC19-Ins compared to DDD17-Ins and DSEC11-Ins (Table 1)? Is this due to the finer-grained classes being harder to distinguish from event features alone, or is it related to the training data distribution in Mixed-24K?",
+        "reason": "A10 questions why the SEAL-Hybrid gap narrows on DSEC19-Ins and whether it stems from fine-grained class difficulty or training data distribution. This directly mirrors I04, which highlights the 0.7 AP margin on DSEC19-Ins and questions robustness for fine-grained distinctions.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "b440a9467cf9b2d9",
+    "arm": "v0",
+    "reverse": true
+  }
+}

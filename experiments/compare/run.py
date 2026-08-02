@@ -79,7 +79,7 @@ def summarize(data: ArmData, stems: Sequence[str], *, n_boot: int) -> dict:
 
 def _prediction(data: ArmData, stems: Sequence[str], ratings, accepted) -> dict:
     """Accept/reject signal: the rating alone, and the 7 dimensions if this arm has them."""
-    from experiments.p03_bias_audit.classifier import (
+    from experiments.p03_e2_style_bias_check.classifier import (
         evaluate, majority_baseline, make_cv, make_models, rating_threshold_auc)
 
     pairs = [(r, a) for r, a in zip(ratings, accepted)

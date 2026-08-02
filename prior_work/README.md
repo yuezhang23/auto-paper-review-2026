@@ -1,39 +1,77 @@
 # Prior work
 
 Papers that drive the experiments in `experiments/`. PDFs are git-ignored (~30 MB of
-published papers); this index records where each came from and what it contributes.
+published papers); this index records where each came from and what it is used for.
 
-**Files are numbered `pNN_*.pdf`, and every experiment package carries the same prefix**, so
-the mapping is readable off the directory listing. A paper contributing two different things
-gets two packages under the same index — see `p01`.
+A paper is filed by **what we use it for**, not by its topic. There are four uses, and one
+paper commonly fills several — DeepReviewer 2.0 alone supplies a model, a metric and a score
+check. Every experiment package is named `pNN_<slot>_<what it does>`, so the mapping from
+paper to experiment is readable off a directory listing.
 
-| # | PDF | Paper | Contributes | Experiment package |
-|---|---|---|---|---|
-| **p01** | `p01_deepreviewer2.pdf` | Weng et al., *DeepReviewer 2.0: A Traceable Agentic System for Auditable Scientific Peer Review*, [arXiv:2604.09590](https://arxiv.org/abs/2604.09590) | **protocol** — strict issue-coverage evaluation (canonical issue list → binary coverage judge; overall/major/minor, critical miss, category coverage, paper-level bootstrap) | `experiments/p01_coverage_protocol/` |
-| | | *(same paper)* | **external baseline** — the open-weight DeepReviewer-7B/14B models | `experiments/p01_model_baseline/` |
-| **p02** | `p02_coreviewer.pdf` | Bharti, Dalal & Panchal, *Co-RevieweR: can AI review like a human?*, Scientometrics (2026), [doi:10.1007/s11192-026-05557-6](https://doi.org/10.1007/s11192-026-05557-6) | **pipeline ablation** — a generate → critique → flag → refine chain replacing single-pass Stage 9a, plus informativeness / conviction / leniency metrics | `experiments/p02_coreviewer_chain/` |
-| **p03** | `p03_llm_reval.pdf` | Anonymous, *LLM-REVal: Can We Trust LLM Reviewers Yet?*, ICLR 2026 submission | **diagnostic + mitigation** — linguistic-style and critical-topic bias audit, and a bias-controlled review arm | `experiments/p03_bias_audit/` |
+| slot | use case | question |
+|---|---|---|
+| `g1` | **1.1** external baseline | Can the paper's own model write our reviews? Then it is an arm in its own right. |
+| `g2` | **1.2** hybrid stage | Does replacing a v0 stage with the paper's method produce better reviews? |
+| `e1` | **2.1** review metric | Does the paper give a better way to measure review quality? |
+| `e2` | **2.2** score check | Does the paper give a way to verify a dimension score rather than trust it? |
 
-`python -m experiments.registry` prints this mapping together with which arms each paper
-currently has on disk.
+`v0` is the unmodified `review_pipeline`; it is not prior work, it is what prior work is
+measured against.
+
+## p01 — DeepReviewer 2.0
+
+`p01_deepreviewer2.pdf` · Weng et al., *DeepReviewer 2.0: A Traceable Agentic System for
+Auditable Scientific Peer Review*, [arXiv:2604.09590](https://arxiv.org/abs/2604.09590)
+
+| slot | status | what we take | package |
+|---|---|---|---|
+| 1.1 | **held** | The open-weight DeepReviewer-7B/14B models as arms of their own. Needs a GPU; the Colab notebook is generated and waiting for a session. | `experiments/p01_g1_deepreviewer_model/` |
+| 1.2 | *deferred* | The traceable claim–evidence–risk ledger replacing Stage 9a. Its ledger anchors every claim to a page and paragraph, and our OCR'd markdown carries no such anchors — reproducing it would measure our imitation rather than their method. | — |
+| 2.1 | **shipped** | Strict issue coverage: a canonical issue list per paper, then a binary coverage judge. This is how every arm in the project is scored. | `experiments/p01_e1_issue_coverage/` |
+| 2.2 | **shipped** | The matched-setting novelty gate, rebuilt as a check on the `originality` dimension. | `experiments/p01_e2_novelty_gate/` |
+
+## p02 — Co-RevieweR
+
+`p02_coreviewer.pdf` · Bharti, Dalal & Panchal, *Co-RevieweR: can AI review like a human?*,
+Scientometrics (2026), [doi:10.1007/s11192-026-05557-6](https://doi.org/10.1007/s11192-026-05557-6)
+
+| slot | status | what we take | package |
+|---|---|---|---|
+| 1.1 | *n/a* | A prompting architecture over a commercial API, not a downloadable model. | — |
+| 1.2 | **shipped** | Generate → critique → flag → refine, replacing single-pass Stage 9a. Arms are chain truncations. | `experiments/p02_g2_coreviewer_chain/` |
+| 2.1 | **shipped** | Informativeness `R_info`, conviction, hedging, sentiment–rating coupling, leniency — applied to every arm, not only to the chain that motivated them. | `experiments/p02_e1_review_quality/` |
+| 2.2 | **shipped** | Score–critique consistency, made operational: a judge reconstructs the scores from the review with every numeral removed. | `experiments/p02_e2_score_recovery/` |
+
+## p03 — LLM-REVal
+
+`p03_llm_reval.pdf` · Anonymous, *LLM-REVal: Can We Trust LLM Reviewers Yet?*, ICLR 2026
+submission
+
+| slot | status | what we take | package |
+|---|---|---|---|
+| 1.1 | *n/a* | Its reviewer is a stock commercial model behind a prompt — not a distinct system. | — |
+| 1.2 | **shipped** | The audit's findings as an intervention: Stage 9a plus a fairness clause. | `experiments/p03_g2_debias_prompt/` |
+| 2.1 | *n/a* | Its features (length, lexical diversity, reading level) are measured on the *submission*, so they say nothing about whether a review is good. They belong in the score check. | — |
+| 2.2 | **shipped** | Whether a dimension score is explained by writing style rather than merit, with the human score as control and a fold-safe residualization. | `experiments/p03_e2_style_bias_check/` |
+
+`python -m experiments.registry` prints this mapping live, together with which arms each
+paper currently has on disk.
 
 ## Adding the next paper
 
-1. Save it as `prior_work/p04_<short-name>.pdf` and add a row above.
-2. Decide what it contributes, using the taxonomy in `experiments/registry.py`:
-   *protocol* (how we measure), *pipeline ablation* (a new way to produce reviews),
-   *diagnostic* (an audit of pipeline behaviour), or *external baseline* (a system to
-   compare against).
-3. Create `experiments/p04_<name>/` and register its arms in `experiments/registry.py`.
-   Everything downstream — the coverage judge, the side-by-side render, the cross-experiment
-   comparison and its charts — picks the arm up with no further wiring.
+1. Save it as `prior_work/p04_<short-name>.pdf` and add a section above.
+2. **Walk all four slots**, and declare every one of them in `experiments/registry.py` —
+   including the empty ones, with a reason. The reason is the point: it lets a later reader
+   tell "we looked and there is nothing there" from "we never looked". `registry.check()`
+   fails the test suite if a slot is left undeclared or a deferral carries no reason.
+3. Create `experiments/p04_<slot>_<name>/` for each filled slot — one package per use, never
+   one package per paper. Everything downstream (the coverage judge, the review-quality
+   harness, the side-by-side render, the cross-experiment comparison and its charts) picks a
+   new arm up with no further wiring.
 
 ## Contributions deliberately not adopted (yet)
 
-- **DeepReviewer 2.0's full traceable-review pipeline** — the claim–evidence–risk ledger,
-  investigation agenda, matched-setting novelty gate and export gate. The most substantial
-  available ablation of our Stage 9a, but it needs page/paragraph anchors our OCR'd markdown
-  does not carry. Its *evaluation protocol* is adopted in full.
+- **DeepReviewer 2.0's full traceable-review pipeline** — see the p01 · 1.2 row above.
 - **Co-Reviewer's BLEURT metric** — a large checkpoint for a measurement ROUGE and the
   optional BERTScore/SBERT extras already cover.
 - **LLM-REVal's research-agent simulation** (LLM writes a paper, LLM reviews it, LLM
@@ -41,7 +79,8 @@ currently has on disk.
 
 ## Licensing note
 
-The DeepReviewer and CycleReviewer model weights used in `experiments/p01_model_baseline/`
-carry custom licenses that **forbid use for official peer review in any capacity**. They are
-used here only as an offline research baseline on submissions whose decisions are already
-public; no output is submitted to a venue or shown to an author.
+The DeepReviewer and CycleReviewer model weights used in
+`experiments/p01_g1_deepreviewer_model/` carry custom licenses that **forbid use for official
+peer review in any capacity**. They are used here only as an offline research baseline on
+submissions whose decisions are already public; no output is submitted to a venue or shown
+to an author.

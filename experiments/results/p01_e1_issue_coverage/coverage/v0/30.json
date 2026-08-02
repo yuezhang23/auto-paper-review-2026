@@ -1,0 +1,259 @@
+{
+  "stem": "30",
+  "arm": "v0",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review describes the paper as explaining 'agent policies (both RL agents and other LLMs)' and lists MCQ benchmarks without questioning whether the framing is confusing or whether these tasks involve sequential decision-making. The core concern — that the 'policy' framing is misleading because 2/3 benchmarks are MCQ tasks — is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review notes human evaluations but never questions that action-prediction accuracy (GPT-4o recovering the correct action) is used as the proxy for explanation quality. The concern that no direct measures of explanation validity or faithfulness are provided does not appear.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate explicitly questions the limited action/answer spaces and lack of demonstration on open-ended generation: it directly matches the concern that the method is only shown on small, discrete action spaces.",
+      "evidence_span": "How does the method perform when the number of candidate decisions |A| is very large (e.g., open-ended generation rather than multiple choice)? The current experimental setup uses relatively small action/answer spaces.",
+      "evidence_verified": true,
+      "span_start": 3358,
+      "span_end": 3576,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review contains no mention of token-logit averaging, the approximation in Section 3.1, or estimation error from disproportionate token contributions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not discuss long-term reward accumulation, sentence-level vs. sequence-level rewards, or the omission of multi-step reward modeling.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate raises concerns about systematic proxy-LLM biases and Gaussian noise assumptions, but does not call for or note the absence of a robustness analysis under noisy/imperfect reward signals per se. The core demand for an empirical robustness study under noise is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review never mentions MuJoCo, continuous control, or the absence of standard RL benchmarks beyond language-based tasks.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "No mention of model-size ablations, smaller/cheaper models, or analysis of dependence on large pretrained LLMs like GPT-4 appears in the candidate review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not raise the absence of theoretical or qualitative analysis explaining why language intermediates improve policy learning. Its theoretical discussion focuses on the Gaussian noise assumption, not on justifying language intermediates.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not discuss translation quality, semantic consistency between language and policy behavior, or sensitivity to noisy/partial translations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate notes missing baselines on AI2-THOR but does not raise the concern about unclear baseline organization: which use SFT vs. RLHF, whether DeepSeek/o3-mini replace ExplanationLLM, or how comparisons are structured.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate questions ecological validity of LLM-based evaluation broadly, but does not specifically raise the concern that neither LLMs nor humans can reliably verify correctness of domain-specific technical explanations (like MMLU) without domain expertise.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not mention that essential information like Figure 2 or rectified flow model details is relegated to the Appendix, nor does it comment on the main text being hard to follow for this reason.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not reference lines 062–064, the diffusion forward/inverse process, or the lack of context/diagram for that sentence.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not mention line 203 or the ambiguous reference to 'an LLM', and does not ask for clarification of which model is being referred to.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is thorough and raises several thoughtful questions (about Gaussian assumptions, proxy-LLM bias, rejection sampling, computational cost), but it systematically misses the committee's core framing and evaluation concerns (I01, I02). It covers only I03 — the limited action spaces — by questioning open-ended generation. Most other committee issues (clarity of baselines, token-logit approximation, missing MuJoCo, model-size ablations, etc.) are absent from the candidate review.",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 1,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 1,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The theoretical analysis relies on a strong assumption that proxy LLM noise follows the same functional form as the flow's base distribution (Gaussian). The authors discuss this limitation in Appendix D.1 but the practical gap between this assumption and real-world proxy LLM errors is not empirically characterized. How sensitive is performance to violations of this assumption?",
+        "reason": "Concerns the mismatch between the Gaussian noise assumption in the flow model and the actual error distribution of proxy LLMs — a specific theoretical-vs-empirical gap not raised in any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "There is a potential circularity concern: the EXPLANATION LLM and the PROXY LLMs share similar backbone architectures. If proxy LLMs have systematic biases in evaluating explanations, the flow model may learn to amplify rather than correct these biases. The paper lacks an analysis of this potential failure mode.",
+        "reason": "Raises a circularity concern where EXPLANATION LLM and PROXY LLMs sharing similar architectures could amplify shared biases rather than correct them; no human issue addresses this specific failure mode.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The AI2-THOR benchmark results (Table 2) have several missing baselines (Proxy LLM, PPO, DPO, CoT+SFT), which limits the strength of conclusions on this benchmark. The authors should explain these omissions.",
+        "reason": "Points out specific missing baselines (Proxy LLM, PPO, DPO, CoT+SFT) on the AI2-THOR benchmark, which is a concrete experimental gap not covered by I11's concern about overall baseline organization clarity.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The rejection sampling procedure (only training on samples where PROXY LLMs assign highest likelihood to the true decision) means the flow model never sees explanations that are genuinely good but misclassified by all PROXY LLMs. This could create a form of selection bias that is not discussed.",
+        "reason": "Identifies a potential selection bias from rejection sampling that excludes genuinely good explanations misclassified by all proxy LLMs; no human issue discusses this specific methodological risk.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Computational cost is not discussed in detail. The iterative training of EXPLANATION LLM and flow model, combined with multiple PROXY LLMs, seems substantially more expensive than simpler baselines like DPO or KTO.",
+        "reason": "Flags the absence of computational cost discussion for the iterative training procedure with multiple proxy LLMs; distinct from I08 which focuses on whether smaller models could be used.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The authors show that the flow model distinguishes true negatives from false negatives (Fig. 2c). How is this distinction achieved when the training data contains only positive samples? The cross-attention mechanism is hypothesized as the cause, but a deeper mechanistic analysis would strengthen the paper.",
+        "reason": "Asks for deeper mechanistic analysis of how cross-attention enables the flow model to distinguish true negatives from false negatives when trained only on positives; more specific than I09's general call for theoretical analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "What happens if the PROXY LLMs systematically fail on a particular type of explanation (e.g., explanations requiring numerical reasoning)? Would the flow model inherit this blind spot? Have the authors analyzed failure cases where all PROXY LLMs agree on an incorrect reward?",
+        "reason": "Asks about systematic proxy LLM failures and whether the flow model inherits blind spots — this is a concrete form of I06's concern about lacking robustness analysis under noisy or imperfect reward signals.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The rejection sampling procedure trains the flow model only on 'positive' samples. What is the effect of also training on negative samples? Could this improve the flow model's discriminative ability?",
+        "reason": "Questions whether training the flow model on negative samples would improve discriminative ability; a methodological suggestion not raised in any human issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How does the method perform when the number of candidate decisions |A| is very large (e.g., open-ended generation rather than multiple choice)? The current experimental setup uses relatively small action/answer spaces.",
+        "reason": "Directly echoes I03's concern about scaling to larger action spaces and open-ended generation beyond the current small discrete action spaces.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 7
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "c0cf99e124237118",
+    "arm": "v0",
+    "reverse": true
+  }
+}

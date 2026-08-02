@@ -1,0 +1,219 @@
+{
+  "stem": "539",
+  "arm": "v0",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not claim that applying flow matching is incremental or that the novelty is limited over GoalFlow/DiffusionPlanner. It critiques the moderated guidance as heuristic and questions the flow-matching sensitivity claim, but never states the core methodological contribution is a straightforward application.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly calls moderated guidance 'heuristic rather than principled', lists the hand-tuned parameters (t=1/2, offset range, horizon weight), and suggests a learned/adaptive mechanism would strengthen the method — directly matching the committee's concern.",
+      "evidence_span": "The moderated guidance (Section 3.4) is heuristic rather than principled. Key design choices — injecting at t=1/2, the specific lateral offset range [-1,1], the linear horizon weight β(h)=h/H — appear to be tuned empirically without theoretical justification or a learned/adaptive mechanism.",
+      "evidence_verified": true,
+      "span_start": 825,
+      "span_end": 1116,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly states it is difficult to disentangle how much SOTA performance comes from the core flow-matching method versus the PDM scorer post-processing, matching the committee's request for an ablation that separates these components.",
+      "evidence_span": "The FlowDrive* variant relies on substantial post-processing (30 candidates, PDM rule-based scorer, trajectory smoothing, speed-limit enforcement). While Table 3 ablates some components, it remains difficult to fully disentangle how much of the SOTA performance derives from the core flow-matching method versus the post-processing pipeline inherited from prior work (PDM scorer).",
+      "evidence_verified": true,
+      "span_start": 1261,
+      "span_end": 1641,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review never mentions inference speed, the ~20% marginal gain, the ~8 steps required, or the lack of a direct inference-time comparison.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "GoalFlow is never mentioned anywhere in the candidate review; the missing comparison against this closely related flow-matching planner is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not question the use of k-means on flattened [x,y] only, the omission of yaw/speed/map features, or the ad-hoc choice of K=20. The Limitations paragraph merely paraphrases what the paper itself acknowledges about extending beyond [x,y] coordinates.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate asks whether the authors experimented with distributing guidance across multiple steps, but this is posed as a question rather than a stated concern that quantitative ablation studies on hyper-parameters are missing. The committee's specific ask for ablation studies on discrete flow times, horizon weight, perturbation magnitudes, and meter-scale effects is not raised as a gap.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review makes no mention of evaluation being limited to nuPlan or the lack of generalization to Waymo or CARLA.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate notes the existing comparison between FlowDrive and Diffusion Planner with balancing is 'suggestive but not conclusive', but does not explicitly call for a comparison where the diffusion planner uses the SAME balanced data sampling — the core of the committee's concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate only echoes the paper's own acknowledgment of 'jerky raw trajectories (requiring post-hoc smoothing)' in the Limitations summary; it does not raise the concern about missing training-time smoothness constraints or second-order flow fields.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention the two specific wording corrections ('a diverse trajectory' vs. 'diverse trajectories', 'a trajectory score model' vs. 'trajectory scoring model').",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two major concerns well: the heuristic/ad-hoc nature of moderated guidance (I02) and the difficulty of disentangling the PDM scorer from the core method (I03). However, it systematically misses many other committee concerns: limited novelty (I01), missing GoalFlow comparison (I05), inference speed (I04), cluster-based balancing feature choices (I06), hyperparameter ablation gaps (I07), dataset generalization (I08), the need for a same-balanced-data diffusion comparison (I09), training-time smoothness (I10), and minor wording fixes (I11). The review is thorough in its own right but is not a close match to this specific set of committee issues.",
+  "stats": {
+    "n_issues": 11,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The moderated guidance (Section 3.4) is heuristic rather than principled. Key design choices — injecting at t=1/2, the specific lateral offset range [-1,1], the linear horizon weight β(h)=h/H — appear to be tuned empirically without theoretical justification or a learned/adaptive mechanism. The paper acknowledges this implicitly but the method would be stronger with, e.g., learned injection schedules conditioned on scene context.",
+        "reason": "Directly matches I02: both identify moderated guidance as a heuristic with hand-tuned parameters (t=1/2, lateral offset range, linear horizon weight) lacking theoretical justification or learned/adaptive mechanisms.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The FlowDrive* variant relies on substantial post-processing (30 candidates, PDM rule-based scorer, trajectory smoothing, speed-limit enforcement). While Table 3 ablates some components, it remains difficult to fully disentangle how much of the SOTA performance derives from the core flow-matching method versus the post-processing pipeline inherited from prior work (PDM scorer). The pure learning-based FlowDrive achieves 87.28 on Test14-R vs. 93.96 for FlowDrive* — a large gap.",
+        "reason": "Directly matches I03: both point out the difficulty of disentangling FlowDrive* SOTA gains — how much comes from the core flow-matching method versus the PDM scorer and post-processing pipeline.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The claim that flow matching is 'particularly sensitive to mode collapse or data imbalance' (Section 1) relative to diffusion models is not rigorously substantiated. The empirical evidence (FlowDrive benefiting more from balancing than Diffusion Planner) is suggestive but not conclusive, and no theoretical argument is provided.",
+        "reason": "No canonical issue addresses the claim that flow matching is more sensitive to mode collapse or data imbalance than diffusion models. This is a specific, checkable claim about a relative property of the method not substantiated theoretically or empirically beyond a suggestive result.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "No standard deviations or confidence intervals are reported for any benchmark scores, making it impossible to assess the statistical significance of the (sometimes narrow) margins. For example, FlowDrive vs. Diffusion Planner (balanced) on Test14-hard NR is 77.86 vs. 77.34 — is this difference meaningful?",
+        "reason": "No canonical issue mentions the absence of standard deviations or confidence intervals. This is a specific, checkable concern about experimental rigor not raised by the human committee.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper does not discuss failure modes or limitations of the proposed approach in the main text. The conclusion briefly mentions 'jerky raw trajectories' but a more systematic failure analysis (e.g., on which scenario types FlowDrive still underperforms) would strengthen the paper.",
+        "reason": "No canonical issue addresses the lack of systematic failure mode analysis or limitation discussion. I10 touches on jerk handling but does not call for a broader failure analysis across scenario types.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The moderated guidance injects perturbations at a single flow step (t=1/2). Have the authors experimented with distributing guidance across multiple steps with smaller per-step magnitudes? This could potentially improve the trade-off between diversity and feasibility shown in Table 5.",
+        "reason": "Matches I07: asking about distributing perturbations across multiple steps instead of a single step (t=1/2) is a specific instance of the missing hyperparameter ablation on 'discrete flow times' called for in I07.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Table 2a shows that scenario-based sampling underperforms even no-weighted-sampling (80.08 vs. 81.91). Can the authors provide intuition for why balancing by scenario label hurts performance? Is it because scenario labels are noisy or poorly correlated with the actual motion patterns?",
+        "reason": "No canonical issue asks why scenario-based sampling underperforms no-weighted-sampling. I06 criticizes the k-means design choices but does not question this specific counterintuitive empirical result.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "How does FlowDrive* compare to simply running more diverse random seeds with FlowDrive (without moderated guidance)? Specifically, how many random samples would be needed to match the diversity achieved by 30 guided candidates? This would help quantify the efficiency gain of the guidance.",
+        "reason": "No canonical issue asks for a comparison between moderated guidance and simply running more random seeds. I03 asks about disentangling guidance from PDM scorer, and I07 asks about hyperparameters, but neither frames the question as 'how many random seeds equal 30 guided candidates.'",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Figure 7 shows that reactive (R) scores peak around epoch 60-80 and then decline, while non-reactive (NR) scores saturate later. Is this phenomenon observed in other learning-based planners (e.g., Diffusion Planner), or is it specific to FlowDrive? Could early stopping be a general issue worth reporting for the benchmark?",
+        "reason": "No canonical issue discusses the training dynamics observation that reactive scores peak then decline, or asks whether early stopping is a general benchmark concern. This is a specific observation about Figure 7 not raised by the human committee.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 6,
+      "extra_kinds": {
+        "plausible_new_concern": 6
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "f0936c61f0ef8267",
+    "arm": "v0",
+    "reverse": true
+  }
+}

@@ -13,10 +13,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-from experiments.common import RESULTS_ROOT
+from experiments.common import RESULTS_ROOT, dimension_scores
 from experiments.common.corpus import DIMENSIONS, Corpus, PaperRecord
 from experiments.common.review_md import ILCRReviewLike, parse_review_markdown
-from experiments.p01_coverage_protocol import store
+from experiments.p01_e1_issue_coverage import store
 from experiments.registry import Arm, judged_arms
 
 
@@ -59,43 +59,11 @@ def _load_review(arm: Arm, paper: PaperRecord) -> ILCRReviewLike | None:
     return None
 
 
-def _find_dimension_scores(arm_id: str) -> dict[str, dict[str, int]]:
-    """Dimension scores for an arm, wherever the experiment that produced them put them.
-
-    Searched rather than configured: each experiment names its own score file, and the
-    comparison should pick up a new one without needing to be edited.
-    """
-    candidates = list(RESULTS_ROOT.glob(f"*/*/scores_{arm_id}.json"))
-    candidates += list(RESULTS_ROOT.glob(f"*/{arm_id}_dimension_scores.json"))
-    candidates += list(RESULTS_ROOT.glob(f"compare/*/scores_{arm_id}.json"))
-    out: dict[str, dict[str, int]] = {}
-    for path in sorted(candidates):
-        try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
-        for stem, payload in raw.items():
-            if not isinstance(payload, dict):
-                continue
-            scores = {}
-            for dim in DIMENSIONS:
-                value = payload.get(dim)
-                if isinstance(value, dict):
-                    value = value.get("score")
-                if value is None:
-                    scores = {}
-                    break
-                scores[dim] = int(value)
-            if scores:
-                out[stem] = scores
-    return out
-
-
 def collect_arm(arm: Arm, corpus: Corpus, issues_by_stem: dict[str, dict]) -> ArmData:
-    from experiments.p02_coreviewer_chain import metrics as CM
+    from experiments.p02_e1_review_quality import metrics as CM
 
     data = ArmData(arm=arm)
-    data.dimensions = _find_dimension_scores(arm.arm_id)
+    data.dimensions = dimension_scores.find(arm.arm_id)
 
     for paper in corpus:
         entry: dict[str, Any] = {
@@ -163,7 +131,7 @@ def _paper_structure(paper: PaperRecord) -> dict:
 
 
 def collect_all(corpus: Corpus, arms: Sequence[Arm] | None = None) -> list[ArmData]:
-    from experiments.p01_coverage_protocol.metrics import load_issues
+    from experiments.p01_e1_issue_coverage.metrics import load_issues
 
     arms = list(arms) if arms is not None else judged_arms()
     issues_by_stem = load_issues(corpus)
