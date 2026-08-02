@@ -1,0 +1,291 @@
+{
+  "stem": "14",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review mentions reliance on external models (YOLO/SAM2) but frames it as a latency/practical concern, not as a novelty limitation. It does not argue that the pipeline is just chaining existing tools or that the model-design contribution is limited.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate explicitly notes the lack of systematic failure analysis and missing implementation details: it questions how <1% detection failure was measured and asks what happens when the target ID is absent, directly matching the concern about missing robustness discussion and edge-case handling.",
+      "evidence_span": "There is no systematic study of how often detector misclassifications lead to ID fragmentation, or how the method performs when the target object is never detected (the <1% figure is asserted without evidence of how it was measured).",
+      "evidence_verified": true,
+      "span_start": 1482,
+      "span_end": 1715,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate mentions crowded scenes and unreadable numeric overlays but never addresses the core concern that ID characters and bounding boxes occlude critical object details (facial expressions, specific markings) or interfere with OCR/text reasoning.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate directly flags the missing quantification of preprocessing overhead by stating the paper does not report inference time or per-video cost, which matches the concern exactly.",
+      "evidence_span": "the paper does not report end-to-end inference time or per-video preprocessing cost.",
+      "evidence_verified": true,
+      "span_start": 1218,
+      "span_end": 1302,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate notes the reward structure is simple and binary but does not call out the absence of an ablation study isolating r_t, r_s, and r_f. It suggests future reward shaping rather than flagging the missing ablation as a current weakness.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate asks about substituting lighter-weight detector/tracker but does not call for ablating the individual contributions of detection, tracking, and ReID components to justify their necessity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate notes the spatial reward is binary but frames it as an opportunity for future work rather than questioning the lack of justification or asking why 3D-IoU was not considered. The core concern about missing justification and the 3D-IoU alternative is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review never mentions majority voting, Equation (3), or transient events. This specific concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review never discusses the decoupled additive reward vs. the inherently coupled vIoU metric, nor potential misalignment between training reward and evaluation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not note that improvements are marginal on HCSTVG-v1 (matches Space-VLLM) or ST-Align (matches LLaVA-ST-7B). It only reports strong gains in general terms.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate mentions reliance on external models but never frames this as an unfair comparison advantage over baselines that must predict everything themselves.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review never references Table 9 or the finding that direct visual prompting degrades performance. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review never mentions VidSTG or the absence of evaluation on that dataset.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not state that GRPO is borrowed from DeepSeek-R1 or that it represents application-level rather than algorithmic innovation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate never mentions font size sensitivity or hyperparameter sensitivity of visual prompts.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate never mentions Ego4D, movie datasets, or the lack of evaluation on diverse video domains.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate actually highlights the MeViS zero-shot transfer result positively rather than calling for additional downstream task experiments. The concern about missing broader applicability demonstrations is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate never mentions the phrase 'compact and interpretable formulation' or any clarity issue with the introduction.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate never mentions cold-start initialization before GRPO training, nor any references or experiments on this practice.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only 2 of 19 canonical issues: it flags the missing preprocessing overhead quantification (I04) and the lack of systematic failure analysis for the visual prompting pipeline (I02). All other concerns — including novelty limitations, visual pollution/OCR interference, missing reward-function and pipeline-component ablations, unjustified binary spatial reward, majority-voting limitations, decoupled reward misalignment, marginal baseline gains, unfair comparisons, VidSTG omission, and many minor clarity/experiment issues — are either entirely absent or mentioned only in tangentially related terms that do not address the core concern.",
+  "stats": {
+    "n_issues": 19,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Heavy reliance on external models: the preprocessing pipeline depends on YOLOv12-x, SAM2.1-large, and periodic re-detection with IoU-based matching. While robustness is analyzed (claiming <1% global detection failures), this multi-stage pipeline introduces latency and potential cascading errors that are not quantified. The paper does not report end-to-end inference time or per-video preprocessing cost.",
+        "reason": "Directly calls out missing quantification of per-video preprocessing cost and end-to-end inference time, which is the exact substance of I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Limited failure-case analysis: the paper claims that COCO category mismatches (e.g., fish classified as bird) do not affect performance (Fig. 10), but this is only one example. There is no systematic study of how often detector misclassifications lead to ID fragmentation, or how the method performs when the target object is never detected (the <1% figure is asserted without evidence of how it was measured).",
+        "reason": "Calls for systematic failure-case analysis of detector misclassifications and missing-target scenarios, matching I02's demand for robustness discussion and missing implementation details.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The reinforcement learning gains, while clear, are achieved through a relatively simple reward structure. The spatial reward is binary (0/1) and the temporal reward is standard IoU. More nuanced reward shaping—e.g., incorporating motion cues, inter-object relationships, or progressive difficulty—is not explored, leaving room for future work but also suggesting the current approach may plateau.",
+        "reason": "Criticizes the binary spatial reward and lack of more nuanced reward shaping (e.g., continuous, motion cues), directly echoing I07's complaint that the sparse binary r_s lacks justification and alternatives like 3D-IoU were not considered.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Comparison with concurrent RL-based video methods is limited: Video-R1 and Time-R1 are discussed in related work, but direct experimental comparisons (e.g., applying Time-R1's T-GRPO to STVG) are absent. On Charades-STA and TVGBench (Table 4), STVG-R1 underperforms Time-R1, which is trained on those datasets. The paper would benefit from clarifying whether this gap is due to the visual prompts or the training data.",
+        "reason": "Asks for direct experimental comparison with concurrent RL-based methods (Time-R1, Video-R1) and probes a performance gap not addressed by the human committee's concerns.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper does not discuss limitations of the ID-based formulation for overlapping or heavily occluded objects, where centroid-based visual prompts may collide or be ambiguous. In very crowded scenes, numeric overlay could become unreadable or cause the VLM to confuse nearby IDs.",
+        "reason": "Describes how ID-based visual prompts fail in crowded/occluded scenes through collision and ambiguity, which is a specific manifestation of the visual-pollution limitation captured by I03.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The preprocessing pipeline uses YOLOv12-x + SAM2.1-large. What is the typical per-video preprocessing wall-clock time, and how does it scale with video length? Could a lighter-weight detector/tracker be substituted without significant performance degradation?",
+        "reason": "Explicitly asks for per-video wall-clock time, scaling behavior, and whether lighter alternatives work—identical in substance to I04's call for quantification of computational overhead.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The paper claims <1% global detection failures (i.e., target object never detected). How was this measured—on which dataset(s), and what protocol was used to verify ground-truth match? Additionally, what happens in evaluation when the target ID is genuinely absent from all frames? Does the ID-repair mechanism silently assign an incorrect ID?",
+        "reason": "Presses for measurement protocol and edge-case handling behind the <1% claim, directly instantiating I02's complaint that critical implementation details and failure analysis are missing.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "On TVGBench and Charades-STA (Table 4), STVG-R1 underperforms Time-R1 despite both using GRPO. Is this because STVG-R1 was not fine-tuned on these datasets, or because the visual prompts interfere with temporal-only reasoning? Would joint training on STVG+VTG data close this gap?",
+        "reason": "Probes a specific performance gap vs. Time-R1 on TVGBench/Charades-STA and asks whether visual prompts interfere with temporal reasoning—a concrete, checkable question the human committee did not raise.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 8,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 2
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "54ee9a05f266ad55",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

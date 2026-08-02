@@ -1,0 +1,31 @@
+{
+  "review": {
+    "summary": "This paper proposes S2AP (Score-space Sharpness-aware Adversarial Pruning), a plug-in method for adversarial pruning that minimizes sharpness in the importance-score landscape rather than the traditional weight space. The key insight is that importance scores used for mask selection in adversarial pruning methods can settle into sharp local minima, causing volatile mask selection. S2AP perturbs the importance scores during mask search (analogous to Adversarial Weight Perturbation) and minimizes the robust loss at the perturbed point, flattening the score-space landscape and stabilizing mask selection. Extensive experiments across multiple architectures (ResNet18, VGG16, WideResNet28-4, ResNet50, ViT), datasets (CIFAR-10, SVHN, ImageNet), sparsity levels (80%–99%), and three adversarial pruning methods (HARP, HYDRA, RLTH) demonstrate consistent improvements in adversarial robustness. The paper further introduces mask stability (Hamming distance) as a measurable property to characterize pruning dynamics, and validates that S2AP reduces both Hessian-based and loss-difference-based sharpness measures.",
+    "strengths": [
+      "Novel conceptual contribution: extending sharpness minimization from the well-studied weight space to the importance-score space is genuinely new and opens an interesting direction for pruning research.",
+      "Comprehensive experimental evaluation spanning three architectures, three datasets (including ImageNet), four sparsity levels (80%–99%), three adversarial pruning methods (HARP, HYDRA, RLTH), and even a ViT architecture, with consistent robust accuracy improvements up to ~2 p.p.",
+      "Well-executed ablation studies, including a finetuning ablation (Table 5) showing that S2AP mask improvements exist independently of finetuning, and a head-to-head comparison of weight-space vs. score-space perturbation (Table 13) justifying the score-space design choice.",
+      "Introduction and quantification of mask stability via normalized Hamming distance as a diagnostic tool — a useful metric that connects sharpness minimization to observable pruning dynamics.",
+      "Multiple complementary sharpness metrics (largest Hessian eigenvalue and loss-difference under APGD perturbation with reparameterization-invariant scaling) provide converging evidence for the claimed mechanism.",
+      "Plug-in design that wraps existing score-based AP methods without modifying their core logic, making the method easy to adopt and independent of the specific robust loss formulation."
+    ],
+    "weaknesses": [
+      "The technical novelty is moderate — the method directly transplants the AWP/SAM perturbation-and-project template from weight space to score space. While the application context is new, the algorithmic mechanism is not, and the paper would benefit from a deeper discussion of why this transplant is non-trivial or yields distinct behavior.",
+      "Hyperparameter γ requires per-model and per-dataset tuning (e.g., 0.001 for ResNet18 on CIFAR-10 vs. 0.0075 for ResNet50 on ImageNet vs. 0.0025 for ViT), with selection based on best robust accuracy. This limits out-of-the-box usability and raises concerns about overfitting γ to the test metric.",
+      "The mask stability results are inconsistent across architectures: for VGG16 (Figure 7), the original methods sometimes exhibit better stability than S2AP, yet this discrepancy is not discussed or explained in the main text and is relegated to the appendix without analysis.",
+      "Only a single-step perturbation is used for crafting the score-space perturbation z. While justified by reference to AWP, the paper provides no ablation on perturbation steps, leaving open whether additional steps would further improve robustness or simply add cost.",
+      "No theoretical analysis connecting score-space sharpness to either mask stability or adversarial robustness is provided; the claims rest entirely on empirical evidence.",
+      "The paper omits comparison with standard weight-space sharpness minimization applied during the pruning phase (SAM on scores/weights simultaneously), making it harder to isolate the value of perturbing scores specifically."
+    ],
+    "questions": [
+      "The γ parameter requires per-model/dataset tuning and is selected based on the highest robust accuracy (i.e., on the test metric). Could the authors clarify whether any validation-based selection protocol was used, or whether this constitutes direct test-set tuning? If the latter, how should practitioners select γ in a real deployment scenario?",
+      "For VGG16 on CIFAR-10 and SVHN, the Hamming distance curves in Figure 7 show several cases where the original method is more stable than S2AP. Can the authors provide an explanation for why S2AP fails to improve stability on VGG16 despite still improving robust accuracy in most cases?",
+      "Why is a single-step perturbation sufficient, and what happens if multiple steps are used? Is there a trade-off between perturbation budget and mask stability?",
+      "The paper shows S2AP working on a ViT (Table 3), which is a first for adversarial pruning. Could the authors elaborate on how importance scores are defined for transformer components (attention weights, MLP weights) and whether any architectural modifications were needed?"
+    ],
+    "limitations_and_societal_impact": "The authors honestly acknowledge the computational overhead (~15%) of S2AP, the need for per-model γ tuning, and the limitation of focusing on standard CNN architectures (with the ViT experiment as a preliminary extension). They also note that cheaper SAM-like approximations could mitigate cost. No significant ethical concerns are present — the work is defensive in nature, uses public datasets, and does not introduce new attack vectors. One minor consideration: improved adversarial pruning could be dual-use (enabling deployment of robust models in resource-constrained settings, which is beneficial, but also potentially making robust models more accessible for adversarial purposes), though this is a standard and acceptable tension in the adversarial ML literature.",
+    "rating": 7,
+    "confidence": 4,
+    "ethics_flag": false
+  }
+}

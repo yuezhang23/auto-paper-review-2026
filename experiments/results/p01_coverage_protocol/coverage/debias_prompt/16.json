@@ -1,0 +1,279 @@
+{
+  "stem": "16",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate mentions Theorem 4 assumptions are strong and notes the gap between theory and practice 'deserves more discussion', but does not address the specific sub-concerns: clarifying practical scenarios where independence holds, which classifiers satisfy it, or whether approximate validity is maintained under violation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review does not discuss Section 3.1 theorems, their difficulty to follow, Q(Z_i), WCP threshold, or whether Theorem 1 holds for any beta. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate explicitly flags the strong (X,Y)⊥M|Z assumption for UI and notes that sensitivity to violations of MAR and corruption rate is not explored, directly matching the request for sensitivity analysis.",
+      "evidence_span": "UI requires (X,Y) independent of M given Z (akin to strong ignorability), and that the label can be well-estimated from (X,Z). ... Sensitivity to the corruption rate and to violations of the MAR assumption (e.g., MNAR scenarios) is not explored.",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate states that validity conditions for WCP/PCP under weight errors require access to true weights unavailable in practice, directly matching the concern about conditional error assessment implicitly requiring clean labels.",
+      "evidence_span": "the validity conditions for WCP/PCP under weight errors require access to true weights, which are unavailable in practice, and suggest estimating these conditions from data as future work.",
+      "evidence_verified": true,
+      "span_start": 3762,
+      "span_end": 3950,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review does not discuss when to prefer UI over PCP or what problem characteristics should guide method selection.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not mention missing TriplyRobust interval lengths or request their inclusion.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not address the ambiguous notation about whether residual E_i is computed on uncorrupted samples only.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not discuss the inequality symbol issue at lines 343–344.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the repeated word 'indicator' at line 176.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not discuss whether line 190 confuses training and calibration distributions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss the computational overhead of the Triply Robust scheme.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not ask which predictive models were used in the experiments.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not discuss the constant-noise-on-weights setup, its unrealism, or whether results extend to data-dependent weight estimation errors.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not address the exchangeability vs. i.i.d. distinction or clarify which assumption is used in the theoretical results.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate discusses clustering-based residual noise estimation for UI but does not address the missing implementation details for estimating the weighting function w(Z). The concern covers both w(Z) and residual noise; only one part is touched.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not suggest additional diagnostics such as calibration error, conditional coverage metrics, or more intuitive visualizations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 1,
+      "reason": "The candidate explicitly notes the lack of comparison against Zaffran et al. (2023, 2024), which are the two prior works on conformal prediction with ambiguous ground truth that the committee references.",
+      "evidence_span": "There is no comparison against other conformal methods designed for missing data, such as Zaffran et al. (2023, 2024), nor against multiple-imputation approaches (Rubin, 1996).",
+      "evidence_verified": true,
+      "span_start": 1772,
+      "span_end": 1948,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three major committee concerns: the strong robustness assumptions lacking sensitivity analysis (I03), the implicit need for clean labels in conditional weight-error assessment (I04), and the missing comparison against prior conformal methods for ambiguous ground truth (I17). However, it systematically misses many other issues — most notably the clarity and actionability of Section 3.1 theorems (I02), guidance on UI vs. PCP selection (I05), and numerous minor points about notation, experimental details, and additional diagnostics. The candidate is a competent review but is narrower in scope than the committee's full set of concerns.",
+  "stats": {
+    "n_issues": 17,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 0.6666666666666666
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The assumptions required for UI validity (Theorem 4) are quite strong. Condition 1 requires that the residual error of \\hat{g} is independent of both g*(X,Z) and the prediction interval C(X) given Z. Condition 2 requires the conditional density of Y|X,Z to be unimodally peaked inside the interval. The authors acknowledge these are not exactly satisfied in practice (Appendix F.5), yet the method still works — this robustness is good but the gap between theory and practice deserves more discussion.",
+        "reason": "Describes Theorem 4's strong independence and unimodality assumptions and the theory-practice gap — exactly the concern raised in I01 about when the independence condition holds and whether the method remains approximately valid under violations.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The TriplyRobust method, while theoretically justified, is somewhat elementary: it simply takes the union of three prediction sets. There is no attempt to design a more sophisticated ensembling strategy (e.g., weighted combination) that might improve efficiency while preserving validity.",
+        "reason": "Criticizes TriplyRobust as merely taking a union of three sets and suggests a weighted combination — no human issue discusses the elementariness of the ensembling strategy or proposes more sophisticated combinations.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The experimental comparison is limited in scope. The only baselines are Naive CP, PCP, and Naive Imputation. There is no comparison against other conformal methods designed for missing data, such as Zaffran et al. (2023, 2024), nor against multiple-imputation approaches (Rubin, 1996).",
+        "reason": "Points out missing comparisons to Zaffran et al. and multiple-imputation baselines — directly matches I17 which identifies the same gap regarding two prior conformal-with-ambiguous-labels works.",
+        "matched_issue_id": "I17",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The error sampling strategy for UI when Z is continuous or high-dimensional relies on ad-hoc clustering (K-means or linear binning). While practical, there is no theoretical analysis of how clustering quality affects coverage, and the choice of k=8 clusters seems arbitrary.",
+        "reason": "Questions the ad-hoc clustering for error sampling in high-dimensional Z, lack of theoretical analysis, and arbitrary k=8 — matches I15's request for more detail on how residual noise and related quantities are estimated in practice, especially for high-dimensional settings.",
+        "matched_issue_id": "I15",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The corruption mechanism in experiments is somewhat narrow — always 20% marginal corruption, always missing-at-random given Z. Sensitivity to the corruption rate and to violations of the MAR assumption (e.g., MNAR scenarios) is not explored.",
+        "reason": "Notes the narrow corruption mechanism (fixed 20%, MAR only) and requests sensitivity to corruption rate and MNAR violations — directly matches I03's call for sensitivity analysis under violations of robustness assumptions.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "How sensitive is UI to the size of the reference set (I_3)? In the experiments, the calibration set is split 50/50 into reference and calibration sets — would UI still perform well with a smaller reference set, and is there a theoretical lower bound on its size?",
+        "reason": "Asks about sensitivity to reference set size and theoretical lower bounds — no human issue addresses the reference/calibration split ratio or its impact on UI performance.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The clustering-based error sampling (K-means, linear bins) is presented as a practical heuristic. Can you provide any guidance on how to choose the number of clusters or assess whether the clustering is adequate for a given dataset?",
+        "reason": "Requests practical guidance on choosing cluster count and assessing clustering adequacy — falls under I15's broader request for under-explained implementation details for UI in high-dimensional settings.",
+        "matched_issue_id": "I15",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The assumptions of Theorem 4 require that the prediction interval C(X) be independent of the residual error R given Z — but C(X) is itself constructed from the imputed labels, creating a circular dependency. Can you clarify how this circularity is resolved in the proof or why it does not invalidate the guarantee?",
+        "reason": "Identifies a circular dependency in Theorem 4's independence assumption (C(X) built from imputed labels) and asks how the proof resolves it — this is a concrete articulation of I01's concern about when the independence condition can realistically hold.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How does UI compare to simply applying CP with the \\hat{g}(X,Z) model directly as the base predictor (rather than using \\hat{f}(X) with imputed labels)? Wouldn't that be a more natural baseline when PI is a strong predictor of Y?",
+        "reason": "Proposes comparing UI to using g-hat(X,Z) directly as a base predictor — no human issue suggests this alternative baseline; I05 is about UI vs PCP selection, not about replacing the predictor architecture.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 3,
+      "extra_kinds": {
+        "plausible_new_concern": 3
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "02c0065f111897a8",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

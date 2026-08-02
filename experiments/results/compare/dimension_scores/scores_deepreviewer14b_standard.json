@@ -1,0 +1,22 @@
+{
+  "585": {
+    "originality": 5,
+    "importance_of_research_question": 7,
+    "claims_well_supported": 3,
+    "soundness_of_experiments": 3,
+    "clarity_of_writing": 5,
+    "value_to_research_community": 5,
+    "contextualization_relative_to_prior_work": 5,
+    "rating": 4
+  },
+  "6": {
+    "originality": 6,
+    "importance_of_research_question": 5,
+    "claims_well_supported": 6,
+    "soundness_of_experiments": 5,
+    "clarity_of_writing": 7,
+    "value_to_research_community": 5,
+    "contextualization_relative_to_prior_work": 5,
+    "rating": 7
+  }
+}

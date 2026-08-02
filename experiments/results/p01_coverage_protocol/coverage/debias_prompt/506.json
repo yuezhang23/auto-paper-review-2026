@@ -1,0 +1,229 @@
+{
+  "stem": "506",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate explicitly states the evaluation is only on a self-collected dataset and that no public benchmark is used, directly matching the core concern.",
+      "evidence_span": "The authors evaluate on only 3 sequences with held-out evaluation views from a self-collected dataset. No public benchmark (e.g., Hi4D, DNA-Rendering, ZJU-MoCap) is used, making it impossible to assess generalizability or compare against the broader literature.",
+      "evidence_verified": true,
+      "span_start": 721,
+      "span_end": 982,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate directly raises the requirement for three separate input videos as a much stronger assumption than single-video methods and calls it a practical limitation, matching the core concern.",
+      "evidence_span": "The practical applicability is constrained by the requirement for three separate input videos (scene scan, human scan, acting video). This is a much stronger assumption than methods that operate from a single monocular video (e.g., HSR, ODHSR), yet the paper does not adequately discuss or justify this trade-off.",
+      "evidence_verified": true,
+      "span_start": 985,
+      "span_end": 1298,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate mentions 'held-out evaluation views' but this refers to novel-view splits, not the absence of a temporal train/test split where all frames are used for both training and testing (L398). The core concern about invalid evaluation protocol is not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate asks about additional missing baselines (JOSH, ODHSR) but never raises the specific concern that ExAvatar serves as both an internal component and an external baseline, which is methodologically unsound. That distinct concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate criticizes the contact loss as limited to foot-ground plane contact and missing sitting/leaning/hand contact, but does not raise the specific concern that constant foot contact fails for walking where feet lift off the ground. These are related but distinct critiques.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate does not raise any concern about lack of novelty, that the method mainly combines existing models, or that avatar deformation is identical to ExAvatar. No novelty critique appears anywhere in the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate notes the evaluation is limited in scale but does not mention the specific concern about limited scene/motion complexity — static camera, same turning-and-walking actions, no diverse motions, multiple people, different outfits, or varied backgrounds.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate flags underspecified technical details (architecture, Huber regularizer, camera refinement) but never mentions runtime, efficiency, training time, model size, optimization iterations, or real-time capability — the core of this issue.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not mention undefined variables, dense/unclear equations, notational problems, or typos such as inconsistent spellings. The underspecified details it raises are about architectural choices, not clarity of notation.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate never discusses which losses apply during each of the three optimization stages. This concern is entirely absent from the review.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate asks about sensitivity to appearance mismatch between scans (lighting, clothing) but does not raise sensitivity to SMPL fitting errors (pose/scale) or reliance on accurate scan priors. These are different concerns.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not ask about how the scene scan is constructed or whether it may contain the human, causing contamination. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers I01 (no public benchmarks) and I02 (three-video requirement) with clear, concrete overlap. However, it systematically misses most other concerns: it does not flag the invalid train/test protocol (I03), the ExAvatar-as-both-component-and-baseline conflation (I04), the constant-foot-contact assumption failing for walking (I05), lack of novelty (I06), limited motion complexity (I07), missing runtime/efficiency details (I08), unclear notation (I09), stage-specific loss assignment (I10), SMPL sensitivity (I11), or scene scan construction details (I12).",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The experimental evaluation is significantly limited in scale and scope. The authors evaluate on only 3 sequences with held-out evaluation views from a self-collected dataset. No public benchmark (e.g., Hi4D, DNA-Rendering, ZJU-MoCap) is used, making it impossible to assess generalizability or compare against the broader literature.",
+        "reason": "Directly matches I01: both criticize evaluation only on self-collected dataset with no public benchmarks like DNA-Rendering, ZJU-MoCap, and inability to assess generalization.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The practical applicability is constrained by the requirement for three separate input videos (scene scan, human scan, acting video). This is a much stronger assumption than methods that operate from a single monocular video (e.g., HSR, ODHSR), yet the paper does not adequately discuss or justify this trade-off.",
+        "reason": "Directly matches I02: both criticize the requirement for three separate input videos as a severe practical limitation compared to single-monocular-video methods.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The contact loss (Sec. 4.4.3) only models foot-ground contact via a fitted plane, which is a highly simplified scenario. Real-world interactions involve sitting, leaning, hand-object contact, etc. The paper does not acknowledge this as a significant limitation.",
+        "reason": "Concerns that the contact loss is limited to foot-ground only and omits sitting/leaning/hand-object contact. I05 only addresses the foot-contact assumption being wrong for walking, not the broader scope limitation to other contact types.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Several technical details are underspecified: the architecture of the pose-dependent offset predictor $\\Delta \\mathbf{V}_{\\mathrm{pose}}$, how the Huber regularizer balances color vs. scale terms, whether the camera refinement module is disabled for baselines but enabled for the proposed method, and the SfM pipeline details.",
+        "reason": "Matches I08: both identify missing technical/implementation details. A4 specifies architecture of offset predictor, Huber regularizer mechanism, camera refinement for baselines, and SfM pipeline — all falling under underspecified implementation details.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The quantitative gains over ExAvatar are notable in PSNR (~3dB), but the LPIPS improvement (0.41 to 0.27) is more modest. For HSR, LPIPS is only 0.53 to 0.27, but HSR uses a fundamentally different (NeRF-based) representation, making direct comparison less informative. The paper does not ablate the representation choice itself.",
+        "reason": "Discusses modest LPIPS gains versus PSNR, representation differences confounding comparison, and missing representation ablation. No canonical issue addresses result interpretation nuances or the absence of a representation-choice ablation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The method requires three separate videos: one for the scene scan, one for the human scan, and one acting video. How sensitive is the method to mismatch between these captures (e.g., different lighting conditions, different clothing between the human scan and the acting video)? The paper mentions appearance discrepancies in Sec. 1 but does not quantify robustness.",
+        "reason": "Asks about sensitivity to cross-video mismatches in lighting and clothing. I11 covers SMPL-fitting errors and noisy priors, not cross-capture appearance discrepancies. This is a distinct robustness concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The contact loss only handles foot-ground contact via a plane. How would the method handle sitting on a chair, leaning against a wall, or hand-object contact? This seems like a fundamental limitation. What would be required to extend the approach?",
+        "reason": "Same concern as A3: contact loss limited to foot-ground only, asking about sitting/leaning/hand-object. I05 is about the foot assumption failing for walking, not the missing scope of other contact types.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Were the baselines (ExAvatar, HSR, 4D Gaussian) re-trained using your pipeline's camera poses and pre-processing, or were their own original pipelines used? The paper says camera refinement is disabled for fair comparison, but it's unclear whether other pre-processing differences could advantage your method.",
+        "reason": "Asks whether baselines used the same pre-processing pipeline or their own, and whether pre-processing differences advantage the method. I04 covers too-few-baselines and ExAvatar dual-role, not pre-processing fairness mechanics.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Why is there no comparison against methods that also use priors or multi-stage optimization, such as JOSH (Liu et al., 2025) or ODHSR (Zhang et al., 2025), both of which are cited in the related work?",
+        "reason": "Directly matches I04: both call for more baselines, specifically naming missing prior-based methods. A9 names JOSH and ODHSR as concrete examples of methods that should have been compared.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 5.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "c4895df270919a26",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "stem": "26",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate explicitly states the contribution over Lu et al. (2025a) is incremental, noting the DP and EPG components are directly from that prior work and the asynchronous extension is straightforward. This directly matches the core concern about incremental novelty.",
+      "evidence_span": "Incremental theoretical contribution relative to prior work: The DP algorithm itself (Algorithm 1) and the EPG training framework are directly from Lu et al. (2025a). The extension to asynchronous moves, while valid, follows straightforwardly from Lemma 1 and does not require substantially new proof techniques.",
+      "evidence_verified": true,
+      "span_start": 972,
+      "span_end": 1284,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate flags that only PSRO is used as a comparison method and that the baseline set is too narrow, which is the same concern the committee raised. Though the candidate suggests MT-PSRO/Grasper rather than QMIX/MAVEN/RODE, the core complaint — insufficient baselines beyond PSRO — matches.",
+      "evidence_span": "Limited baselines: The only RL comparison method is PSRO (Lanctot et al., 2017). Other relevant approaches like MT-PSRO (Li et al., 2023) or Grasper (Li et al., 2024) are mentioned in related work but not compared against experimentally.",
+      "evidence_verified": true,
+      "span_start": 1744,
+      "span_end": 1981,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review never mentions the DP-guided teacher signal, teacher ablations, or disentangling the teacher's contribution from other components. This specific concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate does not discuss belief encoding alternatives (histogram vs. learned embedding), belief update frequency, or request ablation studies on belief representation. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate does not address scalability beyond ~230-node graphs, over-smoothing, memory bottlenecks, multi-pursuer settings, or runtime profiling for large-scale deployment. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate questions the gap between DP_async and a fully adversarial evader, and notes the uniform-prior assumption, but never raises the specific concern that the evader itself may have partial observability or that the known-policy/global-observation assumption is unrealistic. The core concern about evader partial observability is not addressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review does not mention the no-exit modelling assumption, exits as evader goals, or reach-avoid settings. This concern is completely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate mentions the lack of formal analysis of optimality loss under partial observability, but this is a different angle from the requested sensitivity analyses on observation range effects and sub-optimality bounds. The specific concerns about varying observation windows and quantifiable bounds are not raised.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate does not mention that the related work section is underdeveloped or insufficient. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not raise any issues about undefined abbreviations, confusing structure, time-complexity placement, or Equation (3) clarity. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not discuss the binary reward definition (0/1), its simplicity, or potential refinements. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not mention how graphs were constructed from real-world locations, node/edge extraction, granularity, or processing steps. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate does not discuss belief tree construction, expansion, pruning, or management of observation-history growth. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate does not mention any typographical errors, formatting issues, or 'worst-case' / math-mode wording problems. The concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two major concerns well: the incremental novelty over Lu et al. (2025a) (I01) and the narrow baseline comparison set (I02). However, it systematically misses most other committee concerns — it ignores the missing teacher-signal ablation (I03), belief-representation ablation (I04), scalability analysis (I05), evader partial-observability assumption (I06), no-exit assumption (I07), sensitivity analyses (I08), and all minor issues (I09–I14). The candidate raises its own distinct concerns (uniform prior, simplistic observation model, formal optimality gap) that do not substitute for the committee's specific requests.",
+  "stats": {
+    "n_issues": 14,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Incremental theoretical contribution relative to prior work: The DP algorithm itself (Algorithm 1) and the EPG training framework are directly from Lu et al. (2025a). The extension to asynchronous moves, while valid, follows straightforwardly from Lemma 1 and does not require substantially new proof techniques. The main novelty is in the belief preservation mechanism and its integration with EPG.",
+        "reason": "Directly questions the incremental nature of the theoretical contribution over Lu et al. (2025a), specifically the DP algorithm and EPG framework, mirroring I01's concern about novelty.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The belief update assumes a uniform evader transition model when no prior knowledge is available (Section 3.2, 'ν(v) is set to be a uniform distribution over Neighbor(v) by default'). This is a strong assumption that weakens the 'worst-case robust' claim—a truly worst-case evader could exploit knowledge of this uniform prior to evade more effectively than DP_async.",
+        "reason": "Asserts that the uniform evader transition model assumption in the belief update weakens the 'worst-case robust' claim; no human issue raises this specific point about the uniform prior being exploitable.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Limited baselines: The only RL comparison method is PSRO (Lanctot et al., 2017). Other relevant approaches like MT-PSRO (Li et al., 2023) or Grasper (Li et al., 2024) are mentioned in related work but not compared against experimentally. The paper would be stronger with at least one additional baseline.",
+        "reason": "Complains that only PSRO is compared and notes MT-PSRO or Grasper are omitted, which is exactly the narrow-baselines concern of I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The observation model (fixed range from each pursuer, Eq. 4) is quite simplistic. Real-world partial observability often involves line-of-sight occlusions, sensor noise, or intermittent observations, none of which are considered. The paper does not discuss how the belief mechanism would degrade under these more realistic models.",
+        "reason": "Points out that the observation model lacks line-of-sight occlusions, sensor noise, and intermittent observations; the human issues discuss observation range sensitivity (I08) but not these missing sensor-model dimensions.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper lacks a formal analysis of how much optimality is lost when using the DP distance table (which assumes full observability) as an optimistic estimator under partial observability. While the experimental results are strong, a bound or characterization of this gap would significantly strengthen the contribution.",
+        "reason": "Requests formal analysis of optimality loss from using the full-observability DP distance table under partial observability, which concretely matches I08's call for quantifiable sub-optimality bounds.",
+        "matched_issue_id": "I08",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The belief update in Eq. (7) uses a uniform prior over neighbor transitions by default. How sensitive is the pursuit performance to this assumption? Have the authors tested against an evader that deliberately exploits this uniform belief (e.g., moving non-uniformly to states with lower belief mass)?",
+        "reason": "Asks about sensitivity of pursuit performance to the uniform prior assumption and whether an evader exploiting it was tested; no human issue addresses this specific belief-prior sensitivity question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Table 2 shows a significant performance drop against BR_async (e.g., 0.10 at Hollywood, 0.20 at Sagrada Familia). Could the authors provide more intuition about what specific graph properties make certain maps harder for the learned policy, beyond the brief discussion in Appendix D.2?",
+        "reason": "Requests intuition about what graph properties cause performance drops on specific maps (Hollywood, Sagrada Familia); the human committee does not ask for this graph-property analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper claims 'worst-case robust' strategies, yet the RL policy is trained against DP_async rather than a truly adaptive opponent. How would the authors characterize the gap between DP_async and a fully adversarial best-response evader that has knowledge of the RL policy parameters?",
+        "reason": "Questions the gap between DP_async and a fully adversarial best-response evader with knowledge of RL policy parameters, which aligns with I06's concern that the evader may not be stationary or have a known policy.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The inference time in Table 3 is reported under GPU acceleration. What is the inference time on CPU-only hardware, which may be more representative of embedded robotics platforms used in real-world security deployments?",
+        "reason": "Asks for CPU-only inference time relevant to embedded robotics platforms, directly instantiating I05's broader request for runtime profiling supporting real-time deployment.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 4,
+      "extra_kinds": {
+        "plausible_new_concern": 4
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "203f45d4bb448657",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

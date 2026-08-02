@@ -1,0 +1,259 @@
+{
+  "stem": "9",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review mentions reliance on pretrained models (CLIP, SAM, Osprey) but frames it as a bias/inherited-failure concern, not as a novelty criticism. It never states the method is a merger of foundation models or that it merely transfers image-domain open-vocabulary segmentation concepts without justification.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate questions motivation for Spatial Encoding specifically but never asks whether all modules are necessary, whether the overall architecture is overly complex, or whether a simpler approach could match results.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate never mentions missing qualitative ablations for Spatial Encoding or Mask Feature Enhancer, nor does it address incomprehensibility of Tables 4 and 5.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate explicitly raises the same concern: the AP advantage shrinks to only 0.7% on DSEC19-Ins, and questions whether MHSG captions lack the specificity needed for fine-grained distinctions.",
+      "evidence_span": "Diminishing advantage on fine-grained classification: On DSEC19-Ins, SEAL's AP advantage over MaskCLIP++ shrinks to only 0.7% (14.8 vs 14.1) compared to larger margins on coarser benchmarks (3.2% on DDD17-Ins). The paper attributes this to annotation-rich training of baselines but does not investigate whether MHSG-generated captions lack the specificity needed for fine-grained distinctions (e.g., bus vs. truck vs. car).",
+      "evidence_verified": true,
+      "span_start": 1868,
+      "span_end": 2291,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate explicitly criticizes the underdeveloped prompt-free variant, noting limited evaluation, ground-truth box dependence, and unresolved class imbalance — the same concern that the prompt-free variant is insufficiently validated.",
+      "evidence_span": "Prompt-free variant SEAL++ is underdeveloped: The SEAL++ extension (Appendix B.2) that enables prompt-free spatiotemporal OV-EIS is presented as an afterthought. Its evaluation is limited to DSEC-Detection with only 8 classes, the detection branch uses ground-truth boxes for mask annotation during evaluation, and the class imbalance issue (car class dominating) is noted but not addressed.",
+      "evidence_verified": true,
+      "span_start": 2353,
+      "span_end": 2744,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 1,
+      "reason": "The candidate questions the annotation-free claim by noting that DSEC-Part requires human annotation, which directly echoes the concern that hand-created part labels undermine the annotation-free scaling narrative.",
+      "evidence_span": "The paper claims annotation-free training, yet the DSEC-Part benchmark requires human annotation for part-level classes.",
+      "evidence_verified": true,
+      "span_start": 4032,
+      "span_end": 4152,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate does not raise the modality-gap concern: there is no discussion of artefacts introduced by reconstructing events into images, domain discrepancy, or inaccurate mask correspondence between image-derived SAM masks and event regions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate never mentions the limited scope of DSEC-Part — few categories, small sample size, severe class imbalance, or absence of other fine-grained dimensions like material, action, or state.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate mentions constrained domain and lack of indoor evaluation but never calls out the absence of an open-vocabulary benchmark testing generalization to unseen classes or user-defined queries.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate does not discuss conflicts or consistency between different granularity levels (e.g., wheel recognized as both car and wheel).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate never mentions EventGPT or EventVL, nor any missing related work on event-based vision MLLMs.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not ask about or discuss whether the proposed open-vocabulary segmentation dataset will be publicly released.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate never questions the fairness of RGB-based model comparisons or whether those baselines were fine-tuned on the event-image dataset.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate never mentions Table 1 or suggests that the four benchmark levels should be separated for clarity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate notes the narrow driving-scene domain but frames it as a generalization concern rather than raising the specific risk of overfitting due to repetitive scenes, low semantic diversity, and lack of color/texture in event streams.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers three concerns well: the narrowing performance margin on DSEC19-Ins (I04), the underdeveloped prompt-free variant (I05), and the tension between annotation-free claims and DSEC-Part's human annotation requirement (I06). However, it systematically misses most of the committee's major concerns: it does not challenge novelty (I01), does not question overall architectural necessity (I02), omits the missing ablations and incomprehensible tables (I03), ignores the modality-gap soundness issue (I07), and fails to raise the limited DSEC-Part scope (I08), missing open-vocabulary benchmark (I09), overfitting risk (I15), unfair RGB comparisons (I13), and several minor issues (I10-I12, I14).",
+  "stats": {
+    "n_issues": 15,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Reliance on pretrained models and inherited biases: The MHSG module depends heavily on CLIP, SAM, and Osprey (MLLM) to generate supervision. Any biases, failures, or domain gaps in these foundation models are inherited by SEAL. The paper does not analyze failure modes introduced by this dependency, e.g., what happens when SAM produces poor hierarchical masks or Osprey generates inaccurate captions.",
+        "reason": "A1 raises failure-mode analysis of pretrained model dependencies (CLIP, SAM, Osprey); no canonical issue specifically asks for analysis of inherited biases or cascading failures from foundation models.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Narrow domain evaluation: All four benchmarks are derived from driving scenes (DDD17 and DSEC). While the paper acknowledges this limitation in the conclusion, the absence of indoor or other scenario evaluation means the claimed open-vocabulary generalization is only demonstrated within a constrained domain. This is particularly important given that MHSG captions from driving images may not transfer well to other environments.",
+        "reason": "A2's concern about narrow driving-scene-only evaluation directly matches I15, which flags the DSEC-only road-environment domain and overfitting risk.",
+        "matched_issue_id": "I15",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Diminishing advantage on fine-grained classification: On DSEC19-Ins, SEAL's AP advantage over MaskCLIP++ shrinks to only 0.7% (14.8 vs 14.1) compared to larger margins on coarser benchmarks (3.2% on DDD17-Ins). The paper attributes this to annotation-rich training of baselines but does not investigate whether MHSG-generated captions lack the specificity needed for fine-grained distinctions (e.g., bus vs. truck vs. car). This is a significant limitation for practical deployment.",
+        "reason": "A3's point about the 0.7% AP margin on DSEC19-Ins and MHSG captions lacking fine-grained specificity is the same concern as I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Prompt-free variant SEAL++ is underdeveloped: The SEAL++ extension (Appendix B.2) that enables prompt-free spatiotemporal OV-EIS is presented as an afterthought. Its evaluation is limited to DSEC-Detection with only 8 classes, the detection branch uses ground-truth boxes for mask annotation during evaluation, and the class imbalance issue (car class dominating) is noted but not addressed. This variant could be a significant contribution but receives insufficient treatment.",
+        "reason": "A4 criticises SEAL++ as underdeveloped and insufficiently evaluated, which is precisely I05's concern about the prompt-free variant lacking sufficient validation.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Motivation for Spatial Encoding could be stronger: The dead masks and semantic conflict problems (Sec 4.2) are well-identified, but the Spatial Encoding solution (using SAM mask decoder tokens) essentially sidesteps rather than solves the underlying resolution mismatch. A more principled approach (e.g., learning to recover lost mask information) is not explored. The inference time comparison in Figure 7c establishes that high-res pooling is expensive but does not compare against alternative solutions like learned upsampling of pooled features.",
+        "reason": "A5 questions whether the Spatial Encoding module is well-motivated and whether simpler alternatives were explored; this matches I02's request for clearer module motivation and simpler-approach comparison.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "How sensitive is the MHSG pipeline to the quality of SAM-generated masks and Osprey-generated captions? Have the authors measured the impact of mask/caption noise on final performance, e.g., by ablating with ground-truth masks or human-written captions?",
+        "reason": "A6 asks for sensitivity analysis of MHSG to mask/caption quality via ablation with ground-truth masks or human captions; no canonical issue requests this specific diagnostic ablation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The performance gap between SEAL and annotation-rich baselines narrows significantly on fine-grained DSEC19-Ins. Would fine-tuning the MHSG caption generation with class-specific prompts (e.g., explicitly asking Osprey to distinguish vehicle subtypes) improve fine-grained recognition? Have the authors analyzed per-class performance on confused categories like car/bus/truck?",
+        "reason": "A7 reiterates the fine-grained performance gap on DSEC19-Ins and requests per-class analysis; this is the same core concern as I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper claims annotation-free training, yet the DSEC-Part benchmark requires human annotation for part-level classes. How does the model perform when the part taxonomy at inference time differs from the granularity seen during MHSG training?",
+        "reason": "A8 challenges the annotation-free claim by noting DSEC-Part requires human annotation, directly matching I06.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "For the SEAL++ prompt-free variant, the detection module is trained on DSEC-Detection bounding boxes. Does this violate the annotation-free claim? Could the detection branch be trained in a self-supervised manner to maintain consistency with the AF-DA philosophy?",
+        "reason": "A9 questions whether SEAL++ detection module training on DSEC-Detection boxes violates the annotation-free claim; this extends but is fundamentally part of I05's concern about insufficient SEAL++ validation.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 2,
+      "extra_kinds": {
+        "plausible_new_concern": 2
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "6eda40817b2edcf4",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

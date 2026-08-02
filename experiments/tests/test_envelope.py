@@ -113,4 +113,4 @@ def test_bullets_and_rate_formatting():
 
 def test_banner_has_no_timestamp():
     """Rendered markdown is committed; a timestamp would diff on every re-render."""
-    assert "20" not in mdfmt.generated_banner("experiments.alignment.render")
+    assert "20" not in mdfmt.generated_banner("experiments.p01_coverage_protocol.render")

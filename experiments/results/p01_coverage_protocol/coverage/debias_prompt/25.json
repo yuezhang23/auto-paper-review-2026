@@ -1,0 +1,246 @@
+{
+  "stem": "25",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review does not raise concerns about limited methodological novelty or the method being a special case of existing active batch selection / curriculum learning works. It praises the method and does not critique novelty.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review does not identify any missing citations (Mindermann et al. 2020, Ash et al. 2019, Parker-Holder et al. 2022, etc.) or note that related work is relegated to the appendix without proper comparison.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review describes PCL as 'consistently achieving either the best final accuracy or substantially faster convergence' and never notes that gains are marginal or less than 1% in accuracy.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate review explicitly states that task diversity is limited to math reasoning and notes the lack of evaluation on code generation and other domains — directly matching the concern.",
+      "evidence_span": "Task diversity is limited to mathematical reasoning (MATH, DeepScaleR). The paper does not evaluate on code generation, multi-step tool use, or open-ended dialogue.",
+      "evidence_verified": true,
+      "span_start": 934,
+      "span_end": 1098,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate review raises the same concern about binary reward assumptions, noting that non-binary rewards are claimed as an extension but untested, and that the meaning of the 0.5 threshold changes under scalar rewards.",
+      "evidence_span": "The paper treats non-binary rewards as a straightforward extension (Section 7), but no experiments validate this. With scalar rewards, the meaning of τ=0.5 changes significantly — the optimal threshold may not be the midpoint of the reward range — and the value model's regression target becomes more complex.",
+      "evidence_verified": true,
+      "span_start": 2446,
+      "span_end": 2755,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review discusses value model staleness (lagging behind the policy) but does not address the broader concern about insufficient theoretical grounding for why the value model is sufficient for predicting prompt difficulty, nor does it mention MPTS.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate asks about early-stage value model initialization and random first batches, but does not raise the specific concern about scarcity of intermediate-difficulty prompts early or late in training, or bias from selecting a small subset late in training.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not raise concerns about reduced training diversity, regression on easy tasks, failure to learn hard ones, or distributional drift toward narrower reasoning styles from filtering exclusively for intermediate-difficulty prompts.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate review does not mention the doubled memory footprint or the cost of maintaining a second same-sized value model.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review does not mention missing standard deviations, variance metrics, or the absence of results across multiple random seeds.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not discuss implicit label rebalancing effects from filtering near reward 0.5 when the dataset average reward is far from 0.5.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not mention LLM-as-judge methods or discuss the missing connection between the value-model approach and LLM-as-judge in related work.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers two of the twelve canonical concerns: it directly flags the lack of domain diversity beyond math reasoning (I04) and the untested extension to non-binary/continuous reward settings (I05). However, it systematically misses major issues including the limited novelty (I01), missing related work citations (I02), marginal empirical gains (I03), insufficient theoretical grounding of the value model (I06), scarcity of intermediate-difficulty prompts (I07), diversity reduction from filtering (I08), memory overhead (I09), lack of variance reporting (I10), implicit label rebalancing (I11), and LLM-as-judge connections (I12). The review is thorough in its own right but does not align well with the committee's specific concerns.",
+  "stats": {
+    "n_issues": 12,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Task diversity is limited to mathematical reasoning (MATH, DeepScaleR). The paper does not evaluate on code generation, multi-step tool use, or open-ended dialogue. The authors acknowledge this limitation (Appendix J) but it remains a significant gap — the central assumption that prompt difficulty transfers across examples may not hold in more heterogeneous domains.",
+        "reason": "A1 flags the confinement to math reasoning and lack of evaluation on code, tool use, or dialogue — exactly the domain-generalization gap described in I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The claim that there exists a universal 'optimal batch size' at the sublinear-to-linear transition point is asserted rather than rigorously justified. While the empirical evidence across configurations is strong, the paper offers no formal model or theorem explaining why this transition point should be optimal. The argument in Section 3.1 is post-hoc and qualitative.",
+        "reason": "A2 critiques the absence of a formal model or theorem for the claimed optimal batch size at the sublinear-to-linear transition. No canonical issue raises this specific theoretical gap; I01 is about overall novelty and I06 is about the value model, not batch-size theory.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "PCL uses a value model that is one step behind the policy (V^{π_t-1} when selecting for π_t). The authors argue this lag is acceptable because π_t ≈ π_{t+1}, and that importance-sampling correction did not help (Section 7). However, this claim is tested only briefly and not backed by systematic ablation. In principle, this staleness could cause the value model to systematically mis-rank prompt difficulties, especially early in training when policy updates are larger.",
+        "reason": "A3 questions the one-step-lag value-model staleness and the risk of mis-ranking prompt difficulties — this is the same reliability concern R2 raises in I06 about the value model lagging behind the policy.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The findings in Section 3.2 (effect of p(x) thresholds and n) use a total batch size of 4096, but the optimal batch size identified in Section 3.1 is ~8K. This discrepancy is not discussed. It is unclear whether the p(x)=0.5 finding would hold at larger batch sizes with different trade-offs.",
+        "reason": "A4 notes that Section 3.2 uses batch size 4096 while Section 3.1 identifies ~8K as optimal, and points out this discrepancy is undiscussed. No canonical issue mentions this internal inconsistency.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper treats non-binary rewards as a straightforward extension (Section 7), but no experiments validate this. With scalar rewards, the meaning of τ=0.5 changes significantly — the optimal threshold may not be the midpoint of the reward range — and the value model's regression target becomes more complex.",
+        "reason": "A5 argues that treating non-binary rewards as a straightforward extension is untested and that the τ=0.5 threshold may not generalize — this matches I05's concern about binary-reward assumptions and breakdown under partial/continuous rewards.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Several baselines use different amounts of compute (DS generates for km prompts and discards most; GRESO uses a dictionary) making the wall-clock comparisons somewhat apples-to-oranges. The paper acknowledges this implicitly but does not control for total FLOPs or GPU-hours in a normalized fashion.",
+        "reason": "A6 observes that different baselines use different amounts of compute and the wall-clock comparisons are not normalized for total FLOPs or GPU-hours. No canonical issue raises this compute-normalization point.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The optimal batch size is found to be ~8K (with m=512, n=16), but the p(x) ablation in Section 3.2 uses batch size 4K. Were the intermediate-difficulty findings validated at the ~8K batch size? If so, what decomposition (m, n) works best when constraining to p(x)≈0.5 prompts?",
+        "reason": "A7 asks whether the intermediate-difficulty findings from Section 3.2 were validated at the ~8K optimal batch size and what (m, n) decomposition works there. This is a specific follow-up to the discrepancy noted in A4; no canonical issue covers it.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The value model is one step behind the policy. Did you experiment with updating the value model more frequently (e.g., multiple value updates per policy step) or with a separate, more frequent value update schedule? Could this close the gap between PCL and DS on some configurations?",
+        "reason": "A8 asks about experiments with more frequent value-model updates or separate update schedules to close the gap with DS. While related to I06's value-model reliability theme, the specific experimental suggestion (update frequency) is not in the canonical list.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "You mention that SPEED runs crashed within a few hours (Section 5.1). Can you elaborate on the failure mode? Was it due to the off-policyness leading to degenerate policies, or a software issue? This is important for understanding the practical trade-offs.",
+        "reason": "A9 requests elaboration on why SPEED runs crashed — a practical failure-mode question not raised in any canonical issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "How sensitive is PCL to the initial value model? With a randomly initialized value head, the first few batches would be essentially random. Did you observe any instability or wasted steps early in training? Would a brief warmup phase (e.g., first N steps without filtering) help?",
+        "reason": "A10 asks about sensitivity to a randomly initialized value model and whether a warmup phase would help. I07 addresses scarcity of intermediate-difficulty prompts early in training but not value-model initialization quality; this is a distinct concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "Have you considered using PCL's value model for other purposes, e.g., as a baseline for advantage estimation in the policy gradient itself (replacing the group-based mean baseline in GRPO)? This could further amortize the cost of the value model.",
+        "reason": "A11 suggests repurposing the value model for advantage estimation in GRPO. This is a forward-looking suggestion rather than a critique of the paper, and the 'have you considered using X for Y' pattern is generic.",
+        "matched_issue_id": "",
+        "extra_kind": "generic_boilerplate",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 8,
+      "extra_kinds": {
+        "plausible_new_concern": 7,
+        "generic_boilerplate": 1
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "970e9bdc9eeb8c69",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

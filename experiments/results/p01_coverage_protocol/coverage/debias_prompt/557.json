@@ -1,0 +1,307 @@
+{
+  "stem": "557",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "Candidate review never discusses the cross-modal alignment mechanism's novelty, lack of comparison with CLIP/ALBEF/LiT, or concerns about rigid similarity maximization across modalities with small datasets. It mentions missing multimodal baselines (Med-BERT, Foresight) but that is a general baselines complaint, not the specific alignment-mechanism concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "Candidate review does not raise the concern that LLM-generated trend summaries are not compared against simpler alternatives like raw numerical sequences or standard temporal encodings. It never questions whether the LLM's contribution is superficial.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "Candidate review does not address how multiple loss terms (alignment loss, prediction loss, RL loss) are jointly optimized or how gradients are balanced across them.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "Candidate review never mentions the simple linear projection used for RL state representation, let alone questions its sufficiency or lack of justification.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "Candidate review directly raises that the RL policy behavior is unanalyzed: no test-selection metrics, no cost-savings analysis, no comparison against clinical guidelines. This semantically matches the concern that learned testing policies are not examined or visualized.",
+      "evidence_span": "The RL component's core claim — that it produces cost-effective clinical decisions — is never quantitatively evaluated. The paper reports no metrics on test selection accuracy, no cost-savings analysis, no comparison of RL policy against clinical guidelines or random baselines.",
+      "evidence_verified": true,
+      "span_start": 1477,
+      "span_end": 1755,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "Candidate review does not mention the theoretical inconsistency of additively combining PPO (on-policy) and Q-Learning (off-policy) in Equation 27, nor does it request an ablation isolating each RL component. It mentions ablation variants 'Without PPO' and 'Without Q-Learning' only to note the missing results table, not to flag the theoretical error.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "Candidate review partially covers the reward-validation concern ('The reward function (Eq. 20) is described but never empirically validated') and weakly gestures at motivation ('auxiliary training signal whose practical value is unsubstantiated'), but it never addresses the ambiguous definitions of state, action, and transition in the EHR context — a core sub-concern of I07. Partial coverage does not meet the strict threshold.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "Candidate review does not mention DiaLLMs (ACL 2025) or any similar RL-based clinical test recommendation work, nor does it flag the missing citation or comparison.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "Candidate review directly states that no standard deviations, confidence intervals, or statistical significance tests are reported for Table 1, and explains why this is a serious flaw — exactly matching the concern.",
+      "evidence_span": "No standard deviations, confidence intervals, or statistical significance tests are reported for any result in Table 1. With only single-point estimates, it is impossible to judge whether the reported improvements (e.g., +3.1 AUC on MIMIC-III over tBNA-PR) are meaningful or within noise. This is standard practice in clinical ML and its absence is a serious flaw.",
+      "evidence_verified": true,
+      "span_start": 1110,
+      "span_end": 1474,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 1,
+      "reason": "Candidate review explicitly identifies that the ablation study referenced in the text is missing: Section 5.1 describes variants but no ablation results table exists, and Table 3 contains hyperparameters instead. This is the identical concern.",
+      "evidence_span": "The ablation study is critically incomplete. Section 5.1 describes six ablation variants (Without Lab Text, Without Notes Text, Without Full Text, Without L_sim, Without PPO, Without Q-Learning) and claims significant performance drops, yet no ablation results table appears anywhere in the paper. The text references \"Table 3\" for these results, but Table 3 in the appendix lists only hyperparameters.",
+      "evidence_verified": true,
+      "span_start": 621,
+      "span_end": 1023,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "Candidate review flags that the specific DeepSeek model variant is not named and prompts are not disclosed (reproducibility), but it does not raise the concern that no comparison with alternative LLMs (Mistral, Qwen, Gemma) is provided, nor does it mention missing generation settings like top-p/top-k. Partial coverage.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 1,
+      "reason": "Candidate review directly asks whether LLM-generated summaries were reviewed for factual accuracy and how often hallucinations occurred, matching the concern that hallucination risk in medical summaries is unaddressed.",
+      "evidence_span": "Were the LLM-generated summaries manually reviewed by clinicians for factual accuracy? How often did the LLM produce hallucinated trend descriptions?",
+      "evidence_verified": true,
+      "span_start": 2990,
+      "span_end": 3139,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 1,
+      "reason": "Candidate review explicitly flags the computational cost of running LLM inference plus RL training in a clinical pipeline as an undiscussed limitation, directly matching the concern about applicability in resource-limited settings.",
+      "evidence_span": "the computational cost of running LLM inference plus RL training in a clinical pipeline",
+      "evidence_verified": true,
+      "span_start": 4201,
+      "span_end": 4288,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "Candidate review never mentions that evaluation is limited to a single clinical task (heart failure) and does not suggest testing on other tasks like mortality, readmission, or COPD prediction.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 1,
+      "reason": "Candidate review raises that baselines are limited to traditional EHR models and omit recent LLM-driven methods, citing ClinicalBERT, GatorTron, Med-BERT, and Foresight. While the specific paper names differ from GraphCare/DearLLM/EMERGE/RAM-EHR, the core concern — missing contemporary LLM-based EHR baselines — is the same.",
+      "evidence_span": "Several important baselines are missing. No comparison is made against fine-tuned clinical LMs (e.g., ClinicalBERT, GatorTron) used directly for prediction, nor against recent multimodal EHR-LM fusion methods such as Med-BERT or Foresight.",
+      "evidence_verified": true,
+      "span_start": 1951,
+      "span_end": 2190,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "Candidate review does not mention Figure 2, demographic data, or the lack of specification/discussion of demographic variables.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "Candidate review does not discuss whether baselines were reimplemented or taken from published results, nor does it question hyperparameter tuning fairness across baselines.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "Candidate review does not mention missing RL training details such as convergence criteria, reward clipping, or hyperparameter tuning strategies.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "Candidate review never mentions the Related Work section or its redundant discussion of RL studies.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I20",
+      "label": 1,
+      "reason": "Candidate review asks whether LLM-generated summaries were manually reviewed for factual accuracy and how often hallucinations occurred, directly matching the concern that no clinical validation of trend summary accuracy is provided.",
+      "evidence_span": "Were the LLM-generated summaries manually reviewed by clinicians for factual accuracy? How often did the LLM produce hallucinated trend descriptions?",
+      "evidence_verified": true,
+      "span_start": 2990,
+      "span_end": 3139,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers several major concerns well: missing ablation results (I10), lack of statistical reporting (I09), unanalyzed RL policies (I05), hallucination risks (I12, I20), missing LLM-based baselines (I15), and computational cost (I13). However, it systematically misses many other critical issues: the cross-modal alignment novelty problem (I01), the theoretical PPO+Q-learning error (I06), ambiguous RL definitions (I07), missing DiaLLMs comparison (I08), single-task evaluation (I14), and several reproducibility/clarity concerns (I03, I04, I11, I16, I17, I18, I19).",
+  "stats": {
+    "n_issues": 20,
+    "n_covered": 7,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 7,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The ablation study is critically incomplete. Section 5.1 describes six ablation variants (Without Lab Text, Without Notes Text, Without Full Text, Without L_sim, Without PPO, Without Q-Learning) and claims significant performance drops, yet no ablation results table appears anywhere in the paper. The text references \"Table 3\" for these results, but Table 3 in the appendix lists only hyperparameters. This is a major omission that prevents any assessment of the claimed contributions.",
+        "reason": "Both point out that the ablation study results are missing from the paper; Table 3 contains hyperparameters, not ablation results, despite the text referencing it for those results.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "No standard deviations, confidence intervals, or statistical significance tests are reported for any result in Table 1. With only single-point estimates, it is impossible to judge whether the reported improvements (e.g., +3.1 AUC on MIMIC-III over tBNA-PR) are meaningful or within noise. This is standard practice in clinical ML and its absence is a serious flaw.",
+        "reason": "Both identify the absence of standard deviations, confidence intervals, and statistical significance tests for the single-point results in Table 1.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The RL component's core claim — that it produces cost-effective clinical decisions — is never quantitatively evaluated. The paper reports no metrics on test selection accuracy, no cost-savings analysis, no comparison of RL policy against clinical guidelines or random baselines. The reward function (Eq. 20) is described but never empirically validated. Without this, the \"RL\" in the title amounts to an auxiliary training signal whose practical value is unsubstantiated.",
+        "reason": "Both note that the RL policy's testing behavior — what strategies it learns, whether it produces cost-effective decisions — is never empirically examined or visualized.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Several important baselines are missing. No comparison is made against fine-tuned clinical LMs (e.g., ClinicalBERT, GatorTron) used directly for prediction, nor against recent multimodal EHR-LM fusion methods such as Med-BERT or Foresight. The absence of LLM-only baselines is particularly notable given the paper's heavy reliance on LLM-generated summaries.",
+        "reason": "Both flag missing comparisons with recent multimodal/LLM-based EHR methods; the specific baseline names differ but the core concern — omission of contemporary LLM-driven clinical baselines — is identical.",
+        "matched_issue_id": "I15",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The paper's description of LLM usage is ambiguous and raises reproducibility concerns. The prompts x_l and x_n used for DeepSeek are not disclosed, the temperature is set to 0.1 but the specific DeepSeek model variant is not named, and it is unclear how the generated summaries were validated for clinical accuracy or hallucinations.",
+        "reason": "Both note that the specific DeepSeek model variant, prompts, and generation settings are not disclosed, undermining reproducibility.",
+        "matched_issue_id": "I11",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Please provide the complete ablation results table with all six variants and report standard deviations across at least 3 random seeds. Without this, the paper's central claims about the importance of each module cannot be assessed.",
+        "reason": "Same as A1 — requests the complete ablation results table referenced in the text but absent from the paper; directly instantiates I10.",
+        "matched_issue_id": "I10",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "What specific DeepSeek model was used? Please provide the exact prompts (x_l and x_n) in full. Were the LLM-generated summaries manually reviewed by clinicians for factual accuracy? How often did the LLM produce hallucinated trend descriptions?",
+        "reason": "The final two questions directly ask about hallucination frequency and clinical review of generated summaries, which is the core of I12 (hallucination in LLM-generated medical summaries not addressed).",
+        "matched_issue_id": "I12",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "How was the RL agent's clinical decision-making evaluated beyond the prediction metrics? Can you report: (a) average testing cost per patient episode compared to a \"test-all\" baseline, (b) precision/recall of the test selection policy, (c) whether the learned policy aligns with established HF clinical guidelines?",
+        "reason": "Same as A3 — asks for quantitative evaluation of the RL policy (testing cost, precision/recall, clinical guideline alignment), which is the analysis I05 says is missing.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "Why were no standard deviations reported in Table 1? Given the relatively small performance gaps between methods (e.g., 85.2 vs. 84.9 AUC), statistical testing is essential to establish the significance of the claimed improvements.",
+        "reason": "Same as A2 — questions the absence of standard deviations and statistical testing for Table 1 given small performance gaps.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 0,
+      "extra_kinds": {}
+    }
+  },
+  "rating": 4.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "a03c9784986fb9de",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

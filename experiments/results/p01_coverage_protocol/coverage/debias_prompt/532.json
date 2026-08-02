@@ -1,0 +1,239 @@
+{
+  "stem": "532",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review never asks about missing hyperparameters — no mention of α/β/γ weights, PRO temperature τ, per-dataset K⁺/K⁻, or the instruction prompts. The reproducibility blocker is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate directly asks about the sampler schedule: how frequently alternation occurs, whether there is a specific schedule (e.g. 1:1), and sensitivity to the IR-to-STS update ratio — the same undefined-mechanism concern.",
+      "evidence_span": "How frequently does this alternation occur? Is there a specific schedule (e.g., 1:1 ratio) and how sensitive is performance to the IR-to-STS update ratio?",
+      "evidence_verified": true,
+      "span_start": 3092,
+      "span_end": 3246,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate explicitly states that the loss components are incremental adaptations of prior work (PCC-tuning, BEQUE, extended InfoNCE) and that the primary novelty is in integration rather than fundamentally new formulations. This squarely raises the same incremental-novelty concern, though it does not specifically connect to ListNet/ListMLE/RocketQA literature.",
+      "evidence_span": "Incremental novelty of loss components: The Pearson loss is from PCC-tuning, the PRO loss is adapted from BEQUE, and extended InfoNCE is a straightforward generalization. The primary novelty lies in the RankKL loss and the overall system integration, rather than in fundamentally new loss formulations.",
+      "evidence_verified": true,
+      "span_start": 1435,
+      "span_end": 1737,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 1,
+      "reason": "The candidate explicitly calls out the absence of NV-Embed, Jina-v3 (Task-LoRA), and INSTRUCTOR as missing multi-task baselines — the exact same concern about lacking external generalist comparisons.",
+      "evidence_span": "Missing baselines: The paper does not compare against several relevant multi-task embedding approaches such as task-specific instruction tuning (e.g., INSTRUCTOR), task-LoRA methods (Jina-v3), or multi-stage contrastive pipelines (NV-Embed) despite mentioning them in the introduction.",
+      "evidence_verified": true,
+      "span_start": 1147,
+      "span_end": 1432,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review never mentions the asymmetric loss design (three STS losses vs. one IR loss), the IR performance cost for STS gains, or the absence of Pareto control. The concern is completely unaddressed.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate never questions the 'unified framework' terminology or suggests it should be called 'decoupled.' In fact, the review itself uses 'unified training framework' without objection.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 1,
+      "reason": "The candidate explicitly asks why IR training improves STS performance and whether the mechanism is geometric regularization or something more direct — exactly the call for a deeper mechanistic explanation beyond descriptive analysis.",
+      "evidence_span": "The paper shows that CoDiEmb outperforms STS-only training on STS tasks. Can the authors provide more insight into why IR training data improves STS performance? Is it through the geometric regularization effects discussed in Section 4, or is there a more direct mechanism?",
+      "evidence_verified": true,
+      "span_start": 2510,
+      "span_end": 2783,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not mention training-time computational overhead, wall-clock time, or cost comparisons against baselines at any point.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate's limitations discussion focuses on Chinese-only benchmarks and single-backbone appendix results. It briefly notes that extending to broader task types is future work, but this is a passing paraphrase of the paper's own acknowledgement, not an independent critique that IR+STS is too narrow relative to MTEB/BEIR multi-category standards.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate never suggests that the reported gains are modest or could fall within evaluation variance / noise. This concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not raise hyperparameter sensitivity beyond the sampler ratio question (which belongs to I02). Loss weights, temperatures, and learning rates are never mentioned.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate does not propose a 2×2 ablation crossing instruction prompting with the sampling method, nor does it ask for controlled isolation of instruction effects from sampler effects.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate's question about IR-to-STS update ratio concerns the sampler mechanism (covered under I02), not a systematic data-mixture ratio sweep holding objectives fixed and comparing across Mixed and CoDiEmb samplers at matched ratios.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers four of thirteen canonical issues: the undefined sampler schedule (I02), incremental novelty of loss components (I03), missing NV-Embed/Jina-v3 baselines (I04), and the need for a mechanistic explanation of IR→STS synergy (I07). It systematically misses concerns about unreported hyperparameters (I01), asymmetric loss design (I05), misleading terminology (I06), computational overhead (I08), narrow task scope (I09), modest gains/variance (I10), hyperparameter sensitivity (I11), the 2×2 instruction×sampler ablation (I12), and the data-mixture ratio sweep (I13).",
+  "stats": {
+    "n_issues": 13,
+    "n_covered": 4,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 4,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited evaluation scope: Despite using a multilingual backbone (e5-large), all experiments are conducted exclusively on Chinese CMTEB benchmarks. Evaluation on English benchmarks (e.g., MTEB, BEIR) would substantially strengthen claims of generality.",
+        "reason": "A1 flags Chinese-only evaluation despite using a multilingual backbone — a concern about language/benchmark scope not about task-category scope (I09). No human issue covers the language limitation of the evaluation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "Missing baselines: The paper does not compare against several relevant multi-task embedding approaches such as task-specific instruction tuning (e.g., INSTRUCTOR), task-LoRA methods (Jina-v3), or multi-stage contrastive pipelines (NV-Embed) despite mentioning them in the introduction.",
+        "reason": "A2 explicitly names INSTRUCTOR, Jina-v3, and NV-Embed as missing baselines, which is precisely the set called out in I04.",
+        "matched_issue_id": "I04",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Incremental novelty of loss components: The Pearson loss is from PCC-tuning, the PRO loss is adapted from BEQUE, and extended InfoNCE is a straightforward generalization. The primary novelty lies in the RankKL loss and the overall system integration, rather than in fundamentally new loss formulations.",
+        "reason": "A3 describes the loss components as incremental adaptations of existing methods (Pearson from PCC-tuning, PRO from BEQUE, extended InfoNCE as straightforward), matching I03's criticism that the techniques are incremental adaptations.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Full CMTEB results are appendix-only and limited: The extension to the full 31-task benchmark (A.7) uses only one backbone (MiniCPM-2B), making it difficult to assess whether CoDiEmb's strong full-benchmark performance generalizes across model scales.",
+        "reason": "A4 notes the full 31-task CMTEB evaluation uses only one backbone (MiniCPM-2B), limiting claims about cross-scale generalization. No human issue mentions this single-backbone limitation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Training data is limited to CMTEB corpora: The framework is trained only on the provided CMTEB datasets. It is unclear how the dynamic sampling strategy would scale to larger, more heterogeneous training mixtures common in state-of-the-art embedding model training.",
+        "reason": "A5 questions scalability of the dynamic sampler to larger, more heterogeneous training mixtures beyond CMTEB corpora. This is a data-diversity concern, not the task-scope concern in I09.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The unified data format maps STS triplets to query-positive format. How does this mapping handle the inherent symmetry of STS tasks during training? Is any symmetry-aware augmentation applied, or does the model learn this implicitly?",
+        "reason": "A6 asks how the unified data format handles the inherent symmetry of STS tasks during training. This is a specific technical question about data formatting; I06 is about the 'unified' label being misleading for the loss logic, not about STS symmetry.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The paper shows that CoDiEmb outperforms STS-only training on STS tasks. Can the authors provide more insight into why IR training data improves STS performance? Is it through the geometric regularization effects discussed in Section 4, or is there a more direct mechanism?",
+        "reason": "A7 asks for deeper insight into why IR training data improves STS performance, directly echoing I07's request for a concrete mechanistic analysis beyond Section 4's geometric description.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "Have the authors experimented with English benchmarks (MTEB, BEIR) using the multilingual-e5-large backbone? This would help establish whether the Chinese-only results translate to other languages.",
+        "reason": "A8 is essentially the same concern as A1 — requesting English benchmark evaluation to validate that Chinese-only results translate. No human issue covers this language limitation.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The dynamic sampler ensures task-pure gradients per iteration, but alternates between IR and STS updates. How frequently does this alternation occur? Is there a specific schedule (e.g., 1:1 ratio) and how sensitive is performance to the IR-to-STS update ratio?",
+        "reason": "A9 asks about the alternation frequency, schedule, and sensitivity to the IR-to-STS update ratio of the dynamic sampler, exactly the undefined scheduling mechanism flagged in I02.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 9,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "56fe52e84766a29c",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

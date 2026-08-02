@@ -1,0 +1,343 @@
+{
+  "stem": "31",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 0,
+      "reason": "The candidate review mentions GoldenMem in passing in the summary but never raises concerns about missing theoretical analysis of compression trade-offs, optimality of the inverse-Fibonacci policy, or sensitivity to the golden ratio choice.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate notes FramePack is 'the most directly comparable concurrent work on context compression for video generation' and criticizes the lack of quantitative comparison, but this is a complaint about missing baselines, not a direct claim that GoldenMem's novelty is limited or overstated due to similarity to FramePack.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate directly questions the missing definition of 'coverage' on the y-axis and criticizes the lack of a simple recency/temporal baseline for semantic retrieval, which matches the concern about insufficient detail and missing ablation on downstream coherence.",
+      "evidence_span": "Figure 5 reports CLIP text-to-image vs. T5 text-to-text for context retrieval. What metric is on the y-axis ('coverage'), and how was it computed? Additionally, what performance would be achieved by a simple recency-based (temporal) retrieval baseline?",
+      "evidence_verified": true,
+      "span_start": 4151,
+      "span_end": 4403,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review summarizes hybrid attention masking in the opening paragraph but never raises concerns about its clarity, how masking differs between training and inference, or the lack of evidence of its impact.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate criticizes limited baseline comparisons (only IC-LoRA and LCT) but does not specifically raise the concern that generated scenes show limited diversity or do not clearly surpass the LCT baseline in qualitative terms.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not discuss temporal consistency between shots, motion realism, continuity of lighting, character action consistency, or challenges with transitions in the keyframe-based approach.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate mentions 'limited video demos' and a gap between ambition and evidence, but does not specifically call out the unsubstantiated claim of generating videos longer than 1,000 seconds from Figure 1.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not discuss keyframe generation failures, hallucinated keyframes, cascading artifacts, or the lack of robustness analysis for keyframe quality.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 1,
+      "reason": "The candidate directly critiques the reliance on user studies and VBench-2.0 (designed for short clips), the lack of detail in user-study methodology, and the use of Gemini as an unevaluated judge — all matching the concern about insufficient standardized reproducible metrics.",
+      "evidence_span": "The evaluation metrics and user-study methodology are insufficiently detailed. VBench-2.0 is designed for short clips (~5s), not long-form multi-scene narrative videos. The user study mentions a 4-point scale with only 3 sentences of description — no information on number of participants, inter-annotator agreement, statistical testing, or how videos were presented.",
+      "evidence_verified": true,
+      "span_start": 1254,
+      "span_end": 1621,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate mentions that the authors acknowledge compute requirements but does not independently raise the concern that high compute and curated data requirements create barriers to replication and broader adoption.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate says 'Several architectural design choices lack ablation' but does not specifically call out the missing interleaving schedule, curriculum details, or hyperparameter sensitivity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate review does not discuss sparse or under-detailed storylines, latent sampling, clarification prompts, or fallback heuristics.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate review does not question whether frame-to-frame continuity is explicitly enforced by modules or losses, or whether it is emergent from training.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not catalog common failure modes such as broken limbs, character swapping, or lighting jumps, nor does it discuss mitigation strategies.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate review does not discuss adaptability to different cinematic genres, lighting conditions, actor types, or animation styles.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 1,
+      "reason": "The candidate directly raises concerns about dataset provenance, licensing, lack of concrete data composition details, and missing discussion of training data biases — matching the core concern.",
+      "evidence_span": "The training dataset is described only as 'public available sources' with 'approximately 500 hours.' Without specifying which movies, what licenses, or how copyright issues are handled, reproducibility and ethical assessment are compromised.",
+      "evidence_verified": true,
+      "span_start": 2127,
+      "span_end": 2368,
+      "repaired": false
+    },
+    {
+      "issue_id": "I17",
+      "label": 0,
+      "reason": "The candidate mentions IP concerns and notes the ethics statement is high-level, but does not specifically raise the absence of guardrails to prevent imitation of living actors or copyrighted content without consent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I18",
+      "label": 0,
+      "reason": "The candidate describes the two-stage framework in the summary but never argues that this hierarchical planning-then-synthesis approach lacks novelty due to prior work like MovieDreamer or VideoDirectorGPT.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I19",
+      "label": 0,
+      "reason": "The candidate review does not mention ConsiStory, DramStory, StoryBooth, or story visualization as missing from the related work discussion.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I20",
+      "label": 0,
+      "reason": "The candidate review does not raise the concern that the paper reads like a technical report with insufficient insights and motivations behind the proposed techniques.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I21",
+      "label": 0,
+      "reason": "The candidate review never mentions any typo, spelling error, or the word 'geneeration'. It contains no discussion of presentation errors at all.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I22",
+      "label": 0,
+      "reason": "The candidate review discusses LCT only as a baseline in Table 1 and critiques the limited comparison set, but it never questions why the authors chose a keyframe-based pipeline over a native long-context approach. There is no mention of missing design rationale for the two-stage architecture.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review is thorough on evaluation methodology concerns (I03, I09) and dataset ethics/provenance (I16), where it raises the same core issues as the committee. However, it systematically misses many major concerns: it does not challenge the theoretical underpinnings of GoldenMem (I01), the novelty claims relative to FramePack (I02) or hierarchical planners (I18), the unsubstantiated 1,000-second claim (I07), keyframe failure cascades (I08), missing hyperparameter/curriculum details (I11), or the absence of failure-mode catalogs (I14). The candidate focuses heavily on experimental rigor and baselines but overlooks soundness, clarity, and several ethics concerns. The candidate review is thorough on evaluation methodology, dataset ethics, and missing baselines, but it systematically misses the two canonical issues here: it never flags the 'geneeration' typo (I21) and never questions the missing justification for the keyframe-based design over native long-context approaches like LCT (I22).",
+  "stats": {
+    "n_issues": 22,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The baseline comparison is severely limited. Only IC-LoRA and LCT are compared in Table 1. The paper itself cites multiple relevant approaches (FramePack, Pusa, LTX-Video, Diffusion Forcing, PyramidFlow, FAR) yet provides no quantitative comparison against them, nor against simple baselines like keyframe-to-video with off-the-shelf I2V models.",
+        "reason": "Complains about limited quantitative baselines (only IC-LoRA and LCT) while citing FramePack, Pusa, etc. — the same core concern as I05 about insufficient comparison with existing methods.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The evaluation metrics and user-study methodology are insufficiently detailed. VBench-2.0 is designed for short clips (~5s), not long-form multi-scene narrative videos. The user study mentions a 4-point scale with only 3 sentences of description — no information on number of participants, inter-annotator agreement, statistical testing, or how videos were presented. The reliance on Gemini 2.5 Flash as a judge for the stress test (Table 2) without correlation studies against human judgment is concerning.",
+        "reason": "Critiques evaluation metrics (VBench-2.0 unsuited for long-form), user-study sparsity, and LLM-as-judge without human correlation — all facets of I09's concern about non-reproducible, subjective evaluation.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The paper claims 'short movie generation' but the results show only keyframe sequences (Appendix G) and limited video demos (supplementary). No quantitative metric for narrative coherence across the full generated movie is reported, despite narrative being the paper's central motivation. The gap between the ambition and the evaluated evidence is substantial.",
+        "reason": "Highlights the gap between the 'short movie generation' claim and the limited evidence (keyframe sequences, no narrative coherence metric) — matching I07's concern that ambitious claims are unsubstantiated by empirical evidence.",
+        "matched_issue_id": "I07",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The training dataset is described only as 'public available sources' with 'approximately 500 hours.' Without specifying which movies, what licenses, or how copyright issues are handled, reproducibility and ethical assessment are compromised. The ethics statement acknowledges IP concerns but offers no concrete details on the data composition.",
+        "reason": "Calls out vague dataset description ('public available sources', 500 hours) with no licenses or copyright handling — directly matches I16 on undisclosed dataset provenance and licensing.",
+        "matched_issue_id": "I16",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Several architectural design choices lack ablation. Semantic-oriented retrieval (Fig. 5) is compared only against T5 text-to-text retrieval, not against simple temporal ordering or random baselines. The dynamic stride sampling ablation reports only a qualitative claim of '100x more valid data' without generation-quality experiments.",
+        "reason": "Points to missing ablations for semantic retrieval (only T5 baseline, no temporal/random) and dynamic stride sampling (only qualitative claim) — matches I03 on insufficient retrieval ablation and missing downstream coherence impact.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The comparison with FramePack is relegated to Appendix J with a qualitative argument and no quantitative metrics, despite FramePack being the most directly comparable concurrent work on context compression for video generation.",
+        "reason": "Objects that FramePack comparison is buried in Appendix J with no quantitative metrics despite being the most comparable work — aligns with I02 about FramePack similarity weakening novelty and the comparison being insufficient.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The user study is described only in one sentence. How many participants were involved? Were they domain experts or crowdworkers? What was the inter-annotator agreement? Were statistical significance tests conducted on the reported average human rankings?",
+        "reason": "Presses for specific user-study details (participant count, expertise, inter-annotator agreement, statistical tests) — a precise articulation of I09's concern about insufficiently described, non-reproducible user-study evaluation.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper claims the data is from 'public available sources.' Can the authors clarify whether these are public-domain films, licensed content, or copyrighted movies? If copyrighted films were used, what measures ensure the training data complies with fair-use or licensing requirements?",
+        "reason": "Asks whether data sources are public-domain, licensed, or copyrighted, and what fair-use measures apply — same as I16's concern about undisclosed dataset provenance and licensing terms.",
+        "matched_issue_id": "I16",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "In the long-context stress test (Table 2), Gemini 2.5 Flash is used as an evaluator. Have the authors conducted any correlation study between Gemini's scores and human judgments on the same outputs? Without this, it is unclear whether the LLM-as-judge scores are reliable for multi-frame narrative assessment.",
+        "reason": "Questions LLM-as-judge (Gemini 2.5 Flash) reliability without human-correlation study for Table 2 stress test — fits I09's broader concern about evaluation relying on non-standardized, unvalidated metrics.",
+        "matched_issue_id": "I09",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "Why are concurrent methods like FramePack, Pusa, or LTX-Video not included as baselines in Table 1? These are explicitly discussed in the related work and appear directly comparable for the keyframe-conditioned video generation component.",
+        "reason": "Explicitly asks why FramePack, Pusa, LTX-Video are omitted from Table 1 baselines — substantively identical to A1 and thus matches I05 on insufficient comparison with existing methods.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A11",
+        "text": "Figure 5 reports CLIP text-to-image vs. T5 text-to-text for context retrieval. What metric is on the y-axis ('coverage'), and how was it computed? Additionally, what performance would be achieved by a simple recency-based (temporal) retrieval baseline?",
+        "reason": "Asks what 'coverage' means on the Figure 5 y-axis, how it is computed, and what a temporal/recency baseline would yield — directly matches I03 about undefined coverage metric and missing retrieval baselines.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 11,
+      "n_extra": 0,
+      "extra_kinds": {}
+    }
+  },
+  "rating": 6.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "d5d4040994d3440a",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "stem": "539",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states the work is incrementally novel, noting the architecture follows DiffusionPlanner and flow matching was already explored in GoalFlow, and calls the main differentiators 'relatively straightforward modifications.'",
+      "evidence_span": "The overall novelty is somewhat incremental. The encoder-decoder architecture closely follows Diffusion Planner (Zheng et al., 2025) — MLP-Mixer branches for scene encoding, DiT-based decoder with adaLN-Zero modulation and cross-attention. Flow matching for planning has also been explored in GoalFlow (Xing et al., 2025). The main differentiators are the data balancing scheme and moderated guidance, which, while effective, are relatively straightforward modifications.",
+      "evidence_verified": true,
+      "span_start": 823,
+      "span_end": 1294,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 1,
+      "reason": "The candidate review calls moderated guidance 'essentially a heuristic,' notes the injection time and offset magnitudes are 'chosen empirically without principled justification,' and flags that learning the schedule is only future work — directly matching the concern about ad-hoc hand-tuned parameters.",
+      "evidence_span": "Moderated guidance, while effective, is essentially a heuristic — the injection time (t=1/2) and the lateral offset magnitudes (uniformly spaced in [-1,1]) are chosen empirically without principled justification. Table 5 shows that divergency varies dramatically with injection step (from 0.53m to 29m for the same offset magnitudes), yet the paper selects the midpoint somewhat arbitrarily. Learning the injection schedule from context is mentioned as future work but not explored.",
+      "evidence_verified": true,
+      "span_start": 1808,
+      "span_end": 2290,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 1,
+      "reason": "The candidate review directly states it is 'difficult to isolate how much of the SOTA performance comes from the generative model versus the scoring heuristic' and points out the gap between simple and PDM scorer, matching the core concern about disentangling guidance from the PDM scorer.",
+      "evidence_span": "The hybrid variant FlowDrive* relies on the rule-based PDM scorer for candidate selection, making it difficult to isolate how much of the SOTA performance comes from the generative model versus the scoring heuristic. The ablation in Table 3 addresses this partially, but the gap between the simple scorer (92.62) and PDM scorer (93.96) with moderated guidance suggests the scoring function plays a non-trivial role.",
+      "evidence_verified": true,
+      "span_start": 2293,
+      "span_end": 2708,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review makes no mention of inference speed, the ~8 steps, the marginal ~20% advantage, or the lack of a direct inference-time comparison. The concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate review mentions GoalFlow only as prior work in the novelty section, not as a missing comparison in Table 1. It never calls for or notes the absence of a GoalFlow comparison.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The review asks about K-means stability and mentions extending beyond [x,y] as future work, but does not raise the specific concern that ignoring yaw/speed/scene semantics may hurt rare-mode coverage or that K=20 underspecifies safety-critical interactions.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The review references Table 5 to note the injection step is chosen arbitrarily, but does not request additional quantitative ablation studies on hyperparameters like horizon weight, perturbation magnitudes, or meter-scale effects. It critiques the existing selection rather than flagging missing ablations.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not mention Waymo, CARLA, or any other real-world driving datasets, nor does it raise the concern that evaluation is limited to nuPlan-based datasets.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The review references an existing comparison where both FlowDrive and DiffusionPlanner are evaluated with data balancing (4.94% vs 4.49%) and critiques the marginal difference, but does not raise the concern that such a comparison is missing. It accepts the comparison exists and argues about interpretation instead.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The review notes jerky trajectories and opaque smoothing but does not ask about training-time smoothness constraints or second-order flow fields as alternatives to post-hoc smoothing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate review does not mention either of the specific phrasing corrections ('a diverse trajectory' → 'diverse trajectories' or 'a trajectory score model' → 'trajectory scoring model').",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers the three major concerns about novelty (I01), heuristic guidance (I02), and disentangling guidance from the PDM scorer (I03) with clear, concrete overlap. However, it systematically misses several important issues: inference speed (I04), missing GoalFlow comparison (I05), data balancing feature limitations (I06), hyperparameter ablation requests (I07), dataset generalization (I08), the need for a diffusion+balancing baseline (I09), training-time smoothness alternatives (I10), and minor wording fixes (I11). The review is thorough in some areas but leaves significant gaps relative to the committee's full set of concerns.",
+  "stats": {
+    "n_issues": 11,
+    "n_covered": 3,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 3,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The overall novelty is somewhat incremental. The encoder-decoder architecture closely follows Diffusion Planner (Zheng et al., 2025) — MLP-Mixer branches for scene encoding, DiT-based decoder with adaLN-Zero modulation and cross-attention. Flow matching for planning has also been explored in GoalFlow (Xing et al., 2025). The main differentiators are the data balancing scheme and moderated guidance, which, while effective, are relatively straightforward modifications.",
+        "reason": "Directly echoes the human complaint that applying flow matching to planning is incremental over DiffusionPlanner and GoalFlow, with data balancing and guidance as straightforward modifications.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The paper claims that flow matching is 'particularly sensitive to mode collapse or data imbalance' (Section 1) but provides limited mechanistic evidence beyond noting that FlowDrive benefits more from data balancing than Diffusion Planner (4.94% vs. 4.49% improvement). This difference is marginal and could stem from other factors (e.g., architecture, training dynamics). A deeper analysis of why flow matching's global transport geometry exacerbates imbalance sensitivity would strengthen the contribution.",
+        "reason": "Asks for mechanistic evidence of why flow matching is more sensitive to data imbalance — a specific, checkable question not raised by the human committee, who focused on comparing flow vs. diffusion with equalized data (I09) rather than probing the geometric cause.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "Moderated guidance, while effective, is essentially a heuristic — the injection time (t=1/2) and the lateral offset magnitudes (uniformly spaced in [-1,1]) are chosen empirically without principled justification. Table 5 shows that divergency varies dramatically with injection step (from 0.53m to 29m for the same offset magnitudes), yet the paper selects the midpoint somewhat arbitrarily. Learning the injection schedule from context is mentioned as future work but not explored.",
+        "reason": "Mirrors the human criticism that moderated guidance is an ad-hoc heuristic with hand-tuned parameters chosen without principled justification.",
+        "matched_issue_id": "I02",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The hybrid variant FlowDrive* relies on the rule-based PDM scorer for candidate selection, making it difficult to isolate how much of the SOTA performance comes from the generative model versus the scoring heuristic. The ablation in Table 3 addresses this partially, but the gap between the simple scorer (92.62) and PDM scorer (93.96) with moderated guidance suggests the scoring function plays a non-trivial role.",
+        "reason": "Matches the human concern that FlowDrive* conflates the generative model with the PDM scorer, making it impossible to attribute SOTA gains to either component alone.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "The post-processing pipeline (trajectory smoothing and speed limit enforcement) is only briefly described in Section A.3 and could significantly affect comfort/progress metrics. The smoothing method in particular is opaque — what kind of smoothing, and how much does it affect the trajectory relative to the raw model output?",
+        "reason": "Focuses on the opacity of the post-processing pipeline and its unquantified effect on comfort/progress metrics — a documentation and evaluation concern distinct from I10, which criticizes the absence of training-time smoothness constraints.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The authors acknowledge that raw trajectories can be jerky (Section 5) and that this is a limitation of the current approach, but no quantitative analysis of trajectory smoothness (e.g., jerk metrics, acceleration profiles) is provided.",
+        "reason": "Requests quantitative jerk/acceleration metrics for trajectory smoothness; the human committee noted the post-hoc-only approach (I10) but did not ask for missing quantitative smoothness analysis.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "Scenario-based sampling performs worse than no weighting (80.08 vs. 81.91 on Val14 R, Table 2a). Why does upweighting rare scenario types degrade performance? Does this indicate that scenario labels in nuPlan are noisy or poorly aligned with the actual difficulty/diversity of driving behaviors?",
+        "reason": "Questions why scenario-based sampling degrades performance — a specific, data-centric concern that no human issue addresses; I06 is about k-means clustering choices, not scenario-label quality.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The moderated guidance perturbs positional coordinates (x, y) but leaves orientation components (cos θ, sin θ) unchanged (Section 3.4). How does this affect kinematic consistency? Does the velocity field reliably correct the orientation to match the perturbed positions, and could this inconsistency explain why longitudinal guidance was not beneficial?",
+        "reason": "Raises a kinematic-consistency question about leaving orientation unchanged during positional perturbation, and links this to why longitudinal guidance fails — a mechanistic question not present in the human list.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "How sensitive is the cluster-based sampling to the specific clustering (e.g., random seed for k-means initialization, choice of distance metric)? Table 6c shows saturation at K=20, but would results be stable across different clustering runs?",
+        "reason": "Asks about stability across clustering runs (seed, distance metric) — a reproducibility angle on the data-balancing method that I06 does not address, as I06 focuses on feature inclusion and K-choice ad-hocness.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The paper mentions that 'longitudinal guidance brought no improvement on closed-loop performance' (Section 3.4). Is there a hypothesis for why this is the case? Could it relate to the speed limit enforcement in post-processing overriding any longitudinal diversity, or is there a more fundamental reason?",
+        "reason": "Seeks a hypothesis for why longitudinal guidance yields no improvement — a follow-up diagnostic question not raised by any human concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 7,
+      "extra_kinds": {
+        "plausible_new_concern": 7
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "c747bb8d10066826",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "stem": "575",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states SURE+ is an 'incremental combination of existing techniques,' lists the specific component swaps, and says 'each component is individually known; the contribution lies in the particular combination, which limits the technical depth.' This directly matches the committee's concern about engineering combination and lack of methodological novelty.",
+      "evidence_span": "SURE+ is an incremental combination of existing techniques: The method modifies SURE by removing CRL and CSC, replacing SWA with EMA, replacing SAM with F-SAM, and adding RegPixMix. Each component is individually known; the contribution lies in the particular combination, which limits the technical depth of the method contribution.",
+      "evidence_verified": true,
+      "span_start": 1118,
+      "span_end": 1451,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review says the metrics are 'fairly straightforward extensions' lacking 'fundamentally new theoretical machinery,' but it does not raise the concern that prior works [1-5] have already proposed joint evaluation of OOD detection and failure prediction. The committee's core point — that the concept of unified evaluation is not novel because others have done it — is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate review does not question the theoretical justification or mathematical rationale for why double-scoring is inherently better. It notes near-OOD weakness and describes the metrics as straightforward extensions, but never challenges the motivation or asks for a deeper mathematical analysis of superiority — the core of the committee's concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review never mentions class imbalance or how DS-F1/DS-AURC might be influenced by the absolute number of mispredicted ID or OOD samples. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 1,
+      "reason": "The candidate review directly questions the use of only MSP as the ID score, asking whether other scores like Energy or MaxLogit were explored and whether relative gains would change with a stronger base. This matches the committee's concern about insufficient validation of generality.",
+      "evidence_span": "The choice of MSP as the fixed s_ID score in all double-scoring experiments seems to privilege certain post-hoc methods. Have you explored using other scores (e.g., Energy, MaxLogit) as s_ID? Would the relative gains from double scoring change if a stronger ID confidence score were used as the base?",
+      "evidence_verified": true,
+      "span_start": 2774,
+      "span_end": 3074,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review notes that near-OOD benefits are marginal and the paper does not analyze why, but it does not state that this observation is already well-known from prior work and therefore not a contribution. That specific novelty criticism is missing.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate review never requests a sensitivity analysis or ablation study for the specific component choices in SURE+ (EMA vs SWA, RegPixMix vs RegMixup). It notes the components are individually known but does not ask how sensitive results are to these choices.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review mentions the 'never underperform' claim in the summary but does not challenge its clarity or justification. It never questions the correlation between score scale and evaluation quality, which is the core of the committee's concern.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers I01 (SURE+ as incremental engineering) and I05 (only MSP used as ID score) with clear semantic overlap. However, it systematically misses several major concerns: it does not flag that prior works already proposed joint evaluation (I02), does not challenge the theoretical justification of the metrics (I03), ignores class imbalance sensitivity (I04), fails to note that near-OOD marginal benefits are already well-known (I06), omits any request for component-level sensitivity analysis (I07), and does not question the clarity of the 'never worsen' claim (I08).",
+  "stats": {
+    "n_issues": 8,
+    "n_covered": 2,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 2,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "Limited conceptual novelty in metrics: DS-F1 and DS-AURC, while well-executed, are fairly straightforward extensions of standard metrics to a two-dimensional threshold space. The core idea of applying two thresholds to two scores does not introduce fundamentally new theoretical machinery.",
+        "reason": "A1 says the metrics are straightforward extensions without new theoretical machinery, which aligns with I03's criticism that they lack theoretical justification and their motivation is unconvincing — both question the depth and justification of the metrics.",
+        "matched_issue_id": "I03",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "SURE+ is an incremental combination of existing techniques: The method modifies SURE by removing CRL and CSC, replacing SWA with EMA, replacing SAM with F-SAM, and adding RegPixMix. Each component is individually known; the contribution lies in the particular combination, which limits the technical depth of the method contribution.",
+        "reason": "A2 describes SURE+ as an incremental combination of individually known components, exactly mirroring I01's description of it as an engineering combination of existing techniques replacing components with off-the-shelf alternatives.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "No guidance on choosing the OOD scoring function: The framework requires practitioners to select a post-hoc method for s_OOD, but the paper provides limited prescriptive advice. Table 1 shows that different post-hoc methods yield different DS-AURC/DS-F1 values, and no single method dominates across all settings.",
+        "reason": "A3 asks for prescriptive guidance on choosing the OOD scoring function since no single method dominates. No human issue addresses this practical framework-design concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "Evaluation limited to image classification benchmarks: While CIFAR-100 and ImageNet are standard, the paper's claims about real-world reliability would be strengthened by experiments on a non-image modality or a domain-specific safety-critical task (e.g., the fire/smoke detection scenario mentioned in the introduction is never actually tested).",
+        "reason": "A4 notes evaluation is limited to image benchmarks and suggests non-image modalities or safety-critical tasks. No human issue raises this domain-diversity concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Near-OOD results are relatively weak: As acknowledged, double scoring provides only marginal benefits under near-OOD conditions (Table 1, DS-F1 for near-OOD shows improvements of at most ~1 point over MSP alone). The paper does not deeply analyze why this is the case or propose remedies.",
+        "reason": "A5 observes that double scoring provides only marginal benefits under near-OOD and the paper does not deeply analyze why — this matches I06's point that near-OOD limitations are well-known and merely reconfirming them is not a contribution.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "Missing comparison to confidence-based selective classification frameworks: The paper does not compare against methods that train a single joint scoring function for both OOD and ID reliability, such as learned confidence estimators (Corbière et al., 2019) or recent selective classification methods that optimize for both objectives simultaneously.",
+        "reason": "A6 flags missing comparisons to learned confidence estimators and selective classification methods that train a joint scoring function. No human issue mentions these specific baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The choice of MSP as the fixed s_ID score in all double-scoring experiments seems to privilege certain post-hoc methods. Have you explored using other scores (e.g., Energy, MaxLogit) as s_ID? Would the relative gains from double scoring change if a stronger ID confidence score were used as the base?",
+        "reason": "A7 asks about using other scores (Energy, MaxLogit) as s_ID instead of only MSP — this directly matches I05 which states only MSP is used as the ID score and a broader set is needed.",
+        "matched_issue_id": "I05",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The paper claims SURE+ 'significantly improves reliability across diverse scenarios,' but the improvements over the baseline SURE in Tables 2 and 3 appear sensitive to architecture and dataset. Could the authors provide results on additional architectures (e.g., ResNet-50, ViT) or datasets to demonstrate robustness of SURE+?",
+        "reason": "A8 requests results on additional architectures (ResNet-50, ViT) and datasets for SURE+. I07 asks about sensitivity to component choices (EMA vs SWA, etc.), not architecture/dataset robustness, so this is a distinct concern.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "In Table 1, double scoring shows minimal gains for near-OOD (DS-F1 barely changes from single-scoring MSP). Does this suggest that existing post-hoc OOD methods are fundamentally limited for near-OOD, or that the joint evaluation surface is flat in that regime? A deeper diagnostic would strengthen the paper.",
+        "reason": "A9 asks for deeper diagnostics on why near-OOD gains are minimal, which is the same underlying concern as I06 — that near-OOD marginal benefits are observed but not adequately analyzed or addressed.",
+        "matched_issue_id": "I06",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The metrics require grid search over two threshold dimensions. What is the computational cost relative to single-score metrics, and is this practical for large-scale evaluation pipelines?",
+        "reason": "A10 asks about the computational cost of the two-threshold grid search and its practicality. No human issue considers the computational overhead of the proposed metrics.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 5,
+      "extra_kinds": {
+        "plausible_new_concern": 5
+      }
+    }
+  },
+  "rating": 6.0,
+  "confidence": 3.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "380937b1cedf688e",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "review": {
+    "summary": "This paper proposes SFdiff, a diffusion-based time-series forecasting method that generates the entire sequence (both historical and future) conditioned on historical observations, rather than only generating the prediction. The key claimed insight is that jointly denoising historical and future data during the reverse diffusion process purifies noisy historical conditions, leading to more robust forecasts. The authors also adapt classifier-free guidance (CFG) to the score-based SDE framework for time-series forecasting. A weighted loss function with a hyperparameter γ balances the influence of past vs. future components. Experiments on 2 toy and 5 real datasets against 12 baselines demonstrate competitive or state-of-the-art CRPS performance.",
+    "strengths": [
+      "The core idea — generating the full sequence to let the diffusion process jointly purify historical data and predict the future — is conceptually appealing and well-motivated by the practical problem of noisy observations in time series.",
+      "Theorem 3.1 provides a theoretical argument that total-sequence generation yields a strictly smaller sensitivity bound to condition perturbations compared to prediction-only generation, giving the approach some formal grounding.",
+      "The experimental evaluation is reasonably comprehensive: 12 baselines spanning classical, RNN-based, Transformer-based, VAE, and diffusion methods are compared on 5 real-world datasets, with additional toy experiments for qualitative verification.",
+      "Ablation studies on the loss-weighting parameter γ, number of sampling steps, and CFG weight provide useful practical guidance and partially validate design choices.",
+      "The comparison with unconditional total-generation alternatives (Replacement and OSG methods in Appendix E) strengthens the justification for conditional total-sequence generation."
+    ],
+    "weaknesses": [
+      "The theoretical analysis in Theorem 3.1 relies on very strong assumptions (Lipschitz scores, strong log-concavity in both history and prediction) that are unlikely to hold for realistic time-series score models and are not empirically verified. The gap between the idealized contractive analysis and practical behavior is not discussed.",
+      "The empirical improvements over the strongest diffusion baselines (TimeGrad, CSDI, MG-TSD) are modest. On Exchange, Electricity, and Wiki, SFdiff-CFG's CRPS improvements are within one standard deviation or very small in absolute terms. The main gains come from Solar and Taxi, raising questions about the generality of the claimed benefits.",
+      "The paper claims to be the first to adapt CFG to score-based diffusion models (Section 3.2), but CFG has been applied in continuous-time score-based settings before. The novelty claim about CFG adaptation is overstated and should be tempered.",
+      "The loss function in Section 3.1 uses an L1 norm (||·||₁) on the score-matching error, which is unconventional and not justified — standard score matching uses L2. This may be a typo or needs explanation, as it significantly affects optimization behavior.",
+      "Several technical details are unclear or potentially erroneous: the mask vector m definition is confusing (x_ij = 1 if i ≤ N, but the mask should distinguish history from prediction, not index-based position); the relationship between the VP SDE and the DDPPM loss in Eq. (1)-(2) of Section 3.1 is not clearly bridged.",
+      "Writing quality is uneven. There are grammatical errors, inconsistent notation (x^{hist} used both as condition input and as part of the total sequence being denoised), and missing citations (footnotes 1-3 lack references). Figure 3's orange dividing line between history and prediction is not clearly distinguishable."
+    ],
+    "questions": [
+      "The loss in Section 3.1 uses an L1 norm: L(θ) = E[λ(t)||γ m ⊗ l(θ) + (1−m) ⊗ l(θ)||₁]. Why L1 instead of the standard L2 score-matching loss? Would L2 produce comparable or different results? If this is a typo, please clarify.",
+      "Theorem 3.1 assumes strong log-concavity (A2, A3). Can the authors provide empirical evidence that trained score networks approximately satisfy these conditions, or discuss what happens when they are violated? Without this, the theoretical guarantee may be vacuous in practice.",
+      "The improvements on Exchange (0.006 vs 0.006 for TimeGrad), Electricity (0.015 vs 0.015 for MG-TSD), and Wiki (0.046 vs 0.047 for CSDI) are very small. Can the authors provide statistical significance tests (e.g., paired t-test or Wilcoxon) to demonstrate these differences are meaningful?",
+      "The paper uses separate γ values per dataset (0.1 for Exchange/Solar/Taxi/Wiki, 0.5 for Electricity). How were these chosen — via validation set tuning? Could the strong performance on Solar and Taxi partly result from more favorable γ tuning compared to baselines?"
+    ],
+    "limitations_and_societal_impact": "The authors acknowledge the need for careful γ tuning and the computational cost of diffusion models. However, they do not discuss the sensitivity of γ selection across different noise regimes, nor the additional computational overhead of generating the full sequence (which is longer than prediction-only). The societal impact discussion is brief but appropriate, noting benefits for healthcare/finance forecasting and risks with sensitive data. The paper uses only public datasets, so direct ethical concerns are limited.",
+    "rating": 5,
+    "confidence": 3,
+    "ethics_flag": false
+  }
+}

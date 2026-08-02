@@ -1,0 +1,205 @@
+{
+  "config": {
+    "run_id": "debias-22",
+    "experiment": "p03_bias_audit",
+    "arm": "debias_prompt",
+    "timestamp": "2026-08-02T01:36:36Z",
+    "git_sha": "f616b3e",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 22,
+      "n_accept": 10,
+      "n_reject": 12,
+      "n_human_reviews": 90,
+      "n_with_human_dims": 21,
+      "n_missing_markdown": 278,
+      "stems": [
+        "6",
+        "9",
+        "14",
+        "16",
+        "23",
+        "25",
+        "26",
+        "30",
+        "31",
+        "32",
+        "505",
+        "506",
+        "532",
+        "539",
+        "546",
+        "557",
+        "558",
+        "566",
+        "572",
+        "575",
+        "577",
+        "585"
+      ]
+    },
+    "params": {
+      "experiment": "p03_bias_audit",
+      "arm": "debias_prompt",
+      "params": {
+        "clause": "bias_control_v1",
+        "venue": "ICLR",
+        "related_work": false
+      },
+      "module_overrides": [
+        "target_understanding"
+      ],
+      "private_stages": [
+        "ba_review_debiased"
+      ],
+      "env": {},
+      "venue": "ICLR",
+      "skip_related": true,
+      "skip_ocr_related": true,
+      "score_dimensions": false,
+      "fingerprint": "1b504c89"
+    },
+    "vendors": {
+      "default": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "query": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "relevance": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "plan": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "summary": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "review": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "score": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "finished_at": "2026-08-02T01:40:16Z"
+  },
+  "papers": {
+    "14": {
+      "stem": "14",
+      "ok": true,
+      "seconds": 35.28
+    },
+    "16": {
+      "stem": "16",
+      "ok": true,
+      "seconds": 35.94
+    },
+    "6": {
+      "stem": "6",
+      "ok": true,
+      "seconds": 36.87
+    },
+    "9": {
+      "stem": "9",
+      "ok": true,
+      "seconds": 42.94
+    },
+    "26": {
+      "stem": "26",
+      "ok": true,
+      "seconds": 36.83
+    },
+    "23": {
+      "stem": "23",
+      "ok": true,
+      "seconds": 39.29
+    },
+    "30": {
+      "stem": "30",
+      "ok": true,
+      "seconds": 48.98
+    },
+    "25": {
+      "stem": "25",
+      "ok": true,
+      "seconds": 71.39
+    },
+    "32": {
+      "stem": "32",
+      "ok": true,
+      "seconds": 34.42
+    },
+    "31": {
+      "stem": "31",
+      "ok": true,
+      "seconds": 36.95
+    },
+    "505": {
+      "stem": "505",
+      "ok": true,
+      "seconds": 37.02
+    },
+    "506": {
+      "stem": "506",
+      "ok": true,
+      "seconds": 29.61
+    },
+    "532": {
+      "stem": "532",
+      "ok": true,
+      "seconds": 38.71
+    },
+    "539": {
+      "stem": "539",
+      "ok": true,
+      "seconds": 42.66
+    },
+    "557": {
+      "stem": "557",
+      "ok": true,
+      "seconds": 33.09
+    },
+    "546": {
+      "stem": "546",
+      "ok": true,
+      "seconds": 47.74
+    },
+    "558": {
+      "stem": "558",
+      "ok": true,
+      "seconds": 34.51
+    },
+    "566": {
+      "stem": "566",
+      "ok": true,
+      "seconds": 29.48
+    },
+    "572": {
+      "stem": "572",
+      "ok": true,
+      "seconds": 37.34
+    },
+    "575": {
+      "stem": "575",
+      "ok": true,
+      "seconds": 36.7
+    },
+    "577": {
+      "stem": "577",
+      "ok": true,
+      "seconds": 37.03
+    }
+  },
+  "summary": {
+    "n_ok": 22,
+    "n_failed": 0,
+    "reviews_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/experiments/results/p03_bias_audit/debias-22/reviews/debias_prompt"
+  }
+}

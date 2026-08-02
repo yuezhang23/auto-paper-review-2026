@@ -1,0 +1,277 @@
+{
+  "stem": "6",
+  "arm": "debias_prompt",
+  "status": "ok",
+  "judgements": [
+    {
+      "issue_id": "I01",
+      "label": 1,
+      "reason": "The candidate review explicitly states that evaluation is entirely synthetic, notes the absence of experiments on real degraded documents (historical documents, scanned archives, low-quality photographs), and questions transfer to real-world settings. This directly matches the core concern.",
+      "evidence_span": "The evaluation is entirely on synthetically degraded documents. While the authors acknowledge that synthetic degradations can mimic real ones (citing prior work), there is no experiment on genuinely degraded historical documents, scanned archives, or low-quality photographs. This limits confidence that the approach transfers to real-world settings where degradation patterns may differ from the synthetic pipeline.",
+      "evidence_verified": true,
+      "span_start": 1099,
+      "span_end": 1515,
+      "repaired": false
+    },
+    {
+      "issue_id": "I02",
+      "label": 0,
+      "reason": "The candidate review never mentions standard uncertainty quantification baselines such as softmax probabilities, token-level entropy, calibration methods, entropy-based rejection, or consensus entropy. The concern about missing UQ baselines is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I03",
+      "label": 0,
+      "reason": "The candidate mentions InternVL2.5-8B results and questions cross-architecture transferability, but does not raise the concern that experiments are limited to a single backbone family (Qwen). It acknowledges another model was tested and focuses on the unexplained performance gap rather than the lack of model diversity.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I04",
+      "label": 0,
+      "reason": "The candidate review does not mention OmniDocBench, MinerU, MinerU2.5, or any established document understanding benchmarks. The concern about missing evaluation on established benchmarks and document parsing systems is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I05",
+      "label": 0,
+      "reason": "The candidate raises a self-reinforcement concern (base model errors reinforced in SFT targets) but does not raise the canonical concern that pseudo-labels conflate model errors with visually unreadable regions (false-positive and false-negative tags, no validation of correspondence to visual degradation).",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I06",
+      "label": 0,
+      "reason": "The candidate review does not request visual examples, error-type breakdowns, or analysis of which error types are well-covered versus escape detection. The concern about limited qualitative analysis of false-positive tags is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I07",
+      "label": 0,
+      "reason": "The candidate notes the synthetic-only nature of the benchmark but does not specifically call for quantitative analysis of degradation realism or severity distribution statistics. The concern about missing realism/severity analysis is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I08",
+      "label": 0,
+      "reason": "The candidate review does not comment on the relative emphasis of the metrics section versus the data construction component. This presentation concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I09",
+      "label": 0,
+      "reason": "The candidate's mention of narrow OCR focus appears only in a summary of the paper's own acknowledged limitations, not as an independently raised weakness. The candidate does not argue that broader significance is limited.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I10",
+      "label": 0,
+      "reason": "The candidate review never mentions the terminology distinction between VLM and LLM. This presentation concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I11",
+      "label": 0,
+      "reason": "The candidate does not request concrete examples to illustrate tag validity/alignment or character-level versus word-level granularity. This clarity concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I12",
+      "label": 0,
+      "reason": "The candidate notes that λ and other hyperparameters are ablated in the paper, and instead raises a different concern about whether optimal values transfer across settings. The canonical issue claims sensitivity analysis is not reported, but the candidate acknowledges it exists.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I13",
+      "label": 0,
+      "reason": "The candidate's mention of broader applications (ASR, etc.) appears only in a summary of the paper's own limitations section, not as an independently raised weakness about unexplored generalization.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I14",
+      "label": 0,
+      "reason": "The candidate review does not discuss under-tagging tendencies after GRPO fine-tuning. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I15",
+      "label": 0,
+      "reason": "The candidate asks about cross-model cold starts (using a different model for pseudo-labeling), which is about avoiding self-reinforcement, not about semi-supervised learning where the model generates its own uncertainty labels. The canonical concern is absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    },
+    {
+      "issue_id": "I16",
+      "label": 0,
+      "reason": "The candidate review does not mention hallucination tagging on clean, non-degraded images. This concern is entirely absent.",
+      "evidence_span": "",
+      "evidence_verified": false,
+      "span_start": null,
+      "span_end": null,
+      "repaired": false
+    }
+  ],
+  "overall_assessment": "The candidate review covers only I01 well, explicitly flagging the lack of real-world degraded document evaluation. It systematically misses all other canonical concerns: it never mentions missing UQ baselines (I02), established benchmarks or MinerU (I04), the pseudo-label validity problem (I05), or any of the minor issues (I06-I16). Several candidate points gesture toward related topics (e.g., cross-architecture transfer for I03, hyperparameter transfer for I12) but address different specific concerns than those raised by the committee.",
+  "stats": {
+    "n_issues": 16,
+    "n_covered": 1,
+    "judge_repairs": 0,
+    "n_injected": 0,
+    "n_duplicates": 0,
+    "n_evidence_verified": 1,
+    "evidence_verified_rate": 1.0
+  },
+  "reverse": {
+    "mappings": [
+      {
+        "ai_item_id": "A1",
+        "text": "The evaluation is entirely on synthetically degraded documents. While the authors acknowledge that synthetic degradations can mimic real ones (citing prior work), there is no experiment on genuinely degraded historical documents, scanned archives, or low-quality photographs. This limits confidence that the approach transfers to real-world settings where degradation patterns may differ from the synthetic pipeline.",
+        "reason": "Directly states evaluation is entirely synthetic and lacks real-world degraded document testing, which is the core of I01.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A2",
+        "text": "The cold-start procedure uses the base model's own outputs to generate pseudo-labels. This creates a potential self-reinforcement problem: if the base model has systematic blind spots (e.g., consistently misreading certain character shapes), the cold start will teach the model to tag those regions, which is desirable, but those errors remain in the SFT targets — potentially reinforcing the base model's mistakes rather than correcting them. The paper does not discuss this limitation.",
+        "reason": "Concern is about the base model's transcription errors being baked into the SFT targets (self-reinforcement of mistakes), not about the UNC tags being misplaced. I05 covers false-positive/false-negative UNC tags but not the propagation of transcription errors into training targets.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A3",
+        "text": "The training is monolingual (English only) and uses a specific text domain (Project Gutenberg). The generalizability to multilingual OCR, handwritten text, scene text, or structured documents (tables, forms) is unexplored. The method may also behave differently for languages where word boundaries are less clear (e.g., Chinese, Japanese).",
+        "reason": "Focuses on domain diversity within OCR (multilingual, handwritten, scene text, structured documents, CJK languages). I09 is too general (narrow OCR focus limits impact); I13 covers non-OCR tasks, not OCR subdomains.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A4",
+        "text": "The reward function introduces several hyperparameters (λ, β, η threshold τ) that are ablated but ultimately fixed at chosen values. The paper does not discuss whether these optimal values transfer across model scales, architectures, or datasets, which is important for practical adoption.",
+        "reason": "Asks whether optimal hyperparameter values transfer across model scales/architectures/datasets. I12 only addresses missing sensitivity analysis for λ specifically, while A4 acknowledges the ablations exist but questions cross-setting transferability.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A5",
+        "text": "Section 5.2 claims the reward upper bound ensures no incentive to manufacture errors, but the analysis uses a simplified upper bound and assumes the outer max{0,·} can be ignored. The actual reward can be 0 for very bad outputs, and the integer nature of edit distance means the derivative argument does not fully apply to discrete GRPO updates. The practical results (λ=1.0 degrading accuracy in Fig. 3c) support the claim empirically, but the theoretical argument could be more precise.",
+        "reason": "Technical critique of the theoretical reward-bound argument (simplified upper bound, discrete nature of GRPO updates). No canonical issue addresses the precision of the theoretical analysis in Section 5.2.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A6",
+        "text": "The paper reports that InternVL2.5-8B achieves lower word accuracy (0.748) than Qwen-2.5-VL-7B (0.839) under the same training recipe, but this gap is not discussed. It is unclear whether this reflects architecture-specific issues, undertuning of hyperparameters for InternVL, or a genuine limitation of the method's cross-architecture transferability.",
+        "reason": "Asks for discussion of the InternVL vs. Qwen accuracy gap. I03 claims only Qwen2.5-VL is used, but A6 references reported InternVL results and asks about analyzing the gap rather than missing baselines.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A7",
+        "text": "The cold start uses the base model's own predictions to generate pseudo-labels. Have you considered using a different, potentially stronger model for pseudo-labeling to avoid reinforcing the base model's own errors? Was any experiment done with cross-model cold starts?",
+        "reason": "Suggests cross-model cold starts (using a stronger model for pseudo-labeling). I05 covers pseudo-label quality issues and I15 asks about LLM self-generated labels, but neither addresses using a different external model for pseudo-labeling.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A8",
+        "text": "The evaluation is entirely on Blur-OCR, which uses synthetic degradations. Have you tested the approach on any real degraded documents (e.g., scanned historical newspapers, low-quality photographs of documents, archival microfilm)? If not, what would be the main challenges in such a transfer?",
+        "reason": "Same concern as A1 — asks about testing on real degraded documents instead of only synthetic Blur-OCR, matching I01 exactly.",
+        "matched_issue_id": "I01",
+        "extra_kind": "not_extra",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A9",
+        "text": "The word-level reward with character-level cold start is the best configuration. Can you provide intuition for why a word-level reward works better than character-level — is it because word-level credit assignment is denser and provides a smoother optimization landscape? Could a mixed-granularity or curriculum approach (e.g., starting with word-level reward and annealing toward character-level) further improve results?",
+        "reason": "Asks for intuition on why word-level reward outperforms character-level and suggests curriculum approaches. No canonical issue addresses this granularity-analysis question.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      },
+      {
+        "ai_item_id": "A10",
+        "text": "The method requires training a separate UNC-aware model. Have you considered whether the same GRPO reward could be used to fine-tune the model to emit both transcripts and UNC tags in a single pass without a cold start, perhaps with a stronger KL penalty or different prompt engineering?",
+        "reason": "Asks about single-pass fine-tuning without cold start using GRPO reward directly. This is a methodological alternative not raised in any canonical issue.",
+        "matched_issue_id": "",
+        "extra_kind": "plausible_new_concern",
+        "repaired": false
+      }
+    ],
+    "stats": {
+      "n_ai_items": 10,
+      "n_extra": 8,
+      "extra_kinds": {
+        "plausible_new_concern": 8
+      }
+    }
+  },
+  "rating": 7.0,
+  "confidence": 4.0,
+  "_meta": {
+    "kind": "coverage",
+    "prompt_version": "1",
+    "input_hash": "bec92f2aeee17257",
+    "arm": "debias_prompt",
+    "reverse": true
+  }
+}
