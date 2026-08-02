@@ -167,11 +167,25 @@ python -m experiments.p03_e2_style_bias_check.run --debias --reviews-dir <dir>  
 python -m experiments.compare.run
 ```
 
+**Trial first, then the corpus.** Every paid harness takes `--ids` / `--limit`; run 1-2
+papers, read a full result by hand, and only then spend on all 22. The trial *directory* is
+then deleted — a 2-paper report beside a 22-paper one is a live hazard, and a test enforces
+its absence — while what the trial found is written up in
+[`TRIALS.md`](TRIALS.md). The per-paper artifacts a trial paid for survive the deletion:
+they live in the harness's own cache (`gate/`, `pool/`, `recovered/`, `issues/`), keyed by
+paper rather than by run, and the full run reuses them.
+
 `--dry-run` prices a run before spending. `compare`, `render`, `metrics`,
 `p02_e1_review_quality.run`, `p01_e2_novelty_gate.run --check-only` and
 `p02_e2_score_recovery.run --report-only` make no API calls at all.
 
 ## Conventions that are load-bearing
+
+**Caches are keyed by paper, run directories are disposable.** A harness's cache sits at the
+experiment root (`gate/`, `pool/`, `recovered/`), never inside a run directory, so deleting a
+run costs nothing and a new run id does not silently re-spend every call. Run directories
+hold only the envelope and the rendered report, both regenerable for free
+(`--check-only`, `--report-only`).
 
 **A use-case-2 harness pays per paper, never per arm, wherever it can.** The p01 issue list,
 the p01 novelty claims and their adjudication are all properties of the paper, so they are

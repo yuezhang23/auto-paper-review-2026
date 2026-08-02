@@ -128,6 +128,45 @@ def test_most_complete_counts_markdown_and_json(tmp_path, monkeypatch):
     assert R._most_complete("e/*/reviews") == md_run
 
 
+def test_no_superseded_trial_run_is_left_on_disk():
+    """A 1-2 paper trial run beside the full one is a live hazard, not clutter.
+
+    `cr-smoke` sorted after `cr-22`, so the arm lookup picked it and every downstream
+    comparison silently narrowed to one paper. `_most_complete` makes that unlikely, but the
+    trap only really closes when the subset directory is gone. Trials are recorded in
+    experiments/TRIALS.md instead; the per-paper artifacts they paid for live in the
+    harness caches and are reused by the full run.
+    """
+    import json
+
+    results = Path(__file__).resolve().parents[1] / "results"
+    if not results.is_dir():
+        pytest.skip("no results on disk")
+
+    offenders = []
+    for experiment in sorted(p for p in results.iterdir() if p.is_dir()):
+        runs = {}
+        for run in sorted(p for p in experiment.iterdir() if p.is_dir()):
+            manifest = run / "run.json"
+            if not manifest.exists():
+                continue
+            try:
+                corpus = json.loads(manifest.read_text())["config"]["corpus"]
+            except (KeyError, ValueError, OSError):
+                continue
+            stems = frozenset(corpus.get("stems") or ())
+            if stems:
+                runs[run.name] = stems
+        for name, stems in runs.items():
+            bigger = [o for o, s in runs.items() if o != name and stems < s]
+            if bigger:
+                offenders.append(f"{experiment.name}/{name} ({len(stems)} papers) is a "
+                                 f"strict subset of {', '.join(sorted(bigger))}")
+    assert not offenders, (
+        "superseded trial runs on disk — delete them and log the trial in "
+        "experiments/TRIALS.md:\n  " + "\n  ".join(offenders))
+
+
 def test_describe_maps_papers_to_packages_and_arms():
     text = R.describe()
     for work in R.PRIOR_WORK:

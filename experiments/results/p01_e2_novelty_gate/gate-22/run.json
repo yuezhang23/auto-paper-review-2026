@@ -4,7 +4,7 @@
     "experiment": "p01_e2_novelty_gate",
     "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_committee+human_holdout+v0",
     "timestamp": "2026-08-02T19:35:35Z",
-    "git_sha": "646bf3c",
+    "git_sha": "138aad7",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -81,8 +81,8 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T19:56:00Z",
-    "finished_at": "2026-08-02T19:56:00Z"
+    "resumed_at": "2026-08-02T22:21:16Z",
+    "finished_at": "2026-08-02T22:21:16Z"
   },
   "papers": {
     "6": {

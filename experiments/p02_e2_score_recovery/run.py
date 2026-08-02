@@ -4,10 +4,12 @@
     python -m experiments.p02_e2_score_recovery.run --arms v0 coreviewer4
     python -m experiments.p02_e2_score_recovery.run --report-only <run-id>   # 0 API calls
 
-One LLM call per (paper, arm), cached per arm under the run directory so a re-run after a
-metric change costs nothing. The human held-out reviewer is included: real reviewers are the
-reference for how well a written review pins down its own rating, and it is entirely
-possible they do worse than the models.
+One LLM call per (paper, arm), cached at the experiment root — not inside a run directory —
+so a re-run after a metric change, or under a new run id, costs nothing.
+
+The human held-out reviewer is included: real reviewers are the reference for how well a
+written review pins down its own rating, and it is entirely possible they do worse than the
+models.
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from experiments.common import RESULTS_ROOT
 from experiments.common import dimension_scores as DS
 from experiments.common import envelope as E
 from experiments.common.arms import loader_for
@@ -49,11 +52,18 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def judgements_path(run_path: Path, arm_id: str) -> Path:
-    return run_path / "recovered" / f"{arm_id}.json"
+#: Blind judgements are a property of (paper, arm), not of the invocation that paid for
+#: them, so they live at the experiment root rather than inside a run directory — same
+#: reasoning as the p01 gate cache. Keeping them per-run meant a new run id silently
+#: re-spent every call, and made a run directory expensive to delete.
+RECOVERED_DIR = RESULTS_ROOT / EXPERIMENT / "recovered"
 
 
-def judge_arm(corpus: Corpus, arm_id: str, vendor, run_path: Path, *,
+def judgements_path(arm_id: str) -> Path:
+    return RECOVERED_DIR / f"{arm_id}.json"
+
+
+def judge_arm(corpus: Corpus, arm_id: str, vendor, *,
               workers: int, force: bool) -> dict[str, dict]:
     """Blind judgements for one arm, cached and resumable."""
     arm = arm_by_id(arm_id)
@@ -61,7 +71,7 @@ def judge_arm(corpus: Corpus, arm_id: str, vendor, run_path: Path, *,
     if loader is None:
         return {}
 
-    path = judgements_path(run_path, arm_id)
+    path = judgements_path(arm_id)
     cached: dict[str, dict] = {}
     if path.exists() and not force:
         try:
@@ -97,13 +107,13 @@ def judge_arm(corpus: Corpus, arm_id: str, vendor, run_path: Path, *,
     return out
 
 
-def measure(corpus: Corpus, arm_ids: Sequence[str], run_path: Path, *,
+def measure(corpus: Corpus, arm_ids: Sequence[str], *,
             base: str, n_boot: int, seed: int) -> dict:
     """Consistency metrics from whatever judgements are on disk. Zero API calls."""
     by_arm: dict[str, dict[str, dict]] = {}
     for arm_id in arm_ids:
         recovered = {}
-        path = judgements_path(run_path, arm_id)
+        path = judgements_path(arm_id)
         if path.exists():
             try:
                 recovered = json.loads(path.read_text(encoding="utf-8"))
@@ -279,11 +289,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"\n[p02/2.2 score recovery] {len(corpus)} papers · {len(arm_ids)} arms · "
               f"{vendor.describe()}")
         for arm_id in arm_ids:
-            judged = judge_arm(corpus, arm_id, vendor, run_path,
+            judged = judge_arm(corpus, arm_id, vendor,
                                workers=args.workers, force=args.force)
             print(f"  {arm_id:<26} {len(judged)} judged")
 
-    result = measure(corpus, arm_ids, run_path, base=args.base,
+    result = measure(corpus, arm_ids, base=args.base,
                      n_boot=args.bootstrap, seed=args.seed)
 
     env = E.RunEnvelope.create(EXPERIMENT, arm="+".join(sorted(arm_ids)),
