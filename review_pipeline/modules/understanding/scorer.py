@@ -34,6 +34,7 @@ Vendor/model selection (env, with defaults):
 from __future__ import annotations
 
 import asyncio
+import concurrent.futures
 import json
 import logging
 import os
@@ -57,6 +58,7 @@ from claude_agent_sdk import (  # noqa: E402
 )
 
 from review_pipeline.infra import tools as _tools  # noqa: E402
+from review_pipeline.infra import config  # noqa: E402
 from review_pipeline.infra.tools import (  # noqa: E402
     DIMENSIONS,  # re-exported for main.py
     SCORE_SCALE_GUIDE,
@@ -348,8 +350,70 @@ def _assemble(dim_results: dict[str, DimensionEntry]) -> DimensionScores:
     return final  # type: ignore[return-value]
 
 
+# ─── On-demand section summarization (0/1/2 plan, choice 1) ──────────────────────
+# Summaries are NOT precomputed for every section before scoring. When the reading plan marks
+# a section as "1 = summary" for at least one dimension, its summary is produced HERE (Module 5),
+# once, and reused across all 7 dimensions. This keeps summarization selection-driven and inside
+# the scorer rather than an eager prep step over every section.
+_SHORT_SECTION_CHARS = int(getattr(config, "PREP_SHORT_SECTION_CHARS", 0) or 1200)
+_MAX_SUMMARY_INPUT_CHARS = int(getattr(config, "PREP_MAX_SUMMARY_INPUT_CHARS", 0) or 60000)
+_SUMMARY_SYSTEM = (
+    "You are condensing ONE section of an academic paper for downstream expert peer "
+    "reviewers. Write a concise summary that PRESERVES the detail reviewers depend on: "
+    "quantitative results, exact numbers and table values, baselines compared against, the "
+    "specific claims made, datasets/benchmarks used, and key equations or method details. "
+    "Do not editorialize, critique, or score — summarize faithfully. Output only the summary."
+)
+
+
+def _summarize_section(title: str, raw: str, vendor: Any) -> str:
+    """Return a faithful summary of one section. Short sections (or no vendor) are returned
+    verbatim; a failed/absent LLM call falls back to truncated raw so scoring never crashes."""
+    if vendor is None or len(raw) <= _SHORT_SECTION_CHARS:
+        return raw
+    user = f"Summarize this section faithfully.\n\n## {title}\n{raw[:_MAX_SUMMARY_INPUT_CHARS]}"
+    try:
+        resp = vendor.chat(system=_SUMMARY_SYSTEM, user=user, max_tokens=1024, tools=None)
+        content = (resp.choices[0].message.content or "").strip()
+        return content or raw[:_SHORT_SECTION_CHARS]
+    except Exception as exc:  # noqa: BLE001 — one bad section must not kill scoring
+        logger.warning("[scorer] summary failed for section %r: %s", title, exc)
+        return raw[:_SHORT_SECTION_CHARS]
+
+
+def _attach_needed_summaries(
+    paper_sections: dict, selections: list[dict[str, int]], vendor: Any
+) -> None:
+    """Fill ``section["summary"]`` in place, but only for sections some dimension wants as a
+    SUMMARY (choice 1) — driven by ``selections``, not eagerly for every section. Each such
+    section is summarized once (concurrently, bounded by ``config.SUMMARY_WORKERS``) and reused
+    across all dimensions; sections already carrying a ``summary`` are left untouched."""
+    sections = paper_sections.get("sections", []) if isinstance(paper_sections, dict) else []
+    need = [
+        i for i, (sec, sel) in enumerate(zip(sections, selections))
+        if not sec.get("summary")
+        and isinstance(sel, dict) and any(sel.get(dim) == 1 for dim in DIMENSIONS)
+    ]
+    if not need:
+        return
+    workers = max(1, min(config.SUMMARY_WORKERS, len(need)))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {
+            pool.submit(
+                _summarize_section, sections[i].get("title", ""), sections[i].get("raw", ""), vendor
+            ): i
+            for i in need
+        }
+        for fut in concurrent.futures.as_completed(futures):
+            sections[futures[fut]]["summary"] = fut.result()
+    logger.info("[scorer] summarized %d section(s) on demand for the 0/1/2 reading plan", len(need))
+
+
 def _build_dimension_text(paper_sections: dict, selections: list[dict[str, int]], dim: str) -> str:
-    """Concatenate sections for one dimension: raw (0), summary (1), or omitted (2)."""
+    """Concatenate sections for one dimension: raw (0), summary (1), or omitted (2).
+
+    Choice 1 uses the section's on-demand ``summary`` (see ``_attach_needed_summaries``),
+    falling back to raw if summarization was skipped/unavailable."""
     sections = paper_sections.get("sections", []) if isinstance(paper_sections, dict) else []
     parts: list[str] = []
     for sec, sel in zip(sections, selections):
@@ -428,13 +492,16 @@ def score_paper(
 ) -> DimensionScores:
     """Score the paper on 7 dimensions via multi-agent orchestration.
 
-    `paper_sections` is the prep-stage output: {"sections": [{title, raw, summary}, ...]}.
+    `paper_sections` is Module 2's deterministic section split:
+    {"sections": [{title, raw, subheadings}, ...]} — raw text only.
     `selections` is the per-section/per-dimension raw/summary/omit plan from
     `section_prep.section_control`. It is normally precomputed and cached by
     `section_prep.prepare_paper_sections` (so both scorer backends reuse it); when omitted it
     is computed here on the fly (using `vendor` for any unknown-section importance lookups).
-    Each dimension agent then receives its own tailored paper text; the 7 agents run on the
-    vendor selected by `SCORE_AGENT_VENDOR` (DeepSeek by default).
+    Sections that the plan marks as "1 = summary" for some dimension are then summarized on
+    demand (via `vendor`) and cached in-place on `paper_sections`. Each dimension agent
+    receives its own tailored paper text; the 7 agents run on the vendor selected by
+    `SCORE_AGENT_VENDOR` (DeepSeek by default).
 
     If `cost_log_path` is given, a per-paper API-cost record is appended there as JSON-lines
     (keyed by `paper_id`) alongside the main score output — see `_write_cost_log`.
@@ -445,6 +512,9 @@ def score_paper(
     )
     if selections is None:
         selections = section_control(paper_sections, vendor)
+    # Produce the summaries the 0/1/2 plan asks for (choice 1), on demand and only for the
+    # sections that need one — attached in-place on paper_sections, reused across dimensions.
+    _attach_needed_summaries(paper_sections, selections, vendor)
     scores, cost_report = asyncio.run(
         _score_paper_async(paper_sections, selections, summaries)
     )
@@ -455,7 +525,7 @@ def score_paper(
 
 if __name__ == "__main__":  # pragma: no cover — manual smoke test
     logging.basicConfig(level=logging.INFO)
-    from review_pipeline.modules.sections.paper_prep import build_paper_sections
+    from review_pipeline.modules.sections.sections import extract_sections
     from review_pipeline.infra.clients import LLMVendor
 
     path = sys.argv[1] if len(sys.argv) > 1 else "./data/mds_a/4.md"
@@ -464,7 +534,8 @@ if __name__ == "__main__":  # pragma: no cover — manual smoke test
         _vendor = LLMVendor.default()
     except Exception:  # noqa: BLE001 — allow running with no vendor configured
         _vendor = None
-    _sections = build_paper_sections(md, vendor=_vendor)
+    # Deterministic split only (no summaries); score_paper summarizes on demand per the plan.
+    _sections = extract_sections(md)
 
     _paper_id = Path(path).stem
     _out_dir = Path(os.getenv("SCORE_OUT_DIR", "out"))

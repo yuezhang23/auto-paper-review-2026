@@ -1,14 +1,14 @@
-"""Module 2 — Section Parsing (package)."""
+"""Module 2 — Section Parsing (package).
+
+The query-relevant-section helper ``select_query_sections`` moved to
+``review_pipeline.modules.literature.query_design`` — Module 3 owns query grounding.
+"""
 from review_pipeline.modules.sections.sections import (
     SectionParseModule,
-    build_query_context,
     extract_sections,
-    select_query_sections,
 )
 
 __all__ = [
     "SectionParseModule",
-    "build_query_context",
     "extract_sections",
-    "select_query_sections",
 ]

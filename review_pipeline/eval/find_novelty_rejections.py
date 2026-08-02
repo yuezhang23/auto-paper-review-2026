@@ -1,16 +1,14 @@
 """
-Find rejected papers whose reviewers argued the work lacks novelty.
+Find the prior works reviewers cited as weakening a rejected paper's novelty.
 
 Scans ``metadata_300.json`` for papers with a ``decision`` of *Reject* and asks
-a DeepSeek LLM (via the shared client infra) to judge, per paper, whether at
-least one reviewer explicitly argued that the paper
+a DeepSeek LLM (via the shared client infra) to read the reviews and extract the
+specific PRIOR WORKS — named papers, baselines, models, methods, or frameworks —
+that a reviewer pointed to when arguing the paper is not novel, is incremental,
+or is too similar to existing work.
 
-  * lacks novelty / is not novel / is incremental, OR
-  * is too similar to / a minor variation of an existing method, framework,
-    architecture, or prior paper.
-
-For each flagged paper the LLM returns the supporting verbatim quote(s) and
-which reviewer raised the concern, so results are auditable.
+Per prior work the LLM returns its identifiable name and its arXiv id (when known),
+so the output is a plain list of ``{arxiv_id, name}``.
 
 Mirrors the structure of ``eval/review_scoring.py``: an OpenAI-compatible
 structured tool call, a resumable/atomic JSON output, and a threaded batch.
@@ -42,102 +40,84 @@ _DATA_PATH = Path(__file__).parent.parent / "data" / "metadata_300.json"
 _REVIEW_CHAR_LIMIT = 60_000  # keeps total context within the model window
 
 
-# ─── Tool schema (structured verdict) ─────────────────────────────────────────
-NOVELTY_TOOL = {
+# ─── Tool schema (prior works that weaken novelty) ────────────────────────────
+PRIOR_WORK_TOOL = {
     "type": "function",
     "function": {
-        "name": "submit_novelty_verdict",
+        "name": "submit_prior_works",
         "description": (
-            "Report whether any reviewer of this paper argued that it lacks "
-            "novelty or is too similar to existing methods/frameworks/prior work."
+            "Report the specific prior works (named papers, baselines, models, "
+            "methods, or frameworks) that reviewers cited as weakening this "
+            "paper's novelty."
         ),
         "parameters": {
             "type": "object",
             "properties": {
-                "novelty_concern": {
-                    "type": "boolean",
-                    "description": (
-                        "True if AT LEAST ONE reviewer explicitly argued the paper "
-                        "lacks novelty, is incremental, or is too similar to an "
-                        "existing method/framework/architecture/prior paper. "
-                        "False if no reviewer made such an argument (generic "
-                        "weaknesses about experiments, writing, or scope do NOT count)."
-                    ),
-                },
-                "evidence": {
+                "prior_works": {
                     "type": "array",
                     "description": (
-                        "One entry per reviewer who raised a novelty/similarity "
-                        "concern. Empty when novelty_concern is false."
+                        "One entry per distinct prior work a reviewer named when arguing the "
+                        "paper is not novel, is incremental, or is too similar to existing "
+                        "work. Empty if reviewers named no such prior work."
                     ),
                     "items": {
                         "type": "object",
                         "properties": {
-                            "review_id": {
-                                "type": "string",
-                                "description": "review_id of the reviewer who raised it.",
-                            },
-                            "quote": {
+                            "name": {
                                 "type": "string",
                                 "description": (
-                                    "Verbatim sentence(s) from that review that make "
-                                    "the novelty/similarity argument."
+                                    "The prior work's identifiable name: its paper title, its "
+                                    "method/model/baseline name (e.g. 'PLUTO', 'Transformer-XL'), "
+                                    "or 'Author et al. (year)'."
                                 ),
                             },
-                            "concern_type": {
+                            "arxiv_id": {
                                 "type": "string",
-                                "enum": ["lack_of_novelty", "similar_to_existing", "both"],
-                                "description": "Which flavor of concern the quote expresses.",
-                            },
-                            "explanation": {
-                                "type": "string",
-                                "description": "1-2 sentence paraphrase of the reviewer's argument.",
+                                "description": (
+                                    "arXiv id of that prior work if you can identify it "
+                                    "(e.g. '2203.11305'); empty string if unknown."
+                                ),
                             },
                         },
-                        "required": ["review_id", "quote", "concern_type", "explanation"],
+                        "required": ["name", "arxiv_id"],
                     },
                 },
-                "summary": {
-                    "type": "string",
-                    "description": "One sentence overall summary of the novelty verdict for this paper.",
-                },
             },
-            "required": ["novelty_concern", "evidence", "summary"],
+            "required": ["prior_works"],
         },
     },
 }
 
 _SYSTEM_PREAMBLE = """\
-You are an expert academic-review analyst. You will be shown the *real* peer
+You are an expert academic-review analyst. You will be shown the real peer
 reviews submitted by ICLR reviewers for a single paper that was REJECTED.
 
-Your only task: decide whether AT LEAST ONE reviewer explicitly argued that the
-paper is deficient in NOVELTY. This means an argument that the paper:
-  * lacks novelty / is not novel / is incremental / offers marginal
-    contribution, OR
-  * is too similar to, a minor variation of, or a straightforward extension of
-    an existing method, framework, architecture, objective, or specific prior
-    paper.
+Your task: extract the specific PRIOR WORKS that reviewers named as reasons the
+paper lacks novelty — i.e. any paper, baseline, model, method, or framework a
+reviewer points to when arguing the paper is not novel, is incremental, or is
+too similar to / a minor variation of existing work.
 
-Be strict and evidence-grounded:
-  * A concern counts ONLY when the reviewer is arguing about originality /
-    similarity-to-prior-work. Complaints purely about experiments, clarity,
-    writing, missing baselines, theory gaps, or scope do NOT count on their own.
-  * Quote the reviewer VERBATIM — do not paraphrase inside the `quote` field.
-  * If no reviewer makes such an argument, set novelty_concern=false and return
-    an empty evidence array.
+Rules:
+  * Include a prior work ONLY when a reviewer cites it in a novelty/similarity
+    argument. Ignore works mentioned only as missing baselines, general
+    background, or for non-novelty reasons.
+  * Give each work's identifiable name (paper title, method/model/baseline name,
+    or 'Author et al. (year)') and its arXiv id if you know it (else empty).
+  * If no reviewer names such a prior work, return an empty list.
 
-Call `submit_novelty_verdict` with your verdict.
+Call `submit_prior_works` with the list.
 """
 
 
-# ─── Per-paper verdict ─────────────────────────────────────────────────────────
-def judge_paper(
+# ─── Per-paper extraction ────────────────────────────────────────────────────
+def extract_prior_works(
     official_values: list[dict],
     client: OpenAI | None,
     paper_title: str | None = None,
-) -> dict:
-    """Ask the LLM whether any reviewer argued the paper lacks novelty."""
+) -> list[dict]:
+    """Extract the prior works reviewers named as weakening the paper's novelty.
+
+    Returns a list of ``{"name", "arxiv_id"}`` (empty when none were named)."""
     reviews_text = _format_reviews(official_values)
     if not reviews_text:
         raise ValueError("No non-empty reviews in official_values.")
@@ -152,19 +132,19 @@ def judge_paper(
         + reviews_text
     )
     user_message = (
-        "Decide the novelty verdict for this paper and call "
-        "`submit_novelty_verdict`. Quote reviewers verbatim."
+        "List the prior works reviewers named as weakening this paper's novelty "
+        "and call `submit_prior_works`."
     )
     response = llm_chat(
         client,
         system=system_content,
         user=user_message,
         max_tokens=4096,
-        tools=[NOVELTY_TOOL],
+        tools=[PRIOR_WORK_TOOL],
         thinking=True,
     )
     tool_call = get_tool_call(response)
-    return json.loads(tool_call.function.arguments)
+    return json.loads(tool_call.function.arguments).get("prior_works", [])
 
 
 # ─── Batch driver ──────────────────────────────────────────────────────────────
@@ -186,11 +166,11 @@ def analyze_rejections(
     resume: bool = True,
     batch_size: int = 8,
 ) -> dict:
-    """Run the novelty judgement over every rejected paper.
+    """Extract novelty-weakening prior works from every rejected paper's reviews.
 
-    Returns a dict keyed by pdf stem: {paper_id, paper_title, decision,
-    average_rating, verdict{...}}. When ``out_path`` is set the file is
-    atomically rewritten after each paper (durable, resumable).
+    Returns a dict keyed by pdf stem: {paper_id, paper_title, prior_works:[...]}.
+    When ``out_path`` is set the file is atomically rewritten after each paper
+    (durable, resumable).
     """
     meta = json.loads(data_path.read_text(encoding="utf-8"))
     rejects = [e for e in meta if _is_reject(e.get("decision"))]
@@ -223,15 +203,13 @@ def analyze_rejections(
     lock = threading.Lock()
 
     def _worker(stem: str, entry: dict):
-        verdict = judge_paper(
+        prior_works = extract_prior_works(
             entry["official_values"], client, paper_title=entry.get("paper_title")
         )
         return stem, {
             "paper_id": entry.get("paper_id"),
             "paper_title": entry.get("paper_title"),
-            "decision": entry.get("decision"),
-            "average_rating": entry.get("average_rating"),
-            "verdict": verdict,
+            "prior_works": prior_works,
         }
 
     with ThreadPoolExecutor(max_workers=max(1, batch_size)) as pool:
@@ -254,35 +232,41 @@ def analyze_rejections(
     return results
 
 
-def _print_summary(results: dict) -> list[dict]:
-    """Print the flagged papers and return them (novelty_concern=True)."""
-    flagged = [
-        {"stem": stem, **rec}
-        for stem, rec in results.items()
-        if rec.get("verdict", {}).get("novelty_concern")
-    ]
-    flagged.sort(key=lambda r: r.get("average_rating") or 0)
+def _collect_prior_works(results: dict) -> list[dict]:
+    """Flatten every paper's prior works into one deduped list of {arxiv_id, name}."""
+    seen: set[tuple[str, str]] = set()
+    prior_works: list[dict] = []
+    for rec in results.values():
+        for pw in rec.get("prior_works", []):
+            name = (pw.get("name") or "").strip()
+            arxiv_id = (pw.get("arxiv_id") or "").strip()
+            if not name and not arxiv_id:
+                continue
+            key = (arxiv_id, name.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            prior_works.append({"arxiv_id": arxiv_id, "name": name})
+    prior_works.sort(key=lambda w: (w["name"].lower(), w["arxiv_id"]))
+    return prior_works
+
+
+def _print_summary(prior_works: list[dict]) -> None:
+    """Print the flat list of novelty-weakening prior works."""
     print(f"\n{'='*70}")
-    print(f"{len(flagged)} of {len(results)} rejected papers flagged for a "
-          f"novelty / similarity-to-existing-work argument.")
+    print(f"{len(prior_works)} distinct prior work(s) cited by reviewers as "
+          f"weakening novelty.")
     print("=" * 70)
-    for rec in flagged:
-        v = rec["verdict"]
-        n = len(v.get("evidence", []))
-        print(f"\n• {rec['paper_title']}  "
-              f"(id={rec['paper_id']}, avg={rec['average_rating']}, "
-              f"{n} reviewer(s))")
-        print(f"    {v.get('summary', '')}")
-        for ev in v.get("evidence", []):
-            print(f"    - [{ev.get('concern_type')}] \"{ev.get('quote', '').strip()}\"")
-    return flagged
+    for pw in prior_works:
+        print(f"  {pw['arxiv_id'] or '(no arxiv id)':<16}  {pw['name']}")
 
 
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Find rejected papers whose reviewers argued lack of novelty."
+        description="Extract the prior works reviewers cited as weakening a "
+                    "rejected paper's novelty."
     )
     parser.add_argument("--input", type=Path, default=_DATA_PATH,
                         help="Review-metadata JSON (default: data/metadata_300.json).")
@@ -306,7 +290,7 @@ if __name__ == "__main__":
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     out_path = args.output_dir / "novelty_rejections.json"
-    flagged_path = args.output_dir / "novelty_rejections_flagged.json"
+    prior_works_path = args.output_dir / "novelty_prior_works.json"
 
     try:
         client, kind = setup_analysis_client(vendor=args.vendor, api_key=args.api)
@@ -326,7 +310,8 @@ if __name__ == "__main__":
         out_path=out_path,
         batch_size=args.batch_size,
     )
-    flagged = _print_summary(results)
-    flagged_path.write_text(json.dumps(flagged, indent=2), encoding="utf-8")
-    print(f"\nWrote {len(results)} verdicts to {out_path}")
-    print(f"Wrote {len(flagged)} flagged papers to {flagged_path}")
+    prior_works = _collect_prior_works(results)
+    _print_summary(prior_works)
+    prior_works_path.write_text(json.dumps(prior_works, indent=2), encoding="utf-8")
+    print(f"\nWrote {len(results)} per-paper records to {out_path}")
+    print(f"Wrote {len(prior_works)} prior works to {prior_works_path}")

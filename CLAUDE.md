@@ -40,8 +40,8 @@ The package is organized into subpackages by role:
 - **`infra/`** — cross-cutting infrastructure: `clients.py`, `config.py`, `tools.py`,
   `cache.py`.
 - **`eval/`** — standalone analysis scripts (`review_scoring`, `align_review_4_standard`,
-  `compare_distributions`, `train_classifier`, `find_novelty_rejections`); their results land
-  in `eval/out/`. The ground-truth `metadata_300.json` lives in `data/` (not `eval/`).
+  `compare_distributions`, `train_classifier`, `find_novelty_rejections`, `retrieval_overlap`);
+  their results land in `eval/out/`. The ground-truth `metadata_300.json` lives in `data/` (not `eval/`).
 - **`docs/`** — `reviewer_flowchart.drawio`.
 - **`main.py`** — CLI entry point (`python -m review_pipeline.main`), stays at the package root.
 
@@ -110,13 +110,25 @@ Classification, was removed; the slot is now reused by Section Parsing below.)
    arxiv_metadata → ranked_papers`. Query generation is grounded on the query-relevant sections
    of Module 2's `paper_structure` (via `sections.build_query_context` — references + appendices
    dropped), so Module 3 depends on Module 2. Relevance ranking still uses the full `paper_md`.
+   Related work is drawn from **two sources**, merged (deduped by arXiv id) into one candidate
+   pool before ranking: the **Tavily arXiv search** (Stage 4a) and the **cited references** in
+   the paper's own References section (Stage 4b, `references.fetch_reference_metadata` —
+   arXiv-id entries only). 4a and 4b have no data dependency (Tavily can't exclude arXiv ids at
+   query time; cited-ref exclusion is a post-filter), so they **run in parallel**. Cited
+   references are the paper's baselines (the strongest novelty signal), so they
+   fill the pool first up to `config.MAX_CITED_REFERENCES`; Tavily fills the rest up to
+   `config.MAX_RELATED_CANDIDATES`. After Stage 6 ranks the whole pool, the final
+   `ranked_papers` caps cited references at `config.MAX_CITED_RATIO` (default 0.6) of the set
+   (via `_select_with_cited_cap`) so Tavily-found work always keeps a share of the slots
+   (relaxed only when Tavily under-delivers).
 4. `RelatedUnderstandingModule` (`understanding.py`) — *optional* — build a learning note
    (summary) per related paper: `summarization_plan`+`summaries` (+ related-PDF pre-download).
    Runs **before** Module 5.
 5. `TargetUnderstandingModule` (`understanding.py`) — the **terminal** module: understand +
    evaluate the target paper and emit the final artifact in one of **two modes** —
-   review (`review` stage, 9a) or score (in score mode it first builds the target-paper note
-   `paper_sections`+`section_selections`, then the `dimension_scores` stage, 9b). Consumes Module 4's
+   review (`review` stage, 9a) or score (in score mode it reuses Module 2's `paper_structure`
+   as the target-paper note and computes the `section_selections` plan, then the
+   `dimension_scores` stage, 9b — summarizing `1`-marked sections on demand). Consumes Module 4's
    `summaries` (empty when related work is skipped).
 
 The flow is linear: `1 → 2 → [3 → 4]?optional → 5 → output`. Modules 3 + 4 are the
@@ -141,11 +153,12 @@ The stages themselves are deliberately thin and single-purpose:
    `DeepSeek-OCR-master/DeepSeek-OCR-vllm/` — so a GPU/OCR run needs that dir reachable there
    (move/symlink it).
 2. **Stage 3 — Query generation** (`modules/literature/literature.py`): DeepSeek generates arXiv search queries from the query-relevant sections of `paper_structure` (`sections.build_query_context` drops references + appendices), not the full paper text.
-3. **Stage 4 — Search** (`modules/literature/literature.py`): Tavily search → candidate arXiv IDs.
+3. **Stage 4a — Search** (`modules/literature/literature.py`): Tavily search → candidate arXiv IDs. Runs in parallel with **Stage 4b — Cited references** (`modules/literature/references.py`): the paper's own arXiv-id references → `reference_metadata`.
 4. **Stage 5 — Metadata** (`modules/shared/arxiv_client.py`): fetch title/abstract/authors from the
    `arxiv` library, falling back to the Semantic Scholar batch API on rate-limits.
 5. **Stage 6 — Relevance ranking** (`modules/shared/relevance.py`): DeepSeek scores all candidates in one
-   call, keeps top-K (`config.TOP_K_PAPERS`).
+   call; `literature._select_with_cited_cap` then keeps the top `config.TOP_K_RELATED` with cited
+   references capped at `config.MAX_CITED_RATIO` of the final set.
 6. **Stage 7 — Summarization plan** (`understanding.plan_summarization`): decide which related
    papers get full-text treatment vs. abstract-only (capped by `MAX_FULL_TEXT_PAPERS`).
    `run_pipeline` then pre-downloads needed PDFs into `related_pdfs/<paper_id>/`.
@@ -182,16 +195,18 @@ The stages themselves are deliberately thin and single-purpose:
    **Stage 9-prep — shared section prep** (`modules/understanding/section_prep.py`): the section-prep
    layer is written to serve the shipped Claude scorer (`scorer.py`) **and** a planned DeepSeek/LangGraph
    backend (`scorer_deepseek.py`, referenced in the docstrings/tool schemas but **not yet present in the
-   tree**) from one implementation. Both consume the same two
-   DeepSeek-derived artifacts — `paper_sections` (`sections.paper_prep.build_paper_sections` splits
-   the markdown + summarizes each section; note this is the scorer's summarized variant, distinct
-   from Module 2's deterministic `paper_structure`) and `selections` (`section_control` picks raw/summary/omit
-   per section per dimension, learning unknown section types into `selection_strategy.md`).
-   `section_prep.prepare_paper_sections(paper_md, vendor, cache=…)` builds both and caches each as
-   its own stage (`paper_sections` / `section_selections`), so reruns and a switch between backends
-   reuse the work instead of re-spending DeepSeek calls. `section_control` lives in `section_prep`
+   tree**) from one implementation. Both consume the same two artifacts — `paper_sections` and
+   `selections`. `paper_sections` is **reused directly from Module 2's deterministic `paper_structure`**
+   (`sections.extract_sections` / `_split_major_sections`; raw sections only — no second split, no eager
+   summarization), and `selections` is the `section_control` plan (picks raw/summary/omit per section per
+   dimension, learning unknown section types into `selection_strategy.md`).
+   `section_prep.prepare_paper_sections(paper_sections, vendor, cache=…)` takes the already-split sections
+   and computes/caches only `selections` (the `section_selections` stage), so reruns and a switch between
+   backends reuse the work instead of re-spending DeepSeek calls. `section_control` lives in `section_prep`
    (which has no Claude dependency) and is re-exported from `scorer` for backward compatibility.
-   The scorer exposes
+   Per-section **summaries are generated on demand inside the scorer** (Stage 9b, not a prep step):
+   `scorer._attach_needed_summaries` summarizes (via the DeepSeek `vendor`) only the sections a dimension's
+   plan marks as `1`, once, reused across all 7 dimensions. The scorer exposes
    `score_paper(paper_sections, summaries, vendor, selections=None)` — `main.run_pipeline` passes
    the cached `selections`; when omitted, `score_paper` computes them itself.
 
@@ -257,6 +272,13 @@ These compare pipeline output against real ICLR reviews and are run standalone (
   ICLR accept/reject decisions.
 - **`eval/find_novelty_rejections.py`** — scans `data/metadata_300.json` for `Reject` papers and
   uses DeepSeek to flag those rejected primarily on novelty/originality grounds.
+- **`eval/retrieval_overlap.py`** — evaluates Modules 1-3: for each sample paper it runs Module 1
+  (read markdown) + Module 2 (`extract_sections`, live) and loads the cached Module 3
+  `ranked_papers` from `step_outputs/<id>/`, then checks whether each retrieved paper is already
+  cited in the target's References (by inline arXiv id or title) and traces cited works into the
+  body sections (Baselines/Experiments/Background) via their author-year key. Self-retrievals are
+  excluded; the headline metric is the overlap rate. Emits a comparison table
+  (`out/retrieval_overlap.md` + `.json`). No API calls — runs entirely off cached Module 3 output.
 
 Data directories under `review_pipeline/`: `data/mds_a/` and `data/mds_r/`
 (accepted/rejected paper markdown inputs), `data/related_pdfs/` (downloaded references),

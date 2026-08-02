@@ -1,21 +1,22 @@
 """
 Shared section-prep stage for both dimensional scorers (`scorer.py` / `scorer_deepseek.py`).
 
-Stage 9b needs two DeepSeek-derived artifacts before any dimension can be scored, and both
-scorer backends (the Claude multi-agent scorer and the DeepSeek/LangGraph scorer) consume
-the EXACT same two artifacts:
+Stage 9b needs two artifacts before any dimension can be scored, and both scorer backends
+(the Claude multi-agent scorer and the DeepSeek/LangGraph scorer) consume the EXACT same two:
 
-  1. ``paper_sections`` — ``build_paper_sections`` splits the markdown into major sections
-     and attaches a faithful per-section summary (DeepSeek summarization).
+  1. ``paper_sections`` — the deterministic major-section split. This is **reused directly**
+     from Module 2's ``paper_structure`` (``sections.extract_sections`` /
+     ``_split_major_sections``), which is already built and cached upstream — no second split
+     and no eager summarization here. Sections carry raw text only; when a dimension's plan
+     calls for a *summary* (choice 1), the scorer (Module 5) summarizes that section on demand.
   2. ``selections`` — ``section_control`` decides, per section per dimension, whether the
-     dimension sees that section's raw text (0), its summary (1), or nothing (2). Unknown
+     dimension sees that section's raw text (0), a summary (1), or nothing (2). Unknown
      section names are classified by a DeepSeek call and appended to ``selection_strategy.md``.
 
-Both are expensive (DeepSeek calls) and identical regardless of which backend ultimately
-scores the paper, so they are extracted here and CACHED — ``prepare_paper_sections`` returns
-``(paper_sections, selections)`` reading from / writing to the pipeline cache (and the
-``step_outputs`` mirror) so a rerun, or a switch between the two scorer backends, reuses the
-work instead of re-spending the API calls.
+Only ``selections`` costs API calls here (and is identical regardless of which backend scores
+the paper), so only it is CACHED — ``prepare_paper_sections`` computes/loads ``selections``
+(the ``section_selections`` stage) and passes the section split through unchanged, so a rerun,
+or a switch between the two scorer backends, reuses the work instead of re-spending the calls.
 
 ``section_control`` is re-exported by ``scorer`` for backward compatibility (so existing
 ``from review_pipeline.modules.understanding.scorer import section_control`` imports keep
@@ -29,7 +30,6 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from review_pipeline.modules.sections.paper_prep import build_paper_sections  # noqa: F401  (re-exported)
 from review_pipeline.infra.tools import DIMENSIONS, SECTION_IMPORTANCE_TOOL
 from review_pipeline.modules.shared.utils import call_tool_json
 
@@ -262,23 +262,21 @@ def prepare_selections(
 
 
 def prepare_paper_sections(
-    paper_md: str, vendor: Any = None, cache: Any = None, force_rerun: bool = False
+    paper_sections: dict, vendor: Any = None, cache: Any = None, force_rerun: bool = False
 ) -> tuple[dict, list[dict[str, int]]]:
-    """Build (or load) `paper_sections` and `selections` — the two DeepSeek-derived artifacts
-    both scorer backends need — caching each as its own stage.
+    """Compute (or load) the per-section × per-dimension reading plan `selections` for a
+    already-split paper.
+
+    `paper_sections` is Module 2's deterministic ``paper_structure``
+    (``{"sections": [{title, raw, subheadings}, ...]}``) — reused as-is and passed through
+    unchanged; sections carry raw text only. Per-section summaries are NOT precomputed here:
+    when a dimension's plan asks for a summary (choice 1), the scorer (Module 5) summarizes
+    that section's raw text on demand. Only `selections` costs API calls, so only it is cached
+    (the section split itself is already cached upstream as ``paper_structure``).
 
     Returns ``(paper_sections, selections)``. Pass the pipeline's cache object (anything with
-    ``exists()/load()/save()``) to persist/reuse both stages; pass ``cache=None`` to compute
-    fresh without caching (e.g. the standalone smoke tests).
+    ``exists()/load()/save()``) to persist/reuse the ``section_selections`` stage; pass
+    ``cache=None`` to compute fresh without caching (e.g. the standalone smoke tests).
     """
-    if cache is not None and not force_rerun and cache.exists("paper_sections"):
-        logger.info("[section_prep] paper_sections cache hit.")
-        paper_sections = cache.load("paper_sections")
-    else:
-        paper_sections = build_paper_sections(paper_md, vendor=vendor)
-        if cache is not None:
-            cache.save("paper_sections", paper_sections)
-        logger.info("[section_prep] prepared %d sections", len(paper_sections.get("sections", [])))
-
     selections = prepare_selections(paper_sections, vendor, cache=cache, force_rerun=force_rerun)
     return paper_sections, selections

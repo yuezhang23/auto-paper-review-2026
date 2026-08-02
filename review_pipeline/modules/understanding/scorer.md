@@ -22,9 +22,10 @@ Their 7 `{rationale, score}` results are assembled directly into the final
 `DimensionScores` — there is no separate judge/reconciliation agent.
 
 The DeepSeek `vendor` *is* still used here, but only for two **cheap helper** roles:
-per-section summarization (done upstream in `paper_prep.py`) and the **unknown-section
-importance classification** inside `section_control` (below). Claude is reserved for the
-reasoning-heavy scoring + judging.
+**on-demand per-section summarization** (only for sections the reading plan marks `1`, done
+here in `scorer.py` via `_attach_needed_summaries`) and the **unknown-section importance
+classification** inside `section_control` (below). Claude is reserved for the reasoning-heavy
+scoring + judging.
 
 ```
 paper_sections (dict)                          summaries (dict)
@@ -51,15 +52,17 @@ paper_sections (dict)                          summaries (dict)
 def score_paper(paper_sections: dict, summaries: dict, vendor: Any = None) -> DimensionScores
 ```
 
-- **`paper_sections`** — the prep-stage (`paper_prep.build_paper_sections`) output:
-  `{"sections": [{"title", "raw", "summary"}, ...]}`. **Not** raw markdown — that change is
-  intentional (the prep stage was moved out of this file). Every consumer guards
+- **`paper_sections`** — Module 2's deterministic section split (`paper_structure`, reused
+  as-is): `{"sections": [{"title", "raw", "subheadings"}, ...]}`. **Not** raw markdown — that
+  change is intentional. Sections carry raw text only; a `summary` field is added in-place by
+  `_attach_needed_summaries` for sections whose plan marks them `1`. Every consumer guards
   `isinstance(paper_sections, dict)`, so passing a raw string degrades to *empty sections*
   (and empty papers scored) rather than crashing — watch for that in callers.
 - **`summaries`** — related-work summaries (Stage 8 output); optional, may be `{}`.
-- **`vendor`** — the DeepSeek/OpenAI-compatible client, used **only** by `section_control`
-  for unknown-section importance. Pass `None` to skip the LLM fallback (misses default to
-  *summary*).
+- **`vendor`** — the DeepSeek/OpenAI-compatible client, used by `section_control` for
+  unknown-section importance **and** by `_attach_needed_summaries` to summarize `1`-marked
+  sections on demand. Pass `None` to skip both (misses default to *summary*; a `1`-marked
+  section falls back to its raw text).
 
 Returns `DimensionScores`: a dict keyed by the 7 `DIMENSIONS` (from `tools.py`, the single
 source of truth), each value `{"rationale": str, "score": int 1-10}`.
@@ -77,7 +80,7 @@ The heart of the dimension-aware routing. For each section it returns a choice v
 | value | meaning | fed to the dimension agent as |
 |:-----:|---------|-------------------------------|
 | `0` | **Raw** — full detail required | the section's `raw` text |
-| `1` | **Summary** — a summary preserves the key info | the section's `summary` |
+| `1` | **Summary** — a summary preserves the key info | the section's on-demand `summary` (falls back to `raw`) |
 | `2` | **Omit** — little significance to this dimension | nothing (skipped) |
 
 ### Resolution order (per section)
@@ -190,10 +193,11 @@ python -m review_pipeline.scorer review_pipeline/505.md
 ```
 
 `__main__` reads the markdown, builds a default `LLMVendor`, runs
-`paper_prep.build_paper_sections` to produce the section JSON, then `score_paper`, and
-prints the resulting `DimensionScores` as JSON. Via the full pipeline it's reached with
-`python -m review_pipeline.main --markdown <file> --score-dimensions` (which caches the
-`paper_sections` prep stage first).
+`sections.extract_sections` to produce the deterministic section JSON, then `score_paper`
+(which computes `selections` and summarizes any `1`-marked sections on demand), and prints
+the resulting `DimensionScores` as JSON. Via the full pipeline it's reached with
+`python -m review_pipeline.main --markdown <file> --score-dimensions` (which reuses Module 2's
+cached `paper_structure` and caches the `section_selections` plan).
 
 ---
 
@@ -201,7 +205,8 @@ prints the resulting `DimensionScores` as JSON. Via the full pipeline it's reach
 
 | Module | Role |
 |--------|------|
-| `paper_prep.py` | Stage 9-prep: splits markdown into major sections + per-section summaries → `paper_sections`. |
+| `sections/` (Module 2) | Deterministic major-section split → `paper_structure`, reused as the scorer's `paper_sections` (raw only; summaries added on demand here). |
+| `section_prep.py` | Stage 9-prep: computes/caches the per-section × per-dimension reading plan (`section_selections`). |
 | `tools.py` | `DIMENSIONS` (single source of truth), `SELECTION_DIMENSION_COLUMNS`, `SECTION_IMPORTANCE_TOOL`, `_DIMENSION_DESCRIPTIONS`. |
 | `selection_strategy.md` | The living section × dimension matrix parsed/grown at runtime. |
 | `.claude/skills/paper-quality-rubric/SKILL.md` | The 1–10 rubric + per-dimension criteria each agent applies. |

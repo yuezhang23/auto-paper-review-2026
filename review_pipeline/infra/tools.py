@@ -169,6 +169,129 @@ QUERY_TOOL = {
     },
 }
 
+# ── Stage 3a: paper profiling (question→answer dictionary) ───────────────────
+# The profiler reads the paper's query-relevant sections, picks the 3-4 that cover the
+# proposed idea, and answers a fixed set of questions about it. Its output grounds query
+# generation (Stage 3b) in a structured understanding of the paper rather than raw text.
+PAPER_PROFILE_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_paper_profile",
+        "description": (
+            "Submit a structured profile of the target paper. First identify the 3-4 "
+            "sections that best cover the paper's proposed idea, then answer each question "
+            "grounded in those sections. Answers must be concrete and specific — name the "
+            "actual problem, methods, and techniques, not generic descriptions."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "sections_used": {
+                    "type": "array",
+                    "description": (
+                        "Titles of the 3-4 sections you grounded the answers on (the ones "
+                        "that cover the proposed idea)."
+                    ),
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "maxItems": 6,
+                },
+                "problem": {
+                    "type": "string",
+                    "description": "What is the core problem or research question the paper addresses?",
+                },
+                "prior_work": {
+                    "type": "string",
+                    "description": "What relevant work has already been done on this problem?",
+                },
+                "open_challenges": {
+                    "type": "string",
+                    "description": "What problems or challenges remain unsolved by prior work?",
+                },
+                "target_problems": {
+                    "type": "string",
+                    "description": "Which of these problems is the paper's proposed idea designed to solve?",
+                },
+                "methodology": {
+                    "type": "string",
+                    "description": (
+                        "What methodology, framework, or methods does the paper use to solve "
+                        "the target problems?"
+                    ),
+                },
+            },
+            "required": [
+                "sections_used", "problem", "prior_work",
+                "open_challenges", "target_problems", "methodology",
+            ],
+        },
+    },
+}
+
+# ── Stage 3b: arXiv query generation from the paper profile ──────────────────
+# One query bucket per profile question. methodology_queries + target_problem_queries are
+# the priority buckets — they retrieve the work closest to the paper's actual approach.
+PROFILE_QUERY_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_search_queries",
+        "description": (
+            "Submit arXiv search queries derived from the paper profile. The priority "
+            "buckets are methodology_queries and target_problem_queries: they must name the "
+            "paper's concrete technique(s) and the specific problem it solves so the "
+            "retrieved related work is closest to the paper's actual approach."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "methodology_queries": {
+                    "type": "array",
+                    "description": (
+                        "Queries targeting the paper's methodology/framework/methods — name "
+                        "the concrete mechanism, algorithm, architecture, objective, or "
+                        "training strategy, not generic terms."
+                    ),
+                    "items": {"type": "string"},
+                    "minItems": 2,
+                    "maxItems": 4,
+                },
+                "target_problem_queries": {
+                    "type": "array",
+                    "description": "Queries targeting papers that address the specific problem the paper solves.",
+                    "items": {"type": "string"},
+                    "minItems": 2,
+                    "maxItems": 4,
+                },
+                "prior_work_queries": {
+                    "type": "array",
+                    "description": "Queries targeting the prior work the paper builds on or compares against.",
+                    "items": {"type": "string"},
+                    "minItems": 2,
+                    "maxItems": 4,
+                },
+                "problem_queries": {
+                    "type": "array",
+                    "description": "Queries targeting the broader problem area / task the paper is situated in.",
+                    "items": {"type": "string"},
+                    "minItems": 2,
+                    "maxItems": 4,
+                },
+                "challenge_queries": {
+                    "type": "array",
+                    "description": "Queries targeting the open challenges the paper aims to overcome.",
+                    "items": {"type": "string"},
+                    "minItems": 2,
+                    "maxItems": 4,
+                },
+            },
+            "required": [
+                "methodology_queries", "target_problem_queries", "prior_work_queries",
+                "problem_queries", "challenge_queries",
+            ],
+        },
+    },
+}
+
 # ── Stage 6: relevance scoring ────────────────────────────────────────────────
 RELEVANCE_TOOL = {
     "type": "function",

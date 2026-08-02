@@ -107,10 +107,34 @@ def llm_stage_settings(stage: str) -> dict[str, str]:
 CACHE_DIR: Path = Path(os.getenv("REVIEWER_CACHE_DIR", "/tmp/paper_reviewer_cache"))
 
 # Pipeline tuning
+# Module 3 Stage 4: cap on how many generated queries are actually sent to Tavily. The
+# profile-driven query tool can emit up to 20 queries; each query is one Tavily API call, so
+# this bounds Stage 4 cost. The highest-priority queries (methodology + target-problem) are
+# ordered first, so the cap keeps them.
 NUM_SEARCH_QUERIES: int = int(os.getenv("NUM_SEARCH_QUERIES", "10"))
 TOP_K_PAPERS: int = int(os.getenv("TOP_K_PAPERS", "10"))
+# Module 3 keeps only this many related papers after relevance ranking (the ~6 most
+# relevant). Kept separate from TOP_K_PAPERS so other consumers/defaults are unaffected.
+TOP_K_RELATED: int = int(os.getenv("TOP_K_RELATED", "10"))
 MAX_FULL_TEXT_PAPERS: int = int(os.getenv("MAX_FULL_TEXT_PAPERS", "5"))
 MAX_TAVILY_RESULTS: int = int(os.getenv("MAX_TAVILY_RESULTS", "5"))
+# Module 3 Stage 5/6: hard cap on the candidate pool sent to metadata fetch + relevance
+# ranking. Across all queries Tavily can yield 80+ unique arXiv hits; scoring them all in one
+# relevance call overflows the LLM output and truncates the tool-call JSON (json.loads then
+# fails with "Unterminated string"). Keep the top-scored N by Tavily relevance, then rank
+# those down to TOP_K_RELATED.
+MAX_RELATED_CANDIDATES: int = int(os.getenv("MAX_RELATED_CANDIDATES", "20"))
+# Module 3 Stage 4b: cap on how many arXiv-id references cited by the paper enter the candidate
+# pool. Cited references are the paper's own baselines (the strongest novelty signal), so they
+# get priority — they fill the pool first, then Tavily fills the remaining slots up to
+# MAX_RELATED_CANDIDATES. A paper can cite 50+ arXiv works, so this bounds the merged pool.
+MAX_CITED_REFERENCES: int = int(os.getenv("MAX_CITED_REFERENCES", "15"))
+# Module 3 Stage 6: max share of the FINAL ranked_papers that may be cited references. Cited
+# baselines tend to rank as highly relevant, so without this the top-TOP_K_RELATED could be all
+# cited — wasting the Tavily search. Capping cited at this fraction reserves the rest of the
+# slots for Tavily-discovered work. Relaxed only when Tavily under-delivers (to preserve the
+# related-work set size). 0.6 → cited ≤ 60% of the ranked set.
+MAX_CITED_RATIO: float = float(os.getenv("MAX_CITED_RATIO", "0.6"))
 DEFAULT_VENUE: str = os.getenv("DEFAULT_VENUE", "ICLR")
 
 # Concurrency — tune to stay within API rate limits

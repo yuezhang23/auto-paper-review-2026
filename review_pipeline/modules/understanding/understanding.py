@@ -33,6 +33,7 @@ from typing import Literal, TypedDict
 import requests
 
 from review_pipeline.modules.understanding import section_prep, scorer
+from review_pipeline.modules.sections.sections import extract_sections
 from review_pipeline.modules.shared.arxiv_client import PaperMetadata, download
 from review_pipeline.modules.shared.relevance import RelevanceScore
 from review_pipeline.modules.shared.ocr import convert_pdf_to_markdown
@@ -435,12 +436,14 @@ class TargetUnderstandingModule(PipelineModule):
         ctx.data["result"] = {"mode": "review", "output_md": output_md}
 
     def _run_score(self, ctx: PipelineContext) -> None:
-        # Target-paper note: split into sections (+ per-section summaries) and the
-        # per-section × per-dimension reading plan. Caching lives inside
-        # section_prep.prepare_paper_sections (paper_sections / section_selections).
+        # Target-paper note: reuse Module 2's deterministic section split (paper_structure)
+        # and compute the per-section × per-dimension reading plan. Caching of the plan lives
+        # inside section_prep.prepare_paper_sections (section_selections stage). Section
+        # summaries, when a dimension's plan needs one, are produced on demand by the scorer.
         self._banner("score mode — preparing target-paper note (sections + plan)")
+        paper_sections = ctx.data.get("paper_structure") or extract_sections(ctx.data["paper_md"])
         paper_sections, selections = section_prep.prepare_paper_sections(
-            ctx.data["paper_md"], vendor=ctx.vendor("score"),
+            paper_sections, vendor=ctx.vendor("score"),
             cache=ctx.cache, force_rerun=ctx.force_rerun,
         )
         print(f"  prepared {len(paper_sections.get('sections', []))} sections")

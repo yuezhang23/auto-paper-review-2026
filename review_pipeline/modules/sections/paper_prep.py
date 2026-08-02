@@ -1,17 +1,20 @@
 """
-Paper preparation stage — split a paper's markdown into MAJOR sections and attach a
-faithful per-section summary.
+Paper preparation stage — split a paper's markdown into MAJOR sections and expose each
+section's internal scaffold (its secondary-layer headings).
 
-This runs as its own cached pipeline stage (``paper_sections``) BEFORE Stage 9b scoring.
-Its output, a JSON object of the form::
+``_split_major_sections`` is the deterministic splitter behind **Module 2** — it is called by
+``sections.extract_sections`` to build the cached ``paper_structure`` stage, a JSON object of
+the form::
 
-    {"sections": [{"title": str, "raw": str, "summary": str}, ...]}
+    {"sections": [{"title": str, "raw": str, "subheadings": [str, ...]}, ...]}
 
-is consumed by ``scorer.section_control`` to decide — per section, per dimension — whether
-each dimension agent sees that section's raw text, its summary, or nothing at all.
+That same ``paper_structure`` is reused downstream as the scorer's ``paper_sections`` (Stage 9b),
+where ``scorer.section_control`` decides — per section, per dimension — whether each dimension
+agent sees the section's raw text, an on-demand summary of it, or nothing. ``subheadings`` lists
+the section's secondary-layer heading titles (subsections and folded appendix blocks) so the
+section's outline is legible without reading its full text.
 
-The split is deterministic Python (no LLM); only the per-section summaries call the LLM
-(the OpenAI-compatible ``vendor`` threaded through the pipeline).
+The split is fully deterministic Python — no LLM call is made in this stage.
 
 This project's markdown (DeepSeek-OCR output) follows a fixed convention: the paper **title**
 is the single level-1 heading (``#``) and **major section** names are level-2 headings
@@ -25,18 +28,7 @@ per heading.
 """
 from __future__ import annotations
 
-import concurrent.futures
-import logging
 import re
-
-from review_pipeline.infra import config
-
-logger = logging.getLogger(__name__)
-
-# Sections at or below this size are kept verbatim as their own "summary" (skip the LLM call).
-_SHORT_SECTION_CHARS = int(getattr(config, "PREP_SHORT_SECTION_CHARS", 0) or 1200)
-# Hard cap on the raw text sent to the summarizer for one (huge) section.
-_MAX_SUMMARY_INPUT_CHARS = int(getattr(config, "PREP_MAX_SUMMARY_INPUT_CHARS", 0) or 60000)
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 # Leading "1", "4", "A", "B" … but NOT dotted ("3.1") nor multi-letter run ("Algorithm").
@@ -79,8 +71,29 @@ def _is_major_heading(level: int, title: str, major_level: int) -> bool:
     return any(kw in low for kw in _MAJOR_KEYWORDS)
 
 
+def _section_subheadings(raw: str) -> list[str]:
+    """List a major section's secondary-layer heading titles — every heading line in ``raw``
+    after the section's own leading heading. This surfaces the section's internal scaffold
+    (numbered subsections like ``### 3.1``, plus folded appendix blocks such as ``## B.1``)
+    so its outline is legible without reading the full text. Order is preserved."""
+    titles: list[str] = []
+    seen_own = False
+    for ln in raw.splitlines():
+        m = _HEADING_RE.match(ln)
+        if not m:
+            continue
+        if not seen_own:  # the section's own major heading (or the # title in Front Matter)
+            seen_own = True
+            continue
+        t = _clean_title(m.group(2))
+        if t:
+            titles.append(t)
+    return titles
+
+
 def _split_major_sections(paper_md: str) -> list[dict]:
-    """Split markdown into major sections [{title, raw}], folding subsections into parents.
+    """Split markdown into major sections [{title, raw, subheadings}], folding subsections
+    into parents while recording their headings as the parent's ``subheadings`` scaffold.
 
     Major sections are level-2 (``##``) headings per the project convention — the ``#`` title
     and anything before the first major section become "Front Matter". Falls back to level-1 for
@@ -101,7 +114,11 @@ def _split_major_sections(paper_md: str) -> list[dict]:
             title = cur_title if cur_title is not None else "Front Matter"
             raw = "".join(cur_buf).strip()
             if raw:
-                sections.append({"title": title, "raw": raw})
+                sections.append({
+                    "title": title,
+                    "raw": raw,
+                    "subheadings": _section_subheadings(raw),
+                })
 
     for line in lines:
         m = _HEADING_RE.match(line)
@@ -116,55 +133,7 @@ def _split_major_sections(paper_md: str) -> list[dict]:
     flush()
 
     if not sections:
-        return [{"title": "Full Paper", "raw": paper_md.strip()}]
+        return [{"title": "Full Paper", "raw": paper_md.strip(), "subheadings": []}]
     return sections
 
 
-_SUMMARY_SYSTEM = (
-    "You are condensing ONE section of an academic paper for downstream expert peer "
-    "reviewers. Write a concise summary that PRESERVES the detail reviewers depend on: "
-    "quantitative results, exact numbers and table values, baselines compared against, the "
-    "specific claims made, datasets/benchmarks used, and key equations or method details. "
-    "Do not editorialize, critique, or score — summarize faithfully. Output only the summary."
-)
-
-
-def _summarize_section(title: str, raw: str, vendor) -> str:
-    """Return a faithful summary of one section. Short sections are returned verbatim; a
-    failed/absent LLM call falls back to a truncated raw so the stage never crashes."""
-    if vendor is None or len(raw) <= _SHORT_SECTION_CHARS:
-        return raw
-    user = f"Summarize this section faithfully.\n\n## {title}\n{raw[:_MAX_SUMMARY_INPUT_CHARS]}"
-    try:
-        resp = vendor.chat(system=_SUMMARY_SYSTEM, user=user, max_tokens=1024, tools=None)
-        content = (resp.choices[0].message.content or "").strip()
-        return content or raw[:_SHORT_SECTION_CHARS]
-    except Exception as exc:  # noqa: BLE001 — one bad section must not kill the stage
-        logger.warning("[paper_prep] summary failed for section %r: %s", title, exc)
-        return raw[:_SHORT_SECTION_CHARS]
-
-
-def build_paper_sections(paper_md: str, vendor=None) -> dict:
-    """Split ``paper_md`` into major sections and attach a per-section summary.
-
-    Returns ``{"sections": [{"title", "raw", "summary"}, ...]}``. Summaries are generated
-    concurrently (bounded by ``config.SUMMARY_WORKERS``) via the OpenAI-compatible ``vendor``;
-    pass ``vendor=None`` to skip summarization (each ``summary`` falls back to its ``raw``).
-    """
-    sections = _split_major_sections(paper_md)
-    logger.info("[paper_prep] split into %d major sections (%d chars)", len(sections), len(paper_md))
-
-    workers = max(1, min(config.SUMMARY_WORKERS, len(sections)))
-    summaries: list[str] = [""] * len(sections)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {
-            pool.submit(_summarize_section, s["title"], s["raw"], vendor): i
-            for i, s in enumerate(sections)
-        }
-        for fut in concurrent.futures.as_completed(futures):
-            i = futures[fut]
-            summaries[i] = fut.result()
-
-    for s, summary in zip(sections, summaries):
-        s["summary"] = summary
-    return {"sections": sections}
