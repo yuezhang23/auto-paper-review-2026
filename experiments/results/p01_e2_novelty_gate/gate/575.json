@@ -1,0 +1,122 @@
+{
+  "stem": "575",
+  "title": "From Misclassification to Outliers: Joint Reliability Assessment in Classification",
+  "pool": {
+    "n_total": 2,
+    "n_kept": 2,
+    "n_cited": 2,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "575",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We propose a unified evaluation framework that integrates OOD detection and failure prediction, quantified by our new metrics DS-F1 and DS-AURC, where DS denotes double scoring functions.",
+        "claim": "A unified evaluation framework with two new metrics (DS-F1 and DS-AURC) that jointly assess OOD detection and failure prediction using double scoring functions.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Classifier reliability evaluation; any model family; uses two separate scoring functions (one for OOD detection, one for ID confidence) with two thresholds; tasks where both ID and OOD inputs are present.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Beyond evaluation, we extend the reliable classifier SURE and introduce SURE+, a new approach that significantly improves reliability across diverse scenarios.",
+        "claim": "SURE+ is a new reliable classifier that extends SURE to handle both ID and OOD scenarios jointly, integrating advances from both OOD detection and failure prediction.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Reliable classification under both ID misclassification and OOD detection; builds on the SURE framework; evaluated on OpenOOD benchmark across diverse OOD shifts.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "Our analysis further reveals that OOD-based approaches provide notable gains under simple or far-OOD shifts, but only marginal benefits under more challenging near-OOD conditions.",
+        "claim": "Post-hoc OOD detection scores provide substantial complementary benefits under far-OOD shifts but yield little additional gain under near-OOD conditions when combined with ID confidence scores.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "OpenOOD benchmark; post-hoc OOD scoring functions (e.g., KLM) combined with MSP as ID confidence; comparison across far-OOD versus near-OOD distribution shifts.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We reveal that OOD detection and failure prediction, though often studied in isolation, are inherently complementary aspects of classifier reliability. Evaluating them separately can lead to misleading conclusions, whereas a unified perspective provides a more faithful reflection of real-world deployment needs.",
+        "claim": "OOD detection and failure prediction are complementary rather than independent problems; evaluating them separately yields misleading conclusions about overall classifier reliability.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "General classifier reliability assessment; any deployment scenario where both ID misclassification risk and OOD inputs are concerns; demonstrated with ResNet-18 on CIFAR-100 (ID) and MNIST (OOD).",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 4,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "7d4f413b39263f0d"
+  },
+  "verdicts": {
+    "stem": "575",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P01 is a broad ML safety roadmap mentioning 'Monitoring' as a problem area but does not propose any specific metrics, let alone DS-F1 or DS-AURC with double scoring functions and two thresholds. P02 is a dataset paper for Fashion-MNIST, entirely unrelated. Neither candidate comes close to a unified evaluation framework with specific novel metrics for joint OOD detection and failure prediction.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "P01 discusses ML safety at a high level but does not mention SURE, SURE+, or any specific reliable classifier architecture. P02 is about Fashion-MNIST. Neither candidate presents a method that extends SURE to handle ID and OOD jointly, nor evaluates on the OpenOOD benchmark.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P01 does not analyze post-hoc OOD detection scores, far-OOD versus near-OOD shifts, or the complementarity of KLM with MSP on OpenOOD. P02 is a dataset paper. Neither candidate contains this empirical finding about diminishing returns of OOD scores under near-OOD conditions.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "P01's 'Monitoring' section might broadly relate to identifying hazards, but it does not argue that OOD detection and failure prediction are complementary (vs. independent), nor that separate evaluation yields misleading conclusions, nor does it demonstrate this with ResNet-18 on CIFAR-100 + MNIST. P02 is unrelated. Neither anticipates this specific methodological claim about joint versus separate evaluation.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 4,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 4,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 2
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

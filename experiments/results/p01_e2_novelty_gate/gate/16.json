@@ -1,0 +1,105 @@
+{
+  "stem": "16",
+  "title": "Conformal Prediction with Corrupted Labels: Uncertain Imputation and Robust Re-weighting",
+  "pool": {
+    "n_total": 10,
+    "n_kept": 10,
+    "n_cited": 10,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "16",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "First, we analyze the robustness of PCP and WCP to inaccuracies in the approximated weights. We formally characterize the conditions under which these methods maintain valid coverage despite the errors of the weights. In contrast with prior work (Lei & Candes, 2021; Bhattacharyya & Barber, 2024; Gui et al., 2024; Marmarelis et al., 2024) that deal with a worst-case analysis, our study reveals that PCP and WCP may construct prediction sets that attain the desired coverage rate even under significant errors in the weights, as demonstrated in empirical simulations in Section 3.1.2.",
+        "claim": "A formal robustness analysis of privileged conformal prediction (PCP) and weighted conformal prediction (WCP) to inaccurate weights, showing they can maintain valid coverage even under significant weight errors — in contrast to prior worst-case analyses.",
+        "claim_type": "analysis",
+        "strength": "improvement",
+        "setting": "Conformal prediction under label corruption with privileged information (PI), where the true importance weights are unknown and must be estimated; train and test data are drawn exchangeably from a distribution where corruption is explained by PI.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Second, we propose uncertain imputation (UI)—a novel calibration scheme that generates theoretically valid prediction sets in the presence of corrupted labels. In contrast to WCP and PCP, which assume that the weights can be estimated well from the PI, here, we assume that the clean labels can be estimated well from the PI (Wu et al., 2021; Xu et al., 2021; Collier et al., 2022). Under several assumptions, we show how to impute corrupted labels in a way that preserves the uncertainty of the imputed labels.",
+        "claim": "Uncertain imputation (UI), a new conformal calibration method that imputes corrupted labels while preserving their uncertainty, yielding valid prediction sets without requiring weight estimation — operating instead under the assumption that clean labels can be estimated from privileged information.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Conformal prediction with corrupted (noisy or missing) labels and privileged information available only at training time; test features X are observed but PI is missing at test time; the clean label Y can be estimated from PI Z.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "Finally, we leverage the complementary validity conditions of PCP, UI, and CP, and propose combining all three into a triply robust calibration scheme (TriplyRobust) that constructs valid prediction sets when the assumptions of one of the methods are satisfied.",
+        "claim": "A triply robust calibration scheme combining PCP, UI, and standard CP that guarantees valid prediction sets as long as at least one of the three component methods is valid.",
+        "claim_type": "method",
+        "strength": "unification",
+        "setting": "Conformal prediction with corrupted labels and privileged information; the framework covers cases where either (i) weights are accurately estimated, (ii) clean labels are well estimated from PI, or (iii) clean-only calibration suffices.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "c6ff4aaf326664e2"
+  },
+  "verdicts": {
+    "stem": "16",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The claim is about formal robustness analysis of PCP and WCP to inaccurate weights under label corruption with privileged information (PI). Among candidates, P09 (Group-Weighted Conformal Prediction) comes closest: it addresses WCP where likelihood ratios are estimated rather than known, dealing with weight inaccuracy. However, P09's setting is covariate shift between train/test distributions, not label corruption with PI. P01 analyzes contamination robustness in CP for outlier detection — also an analysis of CP under data corruption — but again not in the PI/label-corruption setting and not about weight estimation errors specifically. No candidate analyzes PCP/WCP robustness to weight errors in the matched setting where corruption is explained by PI and weights are estimated from PI.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim is about Uncertain Imputation (UI), which imputes corrupted labels while preserving uncertainty, avoiding weight estimation by assuming clean labels can be estimated from PI. P06 (CP with many classes based on noisy labels) estimates a noise-free conformal threshold from noisy calibration data; P10 (CP score robust to label noise) estimates a noise-free conformal score using noisy labels and noise level. Both address noisy-label CP but neither uses privileged information (PI) to impute labels, nor do they preserve imputation uncertainty. P04 discusses privileged information and distillation but not in a CP context. No candidate proposes imputation of corrupted labels with uncertainty preservation using PI for conformal prediction.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "The claim is about a triply robust calibration scheme combining PCP, UI, and standard CP that guarantees validity if any one of the three is valid. This is a unification/meta-method claim. No candidate in the pool proposes any multi-way robust combination of conformal methods, let alone the specific trio of PCP, UI, and standard CP. P06 and P10 propose single methods for noisy-label CP. P09 proposes group-weighted CP. None combine methods for triple robustness. The pool contains no work on combining conformal methods for robustness to failure of individual components.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 3,
+    "counts": {
+      "novel": 3,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 3,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 10
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

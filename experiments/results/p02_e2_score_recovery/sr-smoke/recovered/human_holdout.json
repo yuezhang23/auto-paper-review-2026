@@ -1,0 +1,28 @@
+{
+  "585": {
+    "overall_reasoning": "The review identifies what it calls \"fundamentally flawed\" analysis (RefinedWeb calibration, NYT articles on GPT-4o) and says the paper \"lacks the rigor that would be expected.\" It explicitly recommends rejection. Yet it also praises the question as \"highly relevant,\" the writing as \"really well-written,\" and the memorization-advantage definition as \"interesting.\" The severity is critical but not damning — the reviewer sees some merit in the effort and framing, just not enough to salvage the work given the perceived experimental flaws.",
+    "severity": "critical",
+    "rating": 3,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 4,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 3,
+      "soundness_of_experiments": 2,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 3,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "evidence": {
+      "originality": "The idea of using input perturbations to identify localized memorization and contamination in LLMs is not really novel.",
+      "importance_of_research_question": "This paper examines an interesting and challenging question that is highly relevant to the ICLR community.",
+      "claims_well_supported": "Many of the observations around the interplay between memorization and generalization are subjective and not appropriately supported with evidence.",
+      "soundness_of_experiments": "this seems like a major flaw in the analysis.",
+      "clarity_of_writing": "The paper is overall really well-written and good to follow.",
+      "value_to_research_community": "the current version of the paper overall lacks the rigor that would be expected from a conference paper at ICLR.",
+      "contextualization_relative_to_prior_work": "Variants of this idea have been explored in previous works."
+    },
+    "blinded_chars": 7028,
+    "prompt_version": "recover_v1"
+  }
+}

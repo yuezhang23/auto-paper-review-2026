@@ -1,0 +1,122 @@
+{
+  "stem": "506",
+  "title": "Prior-based 4D Human-Scene Reconstruction from Monocular Videos",
+  "pool": {
+    "n_total": 3,
+    "n_kept": 3,
+    "n_cited": 3,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "506",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "we propose a novel framework that reconstructs the complete 4D human-scene representation from monocular video. We formulate the task as an ill-posed inverse problem and introduce a robust regularization strategy that leverages two complementary priors: a static 3D Gaussian Splatting representation of the scene, and an animatable, SMPL-based 3D Gaussian avatar of the human.",
+        "claim": "A framework for complete 4D human-scene reconstruction from monocular video that uses static scene and animatable human priors (both as 3D Gaussians) as regularization to address the ill-posed nature of the problem.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Monocular RGB video (smartphone capture), joint reconstruction of human + static scene with novel-view synthesis, in-the-wild everyday scenarios.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Our method jointly optimizes the camera pose, human motion, and the parameters of both priors to faithfully reconstruct time-varying geometry, appearance, and physically plausible human-scene interactions.",
+        "claim": "Joint optimization of camera pose, human motion (SMPL), and parameters of both a static 3DGS scene prior and an animatable 3DGS human avatar prior from monocular video.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Monocular RGB video, reconstruction of geometry, appearance, and human-scene interactions over time.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "For the first challenge, we introduce an optimizable parameter σ to adjust avatar size, and a contact loss to enforce spatial contact between human and scene. For the second challenge, we augment the SMPL avatar with pose-dependent offsets and incorporate a normal loss to better capture clothing related deformations. For the third challenge, we optimize only the appearance features of the scene, together with the captured camera poses, preventing overfitting of geometry to training views and preserving geometric consistency.",
+        "claim": "Three targeted solutions for combining heterogeneous priors: (1) optimizable scale parameter with contact loss to resolve scale mismatch, (2) pose-dependent offsets with normal loss for clothing deformations, and (3) appearance-only optimization of the scene to preserve geometric consistency across views.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Monocular video reconstruction when a pre-built scene prior and a pre-built avatar prior have mismatched scales, deformable clothing, and appearance discrepancies from different capture conditions.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We collect a real-world dataset consisting of acting videos paired with additional human and scene scans.",
+        "claim": "A new real-world dataset with synchronized acting videos, human-scan videos, and scene-scan videos, including six static scenes, four human scan sequences, six acting videos, and three held-out evaluation sequences.",
+        "claim_type": "resource",
+        "strength": "first",
+        "setting": "Monocular 4D human-scene reconstruction; dataset pairs acting videos with separate human and scene scans for evaluation.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 4,
+    "quote_verified_rate": 0.75,
+    "prompt_version": "claims_v1",
+    "input_hash": "998e55c6a601f880"
+  },
+  "verdicts": {
+    "stem": "506",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P01 (JOSH) addresses the same task — 4D human-scene reconstruction from monocular video in the wild — using joint optimization with contact constraints. However, P01 uses dense scene reconstruction and human mesh recovery as initialization, not pre-built static scene and animatable human priors parameterized as 3D Gaussians. The claim is specifically about using both priors as 3DGS regularization, which is a different technical approach. P02 (GauFRe) uses 3D Gaussians for dynamic scene reconstruction but does not target human-scene separation with explicit priors. P03 is unrelated. No candidate anticipates the specific method of using dual 3DGS priors for regularization.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "P01 jointly optimizes scene and human but its abstract mentions initialization from dense reconstruction and mesh recovery, not joint optimization of camera pose, SMPL parameters, and parameters of two separate 3DGS priors (static scene + animatable avatar). P02 optimizes deformable 3D Gaussians but does not do human-scene decomposition with explicit avatar and scene priors. The specific combination — camera pose, SMPL motion, static 3DGS scene prior, and animatable 3DGS avatar prior all in one joint optimization — is not anticipated by any candidate.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "None of the candidates addresses the problem of combining heterogeneous pre-built priors. P01 uses contact constraints but in the context of joint optimization from scratch, not for resolving scale mismatch between separately captured priors. P02 and P03 are unrelated. The three specific solutions — optimizable scale with contact loss, pose-dependent offsets with normal loss, and appearance-only scene optimization — have no counterpart in any candidate.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "No candidate introduces a dataset. P01, P02, and P03 are all method papers without dataset contributions. The described dataset — synchronized acting videos with paired human-scan and scene-scan videos across six static scenes — is not present in any listed work.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 4,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 4,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 3
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

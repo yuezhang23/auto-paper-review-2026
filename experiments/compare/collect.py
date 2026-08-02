@@ -97,7 +97,10 @@ def collect_arm(arm: Arm, corpus: Corpus, issues_by_stem: dict[str, dict]) -> Ar
         review = _load_review(arm, paper)
         if review:
             titles = CM._section_titles(_paper_structure(paper))
-            m = CM.paper_metrics(paper, review, section_titles=titles)
+            # The holdout arm is one of the human reviews; scoring its ROUGE against a
+            # reference set that contains it would report ~0.99 and mean nothing.
+            m = CM.paper_metrics(paper, review, section_titles=titles,
+                                 exclude_reviewers=_held_out_labels(arm, paper))
             entry.update({
                 "rating": m["rating"],
                 "leniency": m["leniency"],
@@ -114,6 +117,14 @@ def collect_arm(arm: Arm, corpus: Corpus, issues_by_stem: dict[str, dict]) -> Ar
 
         data.papers[paper.stem] = entry
     return data
+
+
+def _held_out_labels(arm: Arm, paper: PaperRecord) -> tuple[str, ...]:
+    if arm.kind != "human_holdout":
+        return ()
+    from experiments.common.arms import HumanHoldoutArm
+    label = HumanHoldoutArm(name=arm.arm_id).held_out_label(paper)
+    return (label,) if label else ()
 
 
 _STRUCTURE_CACHE: dict[str, dict] = {}

@@ -1,0 +1,574 @@
+{
+  "9": {
+    "overall_reasoning": "The review is broadly positive: it calls SEAL \"a well-motivated first solution\" to a \"genuinely underexplored problem\" and details extensive strengths in problem framing, benchmark creation, efficiency, and ablations. The weaknesses are real but framed as refinements (limited architectural novelty, benchmark biases, overstated \"annotation-free\" claim) rather than disqualifying flaws. The questions are constructive. The review reads as an endorsement with addressable concerns, not a mixed or critical assessment.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 7,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 6,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 8,
+      "contextualization_relative_to_prior_work": 8
+    },
+    "evidence": {
+      "originality": "The paper addresses a genuinely underexplored problem — OV-EIS — that bridges event-based segmentation, open-vocabulary understanding, and instance-level recognition. This is a clear gap in the literature, and SEAL represents a well-motivated first solution. ... The novelty of the architecture is somewhat limited.",
+      "importance_of_research_question": "a clear gap in the literature, and SEAL represents a well-motivated first solution",
+      "claims_well_supported": "The ablation studies are thorough and informative ... The paper does not report mask quality metrics (e.g., IoU with manual annotations) for the generated benchmarks.",
+      "soundness_of_experiments": "SAM's segmentation quality directly affects benchmark quality, and instance boundaries may not perfectly match human-annotated ground truth. The paper does not report mask quality metrics ... There is no evaluation with truly novel/unseen categories",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "The DSEC-Part benchmark with human annotations for part-level evaluation is particularly valuable. ... The single-backbone architecture yields substantial efficiency gains ... which is practically important for deployment",
+      "contextualization_relative_to_prior_work": "The baseline taxonomy (AR-CDG, Hybrid, AF-DA) is comprehensive and well-justified. The authors implement and compare against [NUM]+ methods spanning OVSAM, CLIP variants ... and event-backbone approaches, providing a rigorous evaluation landscape."
+    },
+    "blinded_chars": 6961,
+    "prompt_version": "recover_v1"
+  },
+  "25": {
+    "overall_reasoning": "The review is broadly positive: the strengths section is long and emphatic, praising the investigation as \"comprehensive and rigorously executed\" and the findings as \"novel and practically actionable.\" The weaknesses are real but framed as refinements or scope limitations rather than fatal flaws — the theoretical connection is \"incomplete,\" experiments are math-only, and the two investigations feel \"decoupled.\" The reviewer seems to want the paper accepted with some revisions or acknowledgments. Overall this reads as a 7: clearly positive but stopping short of enthusiastic endorsement.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 8,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 7
+    },
+    "evidence": {
+      "originality": "The discovery that optimal batch size coincides with the sublinear-to-linear transition in generation time is novel and practically actionable.",
+      "importance_of_research_question": "making it a robust engineering insight for anyone doing RL post-training",
+      "claims_well_supported": "This systematic approach lends strong credibility to the claimed findings.",
+      "soundness_of_experiments": "The preliminary investigation in Section [REF] is comprehensive and rigorously executed, ablating across four model families (Qwen3-[NUM].7B/4B/8B, Llama3.2-3B), two datasets, multiple (m,n) decompositions, different context lengths, hardware configurations ([NUM] vs. [NUM] rollout workers), and inference engines (vLLM vs. SGLang).",
+      "clarity_of_writing": "The paper is clearly written, well-structured, and transparent about limitations.",
+      "value_to_research_community": "PCL is computationally lightweight: value model inference takes less than [PCT] of generation time, and value model updates take less than [PCT] of policy update time (Table [REF]).",
+      "contextualization_relative_to_prior_work": "Comparisons include five well-tuned baselines (GRPO, Pre-filter, DS, SPEED, GRESO)."
+    },
+    "blinded_chars": 6379,
+    "prompt_version": "recover_v1"
+  },
+  "16": {
+    "overall_reasoning": "The review is broadly positive: it praises the theoretical contributions as novel, creative, elegant, and rigorous, and calls the experimental validation thorough and compelling. However, the weaknesses identify real gaps — restrictive UI assumptions, limited practical utility of the robustness analysis when true weights are unknown, and limited comparisons to related work — which prevent the review from reading as a full endorsement. The overall stance is positive with addressable but substantive concerns.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 7,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 8,
+      "contextualization_relative_to_prior_work": 6
+    },
+    "evidence": {
+      "originality": "The robustness analysis of PCP/WCP to inaccurate weights (Theorems [NUM]-[NUM]) is novel and practically significant.",
+      "importance_of_research_question": "This fills a clear gap left by PCP.",
+      "claims_well_supported": "The theoretical results are rigorous and well-structured.",
+      "soundness_of_experiments": "Experimental validation is thorough, covering synthetic robustness studies, a causal inference application (NSLM), and multiple real datasets with artificial corruptions.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "This fills a clear gap left by PCP.",
+      "contextualization_relative_to_prior_work": "The comparison to related work on conformal prediction with missing values (Zaffran et al., [YEAR]; [YEAR]) is notably limited."
+    },
+    "blinded_chars": 6204,
+    "prompt_version": "recover_v1"
+  },
+  "14": {
+    "overall_reasoning": "The review is broadly positive: it praises the reformulation as \"simple yet effective,\" the reward design as \"well-motivated,\" and the empirical validation as \"convincing\" and \"thorough.\" However, it raises real, substantive concerns — the non-end-to-end pipeline, the modest novelty of applying GRPO, missing baseline comparisons, and absent computational-cost analysis. None of these are framed as disqualifying; they read as addressable gaps. The overall stance is positive with reservations.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 6,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 7,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "The primary innovation is extending GRPO with a spatial consistency reward, which is a modest conceptual step.",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "Extensive empirical validation across six benchmarks (HCSTVG-v1/v2, ST-Align, MeViS, Charades-STA, TVGBench) provides convincing evidence.",
+      "soundness_of_experiments": "Thorough ablation studies cover visual prompt design (font size, type), mask filtering thresholds, module contributions (visual prompts vs. GRPO vs. SFT), and preprocessing pipeline components.",
+      "clarity_of_writing": "The paper is well-written and the method is clearly explained.",
+      "value_to_research_community": "The reformulation of STVG from coordinate regression to instance ID identification via visual prompts is simple yet effective.",
+      "contextualization_relative_to_prior_work": "Comparison to some recent strong baselines is missing. For instance, VideoGlaMM (Munasinghe et al., [YEAR]) and SA2VA (Yuan et al., [YEAR]) are cited but not compared on STVG benchmarks."
+    },
+    "blinded_chars": 6030,
+    "prompt_version": "recover_v1"
+  },
+  "6": {
+    "overall_reasoning": "The review is broadly enthusiastic: strengths are detailed and substantive (novel formulation, rigorous reward design with proofs, thorough ablations, benchmark creation, cross-architecture validation), while the weaknesses point to real but addressable limitations (synthetic-only data, cold-start circularity, limited UQ baselines, narrow language scope, computational cost). None of the weaknesses are framed as disqualifying, and the questions are constructive. The tone is clearly positive rather than mixed or hesitant.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 8,
+      "soundness_of_experiments": 6,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 8,
+      "contextualization_relative_to_prior_work": 6
+    },
+    "evidence": {
+      "originality": "Novel and practical problem formulation: Rather than suppressing hallucinations, the paper reframes the challenge as making uncertainty explicit through bracketed spans -- a transparent and actionable approach that contrasts sharply with prior work focused on confidence scores or binary refusal.",
+      "importance_of_research_question": "The benchmark fills a gap, as existing OCR benchmarks lack paired ground truth for uncertainty evaluation on heavily degraded documents.",
+      "claims_well_supported": "Thorough ablation studies (Exp2-[NUM]): The counterintuitive finding that character-level cold start + word-level reward yields the best calibration (Tab. [REF]) is well-supported.",
+      "soundness_of_experiments": "Reliance on synthetic degradations only: Blur-OCR uses exclusively synthetic corruptions. While the authors cite prior work... no experiment on real degraded documents is provided, weakening the practical applicability claim.",
+      "clarity_of_writing": "The formal tag semantics (Sec. [REF]) and evaluation protocol (Sec. [REF]) are precisely specified, enabling others to build on this work.",
+      "value_to_research_community": "Introduction of Blur-OCR benchmark with [NUM],[NUM] training and [NUM],[NUM] evaluation images, featuring diverse, randomized degradations at multiple severity levels... The benchmark fills a gap.",
+      "contextualization_relative_to_prior_work": "Limited comparison to uncertainty quantification methods: Only token-level entropy (Manakul et al., [YEAR]) and a simple ensemble baseline are compared. Other established UQ approaches -- conformal prediction, Monte Carlo dropout, Bayesian approximations, or prompting-based self-consistency -- are not evaluated."
+    },
+    "blinded_chars": 6678,
+    "prompt_version": "recover_v1"
+  },
+  "23": {
+    "overall_reasoning": "The review praises the multi-pronged investigation and clear writing, and says the message is important for practitioners. But it consistently notes limited novelty beyond Lawrence et al., calls the central claim \"plausible but not conclusively demonstrated,\" and observes that the most realistic experiment (Graphormer) shows only mixed and modest effects. The tone is warm but measured — positive with substantive reservations, not enthusiastic and not damning.",
+    "severity": "positive",
+    "rating": 6,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 4,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 5,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "Limited novelty beyond Lawrence et al. (2025a), which already introduced the classifier two-sample test for molecular orientation bias. The additional methods (PCA-based orientation mapping, visualization, property-from-orientation regression) are complementary but incremental.",
+      "importance_of_research_question": "The message is important for practitioners, though the core finding is not especially surprising to domain experts.",
+      "claims_well_supported": "The paper's central claim — that non-equivariant models may exploit orientation bias to artificially inflate performance — is plausible but not conclusively demonstrated at a scale that would change how the community evaluates models.",
+      "soundness_of_experiments": "The quantitative non-uniformity measures (KL divergence estimator on SO([NUM]), KS test) are rigorously derived with appropriate manifold corrections (Appendices B, C) and their robustness is empirically validated (Figure [REF]).",
+      "clarity_of_writing": "The paper is clearly written, well-structured, and provides actionable best-practice recommendations.",
+      "value_to_research_community": "The work serves a positive role in promoting rigorous evaluation practices in molecular ML, potentially preventing misleading performance claims.",
+      "contextualization_relative_to_prior_work": "not discussed"
+    },
+    "blinded_chars": 5391,
+    "prompt_version": "recover_v1"
+  },
+  "31": {
+    "overall_reasoning": "The review is admiring of the technical architecture and ambition but raises multiple serious, addressable concerns about reproducibility, dataset opacity, evaluation methodology, and overclaiming. The strengths are substantive and well-articulated, yet the weaknesses go to the core of empirical validation. The tone is balanced — neither endorsing nor dismissing — making this a clear mixed verdict.",
+    "severity": "mixed",
+    "rating": 5,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 4,
+      "soundness_of_experiments": 5,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 6,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "Clean architectural decomposition: Disentangling high-level narrative planning (top-down keyframes) from low-level motion synthesis (bottom-up video) is conceptually sound",
+      "importance_of_research_question": "the paper tackles the important gap between short clip generation and coherent, multi-scene narrative video production — a genuine frontier in video generation research",
+      "claims_well_supported": "Claims may be somewhat overstated relative to demonstrated capability: The paper's framing ('whole-movie generation,' 'feature-length cinematic narratives') suggests capabilities beyond what is shown.",
+      "soundness_of_experiments": "Quantitative evaluation has notable gaps: The user study (Table [REF]) lacks critical methodological details — number of participants, recruitment, inter-annotator agreement, or statistical significance tests are not reported.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "Long-context stress test is a valuable evaluation protocol: Going beyond standard benchmarks to test robustness as context length grows",
+      "contextualization_relative_to_prior_work": "The baseline comparison set is narrow (only IC-LoRA and LCT), omitting relevant works like VideoTetris, StoryDiffusion, and MovieDreamer that are discussed in related work."
+    },
+    "blinded_chars": 7291,
+    "prompt_version": "recover_v1"
+  },
+  "505": {
+    "overall_reasoning": "The review mixes genuine appreciation (well-motivated problem, thoughtful Self-Recognition design, broad experiments, pragmatic FRAG-ip) with substantive criticisms that undercut the paper's claims: unfair baseline comparisons, overstated SOTA claims, shallow theoretical analysis, and a same-model confound in the main experiments. The reviewer is not dismissive but is clearly unconvinced by several central assertions, making this a mixed assessment that leans toward requiring significant revisions.",
+    "severity": "mixed",
+    "rating": 5,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 6,
+      "importance_of_research_question": 6,
+      "claims_well_supported": 4,
+      "soundness_of_experiments": 4,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 5,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "evidence": {
+      "originality": "The problem formulation is well-motivated... The Self-Recognition mechanism for multi-hop reasoning (Section [REF]) is a thoughtful design choice.",
+      "importance_of_research_question": "The problem formulation is well-motivated.",
+      "claims_well_supported": "The paper claims FRAG 'achieves state-of-the-art performance' but the evidence is inconsistent.",
+      "soundness_of_experiments": "Several baselines in Table [REF] use different backbone models... The extractor and generator are the same model (Qwen2-7B-Instruct) in the main experiments, creating a potential confound.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "The retention analysis (Table [REF]) showing >[PCT] golden passage retention with >[PCT] noise filtering provides convincing evidence of extraction quality.",
+      "contextualization_relative_to_prior_work": "RankRAG is cited but its results are only compared in Appendix [REF] (Table [REF]), showing FRAG underperforms RankRAG on PopQA ([NUM] vs [NUM]) despite being presented as achieving 'state-of-the-art.'"
+    },
+    "blinded_chars": 7344,
+    "prompt_version": "recover_v1"
+  },
+  "506": {
+    "overall_reasoning": "The review is clearly negative: it praises motivation and qualitative results but treats the novelty as \"incremental\" and \"below the bar for a top-tier venue,\" calls the scan-video requirement a \"major practical limitation,\" and flags quantitative evaluation as \"very limited\" with only a handful of test sequences. These are substantive, not minor, complaints, so the review reads as a weak-to-moderate reject.",
+    "severity": "critical",
+    "rating": 4,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 4,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 4,
+      "soundness_of_experiments": 4,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 4,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "The core components — 3DGS scene prior, ExAvatar-based human prior, SMPL-X driving, contact loss, normal loss — are all adapted from existing works (Kerbl et al., Moon et al. 2024a, Xue et al. [YEAR]). The main contribution is integration, which is reasonable but falls below the bar for a top-tier venue.",
+      "importance_of_research_question": "4D human-scene reconstruction from monocular video is genuinely important for AR, robotics, and telepresence applications, and the ill-posedness challenge is correctly diagnosed.",
+      "claims_well_supported": "Very limited quantitative evaluation: Only [NUM] out of [NUM] sequences have held-out evaluation views. The baselines are limited to [NUM] methods, and the dataset is self-collected and not publicly available... Statistical significance is impossible to assess with only [NUM] test sequences.",
+      "soundness_of_experiments": "Very limited quantitative evaluation: Only [NUM] out of [NUM] sequences have held-out evaluation views... Insufficient detail on prior acquisition and initialization: The paper does not describe how the scene-scan and human-scan videos are captured, what their quality requirements are, or how sensitive the method is to the quality of these priors.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "Reliance on additional scan videos severely limits practicality: The method requires both a scene-scan video and a human-scan video in addition to the acting video. This is a major practical limitation that is not adequately discussed. For many real-world applications, such auxiliary captures are unavailable, which fundamentally restricts deployment.",
+      "contextualization_relative_to_prior_work": "not discussed"
+    },
+    "blinded_chars": 5458,
+    "prompt_version": "recover_v1"
+  },
+  "32": {
+    "overall_reasoning": "The review is broadly positive: the strengths section is substantive and enthusiastic, praising the empirical grounding, comprehensive experiments, training-free design, ablations, and theoretical appendix. The weaknesses are real — limited novelty relative to Fast-dLLM, hyperparameter sensitivity, narrow baseline comparisons, a somewhat misleading overhead analysis — but they are framed as refinements and addressable gaps, not disqualifying flaws. The reviewer seems to support acceptance with revisions rather than rejection.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 6,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "Limited novelty in the sliding window mechanism: The sliding window over MASK tokens... is conceptually quite similar to Fast-dLLM's block-wise decoding... the distinction feels incremental—the sliding window is essentially a block-wise scheme with flexible block boundaries.",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "The most-attended token heuristic, while empirically supported, has a somewhat weak theoretical backing. Theorem A.9 bounds the excess drift as O(√(d_k)/(R_ℓ√N))... but the proof relies on Assumption A.6... that is not empirically validated. The gap between theory and practice should be acknowledged.",
+      "soundness_of_experiments": "Strong and comprehensive experimental results: The method is evaluated across four model families... and multiple benchmarks... Comparison with related KV caching methods is narrow: DeepCache and dLLM-Cache are compared only in Table [REF] (single benchmark, single model).",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "Training-free and architecture-agnostic design: Elastic-Cache requires no retraining, fine-tuning, or architecture modifications, making it immediately applicable to existing diffusion LLM checkpoints. This is a practical advantage over distillation-based methods like consistency models.",
+      "contextualization_relative_to_prior_work": "Comparison with related KV caching methods is narrow: DeepCache and dLLM-Cache are compared only in Table [REF] (single benchmark, single model). AdaBlock... is discussed briefly in Table [REF] but only in combination with Elastic-Cache. A systematic comparison across all benchmarks would provide a clearer picture of relative merits."
+    },
+    "blinded_chars": 7006,
+    "prompt_version": "recover_v1"
+  },
+  "546": {
+    "overall_reasoning": "The review is enthusiastic about the core idea and theoretical contributions, lists substantial strengths, and frames weaknesses as open questions or missing ablations rather than fatal flaws. The tone is that of a reviewer who wants the paper accepted with minor refinements.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 9,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 7,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 8,
+      "contextualization_relative_to_prior_work": 6
+    },
+    "evidence": {
+      "originality": "Novel combination of spatial and temporal low-rankness: The key insight that gradients across iterations reside in similar subspaces ... is well-motivated and leads to substantial memory savings beyond prior work.",
+      "importance_of_research_question": "the work improves LLM fine-tuning efficiency, which could democratize access to model customization",
+      "claims_well_supported": "The accumulated error analysis ... is helpful but could be more rigorous by showing actual training trajectories.",
+      "soundness_of_experiments": "Comprehensive empirical evaluation: Experiments span [NUM] model families/sizes, [NUM]+ datasets, and multiple optimizer variants ... convincingly demonstrate TeZO-Adam's efficiency.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "This is a significant practical contribution.",
+      "contextualization_relative_to_prior_work": "there is no direct comparison to gradient projection methods like GaLore which also exploit low-rankness. The claim that these are 'orthogonal' ... deserves more discussion."
+    },
+    "blinded_chars": 5310,
+    "prompt_version": "recover_v1"
+  },
+  "532": {
+    "overall_reasoning": "The review is broadly positive: the strengths section is extensive and credits the problem motivation, technical design, experimental validation, and practicality. The weaknesses are real — limited novelty of individual components, narrow baseline comparisons, Chinese-only scope — but none are framed as disqualifying. The questions are genuine clarifications, not attacks. This reads as a clear \"accept with minor revisions\" or \"lean accept,\" firmly in the 6–7 range.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 3,
+    "dimensions": {
+      "originality": 5,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 7,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "Limited novelty of individual components: The extended InfoNCE with multiple positives/negatives is standard in IR literature. Pearson Loss comes directly from Zhang & Li (2024a). PRO is adapted from Peng et al. ([YEAR]). The RankKL loss, while clever, is an incremental adaptation of KL divergence. The primary novelty lies in the integration and the sampling strategy rather than fundamentally new techniques.",
+      "importance_of_research_question": "Well-motivated problem: The paper provides a clear, concrete analysis of why IR and STS conflict during joint training—differences in data structure, label granularity, text length, and evaluation metrics—making the case for task-aware optimization rather than one-size-fits-all contrastive learning.",
+      "claims_well_supported": "Strong experimental validation: The paper evaluates across three distinct backbone models and [NUM] benchmarks, compares against carefully designed baselines (InfoNCE-only, CoSENT-only, Mixed sampling), includes ablation studies of loss components, and provides robustness analysis across batch sizes.",
+      "soundness_of_experiments": "Strong experimental validation: The paper evaluates across three distinct backbone models and [NUM] benchmarks, compares against carefully designed baselines … includes ablation studies … and provides robustness analysis across batch sizes. … The training data scope is limited to CMTEB (primarily Chinese datasets). While this provides a controlled testbed, the paper would benefit from demonstrating generalizability to English benchmarks (e.g., MTEB) …",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "Practical and resource-efficient: CoDiEmb introduces no additional learnable parameters or adapter modules, requires no multi-stage training pipeline, and has comparable GPU memory and training time to standard approaches (Appendix [REF]), making it immediately adoptable.",
+      "contextualization_relative_to_prior_work": "Baseline comparison is somewhat narrow: While the InfoNCE, CoSENT, and Mixed baselines are well-chosen for ablating CoDiEmb's design choices, the paper lacks direct comparison with recent strong unified embedding models such as NV-Embed, GritLM, or instruction-tuned models like INSTRUCTOR."
+    },
+    "blinded_chars": 6332,
+    "prompt_version": "recover_v1"
+  },
+  "557": {
+    "overall_reasoning": "The review acknowledges genuine novelty and a valuable research direction, but the weaknesses are extensive and substantive: the RL component is completely unevaluated, an ablation table is missing, no statistical rigor is present, equations contain copy-paste errors, and the \"ternary\" alignment claim is misleading. The reviewer is unconvinced but not dismissive — the questions suggest the problems might be addressable, though the current evidence is badly insufficient. This is a mixed review leaning negative.",
+    "severity": "mixed",
+    "rating": 4,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 7,
+      "importance_of_research_question": 6,
+      "claims_well_supported": 2,
+      "soundness_of_experiments": 2,
+      "clarity_of_writing": 3,
+      "value_to_research_community": 4,
+      "contextualization_relative_to_prior_work": 6
+    },
+    "evidence": {
+      "originality": "the core idea of using LLMs to transform discrete lab test sequences into clinically meaningful textual trend summaries (Eq. [REF]) is novel and addresses a genuine limitation of purely numerical EHR modeling",
+      "importance_of_research_question": "the general research direction of integrating LLM-generated clinical insights with structured EHR modeling is valuable and could ultimately benefit patient care if developed with appropriate caution",
+      "claims_well_supported": "The RL decision-making component—claimed as a core contribution—is completely unevaluated. No results are presented on testing strategy quality, cost savings, action selection patterns, or comparison against RL baselines",
+      "soundness_of_experiments": "No confidence intervals, standard deviations, or statistical significance tests are reported for any experimental results, which is problematic for clinical ML papers where reliability assessment is essential",
+      "clarity_of_writing": "Equation [REF] contains an apparent typo: the concatenated feature vector is defined as h_z in Eq. [REF], yet Eq. [REF] references h_f in the MLP computation. Similarly, Eqs. [NUM] and [NUM] are identical, suggesting a copy-paste error",
+      "value_to_research_community": "the paper's claims about providing 'actionable clinical decisions' and 'high-precision cost-effective clinical decision support' overstate the current evidence, which could mislead readers about the system's readiness for clinical use",
+      "contextualization_relative_to_prior_work": "The paper evaluates against a reasonably broad set of baselines (LSTM, Transformer, RETAIN, Chet, CGL, tBNA-PR, HAR-LSTM, SHy, Timeline) spanning multiple modeling paradigms"
+    },
+    "blinded_chars": 6488,
+    "prompt_version": "recover_v1"
+  },
+  "26": {
+    "overall_reasoning": "The review is fundamentally positive: it calls the theoretical contribution \"strong\" and \"rigorous,\" the belief mechanism \"novel,\" and the experimental evaluation \"comprehensive\" with \"convincing ablation studies.\" However, the weaknesses are substantive — limited baselines (only PSRO, not Grasper/MT-PSRO), the uniform evader assumption is a \"significant limitation,\" training details are \"insufficiently described,\" and theoretical results hinge on an uncharacterized pure-strategy equilibrium condition. These are real concerns but framed as addressable gaps rather than fatal flaws. The balance suggests a clear accept-leaning posture, around 7-8.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 9,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 6,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 8,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "evidence": {
+      "originality": "first approach to worst-case robust real-time pursuit strategies for graph-based pursuit-evasion games (PEGs) under partial observability",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "Training set details are insufficiently described.",
+      "soundness_of_experiments": "Limited baseline comparisons: The paper compares only against PSRO... the absence of comparisons against these approaches weakens the empirical claims.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "The work has clear positive applications in security (pursuit of intruders, search-and-rescue coordination).",
+      "contextualization_relative_to_prior_work": "The paper compares only against PSRO... Given that the authors cite Grasper... and MT-PSRO... as state-of-the-art methods, the absence of comparisons against these approaches weakens the empirical claims."
+    },
+    "blinded_chars": 6745,
+    "prompt_version": "recover_v1"
+  },
+  "539": {
+    "overall_reasoning": "The review is broadly positive: it calls the SOTA results \"convincing,\" praises the thorough evaluation and ablations, and treats the weaknesses (heuristic guidance, no error bars, post-processing entanglement, missing failure analysis) as real but addressable gaps rather than disqualifying flaws. The tone is constructive throughout, and the reviewer never suggests rejection.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 7,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 8
+    },
+    "evidence": {
+      "originality": "The cluster-based data balancing insight is practical and transferable",
+      "importance_of_research_question": "the work contributes to safer autonomous driving by improving planning in rare/critical scenarios, which is positive",
+      "claims_well_supported": "No standard deviations or confidence intervals are reported for any benchmark scores, making it impossible to assess the statistical significance of the (sometimes narrow) margins.",
+      "soundness_of_experiments": "Thorough empirical evaluation across two benchmarks ... The SOTA results are convincing.",
+      "clarity_of_writing": "The paper is well-written with clear methodology, informative figures",
+      "value_to_research_community": "The cluster-based data balancing insight is practical and transferable ... code, checkpoints, and videos are released for reproducibility.",
+      "contextualization_relative_to_prior_work": "comparisons against a wide range of baselines (IDM, PDM, GameFormer, PlanTF, PLUTO, Diffusion Planner) ... The retrained Diffusion Planner with cluster-based sampling (+[PCT] avg. improvement) provides a clean controlled experiment"
+    },
+    "blinded_chars": 6402,
+    "prompt_version": "recover_v1"
+  },
+  "566": {
+    "overall_reasoning": "The review is genuinely enthusiastic about the conceptual framework, the elegance of the metrics, and the model-organism methodology, calling the temporal insight \"genuinely novel.\" However, it treats the single-dataset/single-architecture validation as a serious limitation and calls the missing in-the-wild results a \"major omission.\" The lack of baselines, statistical rigor, and the questioned baseline-health assumption pull the overall stance into mixed territory — the idea is praised but the execution is seen as insufficient.",
+    "severity": "mixed",
+    "rating": 5,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 4,
+      "soundness_of_experiments": 4,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 6,
+      "contextualization_relative_to_prior_work": 6
+    },
+    "evidence": {
+      "originality": "The 'model organism' methodology is a creative and rigorous approach for controlled validation.",
+      "importance_of_research_question": "could contribute meaningfully to AI safety",
+      "claims_well_supported": "This is a major omission — without this evaluation, the practical value proposition remains largely theoretical.",
+      "soundness_of_experiments": "The experimental validation is limited to a single, narrow dataset (binary-alternation from reasoning-gym) and a single model architecture (Qwen3-4B).",
+      "clarity_of_writing": "The paper is well-written, well-structured, and clearly articulates its contributions.",
+      "value_to_research_community": "the current paper is better viewed as a proof-of-concept than a deployment-ready toolkit",
+      "contextualization_relative_to_prior_work": "No comparison is made to existing CoT faithfulness metrics (e.g., Lanham et al., [YEAR]; Tutek et al., [YEAR]), making it difficult to assess relative advantages."
+    },
+    "blinded_chars": 6737,
+    "prompt_version": "recover_v1"
+  },
+  "558": {
+    "overall_reasoning": "The review is genuinely mixed: it credits the core idea as well-motivated and the theory as valuable, but the first weakness — missing the most directly comparable baseline (TSdiff) — is a serious gap that makes the contribution hard to assess. Empirical improvements are described as \"marginal\" on most datasets, a mathematical error is flagged, and the theoretical assumptions are unvalidated. The reviewer seems to see a paper with some merit but significant flaws that prevent endorsement.",
+    "severity": "mixed",
+    "rating": 4,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 6,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 3,
+      "soundness_of_experiments": 4,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 4,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "evidence": {
+      "originality": "The core idea of jointly denoising historical and future sequences is well-motivated and intuitively appealing",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "The claim in Section [REF] that 'SFdiff learns mathematically same conditional distribution p(x^total|x^hist) = p(x^pred|x^hist)' is mathematically incorrect",
+      "soundness_of_experiments": "Empirical improvements are marginal on [NUM] of [NUM] datasets. On Exchange, SFdiff-CFG ([NUM]) ties with Transformer MAF, VES, and VAR.",
+      "clarity_of_writing": "The loss function notation in Section [REF] is ambiguous: l(θ) is defined as a squared L2 norm (scalar), yet a Hadamard product with mask m is applied",
+      "value_to_research_community": "making it difficult to assess what SFdiff adds beyond prior total-sequence generation methods",
+      "contextualization_relative_to_prior_work": "The most directly comparable baseline — TSdiff (Kollovieh et al., 2023b), which also generates the complete sequence conditioned on history — is not included in the experimental comparison"
+    },
+    "blinded_chars": 5025,
+    "prompt_version": "recover_v1"
+  },
+  "575": {
+    "overall_reasoning": "This review is genuinely appreciative of the practical motivation and experimental thoroughness but is unconvinced about the technical depth. The weaknesses section raises substantive concerns about novelty (\"relatively thin\"), the oracle-style nature of DS-AURC, and under-explored prior work (SIRC). The tone is respectful and constructive, not dismissive, but the concerns are real and weighty — this reads as a borderline accept/weak accept, around a 6.",
+    "severity": "mixed",
+    "rating": 6,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 5,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 7,
+      "value_to_research_community": 6,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "evidence": {
+      "originality": "The core technical contribution — evaluating with two thresholds instead of one — is relatively thin. ... The mathematical novelty is limited.",
+      "importance_of_research_question": "The paper addresses a genuine practical gap: OOD detection and failure prediction are typically evaluated separately, yet real-world deployment requires handling both simultaneously. The unified evaluation perspective is well-motivated.",
+      "claims_well_supported": "The paper does not discuss how realistic this bound is or whether a single fixed threshold pair can approach this optimistic curve in practice.",
+      "soundness_of_experiments": "The experimental evaluation is comprehensive, covering multiple architectures (ResNet-[NUM], DeiT-B), multiple training strategies ... and a wide range of post-hoc OOD methods",
+      "clarity_of_writing": "The proposed DS-F1 and DS-AURC metrics are clearly defined, mathematically well-grounded, and come with formal guarantees",
+      "value_to_research_community": "The finding that post-hoc OOD scores provide notable gains under far-OOD but only marginal benefits under near-OOD conditions ... is a practically valuable insight",
+      "contextualization_relative_to_prior_work": "The relationship to prior work on selective classification, particularly SIRC (Xia & Bouganis, [YEAR]), is under-explored."
+    },
+    "blinded_chars": 5587,
+    "prompt_version": "recover_v1"
+  },
+  "572": {
+    "overall_reasoning": "The review is broadly positive: it praises the novelty, experimental rigor, clear presentation, and diagnostic analyses in detail. The weaknesses — hyperparameter sensitivity, theoretical underdevelopment, inconsistent VGG16 mask stability, computational overhead, and missing warm-up ablation — are framed as addressable limitations rather than fatal flaws. The overall tone is one of endorsement with reservations that could be handled in revision, placing it in the \"positive\" range.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 7,
+      "soundness_of_experiments": 8,
+      "clarity_of_writing": 8,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 8
+    },
+    "evidence": {
+      "originality": "the paper introduces the concept of score-space sharpness minimization for adversarial pruning, which is a genuinely new combination of ideas",
+      "importance_of_research_question": "more robust and compact models benefit resource-constrained and safety-critical deployments",
+      "claims_well_supported": "Comprehensive and rigorous experimental evaluation ... The theoretical motivation for score-space (vs. weight-space) perturbations is underdeveloped.",
+      "soundness_of_experiments": "Comprehensive and rigorous experimental evaluation: the method is tested on three datasets (CIFAR-[NUM], SVHN, ImageNet), five architectures ... four sparsity levels ... and three adversarial pruning methods. Evaluation uses AutoAttack",
+      "clarity_of_writing": "Clear presentation: Algorithm [NUM] and Algorithm [NUM] are well-structured and easy to follow. Figure [REF] effectively summarizes the three key claims",
+      "value_to_research_community": "a plug-in method ... consistent robustness improvements ... The societal impact is positive, as more robust and compact models benefit resource-constrained and safety-critical deployments",
+      "contextualization_relative_to_prior_work": "This is clearly distinguished from prior work on weight-space sharpness (AWP, SAM) and from sharpness-aware pruning for clean models (Na et al., [YEAR]; Bair et al., [YEAR])"
+    },
+    "blinded_chars": 6929,
+    "prompt_version": "recover_v1"
+  },
+  "577": {
+    "overall_reasoning": "The review is broadly positive — it praises the problem framing, the principled framework, strong empirical results, and thorough ablations. However, the weaknesses are substantive: computational cost opacity, brittle heuristics for destructive-action detection, heavy dependency on unablated external components, lack of quantitative failure analysis, and questionable fairness of baseline comparisons. These are real concerns but none are framed as disqualifying; they read as addressable gaps that a revision could fix. Overall the review lands in the positive-but-reservations zone.",
+    "severity": "positive",
+    "rating": 6,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 5,
+      "soundness_of_experiments": 6,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 8
+    },
+    "evidence": {
+      "originality": "Excellent problem framing: The paper clearly identifies five specific, well-motivated challenges (low-quality actions, redundancy, fragile reversibility, destructive actions, computational overhead) that limit existing tree-search web agents, and each is addressed by a corresponding component.",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "Computational cost transparency is lacking: While the paper claims efficiency advantages over MCTS-based methods, it never reports total LLM calls, wall-clock time, or token costs per task.",
+      "soundness_of_experiments": "Fairness of baseline comparisons: Table [REF] compares against baselines with different search paradigms (BFS vs. MCTS) and different budget definitions ('per iteration' vs. 'per sub-task' vs. 'overall'). The search budget of [NUM] for WebOperator may not be directly comparable to WebPilot's [NUM] per sub-task, depending on the number of sub-tasks. This makes the head-to-head comparison less conclusive than it appears.",
+      "clarity_of_writing": "not discussed",
+      "value_to_research_community": "On WebArena, WebOperator achieves [PCT] SR, substantially outperforming Branch-n-Browse ([PCT]) and WebPilot ([PCT]).",
+      "contextualization_relative_to_prior_work": "Clear feature comparison: Table [REF] effectively positions WebOperator against prior work across six key capabilities, making the novelty claims specific and verifiable."
+    },
+    "blinded_chars": 7292,
+    "prompt_version": "recover_v1"
+  },
+  "585": {
+    "overall_reasoning": "The review acknowledges an important, timely problem and credits some conceptual contributions (distinction from membership inference, practical demonstrations), but the weaknesses dominate: the theoretical foundation is called post-hoc rationalization, the perturbation strategies are called semantically crude, comparisons are too limited to support SOTA claims, and the definition of memorization being operationalized is called ambiguous. The tone is measured but unconvinced — the reviewer wants substantially more evidence and rigor before endorsing the work.",
+    "severity": "mixed",
+    "rating": 4,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 6,
+      "importance_of_research_question": 8,
+      "claims_well_supported": 4,
+      "soundness_of_experiments": 4,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 5,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "evidence": {
+      "originality": "The IPSH is conceptually intuitive and the connection between perturbation sensitivity and memorization-as-brittle-recall is well-motivated through the formal framework (GFD, epsilon-neighborhood).",
+      "importance_of_research_question": "Addresses an important, timely, and practically significant problem: detecting memorization in black-box commercial LLMs where training data is unavailable.",
+      "claims_well_supported": "The claim of 'state-of-the-art' parity is supported by only one small-scale experiment.",
+      "soundness_of_experiments": "Bit flips can produce nonsense tokens that degrade any model's performance, making it unclear whether sensitivity reflects memorization or simply the model's exposure to corrupted inputs during training.",
+      "clarity_of_writing": "The definition of memorization being operationalized remains ambiguous.",
+      "value_to_research_community": "The method cannot distinguish between benign memorization (e.g., canonical texts) and harmful memorization (e.g., PII), which limits practical utility for privacy auditing.",
+      "contextualization_relative_to_prior_work": "Beyond the ACR comparison on [NUM] samples, there is no evaluation against methods like those of Carlini et al. ([YEAR]), Golchin & Surdeanu ([YEAR]), or Zhou et al. ([YEAR])."
+    },
+    "blinded_chars": 5951,
+    "prompt_version": "recover_v1"
+  },
+  "30": {
+    "overall_reasoning": "The review is broadly enthusiastic — the strengths section is long, detailed, and uses language like \"creative and theoretically grounded,\" \"particularly insightful,\" and \"clearly written.\" The weaknesses are real (strong theoretical assumptions, missing baselines, selection bias concerns) but are framed as addressable gaps rather than fatal flaws. This reads like a 7: positive with substantive but surmountable concerns. No dimension is treated as disqualifying.",
+    "severity": "positive",
+    "rating": 7,
+    "confidence_in_recovery": 4,
+    "dimensions": {
+      "originality": 8,
+      "importance_of_research_question": 5,
+      "claims_well_supported": 6,
+      "soundness_of_experiments": 7,
+      "clarity_of_writing": 9,
+      "value_to_research_community": 7,
+      "contextualization_relative_to_prior_work": 7
+    },
+    "evidence": {
+      "originality": "Novel and well-motivated combination of flow matching generative models with RL-based LLM training for explanation generation. The idea of using a rectified flow to denoise proxy LLM rewards and recover underlying human reward distributions is creative and theoretically grounded.",
+      "importance_of_research_question": "not discussed",
+      "claims_well_supported": "The theoretical analysis relies on a strong assumption that proxy LLM noise follows the same functional form as the flow's base distribution (Gaussian). The authors discuss this limitation in Appendix [REF] but the practical gap between this assumption and real-world proxy LLM errors is not empirically characterized.",
+      "soundness_of_experiments": "The AI2-THOR benchmark results (Table [REF]) have several missing baselines (Proxy LLM, PPO, DPO, CoT+SFT), which limits the strength of conclusions on this benchmark.",
+      "clarity_of_writing": "The paper is clearly written, well-structured, and the architectural innovations (flow tokens, cross-attention with LLM embeddings) are described in sufficient detail for reproducibility.",
+      "value_to_research_community": "Human evaluation with [NUM] participants provides important validation beyond automated metrics, showing that the method's explanations are perceived as more logically sound, actionable, and less cognitively demanding.",
+      "contextualization_relative_to_prior_work": "Comprehensive experimental evaluation spanning both RL domains (SMAC, AI2-THOR) and LLM benchmarks (MMLU, MathQA), with comparisons against a wide range of baselines including RLHF variants (PPO, DPO, KTO), RLAIF (Skywork), reasoning frameworks (CoT+SFT, ReFT), and strong proprietary models (DeepSeek-R1, o3-mini)."
+    },
+    "blinded_chars": 6210,
+    "prompt_version": "recover_v1"
+  }
+}

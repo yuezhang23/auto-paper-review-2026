@@ -105,3 +105,24 @@ def test_ratio_threshold_is_enforced():
     long_span = "No n-gram overlap baseline is reported. " + "and something entirely absent " * 4
     assert not T.contains(long_span, REVIEW)
     assert T.contains("No n-gram overlap baseline is reported.", REVIEW)
+
+
+def test_ocr_line_break_hyphenation_does_not_defeat_a_faithful_quote():
+    """Our markdown carries 'long- range' from the PDF converter; models quote 'long-range'.
+
+    Found while verifying novelty-claim quotes: 53% of them failed on this artifact alone.
+    """
+    paper = ("We refer to this step as top- down keyframe planning, ensuring long- range "
+             "coherence across spatio- temporal dynamics.")
+    quote = ("We refer to this step as top-down keyframe planning, ensuring long-range "
+             "coherence across spatio-temporal dynamics.")
+    assert T.contains(quote, paper)
+
+
+def test_the_hyphen_rule_does_not_make_unrelated_text_match():
+    assert not T.contains("a completely different sentence about datasets",
+                          "We refer to this step as top- down keyframe planning.")
+
+
+def test_an_ordinary_hyphenated_word_is_still_matched_normally():
+    assert T.contains("the n-gram baseline", "We add the n-gram baseline in Table 2.")

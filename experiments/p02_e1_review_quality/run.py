@@ -77,8 +77,11 @@ def measure(corpus: Corpus, arm_ids: Sequence[str], *, base: str, n_boot: int, s
             loaded = loader.load(paper)
             if not loaded.ok or not loaded.structured:
                 continue
-            per_paper[paper.stem] = M.paper_metrics(paper, loaded.structured,
-                                                    section_titles=titles[paper.stem])
+            per_paper[paper.stem] = M.paper_metrics(
+                paper, loaded.structured, section_titles=titles[paper.stem],
+                # The holdout arm is itself one of the human reviews; leaving it in the
+                # ROUGE reference set would score it against its own text.
+                exclude_reviewers=loaded.from_reviewers)
         if per_paper:
             by_arm[arm_id] = per_paper
         else:

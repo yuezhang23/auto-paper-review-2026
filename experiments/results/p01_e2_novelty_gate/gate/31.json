@@ -1,0 +1,162 @@
+{
+  "stem": "31",
+  "title": "Captain Cinema: Towards Short Movie Generation",
+  "pool": {
+    "n_total": 15,
+    "n_kept": 15,
+    "n_cited": 15,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "31",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We present Captain Cinema, a generation framework for short movie generation. Given a detailed textual description of a movie storyline, our approach firstly generates a sequence of keyframes that outline the entire narrative, which ensures long-range coherence in both the storyline and visual appearance (e.g., scenes and characters). We refer to this step as top-down keyframe planning. These keyframes then serve as conditioning signals for a video synthesis model, which supports long context learning, to produce the spatio-temporal dynamics between them. This step is referred to as bottom-up video synthesis.",
+        "claim": "A two-stage framework for short movie generation that first produces a sequence of narrative keyframes (top-down planning) and then interpolates full video conditioned on those keyframes (bottom-up synthesis).",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Short movie generation from textual storyline descriptions, requiring multi-scene narrative coherence and visual consistency across long durations.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Central to this design is GoldenMem, a memory mechanism that selectively retains and compresses contextual information from past keyframes. By summarizing long histories without exceeding memory budgets, GoldenMem preserves character and scene consistency across multiple scenes with super-long context, enabling scalable generation of multi-scene videos.",
+        "claim": "GoldenMem: a memory mechanism that selectively retains and compresses contextual information from past keyframes to preserve character and scene consistency across multiple scenes under super-long context without exceeding memory budgets.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Long-context video generation for multi-scene cinematic works, where memory mechanisms must handle super-long keyframe histories while preserving character identity and scene appearance.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "To support stable and efficient generation of multi-scene long narrative cinematic works, we introduce an interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT), specifically adapted for long-context video data.",
+        "claim": "An interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) adapted to long-context video data for multi-scene cinematic generation.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Training MM-DiT-based video generation models on long-context, multi-scene cinematic video data, where prior training strategies lack stability and efficiency at such context lengths.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "Although Diffusion Forcing (Chen et al., 2024a), LTX-Video (HaCohen et al., 2024a) and Pusa (Liu & Liu, 2025) support multi-keyframe conditioning, they remain confined to single-shot scenarios. By contrast, our approach addresses multi-shot interleaved conditioning, explicitly modeling cross-shot coherence for long-form video generation.",
+        "claim": "Multi-shot interleaved conditioning for video generation — explicitly modeling cross-shot coherence, going beyond prior work that supports only single-shot multi-keyframe conditioning.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Video generation conditioned on interleaved keyframes spanning multiple shots; prior methods (Diffusion Forcing, LTX-Video, Pusa) only handle single-shot multi-keyframe conditioning.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "Different from (Guo et al., 2025; Huang et al., 2024a) trained on single-scene data, we directly learn the movie generation task from entire movies.",
+        "claim": "Training movie generation models directly from entire full-length movies rather than from single-scene data.",
+        "claim_type": "task",
+        "strength": "first",
+        "setting": "Movie-scale video generation training; prior work trains only on single-scene data, while this work trains on processed full movies (approximately 500 hours).",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C06",
+        "quote": "our framework explicitly disentangles long-form generation into (i) interleaved keyframe synthesis and (ii) multi-frame-conditioned video completion. This design achieves state-of-the-art results in long narrative movie generation, offering superior visual fidelity, temporal coherence, and robustness to super-long context conditions.",
+        "claim": "Explicit disentanglement of long-form video generation into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video completion, achieving state-of-the-art results in long narrative movie generation.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Long narrative movie generation requiring both visual fidelity and temporal coherence over super-long context conditions; compared against existing narrative visual generation methods.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 6,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "db59d37894ad0af3"
+  },
+  "verdicts": {
+    "stem": "31",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P14 (MovieDreamer) proposes 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity.' Its approach 'utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering.' This is the same two-stage paradigm: top-down planning via keyframe-like visual tokens (narrative coherence), then bottom-up synthesis via diffusion. Setting matches: long-duration/movie-scale video generation from narrative descriptions, requiring multi-scene coherence.",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P14"
+        ],
+        "evidence": "Our approach utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering."
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "GoldenMem is a dedicated memory mechanism that selectively retains and compresses past keyframe information for character/scene consistency under super-long context. P09 (Long Context Tuning) expands attention across shots but does not propose a memory compression/retention module. P14 (MovieDreamer) uses autoregressive models for narrative coherence but without a named memory mechanism. P13 (StoryDiffusion) uses Consistent Self-Attention for long-range consistency but is not a memory compression mechanism. No candidate proposes a selective memory retention-and-compression module for keyframe histories in multi-scene video generation.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "The claim is specifically about an interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) on long-context multi-scene data. P09 (Long Context Tuning) does introduce a training paradigm (LCT) with interleaved 3D position embedding for multi-shot video diffusion models. However, P09 does not mention MM-DiT architecture; it works with generic pre-trained single-shot video diffusion models. No candidate addresses training strategies specifically for the MM-DiT architecture on long-context cinematic data. The architectural specificity (MM-DiT) is central to the claim, and no candidate matches this.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "P09 (Long Context Tuning) explicitly addresses multi-shot video generation with cross-shot conditioning: 'Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation.' This directly models cross-shot coherence with interleaved conditioning across multiple shots—exactly what C04 claims as novel. The claim itself concedes LTX-Video only handles single-shot; P09 goes beyond that.",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P09"
+        ],
+        "evidence": "Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation."
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "C05 claims training directly on entire full-length movies (~500 hours) rather than single-scene data. P03 (VideoAuteur) works with a cooking video dataset—different domain, not full movies. P09 trains on multi-shot scenes, not full-length movies. P15 (Long-Context Autoregressive Video Modeling) mentions 'training directly on long videos' but this is about long-context video modeling generally, not training on processed full movies as a deliberate dataset strategy. No candidate describes training on full-length cinematic movies at ~500-hour scale.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C06",
+        "reasoning": "This claim describes explicit disentanglement into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video completion. P14 (MovieDreamer) proposes exactly this: 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering' where autoregressive models handle global narrative coherence (keyframe synthesis) and diffusion models handle rendering (video completion from those keyframes). The two-stage disentanglement is the core contribution of P14, and the settings match: long narrative video/movie generation requiring visual fidelity and temporal coherence.",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P14"
+        ],
+        "evidence": "We propose MovieDreamer, a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity."
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 6,
+    "counts": {
+      "novel": 3,
+      "narrowed": 0,
+      "anticipated": 3,
+      "unjudged": 0
+    },
+    "n_judged": 6,
+    "novelty_support": 0.5,
+    "anticipated_rate": 0.5,
+    "pool_adequacy": "adequate",
+    "n_candidates": 15
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

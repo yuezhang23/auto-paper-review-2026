@@ -1,0 +1,105 @@
+{
+  "stem": "539",
+  "title": "FlowDrive: moderated flow matching with data balancing for trajectory planning",
+  "pool": {
+    "n_total": 24,
+    "n_kept": 24,
+    "n_cited": 24,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "539",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We identify the impact of unbalanced training data on planning performance and propose a data-balancing strategy to improve robustness to rare scenarios.",
+        "claim": "A cluster-based trajectory reweighting strategy for balancing training data in imitation-learning-based planners, improving robustness to rare/underrepresented driving scenarios.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Imitation-learning-based trajectory planning for autonomous driving; training data drawn from standard driving datasets (nuPlan, interPlan) exhibiting long-tailed distributions of driving maneuvers.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "we present FlowDrive, a flow-matching trajectory planner that efficiently generates feasible driving trajectories for autonomous vehicles.",
+        "claim": "A conditional rectified-flow-based trajectory planner that directly maps noise to trajectory distributions with few flow-matching steps, applying flow matching (rather than diffusion) to autonomous driving trajectory planning.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Trajectory planning for autonomous driving; generative-model-based planners; few-step sampling via rectified flow matching (as opposed to multi-step diffusion denoising).",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We introduce a guidance mechanism that steers FlowDrive's outputs to produce more diverse trajectory samples.",
+        "claim": "A moderated, in-the-loop guidance mechanism that injects small perturbations between flow-matching steps at inference time to systematically increase trajectory diversity while remaining scene-consistent.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Flow-matching-based trajectory planning for autonomous driving; inference-time guidance for trajectory diversity; scene-consistent perturbation during flow integration.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "d3cfa9dc32f28d82"
+  },
+  "verdicts": {
+    "stem": "539",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The closest candidate is P09 ('Towards Balanced Behavior Cloning from Imbalanced Datasets'), which addresses data imbalance in imitation learning through reweighting. However, P09 operates in a general robotics/behavior-cloning setting, not autonomous driving trajectory planning, and does not describe a cluster-based trajectory reweighting strategy. P01, P06, and P20 all address imitation-based driving planners but none propose cluster-based data reweighting for balancing long-tailed maneuver distributions. P01 uses contrastive learning and data augmentations; P06 studies feature selection and augmentations; P20 focuses on collision data integration. None matches the specific mechanism. P09 is conceptually adjacent but in a different domain (robotics manipulation, not driving).",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The closest candidates are P17 (FlowMP), which uses conditional flow matching for robot planning, and P12 (DiffusionDrive), which uses a truncated diffusion model for end-to-end autonomous driving. P17 applies flow matching to robot motion planning, not autonomous driving trajectory planning — adjacent domain. P12 uses diffusion (not flow matching) for driving. P05 and P08 introduce flow matching and rectified flow respectively but are general generative modeling works with no driving application. P22 improves rectified flow training but is domain-agnostic. No candidate combines rectified flow matching with autonomous driving trajectory planning in a matched setting.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "The closest candidate is P19 ('On the Guidance of Flow Matching'), which proposes a general framework for guidance in flow matching models. However, P19 is a general-purpose guidance framework (covering classifier-based, classifier-free, and training-free variants), not a moderated in-the-loop perturbation mechanism specifically designed to increase trajectory diversity while maintaining scene consistency in autonomous driving. P03 ('Words in Motion') modifies hidden states at inference for motion forecasting with transformers, but uses a different paradigm (control vectors, not flow matching perturbations). P10 covers classifier-free guidance for diffusion models, not flow matching. No candidate describes injecting small perturbations between flow-matching steps at inference time for trajectory diversity in driving.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 3,
+    "counts": {
+      "novel": 3,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 3,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "adequate",
+    "n_candidates": 24
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

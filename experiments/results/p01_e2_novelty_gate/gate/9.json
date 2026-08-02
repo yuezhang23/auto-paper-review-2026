@@ -1,0 +1,156 @@
+{
+  "stem": "9",
+  "title": "Segment Any Events with Language",
+  "pool": {
+    "n_total": 15,
+    "n_kept": 15,
+    "n_cited": 15,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "9",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We introduce SEAL, the first Semantic-aware Segment Any Events framework that addresses Open-Vocabulary Event Instance Segmentation (OV-EIS).",
+        "claim": "SEAL is the first framework to address the Open-Vocabulary Event Instance Segmentation (OV-EIS) task.",
+        "claim_type": "task",
+        "strength": "first",
+        "setting": "Open-vocabulary instance segmentation on event camera data; any prior work claiming OV-EIS would refute this.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "To the best of our knowledge, this work represents the first attempt to address OV-EIS that supports free-form of language queries including noun-level and sentence-level expressions.",
+        "claim": "First to support free-form language queries (both noun-level and sentence-level) for event instance segmentation.",
+        "claim_type": "task",
+        "strength": "first",
+        "setting": "Event instance segmentation with free-form language queries at both noun and sentence granularity; closed-vocabulary or semantic-only methods do not refute.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "our model presents a unified framework to support both event segmentation and open-vocabulary mask classification at multiple levels of granularity, including instance-level and part-level.",
+        "claim": "A unified framework that jointly performs event segmentation and open-vocabulary mask classification at both instance-level and part-level granularity.",
+        "claim_type": "method",
+        "strength": "unification",
+        "setting": "Event-based segmentation; prior works handle either class-agnostic segmentation or semantic segmentation but not both instance-level and part-level open-vocabulary classification in one model.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We propose a novel multimodal learning framework named as MHSG, and a light-weight multimodal fusion network to effectively learn open-vocabulary capabilities.",
+        "claim": "The Multimodal Hierarchical Semantic Guidance (MHSG) framework and its accompanying light-weight multimodal fusion network are novel architectures for learning open-vocabulary event representations.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Open-vocabulary learning for event data; the MHSG exploits vision-language foundation model knowledge across multiple granularity levels with a parameter-efficient fusion network.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "To enable thorough evaluation on OV-EIS, we curate four benchmarks that cover label granularity from coarse to fine class configurations and semantic granularity from instance-level to part-level understanding.",
+        "claim": "Four new curated benchmarks for OV-EIS evaluation, spanning coarse-to-fine label granularity and instance-level to part-level semantic granularity.",
+        "claim_type": "resource",
+        "strength": "first",
+        "setting": "Benchmarks for open-vocabulary event instance segmentation; prior event segmentation benchmarks are either closed-set, single-class, or semantic-only.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C06",
+        "quote": "In the Appendix, we further present a simple variant of our SEAL achieving generic spatiotemporal OV-EIS that does not require any visual prompts from users in the inference.",
+        "claim": "A variant of SEAL that performs generic spatiotemporal OV-EIS without requiring user-provided visual prompts at inference time.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Open-vocabulary event instance segmentation; the variant removes the visual prompt requirement, enabling fully automatic spatiotemporal segmentation.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 6,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "98adbe7374e7d179"
+  },
+  "verdicts": {
+    "stem": "9",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The claim asserts SEAL is the first to address Open-Vocabulary Event Instance Segmentation (OV-EIS). I examined all 15 candidates. P06 (SIS-Challenge) covers event-based spatio-temporal instance segmentation but with 'defined object classes' — i.e., closed-vocabulary. P10 (EventVL) is an event-based MLLM for semantic understanding but not instance segmentation. P11 (EventCLIP) does zero-shot event-based object recognition, not segmentation. P07 (SOLE) does OV-3DIS on point clouds, not event data. No candidate proposes or addresses the OV-EIS task; the pool lacks any work at the intersection of open-vocabulary segmentation and event cameras.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim is about supporting free-form language queries (noun-level and sentence-level) specifically for event instance segmentation. P10 (EventVL) is the closest candidate — a generative event-based MLLM that could in principle accept language queries — but its abstract describes semantic understanding, not instance segmentation. P11 (EventCLIP) uses CLIP for zero-shot event recognition but is classification-only. P07 (SOLE) does free-form language for 3D instance segmentation but on point clouds, not event data. No candidate combines free-form language queries with event instance segmentation.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "This claim is about a unified framework for event segmentation with open-vocabulary mask classification at both instance-level and part-level. P12 (Semantic-SAM) does multi-granularity segmentation and recognition on RGB images, but not on event data — the modality mismatch is fundamental. P06 addresses event instance segmentation but is closed-vocabulary and doesn't include part-level granularity. No candidate jointly does instance-level and part-level open-vocabulary classification on event data in a single model.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "This is a specific architectural claim about MHSG and its lightweight multimodal fusion network for open-vocabulary event representations. The closest candidates are P11 (EventCLIP) and P10 (EventVL). EventCLIP adapts CLIP to event data via a feature adapter for object recognition — it shares the general idea of leveraging VLMs for events, but targets classification, not segmentation, and uses a single-level adaptation rather than hierarchical multi-granularity guidance. EventVL is a generative MLLM for events but does not describe hierarchical semantic guidance or a parameter-efficient fusion network. Neither anticipates the specific MHSG architecture in a matched segmentation setting.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "The claim is about four new curated benchmarks for OV-EIS evaluation. P06 (SIS-Challenge) provides an event-based instance segmentation benchmark, but it is closed-vocabulary ('defined object classes'). P02 (DDD17) is an autonomous driving dataset with DAVIS sensor data, not an OV-EIS benchmark. No candidate offers open-vocabulary event instance segmentation benchmarks spanning coarse-to-fine and instance-to-part granularity.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C06",
+        "reasoning": "The claim describes a SEAL variant for fully automatic spatiotemporal OV-EIS without user-provided visual prompts. Since no candidate in the pool addresses OV-EIS at all (see C01), there is naturally no candidate that explores prompt-free variants of OV-EIS. P06's challenge may involve spatiotemporal instance segmentation but is closed-vocabulary and prompt-based methods aren't discussed in the abstract. No match.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 6,
+    "counts": {
+      "novel": 6,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 6,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 15
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

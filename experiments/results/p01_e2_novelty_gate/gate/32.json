@@ -1,0 +1,141 @@
+{
+  "stem": "32",
+  "title": "Attention Is All You Need for KV Cache in Diffusion LLMs",
+  "pool": {
+    "n_total": 46,
+    "n_kept": 40,
+    "n_cited": 40,
+    "n_retrieved": 0,
+    "truncated": true
+  },
+  "claims": {
+    "stem": "32",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We propose Elastic-Cache, the first (to our best knowledge) adaptive, layer-aware KV refresh policy for diffusion LLMs that jointly decides when to recompute (attention-aware drift test) and where to recompute (depth-selective updates).",
+        "claim": "Elastic-Cache is the first adaptive, layer-aware KV cache refresh policy for diffusion LLMs that jointly optimizes both when (via attention-aware drift test) and where (via depth-selective updates) to recompute.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "KV cache management for diffusion large language models (DLMs) during iterative denoising decoding, where the policy must be training-free and architecture-agnostic.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "We diagnose redundancy in diffusion LLM decoding and introduce KV drift as a principled signal for adaptive cache management.",
+        "claim": "KV drift — the step-to-step change in cached keys and values — is introduced as a principled signal to drive adaptive KV cache management in diffusion LLMs.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "Diffusion large language model decoding, where KV states evolve across denoising steps under bidirectional attention.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We develop block-wise MASK caching to eliminate needless updates outside the prediction window.",
+        "claim": "Block-wise MASK caching eliminates redundant KV recomputation for distant MASK tokens that lie outside the active prediction window and serve mainly as a length-bias prior.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Diffusion LLM decoding, where distant MASK tokens have negligible attention influence on the current unmasking decision.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "the most-attended token exhibits the smallest KV drift, providing a conservative lower bound on cache change for other tokens. Monitoring this drift yields a reliable, low-overhead trigger for deciding whether a global refresh is warranted.",
+        "claim": "The most-attended token exhibits the smallest KV drift, enabling a conservative, low-overhead drift test that serves as a reliable refresh trigger without monitoring all tokens.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "Iterative denoising in diffusion LLMs, where attention distributions are computed at each step and KV states drift heterogeneously across tokens.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C05",
+        "quote": "KV dynamics increase with depth, suggesting that selective refresh starting from deeper layers is sufficient",
+        "claim": "KV drift increases with layer depth in diffusion LLMs, so selective recomputation starting from deeper layers (above a learned boundary) is sufficient — shallow layers can reuse cached KV.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "Transformer-based diffusion LLM decoding under bidirectional attention, where shallow layers stabilize quickly and deeper layers continue adjusting semantic dependencies.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 0.8,
+    "prompt_version": "claims_v1",
+    "input_hash": "cd5c2b34b60bcef5"
+  },
+  "verdicts": {
+    "stem": "32",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P07 (dLLM-Cache), P25 (Fast-dLLM), and P31 (dKV-Cache) all propose KV-cache mechanisms for diffusion LLMs in the exact same setting. P07 observes token stability across steps; P25 proposes block-wise approximate KV cache; P31 uses per-token representation dynamics to drive a delayed caching strategy. However, none of these works combine (a) an attention-aware drift test to decide *when* to refresh with (b) depth-selective updates to decide *where* to recompute. P31's 'conditioned caching' could condition on many things but its abstract does not mention layer depth or a learned depth boundary. The joint optimization of both dimensions appears unanticipated by this pool.",
+        "setting_match": "matched",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "P31 (dKV-Cache) explicitly states: 'Our approach is motivated by the observation that different tokens have distinct representation dynamics throughout the diffusion process. Accordingly, we propose a delayed and conditioned caching strategy for key and value states.' This is the same core idea — using how KV states change across denoising steps as a signal to drive adaptive caching. The paper may formalize this as 'KV drift' with a specific metric, but the principle of using step-to-step representation dynamics as a caching signal is already introduced by P31 in a matched setting (KV cache for diffusion LLM decoding).",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P31"
+        ],
+        "evidence": "different tokens have distinct representation dynamics throughout the diffusion process. Accordingly, we propose a delayed and conditioned caching strategy for key and value states."
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P25 (Fast-dLLM) proposes 'block-wise approximate KV Cache' and P14 (AdaBlock-dLLM) proposes adaptive block sizes for semi-AR dLLM decoding, both in a matched setting. However, neither specifically addresses redundant KV recomputation for *distant MASK tokens outside the active prediction window*. P25's block-wise mechanism is about approximating KV for blocks generally, not about identifying that distant MASK tokens have negligible attention influence and serve mainly as a length-bias prior. P14 focuses on confidence-based adaptive block sizing, not on MASK-token-specific caching. The specific insight about distant MASK tokens is novel.",
+        "setting_match": "matched",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "P31 (dKV-Cache) observes heterogeneous representation dynamics across tokens but does not link low drift specifically to the most-attended token. P07 (dLLM-Cache) notes that 'most tokens remain stable' but does not identify the most-attended token as having the smallest drift. No candidate in the pool makes this specific empirical observation linking attention magnitude to KV drift magnitude in diffusion LLM decoding. The claim is novel against this pool.",
+        "setting_match": "matched",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "None of the directly relevant candidates (P07, P25, P31, P14) analyze KV drift as a function of layer depth. P31 discusses token-level dynamics but not depth; P07 discusses token stability but not across layers. The observation that KV drift systematically increases with layer depth — motivating selective recomputation from deeper layers — is not made by any listed prior work in this matched setting (Transformer-based diffusion LLM decoding).",
+        "setting_match": "matched",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 1,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 0.8,
+    "anticipated_rate": 0.2,
+    "pool_adequacy": "adequate",
+    "n_candidates": 40
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

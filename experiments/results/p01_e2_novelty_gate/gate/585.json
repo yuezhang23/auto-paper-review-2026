@@ -1,0 +1,141 @@
+{
+  "stem": "585",
+  "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
+  "pool": {
+    "n_total": 16,
+    "n_kept": 16,
+    "n_cited": 16,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "585",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "we propose the following Input Perturbation Sensitivity Hypothesis (IPSH): For a given model, task, and data point, if the model has memorized the data point, then its task performance will be sensitive to perturbations of that data point.",
+        "claim": "Introduces the Input Perturbation Sensitivity Hypothesis (IPSH), which posits that memorization manifests as performance fragility under input perturbation.",
+        "claim_type": "theory",
+        "strength": "first",
+        "setting": "LLMs; any task with a performance measure; the hypothesis itself is setting-agnostic.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "we propose PEARL (PErturbation Analysis for Revealing Language model memorization), a black-box framework that detects memorization by measuring a model's sensitivity to controlled perturbations.",
+        "claim": "PEARL is a black-box framework that detects memorization by measuring sensitivity to input perturbations, requiring neither training data nor model internals.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "LLMs in a black-box setting without access to training data or model parameters; any task where a performance measure and perturbation-based neighborhood function can be defined.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C03",
+        "quote": "To measure memorization as performance fragility, we propose Generalization Failure Density (GFD), which quantifies how often a model M's performance drops sharply in the neighborhood of a point.",
+        "claim": "Generalization Failure Density (GFD) is a new metric that quantifies memorization as the rate at which performance drops across a perturbed neighborhood of a data point.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "LLMs; any task with a defined performance measure and neighborhood function; black-box setting.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C04",
+        "quote": "we investigate how input perturbations affect output consistency, allowing us to distinguish between true generalization and memorization.",
+        "claim": "The perturbation-based approach can distinguish memorization from interpolation (true generalization), rather than conflating membership inference with memorization.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "LLM memorization detection without training data; black-box setting; contrasts with prior work that conflates membership inference with memorization.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "Applied to GPT-4o, PEARL not only detected memorization of classic texts (e.g., the Bible) and common code snippets from HumanEval but also provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set.",
+        "claim": "PEARL can detect memorization in commercial black-box models (GPT-4o) and infer training set membership of specific data sources (e.g., NYT articles).",
+        "claim_type": "task",
+        "strength": "first",
+        "setting": "Commercial black-box LLMs (GPT-4o); detection of memorized training data and inference of training set membership without access to the training corpus.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 0.6,
+    "prompt_version": "claims_v1",
+    "input_hash": "2fa8df959ae5b33f"
+  },
+  "verdicts": {
+    "stem": "585",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "No candidate proposes a hypothesis linking memorization to fragility under input perturbation. P12 (Intriguing properties of neural networks) discusses adversarial perturbation sensitivity but not as a memorization detection principle, and is about image classifiers not LLMs. P09 (SoK on memorization) surveys memorization definitions and detection but does not mention perturbation-sensitivity hypotheses. P13 proposes ACR (prompt compression) as a memorization metric — conceptually different. P05 studies memorization dynamics via repeated exposure to random strings, not perturbation sensitivity. None anticipate IPSH.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "No candidate describes a black-box framework that detects memorization through input perturbation sensitivity. P13 (ACR) is black-box but uses prompt compression, not perturbation. P14 (CDD) is black-box for contamination detection via output distribution, not perturbation. P10 uses guided instruction for contamination detection. P06 evaluates MIAs (membership inference) — black-box but not perturbation-based. P01 extracts training data via prompting attacks, not perturbation sensitivity. None match.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "No candidate proposes a metric like GFD that quantifies memorization as the rate of performance degradation across a perturbed neighborhood. P13 proposes ACR (Adversarial Compression Ratio), which is a different metric based on prompt compression. P14 proposes CDD (Contamination Detection via output Distribution). P06 studies MIA metrics. None define a density-based metric over perturbation neighborhoods.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "No candidate uses a perturbation-based approach to distinguish memorization from interpolation (true generalization). P05 explicitly aims to 'disentangle memorisation from other phenomena (e.g. in-context learning)' using repeated exposure to random strings — not perturbation-based and targeting in-context learning rather than interpolation. P16 studies where memorization vs. generalization occurs in model layers for classification tasks, but does not use perturbation-based methods to distinguish them. P06 and related MIA work conflates membership with memorization, which is exactly what the claim says prior work does. No perturbation-based disentanglement exists in the pool.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "P01 (Scalable Extraction of Training Data from (Production) Language Models) already demonstrates detecting/extracting memorized training data from commercial black-box models (ChatGPT) and inferring training set membership without training corpus access: 'We show an adversary can extract gigabytes of training data from ... closed models like ChatGPT.' This directly anticipates the capability claim that memorization can be detected in commercial black-box LLMs and that training set membership of specific data sources can be inferred. The method differs (extraction vs. perturbation) but the capability claim is the same.",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P01"
+        ],
+        "evidence": "We show an adversary can extract gigabytes of training data from open-source language models like Pythia or GPT-Neo, semi-open models like LLaMA or Falcon, and closed models like ChatGPT."
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 1,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 0.8,
+    "anticipated_rate": 0.2,
+    "pool_adequacy": "adequate",
+    "n_candidates": 16
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

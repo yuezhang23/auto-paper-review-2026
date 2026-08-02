@@ -1,0 +1,160 @@
+{
+  "stem": "25",
+  "title": "Prompt Curriculum Learning for Efficient LLM Post-Training",
+  "pool": {
+    "n_total": 54,
+    "n_kept": 40,
+    "n_cited": 40,
+    "n_retrieved": 0,
+    "truncated": true
+  },
+  "claims": {
+    "stem": "25",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We investigate the factors that affect convergence, including batch size and prompt difficulty. Through large- scale experiments across multiple models and datasets, we show that there exists an optimal batch size that balances generation time and gradient quality, and that prompts of intermediate difficulty (where the model has roughly a 50% chance of success) are the most sample- efficient for model convergence.",
+        "claim": "A systematic empirical finding that an optimal batch size exists which balances generation time and gradient quality, and that intermediate-difficulty prompts are most sample-efficient for RL-based LLM post-training convergence.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "RL-based post-training of LLMs (GRPO variant) for mathematical reasoning, across multiple model families (Qwen3-Base 1.7B/4B/8B, Llama3.2-3B-it) and datasets (MATH, DeepScaleR).",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Motivated by these findings, we propose Prompt Curriculum Learning (PCL), a lightweight algorithm that selects intermediate- difficulty prompts using a learned value model. PCL avoids costly rollouts and efficiently guides training by focusing on the most informative samples.",
+        "claim": "A new algorithm, Prompt Curriculum Learning (PCL), that uses a learned value model to select intermediate-difficulty prompts for RL training, avoiding the overhead of rollout-based filtering.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "On-policy RL post-training of LLMs for mathematical reasoning; PCL replaces rollout-based or dictionary-based prompt difficulty filtering with a learned value model.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "Compared to using rollouts to filter, PCL is 12.1× and 16.9× faster on identifying intermediate- difficulty prompts when training on MATH and DeepScaleR respectively.",
+        "claim": "PCL is substantially faster (12.1× on MATH, 16.9× on DeepScaleR) than rollout-based filtering for identifying intermediate-difficulty prompts.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Prompt filtering for RL post-training of LLMs on MATH and DeepScaleR datasets.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We uncover two key findings. First, there exists an optimal batch size that achieves the best trade- off between faster generation time and smaller gradient noise. ... We identify a sweet spot at the transition point between sublinear and linear generation time growth, where convergence speed is maximized.",
+        "claim": "The optimal batch size for RL post-training is at the transition point between sublinear and linear generation time growth, where convergence speed is maximized.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "On-policy RL (GRPO) post-training of LLMs, synchronous training setup alternating generation and optimization, using vLLM for generation.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C05",
+        "quote": "Second, prompts of intermediate difficulty are the most effective for learning. When a prompt is too easy or hard, gradient signals tend to vanish, leading to wasted compute. In contrast, prompts for which the model has a ~50% success rate require fewer samples to obtain informative updates.",
+        "claim": "Prompts with ~50% success rate yield the most informative gradient updates, making them most effective for RL-based LLM training; too-easy or too-hard prompts produce vanishing gradients.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "Binary-reward RL post-training of LLMs for mathematical reasoning, validated across multiple models, datasets, and batch configurations.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C06",
+        "quote": "This approach avoids the overhead of rollout- based prompt filtering while also being much more on- policy than dictionary- based methods.",
+        "claim": "PCL is more on-policy than dictionary-based prompt filtering methods while also being cheaper than rollout-based methods.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Online prompt selection for RL post-training of LLMs; compared against both rollout-based filtering and dictionary-based (average reward tracking) methods.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 6,
+    "quote_verified_rate": 0.3333333333333333,
+    "prompt_version": "claims_v1",
+    "input_hash": "a456aa7fb1e71a99"
+  },
+  "verdicts": {
+    "stem": "25",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P34 (SPEED-RL, arXiv:2506.09016) explicitly states: 'intermediate-difficulty prompts improve the gradient estimator's signal-to-noise ratio, accelerating convergence' in the context of RL training for reasoning models — the same setting (RL post-training for reasoning) and the same core finding as the second half of C01. P34 even provides theoretical justification. The batch-size half of C01 (optimal batch size at sublinear-to-linear transition) is not found in any candidate. Since C01 is a compound claim and one major component is anticipated by P34 in a matched setting, the overall novelty is narrowed.",
+        "setting_match": "matched",
+        "verdict": "narrowed",
+        "matched_ids": [
+          "P34"
+        ],
+        "evidence": "intermediate-difficulty prompts improve the gradient estimator's signal-to-noise ratio, accelerating convergence"
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "Several candidates do online prompt selection / curriculum learning for RL post-training of LLMs: P34 (SPEED-RL) uses efficient difficulty estimation, P33 asks about online difficulty prediction, P16 (AdaRFT) uses reward signals to adjust difficulty, P12 uses reward dynamics to skip uninformative prompts. None of their abstracts describe using a learned value model for prompt selection. The specific mechanism — a learned value model to select intermediate-difficulty prompts while avoiding rollout overhead — does not appear in any listed work. P13 uses value networks but for credit assignment within responses, not prompt selection.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P34 claims '2x to 6x faster training' via its curriculum approach, but this is a different metric (end-to-end training speed, not filtering speed) and different numbers. P12 mentions avoiding overhead. No candidate reports a specific speed comparison (12.1× on MATH, 16.9× on DeepScaleR) of their prompt-filtering method against rollout-based filtering. These are specific empirical results for PCL.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "No candidate discusses the optimal batch size for RL post-training being at the transition point between sublinear and linear generation time growth. P04 (Infinite Sampling) discusses decoupling group size from GPU memory. P10 (AReaL) discusses synchronous vs. asynchronous batch settings and GPU utilization. P09 (PODS) discusses compute/memory asymmetry. None investigate this specific batch-size phenomenon.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "P34 (SPEED-RL, arXiv:2506.09016) states: 'intermediate-difficulty prompts improve the gradient estimator's signal-to-noise ratio, accelerating convergence.' This is the same core finding — that intermediate-difficulty (≈50% success rate) prompts yield the most informative gradient updates — in the same setting of RL post-training for reasoning. P34 even provides theoretical justification. The ~50% framing is an operationalization of 'intermediate difficulty' that P34 already covers conceptually.",
+        "setting_match": "matched",
+        "verdict": "anticipated",
+        "matched_ids": [
+          "P34"
+        ],
+        "evidence": "intermediate-difficulty prompts improve the gradient estimator's signal-to-noise ratio, accelerating convergence"
+      },
+      {
+        "claim_id": "C06",
+        "reasoning": "This is a comparative claim about PCL's properties relative to existing methods. P34's SPEED is online (on-policy) curriculum learning and P33 discusses online prompt difficulty prediction, so the general concept of on-policy prompt selection exists. However, the specific comparison — that a learned value model approach is more on-policy than dictionary-based filtering while cheaper than rollout-based filtering — is tied to PCL itself. No candidate makes this tripartite comparison.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 6,
+    "counts": {
+      "novel": 4,
+      "narrowed": 1,
+      "anticipated": 1,
+      "unjudged": 0
+    },
+    "n_judged": 6,
+    "novelty_support": 0.75,
+    "anticipated_rate": 0.16666666666666666,
+    "pool_adequacy": "adequate",
+    "n_candidates": 40
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

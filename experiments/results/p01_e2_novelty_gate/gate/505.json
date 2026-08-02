@@ -1,0 +1,139 @@
+{
+  "stem": "505",
+  "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+  "pool": {
+    "n_total": 24,
+    "n_kept": 24,
+    "n_cited": 24,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "505",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "we propose Fine-Grained RAG (FRAG), which identifies key snippets from query and extracts relevant information while filtering noise from retrievals using snippet-level query relevance.",
+        "claim": "FRAG introduces a fine-grained extraction method that identifies key sequence snippets from the query and uses snippet-level query relevance to filter noise from retrieved documents in RAG.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "RAG with LLMs; retrievals from external knowledge bases; the method uses an extractor model to construct generation context by filtering noise from initial retrieved passages; operates on both simple and complex (multi-hop) RAG tasks.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "we propose Self-Recognition, which extracts inference-based knowledge by leveraging historically extracted knowledge as contextual references.",
+        "claim": "Self-Recognition restores implicit multi-hop logical relationships during extraction by using previously extracted knowledge as contextual reference, enabling inference-based knowledge extraction that would otherwise be lost in stepwise per-passage filtering.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Complex RAG tasks requiring multi-hop reasoning where relevant knowledge pieces have implicit logical relationships; stepwise extraction from single shorter-context passages where prerequisite knowledge may be missing.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We demonstrate the negative impact of noise on RAG performance (Theorem 2.2), motivating the promising direction of extracting relevant information and filtering noise from the initial retrieved documents to enhance RAG accuracy.",
+        "claim": "Theorem 2.2 formally proves that as irrelevant content in the retrieval document grows, the model's attention shifts from relevant to irrelevant content, degrading generation accuracy.",
+        "claim_type": "theory",
+        "strength": "improvement",
+        "setting": "RALM generation under the assumptions that (1) the model lacks parameterized knowledge for the query, (2) relevant and irrelevant content are semantically distant (WMD large), and (3) attention focuses on query-correlated input parts.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "we present FRAG-ip, a fine-tuned framework which markedly accelerates FRAG by approximately \\(10 \\times\\).",
+        "claim": "FRAG-ip is a wrapper-based dual-stage fine-tuning framework that achieves roughly 10× speedup over the base FRAG method while preserving its extraction quality.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Same RAG setting as FRAG; the acceleration is achieved via fine-tuning the extractor model to reduce the number of LLM calls needed for extraction.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "FRAG achieves state-of-the-art performance, yielding average accuracy gains of \\(4.94\\% /13.44\\%\\) on simple/complex tasks over naive RAG for the best-performing test model (Table 2).",
+        "claim": "FRAG establishes new state-of-the-art results on RAG benchmarks, with 4.94% average accuracy improvement on simple tasks and 13.44% on complex tasks over naive RAG.",
+        "claim_type": "task",
+        "strength": "improvement",
+        "setting": "RAG benchmarks covering both simple and complex (multi-hop) tasks; evaluated against concurrent baselines including SelfRAG, RECOMP, and RankRAG; best-performing test model.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "027d5f2412a8e529"
+  },
+  "verdicts": {
+    "stem": "505",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The closest candidates are P13 (Compact Clue Selection for RAG), P20 (Information Bottleneck for Noise Filtering on RAG), and P21 (FILCO: Learning to Filter Context for RAG). All three operate in the same space of filtering noise from retrieved documents in RAG. However, each uses a different mechanism: P13 frames clue selection as MinMax optimization, P20 uses information bottleneck theory, and P21 uses lexical/information-theoretic filtering. None of these explicitly uses snippet-level query relevance — extracting key sequence snippets from the query itself to guide fine-grained noise filtering. The general idea of filtering RAG context is anticipated in spirit, but the specific mechanism (snippet-level query relevance) is not matched by any candidate.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim describes Self-Recognition: using previously extracted knowledge as a contextual reference to restore implicit multi-hop logical relationships during stepwise extraction. Among candidates, P02 is a survey on Multi-hop QA (no specific method), P07 (GraphRAG) uses graph-based community summarization for global questions — a different mechanism and setting, and P23 (Search-o1) injects agentic retrieval into reasoning but does not describe recursive self-referencing extraction. No candidate proposes or describes using previously extracted knowledge as contextual reference for stepwise multi-hop extraction from single passages.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P18 ('In Defense of RAG in the Era of Long-Context Language Models') argues empirically that extremely long context suffers from diminished focus on relevant information, which is the same phenomenon. However, P18 provides empirical evidence, not a formal theorem with assumptions about WMD distance, lack of parameterized knowledge, and attention mechanisms. P05 proves hallucination is inevitable under learning-theoretic assumptions — a different formal result. No candidate provides a formal proof comparable to Theorem 2.2 with the stated assumptions.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "FRAG-ip is a speedup optimization of the FRAG method itself, using dual-stage fine-tuning to reduce LLM calls. Since no candidate is FRAG or describes accelerating FRAG's extraction pipeline, there is no direct anticipation. The general technique of fine-tuning to reduce inference cost (e.g., distillation) is widespread, but the specific wrapper-based dual-stage fine-tuning framework targeting FRAG's extraction calls is not present in any candidate.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "The claim asserts new SOTA on RAG benchmarks against baselines like SelfRAG, RECOMP, and RankRAG. The candidate pool does not include any of these baseline methods, nor does it contain any work that reports directly competing benchmark numbers on the same RAG evaluation setup. P20 and P21 are noise-filtering methods that might have reported results, but the pool lacks the specific baselines needed to verify or refute a SOTA claim. The candidate pool is insufficient to judge this claim.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 5,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 24
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

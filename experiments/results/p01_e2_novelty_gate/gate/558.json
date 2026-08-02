@@ -1,0 +1,122 @@
+{
+  "stem": "558",
+  "title": "SFdiff : Diffusion Model with Self-Generation for Probabilistic Forecasting",
+  "pool": {
+    "n_total": 22,
+    "n_kept": 22,
+    "n_cited": 22,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "558",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "We propose Self-Generation as a novel approach for score-based conditional generation in time-series forecasting. Self-Generation reduces noise in conditional historical observations by synthesizing both future and historical observations through a denoising process, thereby enhancing forecasting performance.",
+        "claim": "Self-Generation is a novel method that extends score-based conditional generation to synthesize both future and historical observations — not just the future — through the denoising process, reducing noise in the conditional inputs.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Score-based conditional generation for time-series probabilistic forecasting; diffusion models operating on the total sequence (past + future) rather than only the prediction window.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "We theoretically show how generating the entire time-series (rather than only the future part) within the diffusion process enables a noise-purification mechanism, and formally derive a corresponding total-sequence score-matching objective. In Section 3, we present Theorems 1-2 to justify this extended generation strategy and detail the resulting loss function, which emphasizes accurate predictions informed by denoised historical conditions.",
+        "claim": "A theoretical analysis proving that generating the entire time-series in the diffusion process yields a noise-purification mechanism, with a formally derived total-sequence score-matching objective and training loss.",
+        "claim_type": "theory",
+        "strength": "first",
+        "setting": "Diffusion-based time-series probabilistic forecasting; analysis of forward/reverse SDEs when the noising/denoising process is applied to the concatenated historical and prediction sequence jointly.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "To further enhance the forecasting performance of Self-Generation, we adapt the classifier-free generation approach to suit time-series forecasting scenarios.",
+        "claim": "Classifier-free generation (originally from Ho & Salimans 2022) is adapted and integrated into score-based conditional generation specifically for time-series forecasting.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Score-based conditional diffusion models for time-series probabilistic forecasting; classifier-free guidance applied to the joint historical+prediction sequence generation.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "To further leverage the noise-reduction capabilities of Self-Generation and focus on prediction generation, we introduce an imbalanced weighting scheme in the loss function between the past and future components, demonstrating the importance of our careful training design.",
+        "claim": "An imbalanced weighting scheme in the training loss that differentially weights past (historical) and future (prediction) components of the total sequence, focusing the model on prediction accuracy while still benefiting from joint generation.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Training of diffusion models for time-series forecasting using a total-sequence score-matching loss; unequal weighting of the historical and prediction sub-sequences.",
+        "quote_verified": false
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 4,
+    "quote_verified_rate": 0.75,
+    "prompt_version": "claims_v1",
+    "input_hash": "a2dc956e48ac6618"
+  },
+  "verdicts": {
+    "stem": "558",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The claim is that Self-Generation extends score-based conditional generation to jointly denoise both historical and future observations (not just the prediction window), reducing noise in the conditional inputs. P02 (CSDI) is the closest: it uses conditional score-based diffusion for time series imputation, conditioning on observed values — but it only fills in missing entries and never regenerates/denoises the observed (historical) data. P04 (TSDiff) generates the full time series but is unconditional during training; its self-guidance for conditioning at inference is a different mechanism from conditional generation with joint past+future denoising. P05 learns conditional score functions for time-series generation but does not describe joint past+future synthesis in a forecasting context. No listed work does conditional score-based generation where both the conditioning (historical) and target (future) portions are jointly synthesized through denoising.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim is a theoretical analysis proving that generating the entire time series (past + future) in the diffusion process yields a noise-purification mechanism, with a formally derived total-sequence score-matching objective. P10 provides the general SDE framework for score-based generative modeling but does not analyze noise-purification benefits of total-sequence generation for time series. P05 derives a loss function relating score matching and denoising score matching in the time-series domain, but does not provide a formal noise-purification proof for joint past+future generation. P03 analyzes weighting schemes and likelihood bounds for score-based models generally, not time-series-specific total-sequence noise purification. No candidate provides this specific theoretical analysis.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "The claim is that classifier-free guidance (CFG, from Ho & Salimans 2022) is adapted and integrated into score-based conditional generation specifically for time-series forecasting. P12 is the original CFG paper but applies to general image generation, not time series. P04 (TSDiff) uses a 'self-guidance' mechanism that is conceptually distinct from CFG (self-guidance operates on an unconditional model at inference without joint conditional/unconditional training). P13 (MG-TSD) uses granularity-level targets as guidance but is not CFG. No listed work applies classifier-free guidance to score-based diffusion models for time-series forecasting.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "The claim is an imbalanced weighting scheme that differentially weights the past (historical) and future (prediction) sub-sequences in a total-sequence score-matching training loss, focusing on prediction accuracy while retaining joint-generation benefits. P03 discusses weighting schemes for score-matching losses (e.g., maximum likelihood weighting) but is entirely general and not specific to time series or to past-vs-future sub-sequence imbalance. P07 proposes Transition-aware weighted Denoising Score Matching (TDSM) with instance-wise weighting, but for label-noise robustness in conditional diffusion generally — not for time-series forecasting or past/future differential weighting. P08 discusses a weighted variational bound but again not in a time-series context. No candidate proposes differential weighting of historical vs. prediction components in a total-sequence diffusion loss for forecasting.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 4,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 4,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "adequate",
+    "n_candidates": 22
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

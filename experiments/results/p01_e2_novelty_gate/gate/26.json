@@ -1,0 +1,139 @@
+{
+  "stem": "26",
+  "title": "R2PS: Worst-Case Robust Real-Time Pursuit Strategies under Partial Observability",
+  "pool": {
+    "n_total": 3,
+    "n_kept": 3,
+    "n_cited": 3,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "26",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "This paper introduces the first approach to worst-case robust real-time pursuit strategies (R2PS) under partial observability.",
+        "claim": "First method for computing worst-case robust, real-time applicable pursuit strategies in partially observable graph-based pursuit-evasion games.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Graph-based pursuit-evasion games with partial observability, requiring both worst-case robustness and real-time applicability (i.e., generalizing across dynamically changing graph structures).",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "We prove that a traditional dynamic programming (DP) algorithm for solving Markov PEGs maintains optimality under the asynchronous moves by the evader.",
+        "claim": "The DP algorithm for Markov PEGs remains optimal when the evader can move asynchronously (i.e., can observe and react to the pursuers' actions before moving).",
+        "claim_type": "theory",
+        "strength": "improvement",
+        "setting": "Two-player zero-sum Markov pursuit-evasion games with asynchronous evader moves, where the evader can predict the pursuers' actions.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We propose a belief preservation mechanism about the evader's possible positions, extending the DP pursuit strategies to a partially observable setting.",
+        "claim": "A belief preservation mechanism that tracks the evader's possible positions is introduced, enabling DP-based pursuit strategies to function under partial observability without maintaining full observation histories.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Partially observable graph-based PEGs where pursuers have imperfect information about the evader's position; the mechanism abstracts opponent information to avoid exponential history complexity.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We embed the belief preservation into the state-of-the-art EPG framework to finish our R2PS learning scheme, which leads to a real-time pursuer policy through cross-graph reinforcement learning against the asynchronous-move DP evasion strategies.",
+        "claim": "Combining the belief preservation mechanism with the EPG robust policy generalization paradigm yields a GNN-based pursuer policy trainable across diverse graphs that provides real-time inference and zero-shot generalization to unseen graph structures under partial observability.",
+        "claim_type": "method",
+        "strength": "unification",
+        "setting": "Cross-graph reinforcement learning under partial observability; the policy is a GNN trained via the EPG framework against asynchronous-move DP evasion strategies.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "We provide an inference time complexity bound for our GNN-represented RL pursuer policy.",
+        "claim": "The paper provides a formal inference-time complexity bound for the GNN-based RL pursuer policy.",
+        "claim_type": "analysis",
+        "strength": "improvement",
+        "setting": "GNN-represented pursuit policies applied to graph-based PEGs; the bound characterizes real-time applicability.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "177ad915d89fb361"
+  },
+  "verdicts": {
+    "stem": "26",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P03 (GraphChase) is the closest candidate — it deals with Urban Network Security Games, which are pursuit-evasion games on graphs where law enforcement intercepts criminals. However, P03 is a platform/benchmark paper, not a method for computing strategies. It does not address partial observability, worst-case robustness guarantees, or real-time applicability. P01 and P02 are general RL algorithms (SAC) with no connection to pursuit-evasion games. None of the three candidates present a method matching C01's setting of worst-case robust, real-time applicable pursuit strategies under partial observability.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "None of the three candidate works discuss Markov pursuit-evasion games, DP algorithms for them, or asynchronous evader move models. P01 and P02 are about SAC in standard RL tasks. P03 is a benchmark platform and does not analyze DP optimality under asynchronous moves. There is simply no candidate that touches this theoretical claim.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "No candidate work introduces a belief preservation mechanism for tracking evader positions under partial observability in graph-based PEGs. P01 and P02 address standard RL without opponent modeling in PEGs. P03 is a platform description that does not propose any mechanism for handling partial observability or belief tracking. The claim is unmatched by any candidate.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "The combination of a belief preservation mechanism with the EPG robust policy generalization paradigm to produce a GNN-based pursuer policy is not addressed by any candidate. P01 and P02 are about SAC, not GNN policies or EPG. P03 is a platform for UNSGs and does not propose GNN-based training across diverse graphs under partial observability. No candidate anticipates this combined contribution.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "None of the candidates provide a formal inference-time complexity bound for GNN-based RL pursuer policies in graph-based PEGs. P01 and P02 focus on algorithmic development of SAC without complexity analysis for GNN policies. P03 is a platform paper. This analytic contribution has no match in the candidate pool.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 5,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 3
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

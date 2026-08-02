@@ -14,6 +14,11 @@ evidence. So normalization removes exactly the presentational noise and nothing 
 - Leading list markers (``- ``, ``* ``, ``1. ``) treated as whitespace — but an
   *interior* hyphen is kept, because "n-gram" is a word, not a bullet.
 - Whitespace collapsed, case folded.
+- **Space after a hyphen dropped.** Our OCR'd markdown is full of ``long- range``,
+  ``top- down``, ``spatio- temporal`` — line-break hyphenation the converter did not close
+  up. Models silently repair these when they quote, so without this rule a perfectly
+  faithful quote of an abstract fails verification. Applied to both sides, so it can only
+  ever match text that differs by that one artifact.
 
 Every dropped character is tracked in an index map, so a match found in normalized space
 maps back to real offsets in the original text and the renderer highlights the true
@@ -74,8 +79,11 @@ def normalize_with_map(text: str) -> tuple[str, list[int]]:
         if not nfkc:
             continue
         if pending_space:
-            out.append(" ")
-            index_map.append(i)
+            # A space directly after a hyphen is OCR line-break hyphenation, not a word
+            # boundary — close it up rather than emitting the space.
+            if not (out and out[-1] == "-"):
+                out.append(" ")
+                index_map.append(i)
             pending_space = False
         for sub in nfkc.lower():
             out.append(sub)

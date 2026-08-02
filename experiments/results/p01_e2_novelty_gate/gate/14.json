@@ -1,0 +1,90 @@
+{
+  "stem": "14",
+  "title": "STVG-R1: Incentivizing Instance-Level Reasoning and Grounding in Videos via Reinforcement Learning",
+  "pool": {
+    "n_total": 32,
+    "n_kept": 32,
+    "n_cited": 32,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "14",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "we propose a novel visual prompting paradigm that avoids the difficult problem of aligning coordinates across modalities. Specifically, we reformulate per-frame coordinate prediction as a compact instance-level identification problem by assigning each object a unique, temporally consistent ID.",
+        "claim": "A training-free, object-centric visual prompting paradigm that reformulates dense per-frame coordinate prediction into a compact instance-level ID identification task by assigning each object a unique, temporally consistent numeric ID overlaid as a visual prompt.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Spatial-temporal video grounding (STVG); general VLMs (e.g., Qwen2.5-VL, InternVL3); zero-shot and fine-tuned settings; training-free visual prompt generation via off-the-shelf detector + SAM2 tracker.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "we introduce STVG-R1, the first reinforcement learning framework for STVG, which employs a task-driven reward to jointly optimize temporal accuracy, spatial consistency, and structural format regularization.",
+        "claim": "STVG-R1 is the first reinforcement learning framework for spatial-temporal video grounding (STVG), integrating GRPO with STVG-specific rewards that jointly optimize temporal accuracy, spatial consistency, and structural format correctness.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Spatial-temporal video grounding (STVG); built on the Group Relative Policy Optimization (GRPO) algorithm; task-driven reward combining temporal IoU, spatial ID-alignment consistency, and structural format regularization; VLMs fine-tuned with RL.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 2,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "93fc202788b9bd7a"
+  },
+  "verdicts": {
+    "stem": "14",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The core idea is training-free visual prompting where objects are marked with IDs and a VLM identifies them by ID rather than predicting coordinates. P17 (Set-of-Mark Prompting) does exactly this for images: 'we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding.' The paradigm — reformulating coordinate prediction into ID identification via overlaid marks — is anticipated. C01's contribution is extending this to video with temporally consistent tracking (SAM2) across frames, which is the extra condition the claim depends on. No other candidate is closer; P16 (Sa2VA) marries SAM2 with LLaVA but does not use ID-overlay visual prompting.",
+        "setting_match": "adjacent",
+        "verdict": "narrowed",
+        "matched_ids": [
+          "P17"
+        ],
+        "evidence": "we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding."
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim is specifically about the first RL framework (using GRPO) for spatial-temporal video grounding (STVG). The closest candidate is P29 (Time-R1), which applies RL with verifiable reward to Temporal Video Grounding (TVG) — but TVG is temporal-only, lacking spatial grounding. P10 (SpaceVLLM) does STVG without RL. P05 (R1-VL), P06 (Video-R1), P11 (VLM-R1), and P12 (Visual-RFT) all apply RL/GRPO to visual or video reasoning but none targets STVG. P22 scales RL to long videos but again not STVG. No candidate combines RL with the full spatio-temporal grounding task. The claim of being the first RL framework for STVG is therefore novel within this pool.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 2,
+    "counts": {
+      "novel": 1,
+      "narrowed": 1,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 2,
+    "novelty_support": 0.75,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "adequate",
+    "n_candidates": 32
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

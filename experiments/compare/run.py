@@ -1,7 +1,7 @@
 """Compare every arm on alignment and prediction, and draw the charts.
 
     python -m experiments.compare.run                 # all judged arms
-    python -m experiments.compare.run --arms pipeline coreviewer4
+    python -m experiments.compare.run --arms v0 coreviewer4
 
 Makes no LLM calls — reads what the experiments already produced. Writes
 ``experiments/results/compare/<run>/`` with ``comparison.md``, ``comparison.json`` and
@@ -27,9 +27,9 @@ from experiments.common.envelope import RunEnvelope, write_text_atomic
 from experiments.common.mdfmt import fmt_estimate, fmt_num, generated_banner, join_sections, md_table
 from experiments.compare import EXPERIMENT, charts
 from experiments.compare.collect import ArmData, collect_all, human_reference
-from experiments.registry import PRIOR_WORK, arm_by_id, judged_arms
+from experiments.registry import (BASE_ARM, PRIOR_WORK, SLOT_ORDER, SLOTS,
+                                  arm_by_id, judged_arms)
 
-BASE_ARM = "pipeline"
 HUMAN_ARM = "human_holdout"
 
 
@@ -53,7 +53,8 @@ def summarize(data: ArmData, stems: Sequence[str], *, n_boot: int) -> dict:
         "arm_id": data.arm_id,
         "label": data.label,
         "origin": data.arm.origin,
-        "contribution": data.arm.contribution.value,
+        "slot": data.arm.slot.value if data.arm.slot else "reference",
+        "use_case": (SLOTS[data.arm.slot].number if data.arm.slot else "—"),
         "n_papers": sum(1 for s in stems if data.papers.get(s, {}).get("n_issues")),
         # alignment
         "coverage": S.bootstrap_rate(_pairs(data, "n_covered", "n_issues", stems),
@@ -111,7 +112,7 @@ def _prediction(data: ArmData, stems: Sequence[str], ratings, accepted) -> dict:
 
 def paired_vs_base(arms: Sequence[ArmData], base_id: str, stems: Sequence[str],
                    *, n_boot: int) -> dict:
-    """Paired deltas against the baseline — the only valid arm-vs-arm read at this n."""
+    """Paired deltas against v0 — the only valid arm-vs-arm read at this n."""
     base = next((a for a in arms if a.arm_id == base_id), None)
     if base is None:
         return {}
@@ -193,9 +194,9 @@ def draw_charts(arms: Sequence[ArmData], summaries: dict, paired: dict, human: d
 
     # 4 · paired deltas
     for metric, title, xlabel in (
-        ("coverage_major", "Major-issue coverage vs the baseline",
+        ("coverage_major", "Major-issue coverage vs v0",
          "paired difference in major coverage"),
-        ("leniency", "Rating leniency vs the baseline",
+        ("leniency", "Rating leniency vs v0",
          "paired difference in (AI rating − human average)"),
     ):
         rows = []
@@ -208,7 +209,7 @@ def draw_charts(arms: Sequence[ArmData], summaries: dict, paired: dict, human: d
                 rows, title=title, path=charts_dir / f"paired_{metric}.png",
                 subtitle="Same papers, same issue lists. Muted where the interval crosses zero.",
                 xlabel=xlabel).name,
-                "caption": f"Paired {metric.replace('_', ' ')} against the baseline."})
+                "caption": f"Paired {metric.replace('_', ' ')} against v0."})
 
     # 5 · the headline: alignment against prediction
     points = []
@@ -286,13 +287,17 @@ def render_report(summaries: dict, paired: dict, arms: Sequence[ArmData], made: 
                                                  pct=metric.startswith("coverage")),
                                     "**yes**" if excl else "no"])
 
+    # One row per (paper, use), not per paper: the whole point of the taxonomy is that a
+    # single paper is usually doing several unrelated jobs here.
     provenance = md_table(
-        ["prior work", "contributes", "package", "arms"],
-        [[w.citation.split(",")[0] + f" (`{w.index}`)",
-          ", ".join(c.value for c in w.contributions),
-          " · ".join(f"`{p}`" for p in w.packages),
-          " · ".join(a.arm_id for a in arms if a.arm.origin == w.index) or "—"]
-         for w in PRIOR_WORK])
+        ["prior work", "use", "status", "package", "arms"],
+        [[(w.citation.split(",")[0] + f" (`{w.index}`)") if i == 0 else "",
+          f"{use.info.number} {use.info.title}",
+          use.status.value,
+          f"`{use.package}`" if use.package else "—",
+          " · ".join(use.arms) or "—"]
+         for w in PRIOR_WORK
+         for i, use in enumerate(sorted(w.uses, key=lambda u: SLOT_ORDER.index(u.slot)))])
 
     chart_blocks = "\n\n".join(
         f"![{c['caption']}](charts/{c['file']})\n\n*{c['caption']}*" for c in made)
@@ -311,7 +316,7 @@ def render_report(summaries: dict, paired: dict, arms: Sequence[ArmData], made: 
         "## Prediction — do the scores predict the real decision?",
         md_table(["system", "from", "rating AUC", "7-dim accuracy", "7-dim macro F1",
                   "n scored"], predict_rows, align=["l", "l", "r", "r", "r", "r"]),
-        "## Paired differences against the baseline pipeline",
+        "## Paired differences against v0",
         "_Same papers, same issue lists — the only valid arm-vs-arm comparison at this "
         "sample size. The independent intervals in the tables above overlap even where a "
         "paired difference does not._",
@@ -365,7 +370,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         env.papers[stem] = {d.arm_id: d.papers.get(stem) for d in data}
 
     made = draw_charts(data, summaries, paired, human, stems, env.path)
-    env.finish({"arms": summaries, "paired_vs_pipeline": paired,
+    env.finish({"arms": summaries, "paired_vs_v0": paired,
                 "dimension_deltas": dimension_deltas(data, human, stems),
                 "charts": made})
     write_text_atomic(env.path / "comparison.md",

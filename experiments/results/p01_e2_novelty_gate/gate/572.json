@@ -1,0 +1,122 @@
+{
+  "stem": "572",
+  "title": "S2AP: Score-space Sharpness Minimization for Adversarial Pruning",
+  "pool": {
+    "n_total": 5,
+    "n_kept": 5,
+    "n_cited": 5,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "572",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "we propose a novel plug-in method for adversarial pruning, termed Score-space Sharpness-aware Adversarial Pruning (S2AP). Through our method, we introduce the concept of score-space sharpness minimization, which operates during the mask search by perturbing importance scores and minimizing the corresponding robust loss.",
+        "claim": "S2AP is a new plug-in adversarial pruning method that introduces score-space sharpness minimization — perturbing importance scores (rather than weights) and minimizing the corresponding robust loss during mask search.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Adversarial pruning methods that use importance-score optimization (e.g., HARP, HYDRA) for selecting binary pruning masks; any architecture, dataset, or sparsity level where such score-based AP methods apply.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Inspired by these findings, we extend the concept of sharpness minimization in adversarial robustness beyond the traditional parameter-space setting, where weights are perturbed, to the novel context of importance score optimization.",
+        "claim": "Sharpness minimization is extended from the parameter space (perturbing weights) to the score space (perturbing importance scores) — a domain where sharpness-aware optimization had not been applied before.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Adversarial pruning pipelines where importance scores (not weights) are the optimization variables; the mask is determined by a discrete top-k operator over continuous scores. Prior sharpness-aware methods (e.g., AWP, SAM) operate only on weight/parameter space.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "Crucially, S2AP is implemented as a plug-in, allowing seamless integration into existing AP methods (and any other score-based approach) without altering their core logic or loss formulation.",
+        "claim": "S2AP is a plug-in that can be integrated into any existing score-based adversarial pruning method without modifying that method's core logic or loss formulation.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Any score-based adversarial pruning method (HARP, HYDRA, or any future method following the same score-optimization paradigm), regardless of architecture, dataset, or sparsity level.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "we finally show, on the same comprehensive setup, the minimized sharpness in the score-space landscape and the induced mask search stability",
+        "claim": "The paper provides an empirical analysis demonstrating that score-space sharpness minimization leads to reduced sharpness (measured via largest eigenvalue) and more stable mask selection (measured via Hamming distance), linking these to improved robust accuracy.",
+        "claim_type": "analysis",
+        "strength": "first",
+        "setting": "Adversarial pruning with score-based mask selection; analysis conducted across multiple architectures (ResNet-18, VGG-16, WRN-28-10), datasets (CIFAR-10, CIFAR-100, Tiny-ImageNet), and sparsity levels.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 4,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "513be49923b2e2d0"
+  },
+  "verdicts": {
+    "stem": "572",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "The claim is about introducing score-space sharpness minimization — perturbing importance scores (not weights) — during mask search for adversarial pruning. P04 ('Train Flat, Then Compress') applies SAM in weight space before pruning, but does not perturb importance scores or perform sharpness-aware optimization during mask search. P01 studies SAM and adversarial training in weight/input space. P03 is a survey of adversarial pruning methods and does not propose score-space sharpness minimization. No candidate does score-space sharpness for adversarial pruning mask search.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "The claim is that sharpness minimization is extended from parameter space to score space for the first time in adversarial pruning. All candidates that mention sharpness-aware optimization (P01, P04, P05) operate exclusively in weight/parameter space. P04 combines SAM with pruning but applies SAM to weights, not importance scores. P01 studies SAM's effect on adversarial robustness, but again in weight space. No candidate applies sharpness-aware optimization to importance scores.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "The claim is that S2AP is a plug-in for any score-based adversarial pruning method. This is a design/architectural claim about the method's modularity. P03 is a survey that categorizes AP methods but does not propose a plug-in module. P04 proposes combining SAM with various compression methods, but it does so by training flat first, then compressing — a different paradigm from plugging into score-based mask optimization. No candidate presents a modular score-space sharpness component for AP pipelines.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "The claim is about empirical analysis linking score-space sharpness (largest eigenvalue) and mask stability (Hamming distance) to robust accuracy in adversarial pruning. P04 studies how SAM affects compressibility but does not analyze score-space sharpness, mask stability via Hamming distance, or robust accuracy in an adversarial pruning context. P01, P03, P05 provide no such analysis. No candidate performs this specific empirical study in a matched setting.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 4,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 4,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 5
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

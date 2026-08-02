@@ -1,0 +1,139 @@
+{
+  "stem": "532",
+  "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity",
+  "pool": {
+    "n_total": 21,
+    "n_kept": 21,
+    "n_cited": 21,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "532",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "Unlike previous methods, CoDiEmb achieves superior performance under joint optimization without requiring complex multi-stage training pipelines or additional learnable components.",
+        "claim": "CoDiEmb is a unified framework that jointly optimizes IR and STS in a single training stage, without needing multi-stage pipelines or adapter modules (like Task LoRA).",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Joint optimization of Information Retrieval and Semantic Textual Similarity tasks on text embeddings; single-stage end-to-end training without additional learnable components (e.g., adapters, LoRA modules).",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "CoDiEmb introduces three key innovations: (1) a unified data format compatible with inputs of any granularity. (2) task-specific objective functions aligned with evaluation metrics; and (3) a dynamic single-source data sampling strategy.",
+        "claim": "CoDiEmb contributes three novel components: a unified task-agnostic data format, task-specific loss functions matched to evaluation metrics, and a dynamic single-source data sampler.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Unified representation learning across IR and STS; the data format handles any granularity, the losses are aligned with IR (nDCG) and STS (Spearman) metrics, and the sampler prevents mixed-task gradient interference.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We propose CoDiEmb, a framework that enables a model to converge effectively on both IR and STS tasks within a single training stage. CoDiEmb requires no adapter components, and its unified data format is fully compatible with corpora of arbitrary granularity, eliminating the need to discard any samples.",
+        "claim": "The framework converges on IR and STS simultaneously in one stage, without adapters, and its data format accepts all granularities so no samples need to be thrown out.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Single-stage joint training of IR and STS; data format supports both binary IR relevance pairs and fine-grained STS score triplets without discarding low-score data.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C04",
+        "quote": "We formulate specialized loss functions tailored to the distinct characteristics of IR and STS. In conjunction with our custom dynamic sampler, this approach not only balances per-task iteration counts but also prevents the gradient interference induced by mixed-task batches.",
+        "claim": "The combination of task-specific loss functions and a custom dynamic sampler balances per-task updates and eliminates gradient interference from mixed-task batches.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Multi-task training of IR and STS, where the dynamic sampler draws samples from only one data source per iteration across all GPUs, ensuring pure single-task gradients.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "Our results and analysis demonstrate that the framework not only mitigates inter-task conflicts but also substantially alleviates the issues of anisotropy and over-smoothing in the semantic space.",
+        "claim": "CoDiEmb's joint optimization strategy alleviates anisotropy and over-smoothing in the learned representation space.",
+        "claim_type": "analysis",
+        "strength": "improvement",
+        "setting": "Representation space of text encoders jointly trained on IR and STS; evaluated via metrics of anisotropy and over-smoothing relative to single-task or naively co-trained baselines.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 0.8,
+    "prompt_version": "claims_v1",
+    "input_hash": "7b7167ebd2717bb0"
+  },
+  "verdicts": {
+    "stem": "532",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "C01 claims single-stage joint IR+STS optimization without adapters or multi-stage pipelines. P06 (jina-embeddings-v3) explicitly uses task-specific LoRA adapters — exactly what C01 avoids. P02 (GTE) and P08 (Qwen3 Embedding) both use multi-stage training pipelines. P17 (QZhou-Embedding) has a 'unified multi-task framework' but is built on Qwen2.5-7B-Instruct and does not claim to avoid adapters or achieve single-stage convergence specifically for IR+STS. P05/P11 (E5 family) use contrastive pre-training followed by fine-tuning (two-stage). No candidate proposes a genuinely single-stage, adapter-free joint optimization of IR and STS.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "C02 claims three novel components: (1) unified task-agnostic data format, (2) task-specific loss functions aligned with nDCG and Spearman, and (3) dynamic single-source data sampler. P17 mentions 'specialized data transformation' and 'task-specific training strategies' but does not detail a format that handles all granularities, nor loss functions matched to IR/STS evaluation metrics, nor a sampler that prevents mixed-task gradient interference. P19 (TART) does multi-task instruction tuning but with a different mechanism. No candidate combines all three, and none individually covers the dynamic single-source sampler or metric-aligned dual-task losses.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "C03 extends C01 with the specific claim that the data format accepts all granularities (binary IR pairs and fine-grained STS triplets) without discarding low-score data. This is a refinement of the unified format claim. No candidate describes a data format that handles both binary relevance pairs and fine-grained score triplets in a single unified schema without discarding data. P17's data transformation is oriented toward synthesis and augmentation, not granularity unification. P06, P04, P05/P11 do not address this at all.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "C04 is about the dynamic single-source sampler that draws from only one data source per iteration across all GPUs, ensuring pure single-task gradients. This is a specific training infrastructure claim. None of the candidates describe a sampler with this property. P17 mentions 'task-specific training strategies' but not a cross-GPU single-source sampling mechanism. P19 does multi-task instruction tuning but batches mixed tasks. No candidate anticipates this mechanism.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "C05 claims that CoDiEmb's joint IR+STS optimization alleviates anisotropy and over-smoothing. P10 (arXiv:2202.08625) discusses over-smoothing in BERT from a graph perspective and identifies layer normalization's role, but it is purely analytical — it does not propose joint IR+STS training as a remedy, nor does it evaluate such a setting. The setting is different: P10 analyses standard BERT representations, not a joint multi-task embedding space. No other candidate touches on anisotropy or over-smoothing in the context of IR+STS co-training.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 5,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 21
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

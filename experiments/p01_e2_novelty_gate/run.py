@@ -148,6 +148,9 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
     thin = [s for s, p in gate.items()
             if (p.get("verdicts") or {}).get("pool_adequacy") in ("thin", "unusable")]
     repairs = sum((p.get("verdicts") or {}).get("n_repairs", 0) for p in gate.values())
+    verified = [r for r in ((p.get("claims") or {}).get("quote_verified_rate")
+                            for p in gate.values()) if r is not None]
+    verified_rate = (sum(verified) / len(verified)) if verified else None
 
     gate_rows = []
     for stem in sorted(gate, key=lambda s: (support_by_stem(gate).get(s) is None,
@@ -209,7 +212,27 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
                  if gap_rows else "_(not computable — no human originality scores)_")
 
     mean_support = (sum(supports) / len(supports)) if supports else None
-    return join_sections([
+    n_unchallenged = sum(1 for v in supports if v >= 1.0)
+    retrieved = sum((p.get("pool") or {}).get("n_retrieved", 0) for p in gate.values())
+    # A check that assigns nearly every paper the same value cannot rank anything, however
+    # sound each individual verdict is. Stated up front rather than left for a reader to
+    # infer from a correlation near zero.
+    discrimination = (
+        f"**The check does not discriminate on this corpus.** "
+        f"{n_unchallenged} of {len(supports)} papers scored the maximum support — not one "
+        f"of their novelty claims was anticipated by anything in their pool — so there is "
+        f"almost no variance for an originality score to track, and every correlation below "
+        f"is near zero for that reason rather than because the scores are unrelated to "
+        f"novelty. The cause is the pool: it drew "
+        f"{retrieved} retrieved candidates across the whole corpus, so it is built almost "
+        f"entirely from each paper's own citations, and a paper's citations are the prior "
+        f"work its authors already positioned against. Running the corpus with Module 3 "
+        f"retrieval enabled is the fix, and it needs no change here — `evidence.py` merges "
+        f"cached `ranked_papers` automatically. Until then the individual `anticipated` "
+        f"verdicts are the usable output and the rates are not."
+    ) if supports and n_unchallenged / len(supports) > 0.5 else ""
+
+    return join_sections([p for p in [
         generated_banner("experiments.p01_e2_novelty_gate.run"),
         f"# Novelty gate — run `{run_id}`",
         "Prior work **p01** (Weng et al., *DeepReviewer 2.0*, arXiv:2604.09590), use case "
@@ -224,15 +247,23 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         f"**{'n/a' if mean_support is None else f'{mean_support:.2f}'}**.\n"
         f"- Judge repairs: **{repairs}** (hallucinated candidate ids, missing or duplicate "
         f"verdicts — all repaired in the paper's favour).\n"
+        f"- Claim quotes found verbatim in the paper: "
+        f"**{'n/a' if verified_rate is None else f'{verified_rate:.0%}'}** — protocol "
+        f"health, not a result. A falling rate means the extractor is paraphrasing the "
+        f"authors rather than transcribing them.\n"
         f"- Papers where the judge called the candidate pool thin or unusable: "
         f"**{len(thin)}**"
         + (f" ({', '.join(sorted(thin))})" if thin else "") + ".",
+        discrimination,
         gate_table,
         "## Does the originality score track the evidence?",
         check_table,
         "_Over-credit: originality ≥ 8 on a paper whose claims mostly did not survive "
         f"(support ≤ {C.OVERCREDIT_SUPPORT}). Under-credit: originality ≤ 4 where they all "
-        f"did (support ≥ {C.UNDERCREDIT_SUPPORT})._",
+        f"did (support ≥ {C.UNDERCREDIT_SUPPORT}). Note that while support stays this high, "
+        "the over-credit column is empty **by construction** — no paper reaches the low-"
+        "support side of the threshold — so a zero there is not evidence that no arm "
+        "over-credits novelty. Only the under-credit column carries information right now._",
         "### Named failures",
         "_These are the deliverable. A correlation at n=22 cannot resolve much; a list of "
         "specific papers where a score and its evidence disagree can be read and adjudicated "
@@ -255,7 +286,7 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         "- Claim extraction is a model reading the paper's own framing. Quotes are verified "
         "verbatim against the markdown; the rate is recorded per paper.",
         f"- **Statistical power** — {power_note(len(corpus))}",
-    ])
+    ] if p])
 
 
 def main(argv: Sequence[str] | None = None) -> int:

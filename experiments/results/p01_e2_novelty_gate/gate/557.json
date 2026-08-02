@@ -1,0 +1,122 @@
+{
+  "stem": "557",
+  "title": "LLM-HFR-RL: Large Language Model (LLM)-Driven Cross-Modal Fine-Grained Alignment and Reinforcement Learning for the Prediction of Heart Failure Risk",
+  "pool": {
+    "n_total": 2,
+    "n_kept": 2,
+    "n_cited": 2,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "557",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "(1) a longitudinal laboratory index summarization method leveraging large language models (LLMs), which transforms discrete test value sequences into clinically meaningful trend summaries",
+        "claim": "A method that uses LLMs to convert sequences of discrete lab test values into clinically meaningful textual trend summaries for EHR-based prediction.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Heart failure risk prediction from EHR data; laboratory test value sequences over multiple visits; any model family — the claim is about the representation method itself.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "(2) a ternary cross-modal fine-alignment architecture that integrates semantic representations across structured test sequences, LLM-generated trend summaries, and clinical text",
+        "claim": "A ternary cross-modal fine-alignment architecture that jointly aligns three modalities: structured lab test sequences, LLM-generated trend summaries, and clinical text.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Multimodal EHR-based heart failure risk prediction; three specific modalities (structured test sequences, LLM summaries, clinical text); deep learning fusion architectures.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "(3) the novel integration of a Reinforcement Learning (RL)-driven decision engine, which learns optimal testing strategies via a multi-objective reward function to dynamically refine clinical decisions",
+        "claim": "An RL-driven decision engine integrated with a multimodal risk predictor that learns optimal lab-testing strategies using a multi-objective reward function (balancing accuracy, cost, etc.).",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "EHR-based heart failure risk prediction extended to clinical decision support; RL policy learned jointly with risk predictor; multi-objective reward in state and action design; discrete action space of lab test selections.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "this paper proposes the LLM-HFR-RL framework, bridging the gap from risk prediction to clinical decision-making",
+        "claim": "An end-to-end framework that jointly performs heart failure risk prediction and clinical decision-making (testing strategy generation) within a single unified architecture.",
+        "claim_type": "method",
+        "strength": "unification",
+        "setting": "EHR-based heart failure analysis; joint risk prediction and clinical decision optimization via co-optimization of predictive loss and policy gradients; multimodal longitudinal EHR data.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 4,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "66803ea5d8425259"
+  },
+  "verdicts": {
+    "stem": "557",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P01 (DeepSeek-R1) is about RL for LLM reasoning on math/code tasks — no EHR, no lab values, no clinical text generation. P02 (SHy) uses hypergraph neural networks for diagnosis prediction from EHRs, but it does not use LLMs to convert lab test sequences into textual trend summaries; it operates on past diagnoses/visits and produces explanations via attention, not LLM-generated text. Neither candidate addresses LLM-based conversion of discrete lab values into clinical narratives.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "P01 is entirely about LLM reasoning via RL — no multimodal fusion, no EHR modalities. P02 models patients as hypergraphs for diagnosis prediction but does not perform ternary cross-modal alignment of structured lab sequences, LLM-generated summaries, and clinical text; it is a single-modality graph-based approach to diagnosis, not a multimodal fusion architecture. No candidate does cross-modal alignment of these three specific modalities.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P01 does use RL (incentivizing reasoning in LLMs), but the setting is wholly different: it is about improving chain-of-thought reasoning for math/code, not clinical decision support or lab-testing strategy optimization. There is no risk predictor, no multi-objective reward over accuracy and cost, and no discrete action space of lab tests. P02 does diagnosis prediction without any RL component. Neither work is close to an RL-driven lab-testing decision engine.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "P01 has no EHR component, no risk prediction, and no clinical decision-making. P02 does diagnosis prediction from EHRs (adjacent in using EHR data) but there is no joint co-optimization of prediction and policy gradients, no clinical decision-making module, and no RL component — it is purely a supervised diagnosis prediction model with self-explanation. Neither candidate unifies risk prediction and clinical decision optimization in a single architecture.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 4,
+    "counts": {
+      "novel": 4,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 4,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 2
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

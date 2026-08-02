@@ -1,0 +1,160 @@
+{
+  "stem": "577",
+  "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+  "pool": {
+    "n_total": 6,
+    "n_kept": 6,
+    "n_cited": 6,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "577",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "WebOperator pioneers a redefinition of web environments by extending the notions of state (temporary and persistent) and actions (safe and destructive).",
+        "claim": "Introduces a novel action classification for tree search in web environments that partitions state into temporary vs. persistent and actions into safe vs. destructive, enabling the search to reason about risk and reversibility.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Tree-search-based LLM agents operating in realistic, partially observable web environments (e.g., WebArena, WebVoyager) where some actions irreversibly modify server-side state.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C02",
+        "quote": "Dynamic adaptation of the action space at each step based on the current observation, along with validation of generated actions to reject those that are invalid or have no meaningful effect.",
+        "claim": "Proposes dynamic, observation-conditional adaptation of the action space during tree search, coupled with pre-execution validation to filter out invalid or no-effect actions.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Tree-search web agents; prior methods (LM-TS, LA-TS, WebPilot, Branch-n-Browse, WebRollback) all use a static action space without validation.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "Variation of the LLM input context to generate diverse candidate actions, combined with consolidation of redundant actions to ensure meaningful exploration.",
+        "claim": "Introduces context variation (multiple reasoning formulations) during action generation and post-generation merging of semantically equivalent actions to reduce redundancy in tree search.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Tree-search web agents; all prior methods lack both context variation and action merging (Table 1).",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C04",
+        "quote": "Reliable backtracking using speculative execution and snapshot validation, allowing previously executed actions to be replayed or aborted without corrupting the main environment.",
+        "claim": "Proposes a speculative backtracking mechanism that verifies the feasibility of previously visited paths by replaying actions in a sandboxed context before committing to the main environment, preventing corruption from non-deterministic state changes.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Non-deterministic web environments where naive backtracking (re-executing previously taken actions) can fail due to asynchronous DOM updates, mutations, or navigation side effects; all prior tree-search web agents assume deterministic reversibility.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C05",
+        "quote": "Pre- and post-execution heuristics to identify potentially destructive actions based solely on observable content.",
+        "claim": "Introduces heuristics that detect potentially destructive (persistent-state-altering) actions from observable page content alone, before and after execution, to guide safe scheduling.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Tree-search web agents; prior methods (LM-TS, LA-TS, WebPilot, etc.) assume all actions are reversible and have no mechanism for identifying or handling destructive actions.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C06",
+        "quote": "Efficient traversal via a best-first search strategy that prioritizes safe, reversible actions early and defers destructive actions, replacing costly random-rollout methods like MCTS.",
+        "claim": "Proposes a best-first tree-search strategy that ranks actions by both reward estimates and safety, prioritizing safe reversible actions and deferring destructive ones, as an efficient alternative to MCTS rollouts.",
+        "claim_type": "method",
+        "strength": "improvement",
+        "setting": "Tree-search for web automation; replaces MCTS-based exploration (used in prior work like WebPilot, LA-TS) with a more efficient best-first traversal under computational constraints.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 6,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v1",
+    "input_hash": "a5f049a0481dbe7c"
+  },
+  "verdicts": {
+    "stem": "577",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "C01 claims a novel action classification that partitions state into temporary vs. persistent and actions into safe vs. destructive for tree search. P05 (WebGuard) is the closest candidate — it focuses on predicting the outcome of state-changing actions and assessing action risks, which is related to the safe/destructive distinction. However, P05 is a guardrail/dataset work, not a tree-search method; it does not operate within a tree-search framework, does not partition state into temporary/persistent, and does not use the classification to guide search. P01 (WebRollback) deals with rollback but does not classify actions. P04 and P06 do tree search but without any action/state classification into safe/destructive and temporary/persistent. The specific taxonomy for tree-search reasoning about risk and reversibility appears novel.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "C02 claims dynamic, observation-conditional adaptation of the action space during tree search with pre-execution validation. No candidate describes anything like this. P06 uses best-first tree search but with a static action space. P04 (Branch-and-Browse) uses tree-structured reasoning and memory but does not mention dynamic action space adaptation or pre-execution validation. P01, P02, P03, and P05 are about rollback, reward models, data collection, and guardrails respectively — none address action space adaptation during tree search. The combination of observation-conditional action space dynamics and pre-execution validation is absent from all candidates.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "C03 claims context variation (multiple reasoning formulations) during action generation and post-generation merging of semantically equivalent actions to reduce redundancy in tree search. None of the six candidates mention anything about generating actions under multiple reasoning formulations or merging semantically equivalent actions. P04, P06 do tree search but without these mechanisms. P01-P03 and P05 are on unrelated topics (rollback, reward models, data collection, guardrails). The claimed techniques are absent from the pool.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "C04 claims speculative backtracking that verifies previously visited paths by replaying actions in a sandboxed context before committing to the main environment. P01 (WebRollback) is about explicit rollback mechanisms — 'enabling the agent to revert back to a previous state in its navigation trajectory.' However, P01's abstract describes straightforward rollback, not speculative verification via sandboxed replay before committing. It does not mention sandboxing, replay validation, or handling non-deterministic state changes. The speculative sandbox-verification mechanism is a specific refinement beyond simple rollback. No other candidate is close.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "C05 claims heuristics that detect potentially destructive (persistent-state-altering) actions from observable page content alone, before and after execution, to guide safe scheduling. P05 (WebGuard) directly anticipates the core idea: its abstract states it 'specifically focuses on predicting the outcome of state-changing actions' using a dataset of '4,939 human-annotated actions from 193 websites.' This is fundamentally the same as detecting destructive/persistent-state-altering actions from page content. The difference is that C05 applies this detection to guide scheduling in tree search, whereas P05 frames it as a general guardrail. Under the instruction to be generous about wording, the detection mechanism itself is anticipated by P05; C05 narrows the contribution to the tree-search scheduling application.",
+        "setting_match": "matched",
+        "verdict": "narrowed",
+        "matched_ids": [
+          "P05"
+        ],
+        "evidence": "specifically focuses on predicting the outcome of state-changing actions and contains 4,939 human-annotated actions from 193 websites"
+      },
+      {
+        "claim_id": "C06",
+        "reasoning": "C06 claims a best-first tree-search strategy that ranks actions by both reward estimates and safety, prioritizing safe actions and deferring destructive ones, as an alternative to MCTS rollouts. P06 (Tree Search for Language Model Agents) explicitly proposes 'a form of best-first tree search that operates within the actual environment space' as an alternative to other exploration strategies including MCTS. This anticipates the best-first tree search architecture and the positioning as an MCTS alternative. However, P06's abstract does not mention safety-aware ranking — it does not describe ranking by both reward and safety or prioritizing safe/reversible actions over destructive ones. The specific safety-aware ranking and destructive-action deferral is the narrowing contribution.",
+        "setting_match": "matched",
+        "verdict": "narrowed",
+        "matched_ids": [
+          "P06"
+        ],
+        "evidence": "Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most…"
+      }
+    ],
+    "pool_adequacy": "adequate",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 6,
+    "counts": {
+      "novel": 4,
+      "narrowed": 2,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 6,
+    "novelty_support": 0.8333333333333334,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "adequate",
+    "n_candidates": 6
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "stem": "6",
+  "title": "Teaching VLMs to Admit Uncertainty in OCR from Lossy Visual Inputs",
+  "pool": {
+    "n_total": 24,
+    "n_kept": 24,
+    "n_cited": 24,
+    "n_retrieved": 0,
+    "truncated": false
+  },
+  "claims": {
+    "stem": "6",
+    "claims": [
+      {
+        "claim_id": "C01",
+        "quote": "In this paper, we present an uncertainty-aware OCR paradigm in which the model transcribes text while also enclosing spans it deems uncertain or potentially erroneous within paired delimiters: < C > ... < / C > uncertainty (UNC) tags. This approach does not suppress guesses but instead makes them transparent by marking self-identified uncertainty.",
+        "claim": "A new uncertainty-aware OCR paradigm where VLMs mark uncertain spans with explicit UNC tags rather than guessing silently.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "OCR on degraded/lossy document images using vision-language models; the model emits paired UNC tags around spans it deems unreliable.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C02",
+        "quote": "To train our model, we use Group Relative Policy Optimization (GRPO). We define usage rules for uncertainty tags and an evaluation protocol, introducing a pseudo-labeled cold start and a multi-objective reward that balances transcription accuracy and uncertainty coverage while preventing reward hacking.",
+        "claim": "A training recipe combining (i) a pseudo-labeled cold start and (ii) GRPO with a multi-objective reward that jointly optimizes transcription accuracy and uncertainty coverage while preventing reward hacking.",
+        "claim_type": "method",
+        "strength": "first",
+        "setting": "Training VLMs for uncertainty-aware OCR on degraded document images; the reward uses verifiable ground-truth transcripts to compute both accuracy and coverage terms.",
+        "quote_verified": true
+      },
+      {
+        "claim_id": "C03",
+        "quote": "We formalize tag semantics and membership rules at both character and word granularities, together with an evaluation protocol reporting precision/recall/F1 for uncertainty tagging alongside transcription standard accuracy metrics.",
+        "claim": "A formalized evaluation protocol for uncertainty tagging in OCR, with membership rules at character and word granularities and dedicated precision/recall/F1 metrics.",
+        "claim_type": "resource",
+        "strength": "first",
+        "setting": "Evaluating uncertainty-aware OCR; the protocol defines what counts as inside vs. outside UNC tags at both character and word levels, including rules for implicit attribution of missing segments.",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C04",
+        "quote": "Furthermore, we introduce Blur-OCR, a challenging benchmark for uncertainty-aware OCR on degraded document images under lossy visual conditions. ... which includes 107,520 training images and 2,048 evaluation images, and is designed to test our uncertainty-aware OCR on degraded documents.",
+        "claim": "A new benchmark dataset, Blur-OCR, specifically designed for uncertainty-aware OCR on degraded document images with diverse synthetic degradations.",
+        "claim_type": "resource",
+        "strength": "first",
+        "setting": "Uncertainty-aware OCR on degraded document images; 107,520 training and 2,048 evaluation images with diverse synthetic visual degradations (blur, low resolution, compression artifacts, etc.).",
+        "quote_verified": false
+      },
+      {
+        "claim_id": "C05",
+        "quote": "We study tag granularity at both character and word levels, uncovering a counterintuitive yet effective configuration: a character-level cold start paired with a word-level reward yields the best calibration.",
+        "claim": "The finding that a character-level cold start combined with a word-level reward produces the best uncertainty calibration, which is counterintuitive and not obvious a priori.",
+        "claim_type": "analysis",
+        "strength": "improvement",
+        "setting": "Uncertainty-aware OCR training with GRPO; comparing character-level vs. word-level granularity for cold-start pseudo-labeling and reward computation.",
+        "quote_verified": true
+      }
+    ],
+    "claims_nothing_new": false,
+    "n_claims": 5,
+    "quote_verified_rate": 0.4,
+    "prompt_version": "claims_v1",
+    "input_hash": "58e400f8e39aec42"
+  },
+  "verdicts": {
+    "stem": "6",
+    "verdicts": [
+      {
+        "claim_id": "C01",
+        "reasoning": "P07 (Consensus Entropy) addresses uncertainty estimation in OCR but via inter-model agreement entropy and ensemble selection — it does not emit explicit UNC tags around uncertain spans. P09 addresses OCR hallucinations under visual degradation, discussing failure to perceive ambiguity, but its abstract does not describe an explicit UNC-tagging mechanism either. Both are in the same problem space (uncertainty-aware OCR under degradation) but use fundamentally different mechanisms. No candidate proposes marking uncertain spans with paired UNC tags.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C02",
+        "reasoning": "P11 (DeepSeekMath) introduces GRPO but applies it to mathematical reasoning, not OCR. P03 (Tulu 3) covers RLHF post-training recipes generally. P08 (HybridFlow) and P10 (PPO) are RL/RLHF infrastructure or algorithms. None combine (i) pseudo-labeled cold start with (ii) GRPO for uncertainty-aware OCR with multi-objective rewards balancing transcription accuracy and uncertainty coverage. The setting (training VLMs for uncertainty-aware OCR on degraded images) is not matched by any candidate.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C03",
+        "reasoning": "P05 (OCRBench v2) is a large-scale OCR benchmark but focuses on text localization, handwriting, and logical reasoning — not uncertainty-tagging evaluation. P13 evaluates VLMs with uncertainty quantification via conformal prediction on VQA, not OCR uncertainty tagging. P24 (CC-OCR) covers diverse OCR scenarios but not uncertainty-tagging metrics. No candidate defines character- and word-level membership rules or precision/recall/F1 for UNC tags.",
+        "setting_match": "adjacent",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C04",
+        "reasoning": "P09 may introduce a related dataset for OCR hallucination under visual degradation, but its abstract does not name or describe Blur-OCR with 107,520 training and 2,048 evaluation images. P19 (OHRBench) evaluates OCR noise impact on RAG, not uncertainty-aware OCR. P05 and P24 are OCR benchmarks without the specific degradation-focused, uncertainty-aware design described. No candidate matches this dataset.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      },
+      {
+        "claim_id": "C05",
+        "reasoning": "This is a specific empirical finding about the interaction of granularity choices in cold-start pseudo-labeling vs. reward computation under GRPO for uncertainty-aware OCR. Since no candidate addresses the underlying training paradigm (C02), no candidate could have produced or anticipated this counterintuitive finding. No candidate is close.",
+        "setting_match": "none_close",
+        "verdict": "novel",
+        "matched_ids": [],
+        "evidence": ""
+      }
+    ],
+    "pool_adequacy": "thin",
+    "repairs": {
+      "unknown_claim_id": 0,
+      "duplicate": 0,
+      "missing": 0,
+      "invalid_verdict": 0,
+      "hallucinated_candidate": 0
+    },
+    "n_repairs": 0,
+    "prompt_version": "adjudicate_v1"
+  },
+  "support": {
+    "n_claims": 5,
+    "counts": {
+      "novel": 5,
+      "narrowed": 0,
+      "anticipated": 0,
+      "unjudged": 0
+    },
+    "n_judged": 5,
+    "novelty_support": 1.0,
+    "anticipated_rate": 0.0,
+    "pool_adequacy": "thin",
+    "n_candidates": 24
+  },
+  "prompt_versions": {
+    "claims": "claims_v1",
+    "adjudicate": "adjudicate_v1"
+  }
+}

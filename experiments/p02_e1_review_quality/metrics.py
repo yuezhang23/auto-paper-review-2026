@@ -190,8 +190,15 @@ def rouge_vs_human(ai_text: str, human_texts: Sequence[str]) -> dict | None:
 
 
 def paper_metrics(paper: PaperRecord, review: ILCRReviewLike, *,
-                  section_titles: Sequence[str]) -> dict:
-    """Everything computable for one (paper, arm) with no LLM call."""
+                  section_titles: Sequence[str],
+                  exclude_reviewers: Sequence[str] = ()) -> dict:
+    """Everything computable for one (paper, arm) with no LLM call.
+
+    ``exclude_reviewers`` drops human reviews from the ROUGE reference set. The human-holdout
+    arm *is* one of those reviews, and comparing it against a reference set containing itself
+    scores ~0.99 — a number that says nothing except that the text matches the text. Every
+    other arm passes nothing here.
+    """
     judge_text = review_text_for_judge(review)
     full_text = review_full_text(review)
     hedges = hedge_stats(full_text)
@@ -212,7 +219,9 @@ def paper_metrics(paper: PaperRecord, review: ILCRReviewLike, *,
         "n_weaknesses": len(review.get("weaknesses") or []),
         "n_questions": len(review.get("questions") or []),
         "review_chars": len(full_text),
-        "rouge": rouge_vs_human(full_text, [r.text() for r in paper.human_reviews]),
+        "rouge": rouge_vs_human(full_text, [r.text() for r in paper.human_reviews
+                                            if r.label not in set(exclude_reviewers)]),
+        "rouge_excluded_reviewers": list(exclude_reviewers),
     }
 
 

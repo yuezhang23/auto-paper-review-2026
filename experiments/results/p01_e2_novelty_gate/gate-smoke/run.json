@@ -1,0 +1,626 @@
+{
+  "config": {
+    "run_id": "gate-smoke",
+    "experiment": "p01_e2_novelty_gate",
+    "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_committee+human_holdout+v0",
+    "timestamp": "2026-08-02T19:23:39Z",
+    "git_sha": "646bf3c",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 2,
+      "n_accept": 1,
+      "n_reject": 0,
+      "n_human_reviews": 4,
+      "n_with_human_dims": 1,
+      "n_missing_markdown": 0,
+      "stems": [
+        "6",
+        "585"
+      ]
+    },
+    "params": {
+      "arms": [
+        "coreviewer2",
+        "coreviewer4",
+        "debias_prompt",
+        "deepreviewer14b_standard",
+        "human_holdout",
+        "v0"
+      ],
+      "prompt_versions": {
+        "claims": "claims_v1",
+        "adjudicate": "adjudicate_v1"
+      },
+      "overcredit": [
+        8,
+        0.4
+      ],
+      "undercredit": [
+        4,
+        0.8
+      ]
+    },
+    "vendors": {},
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "resumed_at": "2026-08-02T19:25:40Z",
+    "finished_at": "2026-08-02T19:25:40Z"
+  },
+  "papers": {
+    "6": {
+      "support": {
+        "n_claims": 5,
+        "counts": {
+          "novel": 5,
+          "narrowed": 0,
+          "anticipated": 0,
+          "unjudged": 0
+        },
+        "n_judged": 5,
+        "novelty_support": 1.0,
+        "anticipated_rate": 0.0,
+        "pool_adequacy": "thin",
+        "n_candidates": 24
+      },
+      "pool": {
+        "n_total": 24,
+        "n_kept": 24,
+        "n_cited": 24,
+        "n_retrieved": 0,
+        "truncated": false
+      }
+    },
+    "585": {
+      "support": {
+        "n_claims": 5,
+        "counts": {
+          "novel": 4,
+          "narrowed": 0,
+          "anticipated": 1,
+          "unjudged": 0
+        },
+        "n_judged": 5,
+        "novelty_support": 0.8,
+        "anticipated_rate": 0.2,
+        "pool_adequacy": "adequate",
+        "n_candidates": 16
+      },
+      "pool": {
+        "n_total": 16,
+        "n_kept": 16,
+        "n_cited": 16,
+        "n_retrieved": 0,
+        "truncated": false
+      }
+    }
+  },
+  "summary": {
+    "gate": {
+      "n_papers": 1
+    },
+    "checks": {
+      "human_holdout": {
+        "arm": "human_holdout",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "v0": {
+        "arm": "v0",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "coreviewer2": {
+        "arm": "coreviewer2",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 7.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 7.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "coreviewer4": {
+        "arm": "coreviewer4",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "debias_prompt": {
+        "arm": "debias_prompt",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 8.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "deepreviewer14b_standard": {
+        "arm": "deepreviewer14b_standard",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 6.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 6.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "human_committee": {
+        "arm": "human_committee",
+        "n": 1,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
+          "underpowered": true
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
+          "underpowered": true
+        },
+        "mean_originality": {
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      }
+    },
+    "gaps": {
+      "v0": null,
+      "coreviewer2": null,
+      "coreviewer4": null,
+      "debias_prompt": null,
+      "deepreviewer14b_standard": null
+    }
+  }
+}
