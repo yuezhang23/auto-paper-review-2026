@@ -2,17 +2,76 @@
 
 # Novelty gate — run `gate-22`
 
-Prior work **p01** (Weng et al., *DeepReviewer 2.0*, arXiv:2604.09590), use case **2.2**. Their matched-setting novelty gate, rebuilt as a check on our `originality` dimension: each novelty claim the paper makes about itself is put next to concrete prior work and labelled `novel`, `narrowed`, or `anticipated`. `novelty_support = (novel + ½·narrowed) / judged`.
+**The question.** Our pipeline emits an `originality` score from 1 to 10 with a rationale and nothing else behind it. Is that score backed by anything?
+
+**The method,** taken from prior work **p01** (Weng et al., *DeepReviewer 2.0*, arXiv:2604.09590) and used here as a use-case **2.2** score check. DeepReviewer's novelty gate refuses to accept "this is novel" until each novelty claim has been put next to concrete prior work **in a matched setting** — same task, comparable data regime and model family — and survived.
+
+## How to read this report
+
+Three steps run per paper, none of which look at any review:
+
+1. **Extract claims.** One LLM call reads the paper's abstract and introduction and transcribes the novelty claims *the authors themselves make*, each with a verbatim quote and the setting it is claimed in. It is a transcriber, not a reviewer: it does not judge, and it does not invent claims the paper never made.
+2. **Build the candidate pool.** The paper's own References section is parsed and every entry with an inline arXiv id is resolved to a title and abstract. Where a cached Module 3 retrieval exists, those neighbours are merged in first. No LLM call.
+3. **Adjudicate.** One LLM call puts every claim next to the whole pool and returns a verdict per claim, with its reasoning written *before* the verdict.
+
+The three verdicts:
+
+- **`novel`** — no work in the pool does this in a matched setting. Note what this does *not* say: it means "not anticipated by work this paper knows about".
+- **`narrowed`** — a listed work does the general thing; the claim survives only under a restriction the paper does not foreground.
+- **`anticipated`** — a listed work already does this, in a setting that matches. The judge must name the work; a verdict with nothing to point at is rejected.
+- **`unjudged`** — the judge returned nothing for this claim. Excluded from the denominator rather than counted either way.
+
+Per paper, **`novelty_support = (novel + ½·narrowed) / judged`** — the share of the paper's own novelty that survived contact with its prior work. A `narrowed` claim counts half: it survived, but only under a caveat the paper does not make.
+
+**No verified 1-10 score is manufactured from this.** Mapping a support fraction onto the rubric's scale would make the mapping, not the evidence, do the work. The evidence stays on its own scale and the check is a *relationship*: does a higher originality score correspond to claims that actually held up?
+
+### Notation
+
+- `0.302 [0.247, 0.353]` — the estimate followed by a **95% confidence interval**. Intervals
+  are bootstrapped over *papers*, so they answer "would this hold on a different sample of
+  papers", not "on a different sample of issues".
+- `†` — **underpowered**: the interval is too wide to support a directional claim. The number
+  is still shown, because an effect size with a wide interval is information; it just is not
+  a finding.
+- `n/a (n=k)` — not computable from k observations at all.
+- An interval that **excludes zero** is the only thing that should be read as an effect. At
+  this sample size two overlapping intervals routinely hide a real paired difference, and two
+  separated ones are rarely available.
+
+### This run
+
+|  |  |
+| --- | --- |
+| run id | `gate-22` |
+| experiment | `p01_e2_novelty_gate` |
+| corpus | 22 papers from `samples` |
+| papers | `6`, `9`, `14`, `16`, `23`, `25`, `26`, `30`, `31`, `32`, `505`, `506`, `532`, `539`, `546`, `557`, `558`, `566`, `572`, `575`, `577`, `585` |
+| model | claims + adjudication: `deepseek:deepseek-v4-pro @ https://api.deepseek.com` |
+| code | `e618c97 *(working tree had uncommitted changes)*` |
+| started | 2026-08-02T19:35:35Z |
+| python | 3.12.0 |
+| gate cost | 2 LLM calls × 22 papers = 44 calls, **arm-independent** (paid once; every arm is checked for free) |
+| prompt versions | `claims`: `claims_v1`, `adjudicate`: `adjudicate_v1` |
+| thresholds | over-credit = originality ≥ 8 with support ≤ 0.4; under-credit = originality ≤ 4 with support ≥ 0.8 |
 
 ## What the gate found
 
-- **102 novelty claims** across 22 papers; **6** were anticipated by work the paper itself cites.
+- **102 novelty claims** across 22 papers. **6** were anticipated by work the paper itself cites and **8** held only in a narrowed form.
 - Mean novelty support: **0.91**.
-- Judge repairs: **0** (hallucinated candidate ids, missing or duplicate verdicts — all repaired in the paper's favour).
-- Claim quotes found verbatim in the paper: **86%** — protocol health, not a result. A falling rate means the extractor is paraphrasing the authors rather than transcribing them.
-- Papers where the judge called the candidate pool thin or unusable: **11** (16, 23, 26, 505, 506, 532, 557, 572, 575, 6, 9).
+- Candidate pool: 400 cited works and 0 retrieved ones, corpus-wide.
+- **Judge repairs: 0.** Protocol health, not a result. Counts verdicts naming a candidate that does not exist, missing verdicts, and duplicates — all repaired in the paper's favour, so a hallucinating judge cannot manufacture an `anticipated`.
+- **Claim quotes found verbatim in the paper: 86%.** Also protocol health. A falling rate means the extractor is paraphrasing the authors rather than transcribing them.
+- Papers where the judge itself called the pool thin or unusable: **11** (16, 23, 26, 505, 506, 532, 557, 572, 575, 6, 9).
 
-**The check does not discriminate on this corpus.** 14 of 22 papers scored the maximum support — not one of their novelty claims was anticipated by anything in their pool — so there is almost no variance for an originality score to track, and every correlation below is near zero for that reason rather than because the scores are unrelated to novelty. The cause is the pool: it drew 0 retrieved candidates across the whole corpus, so it is built almost entirely from each paper's own citations, and a paper's citations are the prior work its authors already positioned against. Running the corpus with Module 3 retrieval enabled is the fix, and it needs no change here — `evidence.py` merges cached `ranked_papers` automatically. Until then the individual `anticipated` verdicts are the usable output and the rates are not.
+> **The check does not discriminate on this corpus — read the per-paper verdicts, not the rates.**
+>
+> 14 of 22 papers scored the maximum support: not one of their novelty claims was anticipated by anything in their pool. With almost no variance in the evidence, there is nothing for an originality score to track, and every correlation below is near zero for *that* reason rather than because the scores are unrelated to novelty.
+>
+> The cause is the candidate pool. It drew **0 retrieved candidates** across the whole corpus against 400 cited ones, because these reviews were generated with Module 3 retrieval switched off — so the pool is built entirely from each paper's own citations, and a paper's citations are the prior work its authors already positioned against. Re-running the corpus with retrieval enabled is the fix and needs no code change: `evidence.py` merges cached `ranked_papers` automatically.
+
+### Per paper
+
+_Sorted by support, least-supported first. **claims** = novelty claims the paper makes; **candidates** = prior works it was judged against; **novel / narrowed / anticipated** = the verdicts; **pool** = the judge's own assessment of whether the candidate set was rich enough to decide anything._
 
 | paper | claims | candidates | novel | narrowed | anticipated | support | pool |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -39,62 +98,91 @@ Prior work **p01** (Weng et al., *DeepReviewer 2.0*, arXiv:2604.09590), use case
 | 572 | 4 | 5 | 4 | 0 | 0 | 1.00 | thin |
 | 575 | 4 | 2 | 4 | 0 | 0 | 1.00 | thin |
 
+### A worked example
+
+_What a single row above is made of._
+
+Paper `31` — *Captain Cinema: Towards Short Movie Generation*, 6 claims against 15 candidate works.
+
+| id | claim (as the paper states it) | type/strength | verdict | setting | matched |
+| --- | --- | --- | --- | --- | --- |
+| C01 | A two-stage framework for short movie generation that first produces a sequence of narrative keyframes (top-down planning) and then interpolates full … | method/first | **anticipated** | matched | P14 |
+| C02 | GoldenMem: a memory mechanism that selectively retains and compresses contextual information from past keyframes to preserve character and scene consi… | method/improvement | **novel** | none_close | — |
+| C03 | An interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) adapted to long-context video data for multi-scene cinematic generatio… | method/improvement | **novel** | adjacent | — |
+| C04 | Multi-shot interleaved conditioning for video generation — explicitly modeling cross-shot coherence, going beyond prior work that supports only single… | method/first | **anticipated** | matched | P09 |
+| C05 | Training movie generation models directly from entire full-length movies rather than from single-scene data. | task/first | **novel** | adjacent | — |
+| C06 | Explicit disentanglement of long-form video generation into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video compl… | method/improvement | **anticipated** | matched | P14 |
+
+Support = (3 novel + ½·0 narrowed) / 6 judged = **0.50**.
+
+The judge's reasoning for `C01` (**anticipated**), verbatim:
+
+> P14 (MovieDreamer) proposes 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity.' Its approach 'utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering.' This is the same two-stage paradigm: top-down planning via keyframe-like visual tokens (narrative coherence), then bottom-up synthesis via diffusion. Setting matches: long-duration/movie-scale video generation from narrative descriptions, requiring multi-scene coherence.
+
 ## Does the originality score track the evidence?
+
+_Each row is a scorer's `originality` dimension across the same papers, compared against the gate's `novelty_support`. `human` is the real committee's reviews put through the same dimension aligner._
 
 | scorer | n | mean originality | r(originality, support) | over-credit rate | under-credit rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Human (held-out reviewer) | 21 | 4.57 [4.14, 5.00] | 0.046 [-0.394, 0.468] † | 0.0% [0.0%, 0.0%] | 33.3% [14.3%, 52.4%] |
 | v0 — unmodified pipeline | 22 | 6.59 [6.00, 7.14] | -0.216 [-0.584, 0.227] † | 0.0% [0.0%, 0.0%] | 9.1% [0.0%, 22.7%] |
 | p02 · 1.2 chain, 2 agents | 22 | 6.41 [6.00, 6.86] | 0.099 [-0.337, 0.499] † | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |
 | p02 · 1.2 chain, 4 agents | 21 | 6.33 [5.81, 6.95] | 0.277 [-0.176, 0.633] † | 0.0% [0.0%, 0.0%] | 4.8% [0.0%, 14.3%] |
 | p03 · 1.2 bias-controlled prompt | 22 | 6.95 [6.32, 7.50] | -0.265 [-0.618, 0.176] † | 0.0% [0.0%, 0.0%] | 4.5% [0.0%, 13.6%] |
 | p01 · 1.1 DeepReviewer-14B | 2 | 5.50 [5.00, 6.00] † | n/a (n=2) | 0.0% [0.0%, 0.0%] † | 0.0% [0.0%, 0.0%] † |
-| human_committee | 21 | 4.57 [4.14, 5.00] | 0.046 [-0.394, 0.468] † | 0.0% [0.0%, 0.0%] | 33.3% [14.3%, 52.4%] |
+| Human committee (real reviewers, aligned) | 21 | 4.57 [4.14, 5.00] | 0.046 [-0.394, 0.468] † | 0.0% [0.0%, 0.0%] | 33.3% [14.3%, 52.4%] |
 
-_Over-credit: originality ≥ 8 on a paper whose claims mostly did not survive (support ≤ 0.4). Under-credit: originality ≤ 4 where they all did (support ≥ 0.8). Note that while support stays this high, the over-credit column is empty **by construction** — no paper reaches the low-support side of the threshold — so a zero there is not evidence that no arm over-credits novelty. Only the under-credit column carries information right now._
+_Why some rows cover fewer than 22 papers — a paper is dropped from a row when that scorer has no `originality` score for it:_
+
+- `coreviewer4` (n=21) — stem `14` was lost to an un-retried failure in the dimension aligner
+- `deepreviewer14b_standard` (n=2) — the GPU run is still held; only the 2-paper fixture has been ingested
+- `human_committee` (n=21) — `human_ds.json` does not cover stem `32` (`eval/review_scoring.py` hardcodes `meta[200:]`)
+
+_**over-credit** = scored ≥ 8 on originality for a paper whose claims mostly did not survive (support ≤ 0.4). **under-credit** = scored ≤ 4 where they all did (support ≥ 0.8). While support stays as high as it is here, the over-credit column is empty **by construction** — no paper reaches the low-support side of the threshold — so a zero there is not evidence that no arm over-credits novelty. Only the under-credit column carries information in this run._
 
 ### Named failures
 
-_These are the deliverable. A correlation at n=22 cannot resolve much; a list of specific papers where a score and its evidence disagree can be read and adjudicated by a human._
+_These are the deliverable. A correlation at n=22 cannot resolve much; a list of specific papers where a score and its evidence disagree can be pulled up and adjudicated by a human. Per-paper detail is in `results/p01_e2_novelty_gate/gate/<paper>.json`._
 
 | scorer | paper | direction | novelty support |
 | --- | --- | --- | --- |
-| human_holdout | 506 | under-credit | 1.00 |
-| human_holdout | 532 | under-credit | 1.00 |
-| human_holdout | 539 | under-credit | 1.00 |
-| human_holdout | 557 | under-credit | 1.00 |
-| human_holdout | 575 | under-credit | 1.00 |
-| human_holdout | 577 | under-credit | 0.83 |
-| human_holdout | 585 | under-credit | 0.80 |
-| v0 | 23 | under-credit | 1.00 |
-| v0 | 575 | under-credit | 1.00 |
-| coreviewer4 | 506 | under-credit | 1.00 |
-| debias_prompt | 575 | under-credit | 1.00 |
-| human_committee | 506 | under-credit | 1.00 |
-| human_committee | 532 | under-credit | 1.00 |
-| human_committee | 539 | under-credit | 1.00 |
-| human_committee | 557 | under-credit | 1.00 |
-| human_committee | 575 | under-credit | 1.00 |
-| human_committee | 577 | under-credit | 0.83 |
-| human_committee | 585 | under-credit | 0.80 |
+| v0 — unmodified pipeline | 23 | under-credit | 1.00 |
+| v0 — unmodified pipeline | 575 | under-credit | 1.00 |
+| p02 · 1.2 chain, 4 agents | 506 | under-credit | 1.00 |
+| p03 · 1.2 bias-controlled prompt | 575 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 506 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 532 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 539 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 557 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 575 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 577 | under-credit | 0.83 |
+| Human committee (real reviewers, aligned) | 585 | under-credit | 0.80 |
 
 ### Against the human control
 
-_Real reviewers scored the same papers on the same dimension. If their originality tracks the evidence and ours does not, the difference is about our scorer rather than about the gate._
+_Real reviewers scored the same papers on the same dimension, so they are the control: if their originality tracks the evidence and ours does not, the difference is about our scorer rather than about the gate. Δr is the arm's correlation minus the humans'; Steiger's test is the right one here because both correlations share the same evidence variable on the same papers._
 
 | arm | n | r(arm, evidence) | r(human, evidence) | Δr | Steiger p |
 | --- | --- | --- | --- | --- | --- |
-| v0 | 21 | -0.236 [-0.606, 0.217] † | 0.046 [-0.394, 0.468] † | -0.282 | 0.299 |
-| coreviewer2 | 21 | 0.085 [-0.360, 0.499] † | 0.046 [-0.394, 0.468] † | +0.040 | 0.857 |
-| coreviewer4 | 20 | 0.272 [-0.194, 0.638] † | 0.141 [-0.322, 0.549] † | +0.131 | 0.664 |
-| debias_prompt | 21 | -0.268 [-0.627, 0.185] † | 0.046 [-0.394, 0.468] † | -0.314 | 0.209 |
+| v0 — unmodified pipeline | 21 | -0.236 [-0.606, 0.217] † | 0.046 [-0.394, 0.468] † | -0.282 | 0.299 |
+| p02 · 1.2 chain, 2 agents | 21 | 0.085 [-0.360, 0.499] † | 0.046 [-0.394, 0.468] † | +0.040 | 0.857 |
+| p02 · 1.2 chain, 4 agents | 20 | 0.272 [-0.194, 0.638] † | 0.141 [-0.322, 0.549] † | +0.131 | 0.664 |
+| p03 · 1.2 bias-controlled prompt | 21 | -0.268 [-0.627, 0.185] † | 0.046 [-0.394, 0.468] † | -0.314 | 0.209 |
 
 ## Caveats
 
-- **The candidate pool is built from the paper's own citations** (widened with Module 3's retrieved neighbours where a cached run exists — usually absent, since the corpus was generated with related work off). A paper does not cite the work that scoops it, so `anticipated` is a lower bound and `novel` means 'not anticipated by work this paper knows about'.
+- **The candidate pool is built from the paper's own citations**, widened with Module 3's retrieved neighbours only where a cached run exists — usually absent, since this corpus was generated with related work off. A paper does not cite the work that scoops it, so `anticipated` is a **lower bound** and the gate is conservative in one specific, statable direction.
 
-- No 1-10 verified score is manufactured from the evidence. Mapping a support fraction onto the rubric's scale would make the mapping, not the evidence, do the work.
+- **Claim extraction is a model reading the paper's own framing.** It transcribes what the authors claim, not what is true. Quotes are verified verbatim against the markdown and the rate is reported above.
 
-- Claim extraction is a model reading the paper's own framing. Quotes are verified verbatim against the markdown; the rate is recorded per paper.
+- **The gate never reads a review.** It measures the paper against prior work; the arms are compared to it afterwards. A low correlation is therefore about the score, not about the review's prose.
 
 - **Statistical power** — n=22 — a correlation needs |r| >= 0.423 to reach p<0.05 uncorrected; after multiplicity correction the bar is substantially higher.
+
+## Where the detail lives, and how to regenerate
+
+- `results/p01_e2_novelty_gate/gate/<paper>.json` — every claim, quote, verdict and the judge's reasoning for one paper. This is the cache: it is what the two LLM calls per paper bought.
+- `results/p01_e2_novelty_gate/pool/<paper>.json` — the candidate works, with titles and abstracts, exactly as the judge saw them.
+- `run.json` beside this file — the full envelope: per-paper support, every check, and the provenance table above in machine-readable form.
+- `python -m experiments.p01_e2_novelty_gate.run --check-only` — rebuild this report from the cache, **zero API calls**.
+- `python -m experiments.p01_e2_novelty_gate.run --force` — re-run the gate itself (2 calls per paper).

@@ -22,7 +22,9 @@ from experiments.common import RESULTS_ROOT
 from experiments.common import dimension_scores as DS
 from experiments.common import envelope as E
 from experiments.common.corpus import Corpus, PaperRecord, add_corpus_args, corpus_from_args
-from experiments.common.mdfmt import fmt_estimate, generated_banner, join_sections, md_table
+from experiments.common.mdfmt import (NOTATION_NOTE, blockquote, bullets, fmt_estimate,
+                                      generated_banner, join_sections, md_table,
+                                      provenance)
 from experiments.common.stats import power_note
 from experiments.p01_e2_novelty_gate import EXPERIMENT, PROMPT_VERSIONS
 from experiments.p01_e2_novelty_gate import check as C
@@ -139,11 +141,80 @@ def human_originality(corpus: Corpus) -> dict[str, dict[str, int]]:
     return out
 
 
+#: Rows that are not registry arms. `human_committee` is the real reviewers' aligned
+#: dimension scores — the control the whole check leans on — so it needs a label a reader
+#: can interpret without looking anything up.
+_EXTRA_LABELS = {"human_committee": "Human committee (real reviewers, aligned)"}
+
+
+def _label(arm_id: str) -> str:
+    arm = arm_by_id(arm_id)
+    return arm.label if arm else _EXTRA_LABELS.get(arm_id, arm_id)
+
+
+def worked_example(gate: dict[str, dict]) -> str:
+    """One real paper's claims and verdicts, so the reader sees the actual unit of work.
+
+    The tables above are aggregates of this. Without a concrete instance a reader cannot tell
+    whether "3 anticipated" means the judge found genuine overlap or was pattern-matching on
+    titles. Picks the paper with the most `anticipated` verdicts — the most informative one —
+    breaking ties by stem so the choice is deterministic and the file does not churn.
+    """
+    scored = [(p, (p.get("support") or {}).get("counts", {}).get("anticipated", 0))
+              for p in gate.values() if p.get("claims", {}).get("claims")]
+    if not scored:
+        return ""
+    payload = max(scored, key=lambda kv: (kv[1], kv[0]["stem"]))[0]
+
+    claims = {c["claim_id"]: c for c in payload["claims"]["claims"]}
+    rows = []
+    for verdict in payload.get("verdicts", {}).get("verdicts", []):
+        claim = claims.get(verdict["claim_id"])
+        if not claim:
+            continue
+        matched = ", ".join(verdict.get("matched_ids") or []) or "—"
+        rows.append([
+            verdict["claim_id"],
+            f"{claim['claim'][:150]}{'…' if len(claim['claim']) > 150 else ''}",
+            f"{claim.get('claim_type')}/{claim.get('strength')}",
+            f"**{verdict['verdict']}**",
+            verdict.get("setting_match") or "—",
+            matched,
+        ])
+    table = md_table(["id", "claim (as the paper states it)", "type/strength", "verdict",
+                      "setting", "matched"], rows, align=["l", "l", "l", "l", "l", "l"])
+
+    # The reasoning behind one adverse verdict, verbatim — the thing a sceptical reader
+    # actually wants to inspect before believing the aggregate.
+    adverse = next((v for v in payload.get("verdicts", {}).get("verdicts", [])
+                    if v["verdict"] in ("anticipated", "narrowed") and v.get("reasoning")), None)
+    detail = ""
+    if adverse:
+        claim = claims.get(adverse["claim_id"], {})
+        detail = (f"\nThe judge's reasoning for `{adverse['claim_id']}` "
+                  f"(**{adverse['verdict']}**), verbatim:\n\n"
+                  + blockquote(adverse["reasoning"]))
+
+    sup = payload.get("support") or {}
+    value = sup.get("novelty_support")
+    return (f"Paper `{payload['stem']}` — *{payload.get('title') or 'untitled'}*, "
+            f"{sup.get('n_claims', 0)} claims against "
+            f"{payload.get('pool', {}).get('n_kept', 0)} candidate works.\n\n"
+            + table
+            + f"\n\nSupport = ({sup.get('counts', {}).get('novel', 0)} novel + "
+              f"\u00bd\u00b7{sup.get('counts', {}).get('narrowed', 0)} narrowed) / "
+              f"{sup.get('n_judged', 0)} judged = "
+              f"**{'n/a' if value is None else f'{value:.2f}'}**.\n"
+            + detail)
+
+
 def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str, dict],
-                  corpus: Corpus, run_id: str) -> str:
+                  corpus: Corpus, run_id: str, config: dict | None = None) -> str:
     supports = [v for v in support_by_stem(gate).values() if v is not None]
     n_anticipated = sum((p.get("support") or {}).get("counts", {}).get("anticipated", 0)
                         for p in gate.values())
+    n_narrowed = sum((p.get("support") or {}).get("counts", {}).get("narrowed", 0)
+                     for p in gate.values())
     n_claims = sum((p.get("support") or {}).get("n_claims", 0) for p in gate.values())
     thin = [s for s, p in gate.items()
             if (p.get("verdicts") or {}).get("pool_adequacy") in ("thin", "unusable")]
@@ -151,6 +222,8 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
     verified = [r for r in ((p.get("claims") or {}).get("quote_verified_rate")
                             for p in gate.values()) if r is not None]
     verified_rate = (sum(verified) / len(verified)) if verified else None
+    n_cited = sum((p.get("pool") or {}).get("n_cited", 0) for p in gate.values())
+    retrieved = sum((p.get("pool") or {}).get("n_retrieved", 0) for p in gate.values())
 
     gate_rows = []
     for stem in sorted(gate, key=lambda s: (support_by_stem(gate).get(s) is None,
@@ -172,9 +245,8 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
 
     check_rows = []
     for arm_id, result in checks.items():
-        arm = arm_by_id(arm_id)
         check_rows.append([
-            (arm.label if arm else arm_id), result["n"],
+            _label(arm_id), result["n"],
             fmt_estimate(result["mean_originality"], digits=2),
             fmt_estimate(result["correlation"]),
             fmt_estimate(result["overcredit_rate"], pct=True),
@@ -187,11 +259,12 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
 
     named_rows = []
     for arm_id, result in checks.items():
+        label = _label(arm_id)
         for stem in result["overcredit_papers"]:
-            named_rows.append([arm_id, stem, "over-credit",
+            named_rows.append([label, stem, "over-credit",
                                f"{(support_by_stem(gate).get(stem) or 0):.2f}"])
         for stem in result["undercredit_papers"]:
-            named_rows.append([arm_id, stem, "under-credit",
+            named_rows.append([label, stem, "under-credit",
                                f"{(support_by_stem(gate).get(stem) or 0):.2f}"])
     named = (md_table(["scorer", "paper", "direction", "novelty support"], named_rows)
              if named_rows else "_(no paper crossed either threshold)_")
@@ -201,7 +274,7 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         if not gap:
             continue
         gap_rows.append([
-            arm_id, gap["n"],
+            _label(arm_id), gap["n"],
             fmt_estimate(gap["r_ai_evidence"]),
             fmt_estimate(gap["r_human_evidence"]),
             f"{gap['delta_r']:+.3f}",
@@ -213,79 +286,174 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
 
     mean_support = (sum(supports) / len(supports)) if supports else None
     n_unchallenged = sum(1 for v in supports if v >= 1.0)
-    retrieved = sum((p.get("pool") or {}).get("n_retrieved", 0) for p in gate.values())
     # A check that assigns nearly every paper the same value cannot rank anything, however
     # sound each individual verdict is. Stated up front rather than left for a reader to
     # infer from a correlation near zero.
     discrimination = (
-        f"**The check does not discriminate on this corpus.** "
-        f"{n_unchallenged} of {len(supports)} papers scored the maximum support — not one "
-        f"of their novelty claims was anticipated by anything in their pool — so there is "
-        f"almost no variance for an originality score to track, and every correlation below "
-        f"is near zero for that reason rather than because the scores are unrelated to "
-        f"novelty. The cause is the pool: it drew "
-        f"{retrieved} retrieved candidates across the whole corpus, so it is built almost "
-        f"entirely from each paper's own citations, and a paper's citations are the prior "
-        f"work its authors already positioned against. Running the corpus with Module 3 "
-        f"retrieval enabled is the fix, and it needs no change here — `evidence.py` merges "
-        f"cached `ranked_papers` automatically. Until then the individual `anticipated` "
-        f"verdicts are the usable output and the rates are not."
+        f"> **The check does not discriminate on this corpus — read the per-paper verdicts, "
+        f"not the rates.**\n>\n"
+        f"> {n_unchallenged} of {len(supports)} papers scored the maximum support: not one "
+        f"of their novelty claims was anticipated by anything in their pool. With almost no "
+        f"variance in the evidence, there is nothing for an originality score to track, and "
+        f"every correlation below is near zero for *that* reason rather than because the "
+        f"scores are unrelated to novelty.\n>\n"
+        f"> The cause is the candidate pool. It drew **{retrieved} retrieved candidates** "
+        f"across the whole corpus against {n_cited} cited ones, because these reviews were "
+        f"generated with Module 3 retrieval switched off — so the pool is built entirely "
+        f"from each paper's own citations, and a paper's citations are the prior work its "
+        f"authors already positioned against. Re-running the corpus with retrieval enabled "
+        f"is the fix and needs no code change: `evidence.py` merges cached `ranked_papers` "
+        f"automatically."
     ) if supports and n_unchallenged / len(supports) > 0.5 else ""
+
+    # Arms lose a paper when their dimension scores do; say which and why rather than
+    # leaving a reader to wonder at an n of 21 in a 22-paper run.
+    short = {arm_id: r["n"] for arm_id, r in checks.items() if r["n"] < len(corpus)}
+    why = {
+        "human_committee": "`human_ds.json` does not cover stem `32` "
+                           "(`eval/review_scoring.py` hardcodes `meta[200:]`)",
+        "coreviewer4": "stem `14` was lost to an un-retried failure in the dimension aligner",
+        "deepreviewer14b_standard": "the GPU run is still held; only the 2-paper fixture has "
+                                    "been ingested",
+    }
+    short_note = ("_Why some rows cover fewer than "
+                  f"{len(corpus)} papers — a paper is dropped from a row when that scorer has "
+                  "no `originality` score for it:_\n\n"
+                  + bullets(f"`{a}` (n={n}) — {why.get(a, 'no score recorded')}"
+                            for a, n in sorted(short.items()))) if short else ""
 
     return join_sections([p for p in [
         generated_banner("experiments.p01_e2_novelty_gate.run"),
         f"# Novelty gate — run `{run_id}`",
-        "Prior work **p01** (Weng et al., *DeepReviewer 2.0*, arXiv:2604.09590), use case "
-        "**2.2**. Their matched-setting novelty gate, rebuilt as a check on our `originality` "
-        "dimension: each novelty claim the paper makes about itself is put next to concrete "
-        "prior work and labelled `novel`, `narrowed`, or `anticipated`. "
-        "`novelty_support = (novel + ½·narrowed) / judged`.",
+        "**The question.** Our pipeline emits an `originality` score from 1 to 10 with a "
+        "rationale and nothing else behind it. Is that score backed by anything?",
+        "**The method,** taken from prior work **p01** (Weng et al., *DeepReviewer 2.0*, "
+        "arXiv:2604.09590) and used here as a use-case **2.2** score check. DeepReviewer's "
+        "novelty gate refuses to accept \"this is novel\" until each novelty claim has been "
+        "put next to concrete prior work **in a matched setting** — same task, comparable "
+        "data regime and model family — and survived.",
+        "## How to read this report",
+        "Three steps run per paper, none of which look at any review:",
+        "1. **Extract claims.** One LLM call reads the paper's abstract and introduction and "
+        "transcribes the novelty claims *the authors themselves make*, each with a verbatim "
+        "quote and the setting it is claimed in. It is a transcriber, not a reviewer: it does "
+        "not judge, and it does not invent claims the paper never made.\n"
+        "2. **Build the candidate pool.** The paper's own References section is parsed and "
+        "every entry with an inline arXiv id is resolved to a title and abstract. Where a "
+        "cached Module 3 retrieval exists, those neighbours are merged in first. No LLM call.\n"
+        "3. **Adjudicate.** One LLM call puts every claim next to the whole pool and returns "
+        "a verdict per claim, with its reasoning written *before* the verdict.",
+        "The three verdicts:",
+        bullets([
+            "**`novel`** — no work in the pool does this in a matched setting. Note what this "
+            "does *not* say: it means \"not anticipated by work this paper knows about\".",
+            "**`narrowed`** — a listed work does the general thing; the claim survives only "
+            "under a restriction the paper does not foreground.",
+            "**`anticipated`** — a listed work already does this, in a setting that matches. "
+            "The judge must name the work; a verdict with nothing to point at is rejected.",
+            "**`unjudged`** — the judge returned nothing for this claim. Excluded from the "
+            "denominator rather than counted either way.",
+        ]),
+        "Per paper, **`novelty_support = (novel + ½·narrowed) / judged`** — the share of the "
+        "paper's own novelty that survived contact with its prior work. A `narrowed` claim "
+        "counts half: it survived, but only under a caveat the paper does not make.",
+        "**No verified 1-10 score is manufactured from this.** Mapping a support fraction "
+        "onto the rubric's scale would make the mapping, not the evidence, do the work. The "
+        "evidence stays on its own scale and the check is a *relationship*: does a higher "
+        "originality score correspond to claims that actually held up?",
+        "### Notation",
+        NOTATION_NOTE,
+        "### This run",
+        provenance(config or {}, {
+            "gate cost": f"2 LLM calls × {len(gate)} papers = {2 * len(gate)} calls, "
+                         "**arm-independent** (paid once; every arm is checked for free)",
+            "prompt versions": ", ".join(
+                f"`{k}`: `{v}`" for k, v in PROMPT_VERSIONS.items()),
+            "thresholds": f"over-credit = originality ≥ {C.OVERCREDIT_SCORE} with support ≤ "
+                          f"{C.OVERCREDIT_SUPPORT}; under-credit = originality ≤ "
+                          f"{C.UNDERCREDIT_SCORE} with support ≥ {C.UNDERCREDIT_SUPPORT}",
+        }),
         "## What the gate found",
-        f"- **{n_claims} novelty claims** across {len(gate)} papers; **{n_anticipated}** were "
-        f"anticipated by work the paper itself cites.\n"
+        f"- **{n_claims} novelty claims** across {len(gate)} papers. "
+        f"**{n_anticipated}** were anticipated by work the paper itself cites and "
+        f"**{n_narrowed}** held only in a narrowed form.\n"
         f"- Mean novelty support: "
         f"**{'n/a' if mean_support is None else f'{mean_support:.2f}'}**.\n"
-        f"- Judge repairs: **{repairs}** (hallucinated candidate ids, missing or duplicate "
-        f"verdicts — all repaired in the paper's favour).\n"
-        f"- Claim quotes found verbatim in the paper: "
-        f"**{'n/a' if verified_rate is None else f'{verified_rate:.0%}'}** — protocol "
-        f"health, not a result. A falling rate means the extractor is paraphrasing the "
-        f"authors rather than transcribing them.\n"
-        f"- Papers where the judge called the candidate pool thin or unusable: "
-        f"**{len(thin)}**"
-        + (f" ({', '.join(sorted(thin))})" if thin else "") + ".",
+        f"- Candidate pool: {n_cited} cited works and {retrieved} retrieved ones, "
+        f"corpus-wide.\n"
+        f"- **Judge repairs: {repairs}.** Protocol health, not a result. Counts verdicts "
+        f"naming a candidate that does not exist, missing verdicts, and duplicates — all "
+        f"repaired in the paper's favour, so a hallucinating judge cannot manufacture an "
+        f"`anticipated`.\n"
+        f"- **Claim quotes found verbatim in the paper: "
+        f"{'n/a' if verified_rate is None else f'{verified_rate:.0%}'}.** Also protocol "
+        f"health. A falling rate means the extractor is paraphrasing the authors rather than "
+        f"transcribing them.\n"
+        f"- Papers where the judge itself called the pool thin or unusable: "
+        f"**{len(thin)}**" + (f" ({', '.join(sorted(thin))})" if thin else "") + ".",
         discrimination,
+        "### Per paper",
+        "_Sorted by support, least-supported first. **claims** = novelty claims the paper "
+        "makes; **candidates** = prior works it was judged against; **novel / narrowed / "
+        "anticipated** = the verdicts; **pool** = the judge's own assessment of whether the "
+        "candidate set was rich enough to decide anything._",
         gate_table,
+        "### A worked example",
+        "_What a single row above is made of._",
+        worked_example(gate),
         "## Does the originality score track the evidence?",
+        "_Each row is a scorer's `originality` dimension across the same papers, compared "
+        "against the gate's `novelty_support`. `human` is the real committee's reviews put "
+        "through the same dimension aligner._",
         check_table,
-        "_Over-credit: originality ≥ 8 on a paper whose claims mostly did not survive "
-        f"(support ≤ {C.OVERCREDIT_SUPPORT}). Under-credit: originality ≤ 4 where they all "
-        f"did (support ≥ {C.UNDERCREDIT_SUPPORT}). Note that while support stays this high, "
-        "the over-credit column is empty **by construction** — no paper reaches the low-"
-        "support side of the threshold — so a zero there is not evidence that no arm "
-        "over-credits novelty. Only the under-credit column carries information right now._",
+        short_note,
+        "_**over-credit** = scored ≥ 8 on originality for a paper whose claims mostly did "
+        f"not survive (support ≤ {C.OVERCREDIT_SUPPORT}). **under-credit** = scored ≤ "
+        f"{C.UNDERCREDIT_SCORE} where they all did (support ≥ {C.UNDERCREDIT_SUPPORT}). "
+        "While support stays as high as it is here, the over-credit column is empty **by "
+        "construction** — no paper reaches the low-support side of the threshold — so a zero "
+        "there is not evidence that no arm over-credits novelty. Only the under-credit "
+        "column carries information in this run._",
         "### Named failures",
         "_These are the deliverable. A correlation at n=22 cannot resolve much; a list of "
-        "specific papers where a score and its evidence disagree can be read and adjudicated "
-        "by a human._",
+        "specific papers where a score and its evidence disagree can be pulled up and "
+        "adjudicated by a human. Per-paper detail is in "
+        "`results/p01_e2_novelty_gate/gate/<paper>.json`._",
         named,
         "### Against the human control",
-        "_Real reviewers scored the same papers on the same dimension. If their originality "
-        "tracks the evidence and ours does not, the difference is about our scorer rather "
-        "than about the gate._",
+        "_Real reviewers scored the same papers on the same dimension, so they are the "
+        "control: if their originality tracks the evidence and ours does not, the difference "
+        "is about our scorer rather than about the gate. Δr is the arm's correlation minus "
+        "the humans'; Steiger's test is the right one here because both correlations share "
+        "the same evidence variable on the same papers._",
         gap_table,
         "## Caveats",
-        "- **The candidate pool is built from the paper's own citations** (widened with "
-        "Module 3's retrieved neighbours where a cached run exists — usually absent, since "
-        "the corpus was generated with related work off). A paper does not cite the work "
-        "that scoops it, so `anticipated` is a lower bound and `novel` means 'not "
-        "anticipated by work this paper knows about'.",
-        "- No 1-10 verified score is manufactured from the evidence. Mapping a support "
-        "fraction onto the rubric's scale would make the mapping, not the evidence, do the "
-        "work.",
-        "- Claim extraction is a model reading the paper's own framing. Quotes are verified "
-        "verbatim against the markdown; the rate is recorded per paper.",
+        "- **The candidate pool is built from the paper's own citations**, widened with "
+        "Module 3's retrieved neighbours only where a cached run exists — usually absent, "
+        "since this corpus was generated with related work off. A paper does not cite the "
+        "work that scoops it, so `anticipated` is a **lower bound** and the gate is "
+        "conservative in one specific, statable direction.",
+        "- **Claim extraction is a model reading the paper's own framing.** It transcribes "
+        "what the authors claim, not what is true. Quotes are verified verbatim against the "
+        "markdown and the rate is reported above.",
+        "- **The gate never reads a review.** It measures the paper against prior work; the "
+        "arms are compared to it afterwards. A low correlation is therefore about the "
+        "score, not about the review's prose.",
         f"- **Statistical power** — {power_note(len(corpus))}",
+        "## Where the detail lives, and how to regenerate",
+        bullets([
+            "`results/p01_e2_novelty_gate/gate/<paper>.json` — every claim, quote, verdict "
+            "and the judge's reasoning for one paper. This is the cache: it is what the two "
+            "LLM calls per paper bought.",
+            "`results/p01_e2_novelty_gate/pool/<paper>.json` — the candidate works, with "
+            "titles and abstracts, exactly as the judge saw them.",
+            "`run.json` beside this file — the full envelope: per-paper support, every "
+            "check, and the provenance table above in machine-readable form.",
+            "`python -m experiments.p01_e2_novelty_gate.run --check-only` — rebuild this "
+            "report from the cache, **zero API calls**.",
+            "`python -m experiments.p01_e2_novelty_gate.run --force` — re-run the gate "
+            "itself (2 calls per paper).",
+        ]),
     ] if p])
 
 
@@ -305,6 +473,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("  plus arXiv metadata requests for the candidate pool (no LLM cost)")
         return 0
 
+    vendors: dict[str, str] = {}
     if args.check_only:
         gate = load_gate(corpus)
         if not gate:
@@ -313,6 +482,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         from review_pipeline.infra.clients import PipelineClients
         vendor = PipelineClients.build().vendor("review")
+        vendors = {"claims + adjudication": vendor.describe()}
         print(f"\n[p01/2.2 novelty gate] {len(corpus)} papers · {vendor.describe()}")
         run_gate(corpus, vendor, workers=args.workers, force=args.force,
                  rebuild_pool=args.rebuild_pool)
@@ -326,7 +496,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     checks: dict[str, dict] = {}
     gaps: dict[str, dict] = {}
     for arm_id in arm_ids:
-        scores = human if arm_id == "human_holdout" else DS.find(arm_id)
+        # The holdout arm has no dimension scores of its own — no per-reviewer scores exist,
+        # only the committee's. Scoring it here produced a row byte-identical to
+        # `human_committee` under a label ("held-out reviewer") that claimed otherwise.
+        if arm_id == "human_holdout":
+            continue
+        scores = DS.find(arm_id)
         if not scores:
             continue
         result = C.check_arm(arm_id, scores, support, stems,
@@ -334,7 +509,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if result["n"] == 0:
             continue
         checks[arm_id] = result
-        if arm_id != "human_holdout" and human:
+        if human:
             gaps[arm_id] = C.gap_vs_human(scores, human, support, stems)
     if human:
         checks["human_committee"] = C.check_arm("human_committee", human, support, stems,
@@ -343,7 +518,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     run_id = args.run_id or E.new_run_id(EXPERIMENT, "gate", {"arms": sorted(arm_ids)})
     run_path = E.run_dir(EXPERIMENT, run_id)
     env = E.RunEnvelope.create(EXPERIMENT, arm="+".join(sorted(checks)),
-                               corpus=corpus.describe(),
+                               corpus=corpus.describe(), vendors=vendors,
                                params={"arms": sorted(arm_ids),
                                        "prompt_versions": dict(PROMPT_VERSIONS),
                                        "overcredit": [C.OVERCREDIT_SCORE, C.OVERCREDIT_SUPPORT],
@@ -355,7 +530,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         env.papers[stem] = {"support": payload.get("support"), "pool": payload.get("pool")}
     env.finish({"gate": {"n_papers": len(gate)}, "checks": checks, "gaps": gaps})
     E.write_text_atomic(run_path / "report.md",
-                        render_report(gate, checks, gaps, corpus, run_id))
+                        render_report(gate, checks, gaps, corpus, run_id, env.config))
 
     print(f"\n[p01/2.2 novelty gate] {len(gate)} papers gated")
     for arm_id, result in checks.items():

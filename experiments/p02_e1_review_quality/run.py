@@ -21,7 +21,8 @@ from typing import Sequence
 from experiments.common import envelope as E
 from experiments.common.arms import loader_for
 from experiments.common.corpus import Corpus, add_corpus_args, corpus_from_args
-from experiments.common.mdfmt import fmt_estimate, generated_banner, join_sections, md_table
+from experiments.common.mdfmt import (NOTATION_NOTE, bullets, fmt_estimate,
+                                      generated_banner, join_sections, md_table, provenance)
 from experiments.common.stats import power_note
 from experiments.p02_e1_review_quality import EXPERIMENT
 from experiments.p02_e1_review_quality import metrics as M
@@ -103,7 +104,8 @@ def _significant(est) -> bool:
     return lo is not None and hi is not None and (lo > 0 or hi < 0)
 
 
-def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: int) -> str:
+def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: int,
+                  config: dict | None = None) -> str:
     summary = result["summary"]
     rows = []
     for arm_id in arm_ids:
@@ -143,11 +145,42 @@ def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: i
     return join_sections([
         generated_banner("experiments.p02_e1_review_quality.run"),
         f"# Review quality across all arms — run `{run_id}`",
-        "Metric suite: Bharti, Dalal & Panchal, *Co-RevieweR: can AI review like a human?*, "
-        "Scientometrics (2026) — prior work **p02**, use case **2.1**. The paper applies "
-        "these measures to its own architecture; here they are applied to every arm in the "
-        "project, including the human held-out reviewer, which is what makes an absolute "
-        "value readable.",
+        "**The question.** Coverage says whether a review contains what the humans said. "
+        "This asks something different: is the review *good writing about the paper* — "
+        "thorough, decisive, engaged with the actual sections?",
+        "**The metric suite** is from prior work **p02** (Bharti, Dalal & Panchal, "
+        "*Co-RevieweR*, Scientometrics 2026), a use-case **2.1** review metric. The paper "
+        "applies these measures only to its own architecture; here they run over every arm "
+        "in the project, **including the held-out human reviewer** — which is what makes an "
+        "absolute value readable at all.",
+        "## How to read this report",
+        "Every measure below is lexical. No LLM call, nothing cached, free to re-run.",
+        bullets([
+            "**informativeness** `R_info = R_sec / (e^H · e^(1-R_asp))` — Co-Reviewer eq. 1. "
+            "`R_sec` is the share of the paper's own major sections the review engages with, "
+            "`R_asp` the share of four review aspects (originality, significance, soundness, "
+            "clarity) it touches, `H` a hedging penalty. Higher is more informative.",
+            "**conviction** `1 - hedged_sentence_ratio` — how decisively the review commits. "
+            "The paper names conviction but never defines it; this is ours.",
+            "**hedge rate** — hedge cues as a share of tokens, the raw input to the above.",
+            "**leniency** — the arm's rating minus the human committee's average. Positive "
+            "means more generous than the committee.",
+            "**ROUGE-1 (max)** — best lexical overlap against any single human review. A "
+            "crude similarity floor, not a quality measure.",
+        ]),
+        "**Read the human row first.** \"Informativeness 0.38\" means nothing on its own; "
+        "against what a real reviewer scores on the same measure, it does. The same applies "
+        "to ROUGE — the human row is the human-to-human agreement ceiling, and it is "
+        "computed with that reviewer's *own* text excluded from the reference set, or it "
+        "would score against itself and return ~0.99.",
+        "### Notation",
+        NOTATION_NOTE,
+        "### This run",
+        provenance(config or {}, {
+            "cost": "**0 API calls** — every measure is lexical",
+            "inputs": "each arm's reviews on disk, plus the human committee from "
+                      "`metadata_300.json`",
+        }),
         "## Per-arm quality",
         table,
         f"## Paired deltas vs `{summary.get('base')}`",
@@ -156,10 +189,19 @@ def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: i
         "clearly does not._",
         paired,
         "## Arms not measured",
+        "_An arm appears here when it is registered but has no parseable review on disk — "
+        "usually a run that has not happened yet._",
         skipped_md,
         "## Caveats",
         "\n".join(f"- **{k}** — {v}" for k, v in M.OPERATIONALIZATION.items()),
         f"- **Statistical power** — {power_note(n_papers)}",
+        "## Where the detail lives, and how to regenerate",
+        bullets([
+            "`run.json` beside this file — every measure for every (paper, arm), not just "
+            "the aggregates.",
+            "`python -m experiments.p02_e1_review_quality.run` — rebuild from the reviews on "
+            "disk, **zero API calls**. Add `--arms <id> ...` to restrict.",
+        ]),
     ])
 
 
@@ -188,7 +230,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         env.papers[stem] = {a: result["by_arm"].get(a, {}).get(stem) for a in arm_ids}
     env.finish(result["summary"])
     E.write_text_atomic(run_path / "report.md",
-                        render_report(result, arm_ids, run_id, len(corpus)))
+                        render_report(result, arm_ids, run_id, len(corpus), env.config))
 
     print(f"\n[p02/2.1 review quality] run {run_id} — {len(corpus)} papers, "
           f"{len(result['by_arm'])} arms (0 API calls)")

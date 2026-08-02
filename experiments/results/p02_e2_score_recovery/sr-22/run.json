@@ -4,7 +4,7 @@
     "experiment": "p02_e2_score_recovery",
     "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_holdout+v0",
     "timestamp": "2026-08-02T19:55:55Z",
-    "git_sha": "138aad7",
+    "git_sha": "e618c97",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -54,7 +54,9 @@
       "base": "v0",
       "prompt_version": "recover_v1"
     },
-    "vendors": {},
+    "vendors": {
+      "blind judge": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
     "environment": {
       "python": "3.12.0",
       "platform": "macOS-14.2.1-arm64-arm-64bit",
@@ -71,8 +73,8 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T22:21:59Z",
-    "finished_at": "2026-08-02T22:21:59Z"
+    "resumed_at": "2026-08-02T23:07:09Z",
+    "finished_at": "2026-08-02T23:07:09Z"
   },
   "papers": {
     "6": {

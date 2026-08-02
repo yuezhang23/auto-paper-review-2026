@@ -4,7 +4,7 @@
     "experiment": "p02_e1_review_quality",
     "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_holdout+v0",
     "timestamp": "2026-08-02T19:13:31Z",
-    "git_sha": "646bf3c",
+    "git_sha": "e618c97",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -72,8 +72,8 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T19:16:45Z",
-    "finished_at": "2026-08-02T19:16:45Z"
+    "resumed_at": "2026-08-02T23:08:27Z",
+    "finished_at": "2026-08-02T23:08:27Z"
   },
   "papers": {
     "6": {

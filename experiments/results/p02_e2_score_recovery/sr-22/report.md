@@ -2,9 +2,53 @@
 
 # Score-critique consistency — run `sr-22`
 
-Prior work **p02** (Bharti, Dalal & Panchal, *Co-RevieweR*, Scientometrics 2026), use case **2.2**. The paper names score-critique consistency without defining it; here a judge reads each review with every numeral removed and reconstructs the rating and the seven dimensions from the prose alone. Consistency is `1 - |recorded - recovered| / 9`.
+**The question.** A review carries a rating and seven dimension scores. Does its own prose actually support those numbers, or were they decided independently of what the review says?
 
-**Reading the residual.** Consistency says how tightly the prose pins the number down; the signed residual says which way it misses. A negative residual means the review reads harsher than it scores — the prose-level mechanism behind leniency.
+**The method,** from prior work **p02** (Bharti, Dalal & Panchal, *Co-RevieweR*, Scientometrics 2026), used here as a use-case **2.2** score check. The paper reports "score-critique consistency" as a headline measure but never says how to compute it. This makes it operational the way the name implies.
+
+## How to read this report
+
+One LLM call per (paper, arm):
+
+1. **Blind the review.** Every standalone numeral is replaced by a typed placeholder — `[NUM]`, `[PCT]`, `[YEAR]`, `[REF]` — and the scorecard lines (`Rating:`, `Confidence:`) are dropped whole rather than masked, since a masked `Rating: [NUM]` still tells the judge where the answer was. Identifiers keep their digits (`Qwen2.5-VL`, `7B`, `F1`): a rating never hides inside a model name. A surviving bare quantity **raises** rather than silently degrading the measure.
+2. **Reconstruct.** A judge reads the blinded prose — and never the paper — and predicts the rating and all seven dimensions, writing its evidence before each score.
+3. **Compare** the reconstruction against what the arm actually recorded.
+
+Two numbers come out of that, and they answer different questions:
+
+- **consistency** = `1 - |recorded - recovered| / 9` — how tightly the prose pins the number down. 1.0 means a reader recovers the exact score from the text alone. On the same 0-1 axis as the rest of the project.
+- **residual** = `recovered - recorded` — the *direction* it misses. Negative means the review reads **harsher than it scores**: the prose names the problems and the number does not follow. That is the prose-level mechanism behind leniency, and it is the interesting half.
+
+Blinding is what makes this a check rather than a paraphrase exercise. With the numerals left in, the judge copies them and recovery is trivially perfect.
+
+### Notation
+
+- `0.302 [0.247, 0.353]` — the estimate followed by a **95% confidence interval**. Intervals
+  are bootstrapped over *papers*, so they answer "would this hold on a different sample of
+  papers", not "on a different sample of issues".
+- `†` — **underpowered**: the interval is too wide to support a directional claim. The number
+  is still shown, because an effect size with a wide interval is information; it just is not
+  a finding.
+- `n/a (n=k)` — not computable from k observations at all.
+- An interval that **excludes zero** is the only thing that should be read as an effect. At
+  this sample size two overlapping intervals routinely hide a real paired difference, and two
+  separated ones are rarely available.
+
+### This run
+
+|  |  |
+| --- | --- |
+| run id | `sr-22` |
+| experiment | `p02_e2_score_recovery` |
+| corpus | 22 papers from `samples` |
+| papers | `6`, `9`, `14`, `16`, `23`, `25`, `26`, `30`, `31`, `32`, `505`, `506`, `532`, `539`, `546`, `557`, `558`, `566`, `572`, `575`, `577`, `585` |
+| model | blind judge: `deepseek:deepseek-v4-pro @ https://api.deepseek.com` |
+| code | `e618c97 *(working tree had uncommitted changes)*` |
+| started | 2026-08-02T19:55:55Z |
+| python | 3.12.0 |
+| cost | 1 LLM call per (paper, arm) = 22 × 6 calls |
+| judge sees | the review only — never the paper, never the score |
+| cache | `results/p02_e2_score_recovery/recovered/<arm>.json`, keyed by paper so a new run id re-spends nothing |
 
 ## Consistency by arm
 
@@ -33,6 +77,8 @@ _Which dimensions the reviews actually argue for. A dimension the review never d
 
 ## Papers whose prose least supports their score
 
+_The three widest gaps per arm. **recorded** is the score the arm emitted; **recovered** is what a reader gets from the blinded prose; **prose stance** is the judge's own one-word read of the review's severity, chosen independently of any number. These are individually checkable — pull the review up and decide for yourself whether the text supports the score._
+
 | arm | paper | recorded | recovered from prose | prose stance | consistency |
 | --- | --- | --- | --- | --- | --- |
 | human_holdout | 558 | 4 | 7 | positive | 0.67 |
@@ -54,6 +100,8 @@ _Which dimensions the reviews actually argue for. A dimension the review never d
 | deepreviewer14b_standard | 585 | 4 | 4 | critical | 1.00 |
 
 ## Paired deltas vs `v0`
+
+_Paired over the same papers, which at this sample size is the only valid arm-to-arm read: two independent intervals in the table above overlap even where the paired difference clearly does not._
 
 | comparison | metric | paired Δ [95% CI] | CI excludes 0 |
 | --- | --- | --- | --- |
@@ -89,3 +137,10 @@ _Which dimensions the reviews actually argue for. A dimension the review never d
 - Recovery is itself a model judgement, so the absolute level carries the judge's own calibration. Arm-to-arm differences use one judge on the same papers and are the interpretable quantity.
 
 - **Statistical power** — n=22 — a correlation needs |r| >= 0.423 to reach p<0.05 uncorrected; after multiplicity correction the bar is substantially higher.
+
+## Where the detail lives, and how to regenerate
+
+- `results/p02_e2_score_recovery/recovered/<arm>.json` — every judgement: the reconstructed rating and dimensions, the evidence phrase behind each, and the judge's stated confidence. Keyed by paper, so it is reused across runs.
+- `run.json` beside this file — per-paper consistency and residuals for every arm.
+- `python -m experiments.p02_e2_score_recovery.run --report-only <run-id>` — rebuild this report from the cache, **zero API calls**.
+- `python -m experiments.p02_e2_score_recovery.run --force` — re-judge everything.

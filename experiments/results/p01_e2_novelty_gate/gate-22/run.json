@@ -2,9 +2,9 @@
   "config": {
     "run_id": "gate-22",
     "experiment": "p01_e2_novelty_gate",
-    "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_committee+human_holdout+v0",
+    "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_committee+v0",
     "timestamp": "2026-08-02T19:35:35Z",
-    "git_sha": "138aad7",
+    "git_sha": "e618c97",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -64,7 +64,9 @@
         0.8
       ]
     },
-    "vendors": {},
+    "vendors": {
+      "claims + adjudication": "deepseek:deepseek-v4-pro @ https://api.deepseek.com"
+    },
     "environment": {
       "python": "3.12.0",
       "platform": "macOS-14.2.1-arm64-arm-64bit",
@@ -81,8 +83,8 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T22:21:16Z",
-    "finished_at": "2026-08-02T22:21:16Z"
+    "resumed_at": "2026-08-02T23:07:03Z",
+    "finished_at": "2026-08-02T23:07:03Z"
   },
   "papers": {
     "6": {
@@ -597,85 +599,6 @@
       "n_papers": 22
     },
     "checks": {
-      "human_holdout": {
-        "arm": "human_holdout",
-        "n": 21,
-        "correlation": {
-          "value": 0.04566727177256844,
-          "ci_low": -0.3937825195650558,
-          "ci_high": 0.4681254461232618,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.8441709546261832,
-          "underpowered": true
-        },
-        "rank_correlation": {
-          "value": 0.05960186638074836,
-          "ci_low": -0.3819112362990324,
-          "ci_high": 0.4789651887595794,
-          "n": 21,
-          "method": "spearman-fisherz",
-          "p": 0.7974619186496816,
-          "underpowered": true
-        },
-        "mean_originality": {
-          "value": 4.571428571428571,
-          "ci_low": 4.142857142857143,
-          "ci_high": 5.0,
-          "n": 21,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_rate": {
-          "value": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 21,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_papers": [],
-        "undercredit_rate": {
-          "value": 0.3333333333333333,
-          "ci_low": 0.14285714285714285,
-          "ci_high": 0.5238095238095238,
-          "n": 21,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "undercredit_papers": [
-          "506",
-          "532",
-          "539",
-          "557",
-          "575",
-          "577",
-          "585"
-        ],
-        "originality_low_support": {
-          "value": null,
-          "ci_low": null,
-          "ci_high": null,
-          "n": 0,
-          "method": "bootstrap-mean",
-          "p": null,
-          "underpowered": true
-        },
-        "originality_high_support": {
-          "value": 4.529411764705882,
-          "ci_low": 4.0,
-          "ci_high": 5.0588235294117645,
-          "n": 17,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "n_low_support": 0,
-        "n_high_support": 17
-      },
       "v0": {
         "arm": "v0",
         "n": 22,

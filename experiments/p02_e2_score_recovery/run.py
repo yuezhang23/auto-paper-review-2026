@@ -26,7 +26,8 @@ from experiments.common import envelope as E
 from experiments.common.arms import loader_for
 from experiments.common.corpus import DIMENSION_LABELS, DIMENSIONS, Corpus, add_corpus_args, \
     corpus_from_args
-from experiments.common.mdfmt import fmt_estimate, generated_banner, join_sections, md_table
+from experiments.common.mdfmt import (NOTATION_NOTE, bullets, fmt_estimate,
+                                      generated_banner, join_sections, md_table, provenance)
 from experiments.common.stats import power_note
 from experiments.p02_e2_score_recovery import EXPERIMENT
 from experiments.p02_e2_score_recovery import judge as J
@@ -161,7 +162,8 @@ def _human_dimensions(corpus: Corpus) -> dict[str, dict[str, int]]:
     return out
 
 
-def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: int) -> str:
+def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: int,
+                  config: dict | None = None) -> str:
     summary = result["summary"]
     rows = []
     for arm_id in arm_ids:
@@ -222,14 +224,46 @@ def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: i
     return join_sections([
         generated_banner("experiments.p02_e2_score_recovery.run"),
         f"# Score-critique consistency — run `{run_id}`",
-        "Prior work **p02** (Bharti, Dalal & Panchal, *Co-RevieweR*, Scientometrics 2026), "
-        "use case **2.2**. The paper names score-critique consistency without defining it; "
-        "here a judge reads each review with every numeral removed and reconstructs the "
-        "rating and the seven dimensions from the prose alone. Consistency is "
-        "`1 - |recorded - recovered| / 9`.",
-        "**Reading the residual.** Consistency says how tightly the prose pins the number "
-        "down; the signed residual says which way it misses. A negative residual means the "
-        "review reads harsher than it scores — the prose-level mechanism behind leniency.",
+        "**The question.** A review carries a rating and seven dimension scores. Does its own "
+        "prose actually support those numbers, or were they decided independently of what "
+        "the review says?",
+        "**The method,** from prior work **p02** (Bharti, Dalal & Panchal, *Co-RevieweR*, "
+        "Scientometrics 2026), used here as a use-case **2.2** score check. The paper reports "
+        "\"score-critique consistency\" as a headline measure but never says how to compute "
+        "it. This makes it operational the way the name implies.",
+        "## How to read this report",
+        "One LLM call per (paper, arm):",
+        "1. **Blind the review.** Every standalone numeral is replaced by a typed placeholder "
+        "— `[NUM]`, `[PCT]`, `[YEAR]`, `[REF]` — and the scorecard lines (`Rating:`, "
+        "`Confidence:`) are dropped whole rather than masked, since a masked `Rating: [NUM]` "
+        "still tells the judge where the answer was. Identifiers keep their digits "
+        "(`Qwen2.5-VL`, `7B`, `F1`): a rating never hides inside a model name. A surviving "
+        "bare quantity **raises** rather than silently degrading the measure.\n"
+        "2. **Reconstruct.** A judge reads the blinded prose — and never the paper — and "
+        "predicts the rating and all seven dimensions, writing its evidence before each "
+        "score.\n"
+        "3. **Compare** the reconstruction against what the arm actually recorded.",
+        "Two numbers come out of that, and they answer different questions:",
+        bullets([
+            "**consistency** = `1 - |recorded - recovered| / 9` — how tightly the prose pins "
+            "the number down. 1.0 means a reader recovers the exact score from the text "
+            "alone. On the same 0-1 axis as the rest of the project.",
+            "**residual** = `recovered - recorded` — the *direction* it misses. Negative "
+            "means the review reads **harsher than it scores**: the prose names the problems "
+            "and the number does not follow. That is the prose-level mechanism behind "
+            "leniency, and it is the interesting half.",
+        ]),
+        "Blinding is what makes this a check rather than a paraphrase exercise. With the "
+        "numerals left in, the judge copies them and recovery is trivially perfect.",
+        "### Notation",
+        NOTATION_NOTE,
+        "### This run",
+        provenance(config or {}, {
+            "cost": f"1 LLM call per (paper, arm) = {n_papers} × {len(arm_ids)} calls",
+            "judge sees": "the review only — never the paper, never the score",
+            "cache": "`results/p02_e2_score_recovery/recovered/<arm>.json`, keyed by paper "
+                     "so a new run id re-spends nothing",
+        }),
         "## Consistency by arm",
         table,
         "## Consistency by dimension",
@@ -239,8 +273,16 @@ def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: i
         "as 'the score is wrong'._",
         dim_table,
         "## Papers whose prose least supports their score",
+        "_The three widest gaps per arm. **recorded** is the score the arm emitted; "
+        "**recovered** is what a reader gets from the blinded prose; **prose stance** is the "
+        "judge's own one-word read of the review's severity, chosen independently of any "
+        "number. These are individually checkable — pull the review up and decide for "
+        "yourself whether the text supports the score._",
         worst,
         f"## Paired deltas vs `{summary.get('base')}`",
+        "_Paired over the same papers, which at this sample size is the only valid arm-to-arm "
+        "read: two independent intervals in the table above overlap even where the paired "
+        "difference clearly does not._",
         paired,
         "## Caveats",
         "- The judge sees the review and never the paper. This measures internal "
@@ -258,6 +300,16 @@ def render_report(result: dict, arm_ids: Sequence[str], run_id: str, n_papers: i
         "own calibration. Arm-to-arm differences use one judge on the same papers and are "
         "the interpretable quantity.",
         f"- **Statistical power** — {power_note(n_papers)}",
+        "## Where the detail lives, and how to regenerate",
+        bullets([
+            "`results/p02_e2_score_recovery/recovered/<arm>.json` — every judgement: the "
+            "reconstructed rating and dimensions, the evidence phrase behind each, and the "
+            "judge's stated confidence. Keyed by paper, so it is reused across runs.",
+            "`run.json` beside this file — per-paper consistency and residuals for every arm.",
+            "`python -m experiments.p02_e2_score_recovery.run --report-only <run-id>` — "
+            "rebuild this report from the cache, **zero API calls**.",
+            "`python -m experiments.p02_e2_score_recovery.run --force` — re-judge everything.",
+        ]),
     ])
 
 
@@ -277,6 +329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"  {arm_id}")
         return 0
 
+    vendors: dict[str, str] = {}
     if args.report_only:
         run_path = E.resolve_run(EXPERIMENT, args.report_only)
         run_id = run_path.name
@@ -286,6 +339,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         from review_pipeline.infra.clients import PipelineClients
         vendor = PipelineClients.build().vendor("review")
+        vendors = {"blind judge": vendor.describe()}
         print(f"\n[p02/2.2 score recovery] {len(corpus)} papers · {len(arm_ids)} arms · "
               f"{vendor.describe()}")
         for arm_id in arm_ids:
@@ -297,7 +351,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                      n_boot=args.bootstrap, seed=args.seed)
 
     env = E.RunEnvelope.create(EXPERIMENT, arm="+".join(sorted(arm_ids)),
-                               corpus=corpus.describe(),
+                               corpus=corpus.describe(), vendors=vendors,
                                params={"arms": sorted(arm_ids), "base": args.base,
                                        "prompt_version": J.PROMPT_VERSION},
                                run_id=run_id)
@@ -305,7 +359,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         env.papers[stem] = {a: result["by_arm"].get(a, {}).get(stem) for a in arm_ids}
     env.finish(result["summary"])
     E.write_text_atomic(run_path / "report.md",
-                        render_report(result, arm_ids, run_id, len(corpus)))
+                        render_report(result, arm_ids, run_id, len(corpus), env.config))
 
     for arm_id in arm_ids:
         s = result["summary"]["arms"].get(arm_id)

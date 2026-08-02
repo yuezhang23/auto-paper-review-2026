@@ -2,7 +2,48 @@
 
 # Review quality across all arms — run `rq-22`
 
-Metric suite: Bharti, Dalal & Panchal, *Co-RevieweR: can AI review like a human?*, Scientometrics (2026) — prior work **p02**, use case **2.1**. The paper applies these measures to its own architecture; here they are applied to every arm in the project, including the human held-out reviewer, which is what makes an absolute value readable.
+**The question.** Coverage says whether a review contains what the humans said. This asks something different: is the review *good writing about the paper* — thorough, decisive, engaged with the actual sections?
+
+**The metric suite** is from prior work **p02** (Bharti, Dalal & Panchal, *Co-RevieweR*, Scientometrics 2026), a use-case **2.1** review metric. The paper applies these measures only to its own architecture; here they run over every arm in the project, **including the held-out human reviewer** — which is what makes an absolute value readable at all.
+
+## How to read this report
+
+Every measure below is lexical. No LLM call, nothing cached, free to re-run.
+
+- **informativeness** `R_info = R_sec / (e^H · e^(1-R_asp))` — Co-Reviewer eq. 1. `R_sec` is the share of the paper's own major sections the review engages with, `R_asp` the share of four review aspects (originality, significance, soundness, clarity) it touches, `H` a hedging penalty. Higher is more informative.
+- **conviction** `1 - hedged_sentence_ratio` — how decisively the review commits. The paper names conviction but never defines it; this is ours.
+- **hedge rate** — hedge cues as a share of tokens, the raw input to the above.
+- **leniency** — the arm's rating minus the human committee's average. Positive means more generous than the committee.
+- **ROUGE-1 (max)** — best lexical overlap against any single human review. A crude similarity floor, not a quality measure.
+
+**Read the human row first.** "Informativeness 0.38" means nothing on its own; against what a real reviewer scores on the same measure, it does. The same applies to ROUGE — the human row is the human-to-human agreement ceiling, and it is computed with that reviewer's *own* text excluded from the reference set, or it would score against itself and return ~0.99.
+
+### Notation
+
+- `0.302 [0.247, 0.353]` — the estimate followed by a **95% confidence interval**. Intervals
+  are bootstrapped over *papers*, so they answer "would this hold on a different sample of
+  papers", not "on a different sample of issues".
+- `†` — **underpowered**: the interval is too wide to support a directional claim. The number
+  is still shown, because an effect size with a wide interval is information; it just is not
+  a finding.
+- `n/a (n=k)` — not computable from k observations at all.
+- An interval that **excludes zero** is the only thing that should be read as an effect. At
+  this sample size two overlapping intervals routinely hide a real paired difference, and two
+  separated ones are rarely available.
+
+### This run
+
+|  |  |
+| --- | --- |
+| run id | `rq-22` |
+| experiment | `p02_e1_review_quality` |
+| corpus | 22 papers from `samples` |
+| papers | `6`, `9`, `14`, `16`, `23`, `25`, `26`, `30`, `31`, `32`, `505`, `506`, `532`, `539`, `546`, `557`, `558`, `566`, `572`, `575`, `577`, `585` |
+| code | `e618c97 *(working tree had uncommitted changes)*` |
+| started | 2026-08-02T19:13:31Z |
+| python | 3.12.0 |
+| cost | **0 API calls** — every measure is lexical |
+| inputs | each arm's reviews on disk, plus the human committee from `metadata_300.json` |
 
 ## Per-arm quality
 
@@ -64,6 +105,8 @@ _Paired over the same papers — the only valid comparison at this sample size. 
 
 ## Arms not measured
 
+_An arm appears here when it is registered but has no parseable review on disk — usually a run that has not happened yet._
+
 _(none)_
 
 ## Caveats
@@ -75,3 +118,8 @@ _(none)_
 - **leniency** — Paired (ai_rating - human average_rating). Absolute values are scale-confounded (human ratings here use ICLR's even 0-10 scale, span 1.5-6.0; our rubric is a uniform 1-10), so the arm-to-arm change is the interpretable quantity.
 
 - **Statistical power** — n=22 — a correlation needs |r| >= 0.423 to reach p<0.05 uncorrected; after multiplicity correction the bar is substantially higher.
+
+## Where the detail lives, and how to regenerate
+
+- `run.json` beside this file — every measure for every (paper, arm), not just the aggregates.
+- `python -m experiments.p02_e1_review_quality.run` — rebuild from the reviews on disk, **zero API calls**. Add `--arms <id> ...` to restrict.
