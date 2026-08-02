@@ -114,3 +114,42 @@ def test_bullets_and_rate_formatting():
 def test_banner_has_no_timestamp():
     """Rendered markdown is committed; a timestamp would diff on every re-render."""
     assert "20" not in mdfmt.generated_banner("experiments.p01_coverage_protocol.render")
+
+
+# ── resuming into an existing run id ──────────────────────────────────────────────
+
+def test_resuming_a_run_id_extends_the_record_instead_of_replacing_it():
+    """A `--ids 14 26` retry must not leave the envelope claiming the run covered 2 papers.
+
+    This is the defect that produced baseline-22 with `config.corpus.n == 2` while the
+    directory held 22 reviews.
+    """
+    # The real corpus stems, so the retry ids below are genuinely a subset of it.
+    stems = ["6", "9", "14", "16", "23", "25", "26", "30", "31", "32",
+             "505", "506", "532", "539", "546", "557", "558", "566", "572", "575", "577", "585"]
+    full = {"n": len(stems), "stems": stems, "samples_dir": "samples"}
+    env = E.RunEnvelope.create("demo", arm="a", corpus=full, run_id="fixed")
+    env.set_paper("0", {"ok": True})
+    env.finish({"done": True})
+
+    retry = {"n": 2, "stems": ["14", "26"], "samples_dir": "samples"}
+    resumed = E.RunEnvelope.create("demo", arm="a", corpus=retry, run_id="fixed")
+
+    assert resumed.config["corpus"]["n"] == 22
+    assert set(resumed.config["corpus"]["stems"]) == set(stems)
+    assert resumed.papers == {"0": {"ok": True}}      # prior work is carried forward
+    assert resumed.config["timestamp"] == env.config["timestamp"]   # original start time
+    assert resumed.config["resumed_at"].endswith("Z")
+
+
+def test_a_fresh_run_id_is_not_marked_as_resumed():
+    env = E.RunEnvelope.create("demo", arm="a", corpus={"n": 3, "stems": ["1", "2", "3"]})
+    assert "resumed_at" not in env.config
+    assert env.papers == {}
+
+
+def test_merge_corpus_handles_missing_sides():
+    assert E._merge_corpus(None, {"n": 2}) == {"n": 2}
+    assert E._merge_corpus({"n": 2}, None) == {"n": 2}
+    merged = E._merge_corpus({"n": 1, "stems": ["a"]}, {"n": 1, "stems": ["b"]})
+    assert merged["stems"] == ["a", "b"] and merged["n"] == 2

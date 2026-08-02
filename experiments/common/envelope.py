@@ -145,6 +145,25 @@ def write_text_atomic(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+def _merge_corpus(prior: dict | None, current: dict | None) -> dict:
+    """Union of two corpus descriptors — a resume must never shrink the recorded scope.
+
+    Keeps the newer descriptor's metadata (paths, counts of papers with human data) but
+    unions the stem list, so an envelope always describes every paper the run has covered
+    rather than only the most recent invocation's filter.
+    """
+    if not prior:
+        return current or {}
+    if not current:
+        return prior
+    merged = {**prior, **current}
+    stems = list(dict.fromkeys(list(prior.get("stems") or []) + list(current.get("stems") or [])))
+    if stems:
+        merged["stems"] = stems
+        merged["n"] = len(stems)
+    return merged
+
+
 @dataclass
 class RunEnvelope:
     """``{config, papers, summary}`` with provenance, flushed after every paper.
@@ -180,22 +199,40 @@ class RunEnvelope:
     ) -> "RunEnvelope":
         rid = run_id or new_run_id(experiment, arm, params)
         sha, dirty = git_sha()
+        path = run_dir(experiment, rid)
+
+        # Resuming into an existing run id (retrying failed papers, adding an arm) must
+        # extend the record, not replace it. Re-creating from scratch would describe only
+        # the last invocation — a `--ids 14 26` retry would leave the envelope claiming the
+        # run covered two papers when the directory holds the whole corpus.
+        prior: dict = {}
+        existing = path / filename
+        if existing.exists():
+            try:
+                prior = json.loads(existing.read_text(encoding="utf-8")) or {}
+            except (json.JSONDecodeError, OSError):
+                prior = {}
+        prior_config = prior.get("config", {})
+
         config: dict[str, Any] = {
             "run_id": rid,
             "experiment": experiment,
-            "arm": arm,
-            "timestamp": utc_now(),
+            "arm": arm or prior_config.get("arm"),
+            "timestamp": prior_config.get("timestamp", utc_now()),
             "git_sha": sha,
             "git_dirty": dirty,
-            "corpus": corpus or {},
-            "params": params or {},
-            "vendors": vendors or {},
+            "corpus": _merge_corpus(prior_config.get("corpus"), corpus),
+            "params": params or prior_config.get("params") or {},
+            "vendors": vendors or prior_config.get("vendors") or {},
             "environment": probe_environment(),
         }
+        if prior_config:
+            config["resumed_at"] = utc_now()
         if extra_config:
             config.update(extra_config)
-        env = cls(experiment=experiment, path=run_dir(experiment, rid),
-                  config=config, filename=filename)
+
+        env = cls(experiment=experiment, path=path, config=config,
+                  papers=prior.get("papers", {}), filename=filename)
         env.flush()
         return env
 

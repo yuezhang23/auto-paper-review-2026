@@ -11,15 +11,37 @@
       "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
       "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
       "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
-      "n": 1,
+      "n": 22,
       "n_accept": 1,
       "n_reject": 0,
       "n_human_reviews": 4,
       "n_with_human_dims": 1,
       "n_missing_markdown": 0,
       "stems": [
-        "16"
-      ]
+        "6",
+        "9",
+        "14",
+        "16",
+        "23",
+        "25",
+        "26",
+        "30",
+        "31",
+        "32",
+        "505",
+        "506",
+        "532",
+        "539",
+        "546",
+        "557",
+        "558",
+        "566",
+        "572",
+        "575",
+        "577",
+        "585"
+      ],
+      "note": "descriptor rebuilt from the papers recorded in this run"
     },
     "params": {
       "arms": [
