@@ -6,62 +6,71 @@
 
 ## Which prior work produced which arm
 
-| prior work | contributes | package | arms |
-| --- | --- | --- | --- |
-| Weng et al. (`p01`) | protocol, external_baseline | `p01_e1_issue_coverage` · `p01_g1_deepreviewer_model` | — |
-| Bharti (`p02`) | pipeline_ablation | `p02_g2_coreviewer_chain` | coreviewer2 · coreviewer4 |
-| Anonymous (`p03`) | diagnostic | `p03_e2_style_bias_check` | debias_prompt |
+| prior work | use | status | package | arms |
+| --- | --- | --- | --- | --- |
+| Weng et al. (`p01`) | 1.1 external baseline | held | `p01_g1_deepreviewer_model` | deepreviewer14b_standard · deepreviewer7b_standard |
+|  | 1.2 hybrid stage | deferred | — | — |
+|  | 2.1 review metric | shipped | `p01_e1_issue_coverage` | — |
+|  | 2.2 score check | shipped | `p01_e2_novelty_gate` | — |
+| Bharti (`p02`) | 1.1 external baseline | n/a | — | — |
+|  | 1.2 hybrid stage | shipped | `p02_g2_coreviewer_chain` | coreviewer2 · coreviewer4 |
+|  | 2.1 review metric | shipped | `p02_e1_review_quality` | — |
+|  | 2.2 score check | shipped | `p02_e2_score_recovery` | — |
+| Anonymous (`p03`) | 1.1 external baseline | n/a | — | — |
+|  | 1.2 hybrid stage | shipped | `p03_g2_debias_prompt` | debias_prompt |
+|  | 2.1 review metric | n/a | — | — |
+|  | 2.2 score check | shipped | `p03_e2_style_bias_check` | — |
 
 ## Alignment — does the review contain what the humans said?
 
 | system | from | coverage | major coverage | critical miss | extra rate | rating MAE | rating bias | ROUGE-1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pipeline (baseline Stage 9a) | baseline | 18.9% [15.1%, 22.8%] | 30.2% [24.7%, 35.3%] | 0.70 | 45.2% [36.1%, 54.0%] | 2.02 | +2.02 | 0.472 [0.449, 0.493] |
-| p02 Co-Reviewer chain (2 agents) | p02 | 19.5% [15.1%, 24.3%] | 32.0% [24.9%, 40.0%] | 0.68 | 49.1% [39.9%, 57.9%] | 1.56 | +1.38 | 0.448 [0.423, 0.470] |
-| p02 Co-Reviewer chain (4 agents) | p02 | 21.0% [16.1%, 26.2%] | 34.9% [28.3%, 43.0%] | 0.65 | 50.2% [41.1%, 59.3%] | 1.57 | +1.15 | 0.453 [0.427, 0.476] |
-| p03 Bias-controlled prompt | p03 | 17.4% [13.3%, 21.2%] | 27.3% [20.5%, 33.7%] | 0.73 | 45.9% [35.7%, 56.5%] | 2.02 | +2.02 | 0.480 [0.457, 0.500] |
-| Human (held-out reviewer) | human | 10.4% [5.9%, 15.5%] | 13.1% [7.0%, 20.3%] | 0.87 | 53.4% [37.6%, 71.4%] | 1.30 | +0.43 | 0.990 [0.988, 0.992] |
+| v0 — unmodified pipeline | v0 | 18.9% [15.1%, 22.8%] | 30.2% [24.7%, 35.3%] | 0.70 | 45.2% [36.1%, 54.0%] | 2.02 | +2.02 | 0.472 [0.449, 0.493] |
+| p02 · 1.2 chain, 2 agents | p02 | 19.5% [15.1%, 24.3%] | 32.0% [24.9%, 40.0%] | 0.68 | 49.1% [39.9%, 57.9%] | 1.56 | +1.38 | 0.448 [0.423, 0.470] |
+| p02 · 1.2 chain, 4 agents | p02 | 21.0% [16.1%, 26.2%] | 34.9% [28.3%, 43.0%] | 0.65 | 50.2% [41.1%, 59.3%] | 1.57 | +1.15 | 0.453 [0.427, 0.476] |
+| p03 · 1.2 bias-controlled prompt | p03 | 17.4% [13.3%, 21.2%] | 27.3% [20.5%, 33.7%] | 0.73 | 45.9% [35.7%, 56.5%] | 2.02 | +2.02 | 0.480 [0.457, 0.500] |
+| Human (held-out reviewer) | human | 10.4% [5.9%, 15.5%] | 13.1% [7.0%, 20.3%] | 0.87 | 53.4% [37.6%, 71.4%] | 1.30 | +0.43 | 0.430 [0.408, 0.448] |
 
 ## Prediction — do the scores predict the real decision?
 
 | system | from | rating AUC | 7-dim accuracy | 7-dim macro F1 | n scored |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Pipeline (baseline Stage 9a) | baseline | 0.717 | 0.539 [0.494, 0.580] | 0.502 [0.457, 0.548] | 22 |
-| p02 Co-Reviewer chain (2 agents) | p02 | 0.642 | 0.660 [0.619, 0.698] | 0.619 [0.571, 0.663] | 22 |
-| p02 Co-Reviewer chain (4 agents) | p02 | 0.608 | 0.577 [0.533, 0.623] | 0.528 [0.481, 0.578] | 21 |
-| p03 Bias-controlled prompt | p03 | 0.683 | 0.507 [0.466, 0.544] | 0.457 [0.418, 0.497] | 22 |
+| v0 — unmodified pipeline | v0 | 0.717 | 0.539 [0.494, 0.580] | 0.502 [0.457, 0.548] | 22 |
+| p02 · 1.2 chain, 2 agents | p02 | 0.642 | 0.660 [0.619, 0.698] | 0.619 [0.571, 0.663] | 22 |
+| p02 · 1.2 chain, 4 agents | p02 | 0.608 | 0.577 [0.533, 0.623] | 0.528 [0.481, 0.578] | 21 |
+| p03 · 1.2 bias-controlled prompt | p03 | 0.683 | 0.507 [0.466, 0.544] | 0.457 [0.418, 0.497] | 22 |
 | Human (held-out reviewer) | human | 0.704 | — | — | 0 |
 
-## Paired differences against the baseline pipeline
+## Paired differences against v0
 
 _Same papers, same issue lists — the only valid arm-vs-arm comparison at this sample size. The independent intervals in the tables above overlap even where a paired difference does not._
 
 | system | metric | paired Δ [95% CI] | CI excludes 0 |
 | --- | --- | --- | --- |
-| p02 Co-Reviewer chain (2 agents) | coverage | +0.6% [-4.6%, 5.8%] | no |
-| p02 Co-Reviewer chain (2 agents) | coverage_major | +1.7% [-7.0%, 11.8%] | no |
-| p02 Co-Reviewer chain (2 agents) | leniency | -0.636 [-1.045, -0.182] | **yes** |
-| p02 Co-Reviewer chain (2 agents) | informativeness | +0.057 [0.006, 0.104] | **yes** |
-| p02 Co-Reviewer chain (2 agents) | conviction | +0.016 [-0.021, 0.056] | no |
-| p02 Co-Reviewer chain (2 agents) | rouge1 | -0.025 [-0.040, -0.010] | **yes** |
-| p02 Co-Reviewer chain (4 agents) | coverage | +2.1% [-2.3%, 7.1%] | no |
-| p02 Co-Reviewer chain (4 agents) | coverage_major | +4.7% [-2.2%, 13.6%] | no |
-| p02 Co-Reviewer chain (4 agents) | leniency | -0.864 [-1.274, -0.408] | **yes** |
-| p02 Co-Reviewer chain (4 agents) | informativeness | +0.050 [0.002, 0.091] | **yes** |
-| p02 Co-Reviewer chain (4 agents) | conviction | -0.008 [-0.038, 0.022] | no |
-| p02 Co-Reviewer chain (4 agents) | rouge1 | -0.020 [-0.035, -0.003] | **yes** |
-| p03 Bias-controlled prompt | coverage | -1.5% [-7.2%, 3.9%] | no |
-| p03 Bias-controlled prompt | coverage_major | -2.9% [-10.9%, 5.1%] | no |
-| p03 Bias-controlled prompt | leniency | 0.000 [-0.227, 0.227] | no |
-| p03 Bias-controlled prompt | informativeness | -0.020 [-0.059, 0.018] | no |
-| p03 Bias-controlled prompt | conviction | +0.002 [-0.027, 0.033] | no |
-| p03 Bias-controlled prompt | rouge1 | +0.008 [-0.002, 0.018] | no |
+| p02 · 1.2 chain, 2 agents | coverage | +0.6% [-4.6%, 5.8%] | no |
+| p02 · 1.2 chain, 2 agents | coverage_major | +1.7% [-7.0%, 11.8%] | no |
+| p02 · 1.2 chain, 2 agents | leniency | -0.636 [-1.045, -0.182] | **yes** |
+| p02 · 1.2 chain, 2 agents | informativeness | +0.057 [0.006, 0.104] | **yes** |
+| p02 · 1.2 chain, 2 agents | conviction | +0.016 [-0.021, 0.056] | no |
+| p02 · 1.2 chain, 2 agents | rouge1 | -0.025 [-0.040, -0.010] | **yes** |
+| p02 · 1.2 chain, 4 agents | coverage | +2.1% [-2.3%, 7.1%] | no |
+| p02 · 1.2 chain, 4 agents | coverage_major | +4.7% [-2.2%, 13.6%] | no |
+| p02 · 1.2 chain, 4 agents | leniency | -0.864 [-1.274, -0.408] | **yes** |
+| p02 · 1.2 chain, 4 agents | informativeness | +0.050 [0.002, 0.091] | **yes** |
+| p02 · 1.2 chain, 4 agents | conviction | -0.008 [-0.038, 0.022] | no |
+| p02 · 1.2 chain, 4 agents | rouge1 | -0.020 [-0.035, -0.003] | **yes** |
+| p03 · 1.2 bias-controlled prompt | coverage | -1.5% [-7.2%, 3.9%] | no |
+| p03 · 1.2 bias-controlled prompt | coverage_major | -2.9% [-10.9%, 5.1%] | no |
+| p03 · 1.2 bias-controlled prompt | leniency | 0.000 [-0.227, 0.227] | no |
+| p03 · 1.2 bias-controlled prompt | informativeness | -0.020 [-0.059, 0.018] | no |
+| p03 · 1.2 bias-controlled prompt | conviction | +0.002 [-0.027, 0.033] | no |
+| p03 · 1.2 bias-controlled prompt | rouge1 | +0.008 [-0.002, 0.018] | no |
 | Human (held-out reviewer) | coverage | -8.2% [-14.1%, -2.8%] | **yes** |
 | Human (held-out reviewer) | coverage_major | -16.8% [-25.9%, -7.2%] | **yes** |
 | Human (held-out reviewer) | leniency | -1.591 [-2.182, -0.909] | **yes** |
 | Human (held-out reviewer) | informativeness | -0.159 [-0.229, -0.096] | **yes** |
 | Human (held-out reviewer) | conviction | -0.030 [-0.081, 0.016] | no |
-| Human (held-out reviewer) | rouge1 | +0.518 [0.497, 0.540] | **yes** |
+| Human (held-out reviewer) | rouge1 | -0.042 [-0.073, -0.015] | **yes** |
 
 ## Charts
 
@@ -77,13 +86,13 @@ _Same papers, same issue lists — the only valid arm-vs-arm comparison at this 
 
 *Distance above the dashed human mean is leniency — the bias the Co-Reviewer chain is meant to correct.*
 
-![Paired coverage major against the baseline.](charts/paired_coverage_major.png)
+![Paired coverage major against v0.](charts/paired_coverage_major.png)
 
-*Paired coverage major against the baseline.*
+*Paired coverage major against v0.*
 
-![Paired leniency against the baseline.](charts/paired_leniency.png)
+![Paired leniency against v0.](charts/paired_leniency.png)
 
-*Paired leniency against the baseline.*
+*Paired leniency against v0.*
 
 ![The two goals are separable: an arm can raise coverage without improving the accept/reject signal.](charts/alignment_vs_prediction.png)
 

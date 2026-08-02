@@ -82,6 +82,8 @@ _Which dimensions the reviews actually argue for. A dimension the review never d
 
 - The judge sees the review and never the paper. This measures internal consistency only — a review can be perfectly self-consistent and entirely wrong.
 
+- **The human row's dimension residual is confounded and its rating residual is not.** The rating compared against is the held-out reviewer's own; the dimension scores are the *committee's* aligned scores, because no per-reviewer dimension scores exist. So part of that row's dimension gap is one reviewer differing from their colleagues rather than from themselves. Read the human dimension figure as a loose upper bound on disagreement, and the human rating figure as a real measurement.
+
 - Blinding replaces numerals with typed placeholders and drops scorecard lines; a surviving digit raises rather than silently degrading the measure.
 
 - Recovery is itself a model judgement, so the absolute level carries the judge's own calibration. Arm-to-arm differences use one judge on the same papers and are the interpretable quantity.

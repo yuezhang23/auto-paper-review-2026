@@ -67,6 +67,11 @@ Full tables, charts and caveats: `results/compare/compare-22/comparison.md`.
 | p02 chain, 4 agents | **34.9% [28.3, 43.0]** | **+1.15** | 0.608 |
 | p03 bias-controlled prompt | 27.3% [20.5, 33.7] | +2.02 | 0.683 |
 
+Applying p02's metric suite to every arm — which it was not doing before this
+reorganization — also produces the human ROUGE-1 ceiling that had been missing: a held-out
+reviewer overlaps their colleagues at 0.43, and the automated arms sit just above it at
+0.45–0.48.
+
 Three things worth reading carefully:
 
 **The human ceiling is what makes these numbers mean anything.** One real reviewer covers
@@ -89,6 +94,27 @@ had no measured bias to remove.
 Only the paired deltas are trustworthy at this sample size. Where a paired interval excludes
 zero (leniency, informativeness, ROUGE-1 for both chain arms) the effect is real; coverage
 deltas all straddle zero.
+
+### What the two new score checks found
+
+**p02 · 2.2 — every automated arm writes more critically than it scores.** With all numerals
+stripped, a judge reconstructs v0's rating 0.36 points *below* what v0 recorded
+(−0.36 [−0.59, −0.14], interval excludes zero); the 4-agent chain is the same
+(−0.36 [−0.64, −0.09]). A held-out human goes the other way (+0.32 [−0.18, 0.82]). So the
+leniency in the table above is not the model failing to notice problems — the prose names
+them, and the number does not follow. Full report:
+`results/p02_e2_score_recovery/sr-22/report.md`.
+
+**p01 · 2.2 — the novelty gate is sound and the pool is not.** 102 novelty claims across 22
+papers; 6 were anticipated by work the paper itself cites, and the individual verdicts read
+well. But 14 of 22 papers scored maximum support, so there is almost no variance for an
+originality score to track and every correlation lands near zero for that reason rather than
+because the scores are unrelated to novelty. The cause is the candidate pool: it drew **0**
+retrieved candidates corpus-wide, because the reviews were generated with Module 3 off, so
+it is built entirely from each paper's own citations — and a paper does not cite the work
+that scoops it. Running the corpus with retrieval enabled is the fix and needs no code
+change. Until then the `anticipated` verdicts are the usable output and the rates are not.
+Full report: `results/p01_e2_novelty_gate/gate-22/report.md`.
 
 ## Charts
 

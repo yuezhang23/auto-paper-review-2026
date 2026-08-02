@@ -2,9 +2,9 @@
   "config": {
     "run_id": "compare-22",
     "experiment": "compare",
-    "arm": "human_holdout+pipeline+coreviewer2+coreviewer4+debias_prompt",
+    "arm": "human_holdout+v0+coreviewer2+coreviewer4+debias_prompt",
     "timestamp": "2026-08-02T01:55:28Z",
-    "git_sha": "f616b3e",
+    "git_sha": "245bec0",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -70,7 +70,8 @@
         "bert_score": null
       }
     },
-    "finished_at": "2026-08-02T01:55:30Z"
+    "resumed_at": "2026-08-02T20:04:31Z",
+    "finished_at": "2026-08-02T20:04:32Z"
   },
   "papers": {
     "6": {
@@ -93,9 +94,9 @@
         "hedge_rate": 0.007360672975814932,
         "sentiment": -0.07581153846153846,
         "n_weaknesses": 14,
-        "rouge1": 0.994789199431549
+        "rouge1": 0.3232758620689655
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 16,
@@ -204,9 +205,9 @@
         "hedge_rate": 0.006872852233676976,
         "sentiment": -0.06917272727272727,
         "n_weaknesses": 4,
-        "rouge1": 0.9827315541601255
+        "rouge1": 0.39613526570048313
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 15,
@@ -315,9 +316,9 @@
         "hedge_rate": 0.0,
         "sentiment": 0.027953846153846156,
         "n_weaknesses": 3,
-        "rouge1": 0.9806949806949807
+        "rouge1": 0.34539813857290586
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 4.6667,
         "accepted": 1,
         "n_issues": 19,
@@ -425,9 +426,9 @@
         "hedge_rate": 0.01485148514851485,
         "sentiment": 0.09654615384615385,
         "n_weaknesses": 4,
-        "rouge1": 0.9967159277504105
+        "rouge1": 0.4320987654320988
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 17,
@@ -536,9 +537,9 @@
         "hedge_rate": 0.014742014742014743,
         "sentiment": 0.1977625,
         "n_weaknesses": 3,
-        "rouge1": 0.9952830188679246
+        "rouge1": 0.4331034482758621
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 19,
@@ -647,9 +648,9 @@
         "hedge_rate": 0.0029940119760479044,
         "sentiment": 0.23479166666666665,
         "n_weaknesses": 4,
-        "rouge1": 0.9845722300140253
+        "rouge1": 0.4792176039119804
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 5.6,
         "accepted": 1,
         "n_issues": 12,
@@ -758,9 +759,9 @@
         "hedge_rate": 0.010438413361169102,
         "sentiment": 0.06653846153846153,
         "n_weaknesses": 5,
-        "rouge1": 0.985279685966634
+        "rouge1": 0.453781512605042
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 5.6,
         "accepted": 1,
         "n_issues": 14,
@@ -869,9 +870,9 @@
         "hedge_rate": 0.0121580547112462,
         "sentiment": 0.22735714285714284,
         "n_weaknesses": 2,
-        "rouge1": 0.9940476190476192
+        "rouge1": 0.4339393939393939
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 15,
@@ -980,9 +981,9 @@
         "hedge_rate": 0.0045871559633027525,
         "sentiment": 0.16801818181818182,
         "n_weaknesses": 1,
-        "rouge1": 0.9869565217391305
+        "rouge1": 0.41975308641975306
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 22,
@@ -1091,9 +1092,9 @@
         "hedge_rate": 0.023255813953488372,
         "sentiment": -0.08606666666666667,
         "n_weaknesses": 4,
-        "rouge1": 0.9782608695652174
+        "rouge1": 0.3773584905660378
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 5.0,
         "accepted": 1,
         "n_issues": 11,
@@ -1202,9 +1203,9 @@
         "hedge_rate": 0.022328548644338118,
         "sentiment": 0.17914545454545452,
         "n_weaknesses": 6,
-        "rouge1": 0.997037037037037
+        "rouge1": 0.4091279543602282
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 4.4,
         "accepted": 0,
         "n_issues": 15,
@@ -1313,9 +1314,9 @@
         "hedge_rate": 0.009868421052631578,
         "sentiment": 0.002799999999999995,
         "n_weaknesses": 5,
-        "rouge1": 0.9888712241653419
+        "rouge1": 0.44252873563218387
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 12,
@@ -1424,9 +1425,9 @@
         "hedge_rate": 0.007380073800738007,
         "sentiment": 0.26106153846153846,
         "n_weaknesses": 3,
-        "rouge1": 0.9928825622775801
+        "rouge1": 0.41016949152542376
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 13,
@@ -1535,9 +1536,9 @@
         "hedge_rate": 0.015345268542199489,
         "sentiment": 0.18965652173913042,
         "n_weaknesses": 3,
-        "rouge1": 0.9880668257756563
+        "rouge1": 0.4673231871083258
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 4.5,
         "accepted": 0,
         "n_issues": 11,
@@ -1646,9 +1647,9 @@
         "hedge_rate": 0.01233183856502242,
         "sentiment": 0.134768,
         "n_weaknesses": 13,
-        "rouge1": 0.9875683739433118
+        "rouge1": 0.4535840188014102
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 4.0,
         "accepted": 0,
         "n_issues": 20,
@@ -1748,9 +1749,9 @@
         "hedge_rate": 0.018121911037891267,
         "sentiment": 0.11848214285714286,
         "n_weaknesses": 6,
-        "rouge1": 0.9909365558912386
+        "rouge1": 0.4178217821782178
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 1.5,
         "accepted": 0,
         "n_issues": 20,
@@ -1859,9 +1860,9 @@
         "hedge_rate": 0.011278195488721804,
         "sentiment": 0.15958666666666668,
         "n_weaknesses": 4,
-        "rouge1": 0.9928571428571429
+        "rouge1": 0.49403747870528103
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 12,
@@ -1970,9 +1971,9 @@
         "hedge_rate": 0.01932367149758454,
         "sentiment": 0.08453030303030303,
         "n_weaknesses": 3,
-        "rouge1": 0.9969512195121951
+        "rouge1": 0.4755639097744361
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.0,
         "accepted": 0,
         "n_issues": 16,
@@ -2081,9 +2082,9 @@
         "hedge_rate": 0.008888888888888889,
         "sentiment": 0.26036000000000004,
         "n_weaknesses": 4,
-        "rouge1": 0.9912280701754386
+        "rouge1": 0.45270270270270274
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.0,
         "accepted": 0,
         "n_issues": 15,
@@ -2192,9 +2193,9 @@
         "hedge_rate": 0.003215434083601286,
         "sentiment": 0.14160714285714285,
         "n_weaknesses": 4,
-        "rouge1": 0.9833080424886191
+        "rouge1": 0.4692737430167598
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.3333,
         "accepted": 0,
         "n_issues": 8,
@@ -2303,9 +2304,9 @@
         "hedge_rate": 0.013598326359832637,
         "sentiment": 0.2176735294117647,
         "n_weaknesses": 5,
-        "rouge1": 0.9965969859017987
+        "rouge1": 0.5010660980810235
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 15,
@@ -2414,9 +2415,9 @@
         "hedge_rate": 0.010338345864661654,
         "sentiment": 0.05524130434782609,
         "n_weaknesses": 14,
-        "rouge1": 0.9981735159817352
+        "rouge1": 0.3796178343949045
       },
-      "pipeline": {
+      "v0": {
         "human_average_rating": 2.0,
         "accepted": 0,
         "n_issues": 17,
@@ -2512,7 +2513,8 @@
         "arm_id": "human_holdout",
         "label": "Human (held-out reviewer)",
         "origin": "human",
-        "contribution": "reference_ceiling",
+        "slot": "reference",
+        "use_case": "—",
         "n_papers": 21,
         "coverage": {
           "value": 0.1037344398340249,
@@ -2584,9 +2586,9 @@
           "underpowered": false
         },
         "rouge1": {
-          "value": 0.9901731437838507,
-          "ci_low": 0.9878002357428027,
-          "ci_high": 0.9924947558441175,
+          "value": 0.4303126592624283,
+          "ci_low": 0.4079581331528227,
+          "ci_high": 0.4479975476865913,
           "n": 22,
           "method": "bootstrap-mean-1000",
           "p": null,
@@ -2610,10 +2612,11 @@
         }
       },
       "v0": {
-        "arm_id": "pipeline",
-        "label": "Pipeline (baseline Stage 9a)",
-        "origin": "baseline",
-        "contribution": "pipeline_ablation",
+        "arm_id": "v0",
+        "label": "v0 — unmodified pipeline",
+        "origin": "v0",
+        "slot": "reference",
+        "use_case": "—",
         "n_papers": 22,
         "coverage": {
           "value": 0.18862275449101795,
@@ -3162,9 +3165,10 @@
       },
       "coreviewer2": {
         "arm_id": "coreviewer2",
-        "label": "p02 Co-Reviewer chain (2 agents)",
+        "label": "p02 · 1.2 chain, 2 agents",
         "origin": "p02",
-        "contribution": "pipeline_ablation",
+        "slot": "g2",
+        "use_case": "1.2",
         "n_papers": 22,
         "coverage": {
           "value": 0.19461077844311378,
@@ -3713,9 +3717,10 @@
       },
       "coreviewer4": {
         "arm_id": "coreviewer4",
-        "label": "p02 Co-Reviewer chain (4 agents)",
+        "label": "p02 · 1.2 chain, 4 agents",
         "origin": "p02",
-        "contribution": "pipeline_ablation",
+        "slot": "g2",
+        "use_case": "1.2",
         "n_papers": 22,
         "coverage": {
           "value": 0.20958083832335328,
@@ -4264,9 +4269,10 @@
       },
       "debias_prompt": {
         "arm_id": "debias_prompt",
-        "label": "p03 Bias-controlled prompt",
+        "label": "p03 · 1.2 bias-controlled prompt",
         "origin": "p03",
-        "contribution": "diagnostic",
+        "slot": "g2",
+        "use_case": "1.2",
         "n_papers": 22,
         "coverage": {
           "value": 0.17365269461077845,
@@ -4814,7 +4820,7 @@
         }
       }
     },
-    "paired_vs_pipeline": {
+    "paired_vs_v0": {
       "human_holdout": {
         "coverage": {
           "value": -0.0823854339830098,
@@ -4862,12 +4868,12 @@
           "underpowered": false
         },
         "rouge1": {
-          "value": 0.517840242665871,
-          "ci_low": 0.49746997785842084,
-          "ci_high": 0.5404931320898536,
+          "value": -0.0420202418555514,
+          "ci_low": -0.07275405916276458,
+          "ci_high": -0.0147855622166664,
           "n": 22,
           "method": "bootstrap-paired-1000",
-          "p": 4.76837158203125e-07,
+          "p": 0.13380050659179688,
           "underpowered": false
         }
       },
@@ -5041,7 +5047,7 @@
       }
     },
     "dimension_deltas": {
-      "Pipeline (baseline Stage 9a)": {
+      "v0 — unmodified pipeline": {
         "originality": 2.0476190476190474,
         "importance_of_research_question": 0.3333333333333333,
         "claims_well_supported": 1.7142857142857142,
@@ -5050,7 +5056,7 @@
         "value_to_research_community": 1.2380952380952381,
         "contextualization_relative_to_prior_work": 1.8095238095238095
       },
-      "p02 Co-Reviewer chain (2 agents)": {
+      "p02 · 1.2 chain, 2 agents": {
         "originality": 1.8571428571428572,
         "importance_of_research_question": 0.23809523809523808,
         "claims_well_supported": 0.8095238095238095,
@@ -5059,7 +5065,7 @@
         "value_to_research_community": 0.9047619047619048,
         "contextualization_relative_to_prior_work": 1.5714285714285714
       },
-      "p02 Co-Reviewer chain (4 agents)": {
+      "p02 · 1.2 chain, 4 agents": {
         "originality": 1.85,
         "importance_of_research_question": 0.3,
         "claims_well_supported": 0.75,
@@ -5068,7 +5074,7 @@
         "value_to_research_community": 1.0,
         "contextualization_relative_to_prior_work": 1.25
       },
-      "p03 Bias-controlled prompt": {
+      "p03 · 1.2 bias-controlled prompt": {
         "originality": 2.380952380952381,
         "importance_of_research_question": 0.5238095238095238,
         "claims_well_supported": 1.8095238095238095,
@@ -5093,11 +5099,11 @@
       },
       {
         "file": "paired_coverage_major.png",
-        "caption": "Paired coverage major against the baseline."
+        "caption": "Paired coverage major against v0."
       },
       {
         "file": "paired_leniency.png",
-        "caption": "Paired leniency against the baseline."
+        "caption": "Paired leniency against v0."
       },
       {
         "file": "alignment_vs_prediction.png",

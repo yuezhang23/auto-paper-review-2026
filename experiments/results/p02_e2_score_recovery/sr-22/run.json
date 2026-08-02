@@ -4,7 +4,7 @@
     "experiment": "p02_e2_score_recovery",
     "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_holdout+v0",
     "timestamp": "2026-08-02T19:55:55Z",
-    "git_sha": "646bf3c",
+    "git_sha": "245bec0",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -71,7 +71,8 @@
         "bert_score": null
       }
     },
-    "finished_at": "2026-08-02T19:55:57Z"
+    "resumed_at": "2026-08-02T19:56:33Z",
+    "finished_at": "2026-08-02T19:56:33Z"
   },
   "papers": {
     "6": {
