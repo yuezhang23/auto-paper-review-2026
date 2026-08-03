@@ -1,0 +1,316 @@
+{
+  "config": {
+    "run_id": "v0-kimi-22",
+    "experiment": "v0_pipeline",
+    "arm": "v0-kimi",
+    "timestamp": "2026-08-03T19:13:59Z",
+    "git_sha": "56f4128",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/review_pipeline/data/human_ds.json",
+      "n": 22,
+      "n_accept": 10,
+      "n_reject": 12,
+      "n_human_reviews": 90,
+      "n_with_human_dims": 21,
+      "n_missing_markdown": 278,
+      "stems": [
+        "6",
+        "9",
+        "14",
+        "16",
+        "23",
+        "25",
+        "26",
+        "30",
+        "31",
+        "32",
+        "505",
+        "506",
+        "532",
+        "539",
+        "546",
+        "557",
+        "558",
+        "566",
+        "572",
+        "575",
+        "577",
+        "585"
+      ]
+    },
+    "params": {
+      "experiment": "v0_pipeline",
+      "arm": "v0-kimi",
+      "params": {
+        "related_work": false,
+        "venue": "ICLR",
+        "stage": "9a",
+        "vendor": "kimi"
+      },
+      "module_overrides": [],
+      "private_stages": [
+        "review"
+      ],
+      "env": {
+        "LLM_QUERY_PROVIDER": "moonshot",
+        "LLM_QUERY_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_QUERY_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_QUERY_MODEL": "kimi-k3",
+        "LLM_QUERY_MAX_TOKENS": "16384",
+        "LLM_QUERY_TIMEOUT": "1800",
+        "LLM_RELEVANCE_PROVIDER": "moonshot",
+        "LLM_RELEVANCE_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_RELEVANCE_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_RELEVANCE_MODEL": "kimi-k3",
+        "LLM_RELEVANCE_MAX_TOKENS": "16384",
+        "LLM_RELEVANCE_TIMEOUT": "1800",
+        "LLM_PLAN_PROVIDER": "moonshot",
+        "LLM_PLAN_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_PLAN_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_PLAN_MODEL": "kimi-k3",
+        "LLM_PLAN_MAX_TOKENS": "16384",
+        "LLM_PLAN_TIMEOUT": "1800",
+        "LLM_SUMMARY_PROVIDER": "moonshot",
+        "LLM_SUMMARY_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_SUMMARY_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_SUMMARY_MODEL": "kimi-k3",
+        "LLM_SUMMARY_MAX_TOKENS": "16384",
+        "LLM_SUMMARY_TIMEOUT": "1800",
+        "LLM_REVIEW_PROVIDER": "moonshot",
+        "LLM_REVIEW_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_REVIEW_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_REVIEW_MODEL": "kimi-k3",
+        "LLM_REVIEW_MAX_TOKENS": "16384",
+        "LLM_REVIEW_TIMEOUT": "1800",
+        "LLM_SCORE_PROVIDER": "moonshot",
+        "LLM_SCORE_API_KEY": "sk-p8HLwYzG2qIqLglH1Cm3til6j6DiOyuXECXLKMBoyCpTWH4X",
+        "LLM_SCORE_BASE_URL": "https://api.moonshot.ai/v1",
+        "LLM_SCORE_MODEL": "kimi-k3",
+        "LLM_SCORE_MAX_TOKENS": "16384",
+        "LLM_SCORE_TIMEOUT": "1800"
+      },
+      "venue": "ICLR",
+      "skip_related": true,
+      "skip_ocr_related": true,
+      "score_dimensions": false,
+      "fingerprint": "029d2124"
+    },
+    "vendors": {
+      "default": "deepseek:deepseek-v4-pro @ https://api.deepseek.com",
+      "query": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1",
+      "relevance": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1",
+      "plan": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1",
+      "summary": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1",
+      "review": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1",
+      "score": "moonshot:kimi-k3 @ https://api.moonshot.ai/v1"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "resumed_at": "2026-08-03T19:16:54Z",
+    "finished_at": "2026-08-03T19:36:32Z"
+  },
+  "papers": {
+    "9": {
+      "stem": "9",
+      "ok": true,
+      "seconds": 212.99,
+      "review_chars": 9999,
+      "rating": 6,
+      "parsed": true
+    },
+    "6": {
+      "stem": "6",
+      "ok": true,
+      "seconds": 230.29,
+      "review_chars": 9402,
+      "rating": 6,
+      "parsed": true
+    },
+    "14": {
+      "stem": "14",
+      "ok": true,
+      "seconds": 248.99,
+      "review_chars": 9491,
+      "rating": 6,
+      "parsed": true
+    },
+    "23": {
+      "stem": "23",
+      "ok": true,
+      "seconds": 256.02,
+      "review_chars": 10396,
+      "rating": 6,
+      "parsed": true
+    },
+    "16": {
+      "stem": "16",
+      "ok": true,
+      "seconds": 309.35,
+      "review_chars": 9992,
+      "rating": 6,
+      "parsed": true
+    },
+    "31": {
+      "stem": "31",
+      "ok": true,
+      "seconds": 148.85,
+      "review_chars": 9953,
+      "rating": 5,
+      "parsed": true
+    },
+    "26": {
+      "stem": "26",
+      "ok": true,
+      "seconds": 214.88,
+      "review_chars": 8957,
+      "rating": 6,
+      "parsed": true
+    },
+    "32": {
+      "stem": "32",
+      "ok": true,
+      "seconds": 138.01,
+      "review_chars": 8736,
+      "rating": 6,
+      "parsed": true
+    },
+    "25": {
+      "stem": "25",
+      "ok": true,
+      "seconds": 251.9,
+      "review_chars": 10241,
+      "rating": 6,
+      "parsed": true
+    },
+    "506": {
+      "stem": "506",
+      "ok": true,
+      "seconds": 122.7,
+      "review_chars": 8296,
+      "rating": 5,
+      "parsed": true
+    },
+    "30": {
+      "stem": "30",
+      "ok": true,
+      "seconds": 338.17,
+      "review_chars": 10012,
+      "rating": 5,
+      "parsed": true
+    },
+    "539": {
+      "stem": "539",
+      "ok": true,
+      "seconds": 149.29,
+      "review_chars": 9468,
+      "rating": 6,
+      "parsed": true
+    },
+    "532": {
+      "stem": "532",
+      "ok": true,
+      "seconds": 236.62,
+      "review_chars": 8530,
+      "rating": 5,
+      "parsed": true
+    },
+    "505": {
+      "stem": "505",
+      "ok": true,
+      "seconds": 320.37,
+      "review_chars": 9043,
+      "rating": 6,
+      "parsed": true
+    },
+    "546": {
+      "stem": "546",
+      "ok": true,
+      "seconds": 186.14,
+      "review_chars": 8985,
+      "rating": 6,
+      "parsed": true
+    },
+    "558": {
+      "stem": "558",
+      "ok": true,
+      "seconds": 287.72,
+      "review_chars": 9249,
+      "rating": 5,
+      "parsed": true
+    },
+    "557": {
+      "stem": "557",
+      "ok": true,
+      "seconds": 315.83,
+      "review_chars": 8903,
+      "rating": 4,
+      "parsed": true
+    },
+    "566": {
+      "stem": "566",
+      "ok": true,
+      "seconds": 236.65,
+      "review_chars": 10908,
+      "rating": 5,
+      "parsed": true
+    },
+    "572": {
+      "stem": "572",
+      "ok": true,
+      "seconds": 261.46,
+      "review_chars": 9298,
+      "rating": 6,
+      "parsed": true
+    },
+    "575": {
+      "stem": "575",
+      "ok": true,
+      "seconds": 319.32,
+      "review_chars": 8806,
+      "rating": 5,
+      "parsed": true
+    },
+    "577": {
+      "stem": "577",
+      "ok": true,
+      "seconds": 244.53,
+      "review_chars": 11196,
+      "rating": 6,
+      "parsed": true
+    },
+    "585": {
+      "stem": "585",
+      "ok": true,
+      "seconds": 274.69,
+      "review_chars": 10183,
+      "rating": 4,
+      "parsed": true
+    }
+  },
+  "summary": {
+    "n_papers": 22,
+    "n_ok": 22,
+    "n_failed": 0,
+    "n_resumed": 0,
+    "reviews_dir": "experiments/results/v0_pipeline/v0-kimi-22/reviews",
+    "failures": {}
+  }
+}

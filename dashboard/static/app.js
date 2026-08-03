@@ -805,7 +805,8 @@ async function vendorCompare(pkg) {
   const hr = el("tr");
   hr.append(el("th", null, "paper"));
   for (const v of data.vendors) hr.append(el("th", v.vendor === base.vendor ? "ref" : null, v.vendor));
-  for (const v of others) hr.append(el("th", null, `Δ rating vs ${base.vendor}`));
+  // Named per vendor: with three or more columns, "Δ vs deepseek" repeated is ambiguous.
+  for (const v of others) hr.append(el("th", null, `Δ ${v.vendor} − ${base.vendor}`));
   hr.append(el("th", null, "read"));
   const thead = el("thead");
   thead.append(hr);
