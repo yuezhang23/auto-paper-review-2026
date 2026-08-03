@@ -21,6 +21,7 @@ ISSUES_DIR = ALIGNMENT_ROOT / "issues"
 COVERAGE_DIR = ALIGNMENT_ROOT / "coverage"
 SIDEBYSIDE_DIR = ALIGNMENT_ROOT / "sidebyside"
 METRICS_DIR = ALIGNMENT_ROOT / "metrics"
+CONSENSUS_DIR = ALIGNMENT_ROOT / "consensus"
 
 
 def issues_path(stem: str, variant: str = "") -> Path:
@@ -35,6 +36,21 @@ def issues_path(stem: str, variant: str = "") -> Path:
 
 def coverage_path(arm: str, stem: str) -> Path:
     return COVERAGE_DIR / arm / f"{stem}.json"
+
+
+def extras_path(stem: str) -> Path:
+    """Cross-arm clustering of the AI-only concerns for one paper.
+
+    The reverse pass tells us *that* an arm raised something the humans did not, but each
+    arm labels its own concerns ``A1, A2, …`` independently, so "three arms raised the same
+    extra concern" is not answerable from the coverage artifacts alone. This is where that
+    identity is established.
+    """
+    return CONSENSUS_DIR / "extras" / f"{stem}.json"
+
+
+def consensus_paper_path(stem: str) -> Path:
+    return CONSENSUS_DIR / "papers" / f"{stem}.md"
 
 
 def make_meta(*, kind: str, prompt_version: str, inputs: Any, **extra) -> dict:

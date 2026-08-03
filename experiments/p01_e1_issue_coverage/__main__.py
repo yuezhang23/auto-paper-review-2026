@@ -13,6 +13,7 @@ COMMANDS = {
     "coverage": "experiments.p01_e1_issue_coverage.coverage",
     "render": "experiments.p01_e1_issue_coverage.render",
     "metrics": "experiments.p01_e1_issue_coverage.metrics",
+    "consensus": "experiments.p01_e1_issue_coverage.consensus",
 }
 
 USAGE = """\
@@ -23,6 +24,8 @@ commands (run in this order):
   coverage   judge one arm's reviews against those issues
   render     write the side-by-side markdown  (no API calls)
   metrics    compute coverage statistics       (no API calls)
+  consensus  rank every concern by how many sources raised it, humans flagged
+             (1 cached clustering call per paper)
 
 `python -m experiments.p01_e1_issue_coverage <command> --help` for each command's options.
 """

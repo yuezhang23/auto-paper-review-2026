@@ -95,6 +95,44 @@ Only the paired deltas are trustworthy at this sample size. Where a paired inter
 zero (leniency, informativeness, ROUGE-1 for both chain arms) the effect is real; coverage
 deltas all straddle zero.
 
+### Which concerns are corroborated — `results/p01_e1_issue_coverage/consensus/`
+
+Coverage asks whether a system found what the humans found. The same artifacts also support
+a question the reviewers of these papers would care about more: **which concerns about a
+paper more than one source arrived at independently.** `consensus.py` ranks every concern by
+how many distinct sources raised it — each human reviewer and each system counts as one —
+and flags (★) the ones at least one human raised.
+
+The flag is the point. Inside the canonical issue list every row is human-sourced, so it
+only carries information because AI-only concerns are ranked in the *same* table. Those need
+cross-arm identity first: each arm numbers its own extra concerns `A1, A2, …` with no
+relation to any other arm's, so 404 unmatched concerns are clustered into 216 (one cached
+call per paper, 0 repairs) before anything is counted.
+
+Over 22 papers, 550 distinct concerns:
+
+| | count |
+|---|---|
+| ★ raised by a human committee | 334 |
+| raised only by systems | 216 |
+| reached from both sides | 120 (36% of the human issues) |
+| **single-source** | **308 (56%)** |
+| raised by 3+ systems and no human | 29 |
+
+**Most concerns about most papers rest on one source.** That is true of the human side too —
+173 of 334 committee issues were raised by exactly one reviewer — and it is the honest
+context for every coverage number in the table above: the target a system is scored against
+is itself mostly uncorroborated.
+
+The 29 AI-only concerns that three or more systems agree on are the interesting rows, and
+they are also where the count is most easily over-read: `coreviewer2/4` are chain extensions
+of `v0` and `debias_prompt` is `v0` plus a prompt clause, so four systems agreeing is closer
+to one source measured four times than to four witnesses. The report says so next to the
+table rather than in a footnote.
+
+Every row is traceable to the verbatim span each source wrote, in
+`consensus/papers/<stem>.md`.
+
 ### What the two new score checks found
 
 **p02 · 2.2 — every automated arm writes more critically than it scores.** With all numerals
@@ -164,6 +202,7 @@ python -m experiments.p01_e1_issue_coverage coverage --arm <arm> \
     --arm-kind structured_json --reviews-dir <dir>
 python -m experiments.p01_e1_issue_coverage render  --arms <arm> ...  # side-by-side markdown
 python -m experiments.p01_e1_issue_coverage metrics --arms <arm> ...
+python -m experiments.p01_e1_issue_coverage consensus --arms <arm> ... # concerns by source count
 python -m experiments.p02_e1_review_quality.run                      # 2.1 · 0 API calls
 python -m experiments.p01_e2_novelty_gate.run                        # 2.2 · 2 calls/paper
 python -m experiments.p02_e2_score_recovery.run                      # 2.2 · 1 call/paper/arm

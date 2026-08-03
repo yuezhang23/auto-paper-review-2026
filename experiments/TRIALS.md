@@ -98,3 +98,27 @@ counts both `.md` and `.json` so a prose arm is not treated as empty. Commit `72
 The deeper fix is the policy at the top of this file plus the test that enforces it — ranking
 by artifact count makes the *symptom* unlikely, but as long as a subset run sits in the
 directory, some future lookup can pick it up again.
+
+---
+
+## p01 · 2.1 source consensus — `consensus-smoke` (directory since removed)
+
+**Passed on the first attempt; kept here because a pass is also a record.** Two papers (`6`,
+`9`), the new `consensus` command: cluster the AI-only concerns across arms, rank every
+concern by source count, render the traceability blocks.
+
+*Checked by hand before scaling:* that the four arms' separate wordings of the
+"synthetic-degradations-only" concern all landed on human issue `I01` and none of them leaked
+into a phantom AI-only cluster; that `X01` on paper 6 (non-Latin scripts) really was raised by
+all four arms and by no reviewer; that every quote in the traceability section is the source's
+own text rather than the judge's paraphrase.
+
+*What it did surface,* not as a failure but as a limit worth recording: paper 6's `X01`
+(non-Latin scripts, 4 arms) and `X10` (whitespace tokenisation for Chinese/Japanese/Thai, 1
+arm) are arguably one concern that the clusterer split. Under-merging costs a row a source and
+pushes it down the ranking; over-merging invents agreement. The repair path is deliberately
+asymmetric — an omitted label becomes its own cluster of one, never a silent merge — so the
+failure mode is under-counted agreement, which is the direction that does not overclaim.
+
+*Full run:* 22 papers, 404 unmatched concerns → 216 clusters, **0 repairs**, re-render
+byte-identical.

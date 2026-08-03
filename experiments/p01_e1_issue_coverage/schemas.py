@@ -266,5 +266,62 @@ EXTRA_ISSUE_TOOL = {
     },
 }
 
+EXTRA_CLUSTER_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_extra_clusters",
+        "description": (
+            "Several candidate reviews of the SAME paper each raised concerns the human "
+            "committee did not. Each concern is labelled E01, E02, … and tagged with the "
+            "system that raised it. Group the labels that express the SAME underlying "
+            "concern into one cluster, using the same strict standard as issue coverage: a "
+            "shared topic is not a match, only the same specific concern is. Every label "
+            "must appear in exactly one cluster; a concern only one system raised forms a "
+            "cluster of one. Write a neutral canonical statement for each cluster; do not "
+            "add concerns of your own and do not judge whether a concern is fair."
+        ),
+        "parameters": {
+            "type": "object",
+            "required": ["clusters"],
+            "properties": {
+                "clusters": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 60,
+                    "items": {
+                        "type": "object",
+                        "required": ["members", "statement", "detail", "category"],
+                        "properties": {
+                            "members": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {"type": "string"},
+                                "description": (
+                                    "The labels in this cluster, exactly as given, e.g. "
+                                    "[\"E02\",\"E11\"]. Never invent a label."
+                                ),
+                            },
+                            "statement": {
+                                "type": "string",
+                                "description": (
+                                    "ONE sentence naming the shared concern, specific enough to be "
+                                    "checked against the paper: name the section, table, baseline, "
+                                    "claim, dataset, or assumption involved. Do not name the systems."
+                                ),
+                            },
+                            "detail": {
+                                "type": "string",
+                                "description": "1-2 sentences on what exactly is missing or wrong.",
+                            },
+                            "category": {"type": "string", "enum": ISSUE_CATEGORIES,
+                                         "description": _CATEGORY_GUIDE},
+                        },
+                    },
+                },
+            },
+        },
+    },
+}
+
 #: Bumped whenever a prompt or schema changes in a way that invalidates cached judgements.
-PROMPT_VERSIONS = {"issues": "1", "coverage": "1", "reverse": "1"}
+PROMPT_VERSIONS = {"issues": "1", "coverage": "1", "reverse": "1", "extras": "1"}
