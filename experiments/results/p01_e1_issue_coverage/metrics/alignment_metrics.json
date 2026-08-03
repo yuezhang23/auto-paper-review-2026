@@ -1,10 +1,10 @@
 {
   "config": {
-    "run_id": "align-all",
-    "experiment": "alignment",
-    "arm": "pipeline+coreviewer2+coreviewer4+human_holdout",
-    "timestamp": "2026-08-01T23:42:24Z",
-    "git_sha": "ff34953",
+    "run_id": "align-22",
+    "experiment": "p01_e1_issue_coverage",
+    "arm": "v0_deepseek+coreviewer2+coreviewer4+debias_prompt+human_holdout",
+    "timestamp": "2026-08-01T23:00:46Z",
+    "git_sha": "5ebef09",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -44,9 +44,10 @@
     },
     "params": {
       "arms": [
-        "v0",
+        "v0_deepseek",
         "coreviewer2",
         "coreviewer4",
+        "debias_prompt",
         "human_holdout"
       ],
       "bootstrap": {
@@ -77,7 +78,8 @@
         "bert_score": null
       }
     },
-    "finished_at": "2026-08-01T23:42:27Z"
+    "resumed_at": "2026-08-03T23:26:22Z",
+    "finished_at": "2026-08-03T23:26:22Z"
   },
   "papers": {
     "6": {
@@ -89,7 +91,7 @@
       "n_issues": 16,
       "n_major": 5,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -119,6 +121,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 1,
+          "n_issues": 16,
+          "coverage": 0.0625,
+          "n_extra": 8,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -140,7 +152,7 @@
       "n_issues": 15,
       "n_major": 12,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 3,
@@ -170,6 +182,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 3,
+          "n_issues": 15,
+          "coverage": 0.2,
+          "n_extra": 2,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 6.0,
@@ -191,7 +213,7 @@
       "n_issues": 19,
       "n_major": 13,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 7,
@@ -221,6 +243,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 2,
+          "n_issues": 19,
+          "coverage": 0.10526315789473684,
+          "n_extra": 2,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -242,7 +274,7 @@
       "n_issues": 17,
       "n_major": 4,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -272,6 +304,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 3,
+          "n_issues": 17,
+          "coverage": 0.17647058823529413,
+          "n_extra": 3,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 0.6666666666666666
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 8.0,
@@ -293,7 +335,7 @@
       "n_issues": 19,
       "n_major": 4,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 1,
@@ -323,6 +365,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 4,
+          "n_issues": 19,
+          "coverage": 0.21052631578947367,
+          "n_extra": 4,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -344,7 +396,7 @@
       "n_issues": 12,
       "n_major": 10,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -374,6 +426,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 2,
+          "n_issues": 12,
+          "coverage": 0.16666666666666666,
+          "n_extra": 8,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 6.0,
@@ -395,7 +457,7 @@
       "n_issues": 14,
       "n_major": 7,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -425,6 +487,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 6.0,
+          "n_covered": 2,
+          "n_issues": 14,
+          "coverage": 0.14285714285714285,
+          "n_extra": 4,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 8.0,
@@ -446,7 +518,7 @@
       "n_issues": 15,
       "n_major": 3,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 1,
@@ -476,6 +548,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 0,
+          "n_issues": 15,
+          "coverage": 0.0,
+          "n_extra": 9,
+          "judge_repairs": 0,
+          "evidence_verified_rate": null
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 8.0,
@@ -497,7 +579,7 @@
       "n_issues": 22,
       "n_major": 15,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 5,
@@ -527,6 +609,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 6.0,
+          "n_covered": 3,
+          "n_issues": 22,
+          "coverage": 0.13636363636363635,
+          "n_extra": 0,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -548,7 +640,7 @@
       "n_issues": 11,
       "n_major": 5,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 3,
@@ -578,6 +670,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 2,
+          "n_issues": 11,
+          "coverage": 0.18181818181818182,
+          "n_extra": 3,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -599,7 +701,7 @@
       "n_issues": 15,
       "n_major": 7,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 1,
@@ -629,6 +731,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 4,
+          "n_issues": 15,
+          "coverage": 0.26666666666666666,
+          "n_extra": 6,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -650,7 +762,7 @@
       "n_issues": 12,
       "n_major": 7,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 5.0,
           "n_covered": 4,
@@ -680,6 +792,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 5.0,
+          "n_covered": 2,
+          "n_issues": 12,
+          "coverage": 0.16666666666666666,
+          "n_extra": 5,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 2.0,
@@ -701,7 +823,7 @@
       "n_issues": 13,
       "n_major": 9,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -731,6 +853,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 6.0,
+          "n_covered": 4,
+          "n_issues": 13,
+          "coverage": 0.3076923076923077,
+          "n_extra": 5,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 6.0,
@@ -752,7 +884,7 @@
       "n_issues": 11,
       "n_major": 5,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -782,6 +914,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 3,
+          "n_issues": 11,
+          "coverage": 0.2727272727272727,
+          "n_extra": 7,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 6.0,
@@ -803,7 +945,7 @@
       "n_issues": 20,
       "n_major": 7,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 2,
@@ -833,6 +975,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 4,
+          "n_issues": 20,
+          "coverage": 0.2,
+          "n_extra": 3,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 8.0,
@@ -854,7 +1006,7 @@
       "n_issues": 20,
       "n_major": 16,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 4.0,
           "n_covered": 6,
@@ -884,6 +1036,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 4.0,
+          "n_covered": 7,
+          "n_issues": 20,
+          "coverage": 0.35,
+          "n_extra": 0,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "missing"
         }
@@ -898,7 +1060,7 @@
       "n_issues": 12,
       "n_major": 7,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 5.0,
           "n_covered": 2,
@@ -928,6 +1090,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 5.0,
+          "n_covered": 1,
+          "n_issues": 12,
+          "coverage": 0.08333333333333333,
+          "n_extra": 7,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -949,7 +1121,7 @@
       "n_issues": 16,
       "n_major": 8,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 3,
@@ -979,6 +1151,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 5.0,
+          "n_covered": 3,
+          "n_issues": 16,
+          "coverage": 0.1875,
+          "n_extra": 2,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -1000,7 +1182,7 @@
       "n_issues": 15,
       "n_major": 8,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 3,
@@ -1030,6 +1212,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 4,
+          "n_issues": 15,
+          "coverage": 0.26666666666666666,
+          "n_extra": 5,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -1051,7 +1243,7 @@
       "n_issues": 8,
       "n_major": 3,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 2,
@@ -1081,6 +1273,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 6.0,
+          "n_covered": 2,
+          "n_issues": 8,
+          "coverage": 0.25,
+          "n_extra": 5,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -1102,7 +1304,7 @@
       "n_issues": 15,
       "n_major": 9,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 7.0,
           "n_covered": 4,
@@ -1132,6 +1334,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 2,
+          "n_issues": 15,
+          "coverage": 0.13333333333333333,
+          "n_extra": 1,
+          "judge_repairs": 0,
+          "evidence_verified_rate": 1.0
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 4.0,
@@ -1153,7 +1365,7 @@
       "n_issues": 17,
       "n_major": 8,
       "arms": {
-        "v0": {
+        "v0_deepseek": {
           "status": "ok",
           "rating": 6.0,
           "n_covered": 4,
@@ -1183,6 +1395,16 @@
           "judge_repairs": 0,
           "evidence_verified_rate": 1.0
         },
+        "debias_prompt": {
+          "status": "ok",
+          "rating": 7.0,
+          "n_covered": 0,
+          "n_issues": 17,
+          "coverage": 0.0,
+          "n_extra": 6,
+          "judge_repairs": 0,
+          "evidence_verified_rate": null
+        },
         "human_holdout": {
           "status": "ok",
           "rating": 2.0,
@@ -1198,7 +1420,7 @@
   },
   "summary": {
     "arms": {
-      "v0": {
+      "v0_deepseek": {
         "n_papers": 22,
         "n_issues": 334,
         "n_major": 172,
@@ -1679,6 +1901,166 @@
           "arms_missing": 0
         }
       },
+      "debias_prompt": {
+        "n_papers": 22,
+        "n_issues": 334,
+        "n_major": 172,
+        "n_minor": 162,
+        "overall_coverage": {
+          "value": 0.17365269461077845,
+          "ci_low": 0.13333333333333333,
+          "ci_high": 0.2117317322183869,
+          "n": 334,
+          "method": "bootstrap-paper-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "major_coverage": {
+          "value": 0.27325581395348836,
+          "ci_low": 0.20493192979921998,
+          "ci_high": 0.3374272205072096,
+          "n": 172,
+          "method": "bootstrap-paper-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "minor_coverage": {
+          "value": 0.06790123456790123,
+          "ci_low": 0.021739130434782608,
+          "ci_high": 0.11690221543162718,
+          "n": 162,
+          "method": "bootstrap-paper-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "critical_miss_rate": {
+          "value": 0.7267441860465116,
+          "ci_low": 0.6625727794927905,
+          "ci_high": 0.79506807020078,
+          "n": 172,
+          "method": "bootstrap-paper-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "by_category": {
+          "novelty": {
+            "value": 0.2608695652173913,
+            "ci_low": 0.10513157894736842,
+            "ci_high": 0.4092803030303029,
+            "n": 23,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "soundness": {
+            "value": 0.1935483870967742,
+            "ci_low": 0.10291001994017945,
+            "ci_high": 0.2982894736842105,
+            "n": 62,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "experiments": {
+            "value": 0.2,
+            "ci_low": 0.15204308238951808,
+            "ci_high": 0.24852272727272723,
+            "n": 160,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "clarity": {
+            "value": 0.10869565217391304,
+            "ci_low": 0.022727272727272728,
+            "ci_high": 0.2222222222222222,
+            "n": 46,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "related_work": {
+            "value": 0.07692307692307693,
+            "ci_low": 0.0,
+            "ci_high": 0.2727272727272727,
+            "n": 13,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "ethics": {
+            "value": 0.5,
+            "ci_low": null,
+            "ci_high": null,
+            "n": 2,
+            "method": "bootstrap-paper",
+            "p": null,
+            "underpowered": true
+          },
+          "presentation": {
+            "value": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 26,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": false
+          },
+          "other": {
+            "value": 0.5,
+            "ci_low": 0.0,
+            "ci_high": 1.0,
+            "n": 2,
+            "method": "bootstrap-paper-1000",
+            "p": null,
+            "underpowered": true
+          }
+        },
+        "extra_rate": {
+          "value": 0.45893719806763283,
+          "ci_low": 0.35714285714285715,
+          "ci_high": 0.5654205607476636,
+          "n": 207,
+          "method": "bootstrap-paper-1000",
+          "p": null,
+          "underpowered": false
+        },
+        "n_ai_items": 207,
+        "extra_kinds": {
+          "plausible_new_concern": 93,
+          "generic_boilerplate": 2
+        },
+        "rating": {
+          "n": 22,
+          "mae": 2.018181818181818,
+          "bias": 2.018181818181818,
+          "rmse": 2.3348698404446835,
+          "pearson": {
+            "value": 0.5289896117569924,
+            "ci_low": 0.1382044089204146,
+            "ci_high": 0.7772505889854506,
+            "n": 22,
+            "method": "pearson-fisherz",
+            "p": 0.01136198749461191,
+            "underpowered": true
+          },
+          "spearman": {
+            "value": 0.45220480912556477,
+            "ci_low": 0.037803780255384264,
+            "ci_high": 0.7338939107185098,
+            "n": 22,
+            "method": "spearman-fisherz",
+            "p": 0.034602742909629704,
+            "underpowered": true
+          }
+        },
+        "protocol_health": {
+          "evidence_verified_rate": 0.9827586206896551,
+          "n_positive_labels": 58,
+          "judge_repairs": 0,
+          "arms_missing": 0
+        }
+      },
       "human_holdout": {
         "n_papers": 21,
         "n_issues": 241,
@@ -1842,7 +2224,7 @@
       }
     },
     "paired": {
-      "coreviewer2_vs_pipeline": {
+      "coreviewer2_vs_v0_deepseek": {
         "n_papers": 22,
         "delta_overall": {
           "value": 0.005988023952095828,
@@ -1872,7 +2254,7 @@
           "underpowered": false
         }
       },
-      "coreviewer4_vs_pipeline": {
+      "coreviewer4_vs_v0_deepseek": {
         "n_papers": 22,
         "delta_overall": {
           "value": 0.020958083832335328,
@@ -1902,7 +2284,37 @@
           "underpowered": false
         }
       },
-      "human_holdout_vs_pipeline": {
+      "debias_prompt_vs_v0_deepseek": {
+        "n_papers": 22,
+        "delta_overall": {
+          "value": -0.0149700598802395,
+          "ci_low": -0.07171166493596401,
+          "ci_high": 0.03882066938037084,
+          "n": 22,
+          "method": "bootstrap-paired-rate-1000",
+          "p": 1.0,
+          "underpowered": false
+        },
+        "delta_major": {
+          "value": -0.02906976744186046,
+          "ci_low": -0.10918849512069854,
+          "ci_high": 0.051282051282051266,
+          "n": 22,
+          "method": "bootstrap-paired-rate-1000",
+          "p": 0.8145294189453125,
+          "underpowered": false
+        },
+        "delta_minor": {
+          "value": 0.0,
+          "ci_low": -0.05807394218684541,
+          "ci_high": 0.05359083850931676,
+          "n": 22,
+          "method": "bootstrap-paired-rate-1000",
+          "p": 1.0,
+          "underpowered": false
+        }
+      },
+      "human_holdout_vs_v0_deepseek": {
         "n_papers": 21,
         "delta_overall": {
           "value": -0.07779422258635725,

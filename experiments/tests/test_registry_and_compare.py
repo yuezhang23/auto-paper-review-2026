@@ -55,8 +55,8 @@ def test_arm_ids_are_unique_and_every_origin_is_known():
 def test_the_reference_arms_are_v0_and_the_human_ceiling():
     """Neither comes from a paper, so neither may occupy a prior-work slot."""
     references = {a.arm_id for a in R.all_arms() if a.is_reference}
-    assert references == {"v0", "human_holdout"}
-    assert R.BASE_ARM == "v0"
+    assert references == {"v0_deepseek", "v0_kimi", "v0_qwen", "human_holdout"}
+    assert R.BASE_ARM == "v0_deepseek"
     assert all(a.slot is not None for a in R.all_arms() if not a.is_reference)
 
 

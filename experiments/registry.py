@@ -301,8 +301,9 @@ def _most_complete(pattern: str) -> Path | None:
     return max(matches, key=lambda d: (artifacts(d), d.name))
 
 
-#: The arm every paired comparison is taken against.
-BASE_ARM = "v0"
+#: The arm every paired comparison is taken against. Named for its vendor: "v0" alone stopped
+#: being unambiguous the moment the same pipeline was run on a second model.
+BASE_ARM = "v0_deepseek"
 
 
 #: The vendor whose v0 run *is* the reference arm. Runs on any other vendor sit beside it in
@@ -367,9 +368,14 @@ def all_arms() -> list[Arm]:
             None, kind="human_holdout", order=0,
             description="One real reviewer judged against their colleagues' concerns — the "
                         "ceiling that makes an absolute coverage number interpretable."),
-        Arm(BASE_ARM, "v0 — unmodified pipeline", "v0", None, v0_reviews, order=10,
-            description="review_pipeline as it stands. Every hybrid and every external "
-                        "baseline is measured against this."),
+        Arm(BASE_ARM, "v0 · deepseek-v4-pro", "v0", None, v0_reviews, order=10,
+            description="review_pipeline as it stands, on DeepSeek. Every hybrid and every "
+                        "external baseline is measured against this."),
+        Arm("v0_kimi", "v0 · kimi-k3", "v0", None, _v0_reviews("kimi"), order=11,
+            description="The same unmodified pipeline on Moonshot's kimi-k3 — the model "
+                        "varied, the pipeline held fixed."),
+        Arm("v0_qwen", "v0 · qwen3.8-max", "v0", None, _v0_reviews("qwen"), order=12,
+            description="The same unmodified pipeline on Alibaba's qwen3.8-max."),
         Arm("coreviewer2", "p02 · 1.2 chain, 2 agents", "p02", Slot.HYBRID_STAGE,
             cr / "coreviewer2" if cr else None,
             kind="structured_json", order=20,

@@ -112,7 +112,7 @@ def _prediction(data: ArmData, stems: Sequence[str], ratings, accepted) -> dict:
 
 def paired_vs_base(arms: Sequence[ArmData], base_id: str, stems: Sequence[str],
                    *, n_boot: int) -> dict:
-    """Paired deltas against v0 — the only valid arm-vs-arm read at this n."""
+    """Paired deltas against the base arm — the only valid arm-vs-arm read at this n."""
     base = next((a for a in arms if a.arm_id == base_id), None)
     if base is None:
         return {}
@@ -316,7 +316,7 @@ def render_report(summaries: dict, paired: dict, arms: Sequence[ArmData], made: 
         "## Prediction — do the scores predict the real decision?",
         md_table(["system", "from", "rating AUC", "7-dim accuracy", "7-dim macro F1",
                   "n scored"], predict_rows, align=["l", "l", "r", "r", "r", "r"]),
-        "## Paired differences against v0",
+        f"## Paired differences against {(arm_by_id(BASE_ARM) or BASE_ARM).label}",
         "_Same papers, same issue lists — the only valid arm-vs-arm comparison at this "
         "sample size. The independent intervals in the tables above overlap even where a "
         "paired difference does not._",

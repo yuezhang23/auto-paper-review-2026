@@ -54,7 +54,7 @@ MODULE = "experiments.p01_e1_issue_coverage.consensus"
 #: its judgements cannot be joined to these rows — and that reviewer already appears as a
 #: human source through ``raised_by``. Counting them twice would inflate exactly the rows
 #: the ★ flag is supposed to distinguish.
-DEFAULT_ARMS = ("v0", "coreviewer2", "coreviewer4", "debias_prompt")
+DEFAULT_ARMS = ("v0_deepseek", "coreviewer2", "coreviewer4", "debias_prompt")
 
 #: Extra kinds worth treating as a real concern. Boilerplate is still ranked — several arms
 #: agreeing on a platitude is a finding about the arms — but it is labelled, never silently

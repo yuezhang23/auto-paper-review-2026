@@ -163,7 +163,7 @@ def test_holdout_reviewer_is_not_double_counted():
     """human_holdout must be rejected as an arm: its ids come from a different list."""
     from experiments.p01_e1_issue_coverage.consensus import main
     with pytest.raises(SystemExit):
-        main(["--arms", "v0", "human_holdout"])
+        main(["--arms", "v0_deepseek", "human_holdout"])
 
 
 # ── ranking ───────────────────────────────────────────────────────────────────────

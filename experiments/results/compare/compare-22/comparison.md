@@ -25,7 +25,7 @@
 
 | system | from | coverage | major coverage | critical miss | extra rate | rating MAE | rating bias | ROUGE-1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| v0 — unmodified pipeline | v0 | 18.9% [15.1%, 22.8%] | 30.2% [24.7%, 35.3%] | 0.70 | 45.2% [36.1%, 54.0%] | 2.02 | +2.02 | 0.472 [0.449, 0.493] |
+| v0 · deepseek-v4-pro | v0 | 18.9% [15.1%, 22.8%] | 30.2% [24.7%, 35.3%] | 0.70 | 45.2% [36.1%, 54.0%] | 2.02 | +2.02 | 0.472 [0.449, 0.493] |
 | p02 · 1.2 chain, 2 agents | p02 | 19.5% [15.1%, 24.3%] | 32.0% [24.9%, 40.0%] | 0.68 | 49.1% [39.9%, 57.9%] | 1.56 | +1.38 | 0.448 [0.423, 0.470] |
 | p02 · 1.2 chain, 4 agents | p02 | 21.0% [16.1%, 26.2%] | 34.9% [28.3%, 43.0%] | 0.65 | 50.2% [41.1%, 59.3%] | 1.57 | +1.15 | 0.453 [0.427, 0.476] |
 | p03 · 1.2 bias-controlled prompt | p03 | 17.4% [13.3%, 21.2%] | 27.3% [20.5%, 33.7%] | 0.73 | 45.9% [35.7%, 56.5%] | 2.02 | +2.02 | 0.480 [0.457, 0.500] |
@@ -35,13 +35,13 @@
 
 | system | from | rating AUC | 7-dim accuracy | 7-dim macro F1 | n scored |
 | --- | --- | ---: | ---: | ---: | ---: |
-| v0 — unmodified pipeline | v0 | 0.717 | 0.539 [0.494, 0.580] | 0.502 [0.457, 0.548] | 22 |
+| v0 · deepseek-v4-pro | v0 | 0.717 | 0.539 [0.494, 0.580] | 0.502 [0.457, 0.548] | 22 |
 | p02 · 1.2 chain, 2 agents | p02 | 0.642 | 0.660 [0.619, 0.698] | 0.619 [0.571, 0.663] | 22 |
 | p02 · 1.2 chain, 4 agents | p02 | 0.608 | 0.577 [0.533, 0.623] | 0.528 [0.481, 0.578] | 21 |
 | p03 · 1.2 bias-controlled prompt | p03 | 0.683 | 0.507 [0.466, 0.544] | 0.457 [0.418, 0.497] | 22 |
 | Human (held-out reviewer) | human | 0.704 | — | — | 0 |
 
-## Paired differences against v0
+## Paired differences against v0 · deepseek-v4-pro
 
 _Same papers, same issue lists — the only valid arm-vs-arm comparison at this sample size. The independent intervals in the tables above overlap even where a paired difference does not._
 

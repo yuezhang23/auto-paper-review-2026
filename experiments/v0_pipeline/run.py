@@ -10,11 +10,10 @@ modules, so any difference from `python -m review_pipeline.main` would be a bug 
     python -m experiments.v0_pipeline.run                  # the whole corpus
     python -m experiments.v0_pipeline.run --vendor kimi    # the same arm, another model
 
-**One vendor per arm.** ``--vendor`` routes every stage at one provider and renames the arm
-to ``v0-<vendor>``. The rename is not cosmetic: :class:`experiments.common.cache.ArmStageCache`
+**One vendor per arm.** ``--vendor`` routes every stage at one provider and names the arm
+``v0_<vendor>``. The naming is not cosmetic: :class:`experiments.common.cache.ArmStageCache`
 keys its private layer on the *arm name*, so a second vendor running under the name ``v0``
-would read the first vendor's cached review and emit it verbatim. DeepSeek keeps the bare
-``v0`` name, so the reference arm every comparison is taken against never moves.
+would read the first vendor's cached review and emit it verbatim.
 
 Related work (Modules 3+4) is **off** by default: it costs roughly a dozen extra LLM calls
 and ten Tavily searches per paper, and none of the prior-work comparisons use it. Pass
@@ -32,12 +31,18 @@ from experiments.common import envelope as E
 from experiments.common.corpus import add_corpus_args, corpus_from_args
 from experiments.v0_pipeline import ARM as ARM_NAME, EXPERIMENT
 
-#: The vendor that keeps the bare ``v0`` arm name — the reference every arm is measured against.
+#: The vendor whose run is the reference every other arm is measured against.
 BASE_VENDOR = "deepseek"
 
 
 def arm_name_for(vendor: str) -> str:
-    return ARM_NAME if vendor == BASE_VENDOR else f"{ARM_NAME}-{vendor}"
+    """``v0_deepseek``, ``v0_kimi``, … — the vendor is part of the arm's identity.
+
+    Every vendor is named, including the base one. ``ArmStageCache`` keys its private layer
+    on this, so the name is also what keeps one model's cached reviews from being served to
+    another.
+    """
+    return f"{ARM_NAME}_{vendor}"
 
 
 def v0_arm(*, related_work: bool = False, venue: str = "ICLR",
@@ -45,7 +50,7 @@ def v0_arm(*, related_work: bool = False, venue: str = "ICLR",
     from review_pipeline.infra import clients
 
     vendor = clients.resolve_vendor(vendor)
-    # The base vendor takes no env overrides at all, so its arm is bit-for-bit what it was
+    # The base vendor takes no env overrides at all, so its arm resolves exactly as it did
     # before --vendor existed.
     env = {} if vendor == BASE_VENDOR else clients.stage_env_for(vendor)
     return D.ArmSpec(
@@ -75,7 +80,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--venue", default="ICLR")
     parser.add_argument("--vendor", default=BASE_VENDOR,
                         help="LLM vendor for every stage: deepseek (default), kimi, gpt. "
-                             "Anything but deepseek runs as arm 'v0-<vendor>'.")
+                             "Each runs as its own arm, 'v0_<vendor>'.")
     parser.add_argument("--run-id", default=None,
                         help="Reuse an existing run id to resume into the same directory.")
     parser.add_argument("--force-rerun", action="store_true",

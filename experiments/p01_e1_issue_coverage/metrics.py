@@ -21,7 +21,7 @@ import argparse
 import json
 from typing import Sequence
 
-from experiments.p01_e1_issue_coverage import store
+from experiments.p01_e1_issue_coverage import EXPERIMENT, store
 from experiments.p01_e1_issue_coverage.schemas import ISSUE_CATEGORIES
 from experiments.common import stats as S
 from experiments.common.corpus import Corpus, add_corpus_args, corpus_from_args
@@ -240,7 +240,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     result = build(corpus, args.arms, n_boot=args.bootstrap, seed=args.seed)
 
     env = RunEnvelope.create(
-        "alignment", arm="+".join(args.arms), corpus=corpus.describe(),
+        # The package's own name, not a literal: this said "alignment" from before the
+        # package was filed by use case, so re-running it wrote a second results tree
+        # beside the real one.
+        EXPERIMENT, arm="+".join(args.arms), corpus=corpus.describe(),
         params=result["config_extra"], run_id=args.run_id or None,
     )
     env.papers.update(result["papers"])

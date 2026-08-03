@@ -2,9 +2,9 @@
   "config": {
     "run_id": "compare-22",
     "experiment": "compare",
-    "arm": "human_holdout+v0+coreviewer2+coreviewer4+debias_prompt",
+    "arm": "human_holdout+v0_deepseek+coreviewer2+coreviewer4+debias_prompt",
     "timestamp": "2026-08-02T01:55:28Z",
-    "git_sha": "245bec0",
+    "git_sha": "5ebef09",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -45,12 +45,12 @@
     "params": {
       "arms": [
         "human_holdout",
-        "v0",
+        "v0_deepseek",
         "coreviewer2",
         "coreviewer4",
         "debias_prompt"
       ],
-      "base": "v0",
+      "base": "v0_deepseek",
       "bootstrap": 1000
     },
     "vendors": {},
@@ -70,8 +70,8 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T20:04:31Z",
-    "finished_at": "2026-08-02T20:04:32Z"
+    "resumed_at": "2026-08-03T23:42:52Z",
+    "finished_at": "2026-08-03T23:42:53Z"
   },
   "papers": {
     "6": {
@@ -96,7 +96,7 @@
         "n_weaknesses": 14,
         "rouge1": 0.3232758620689655
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 16,
@@ -207,7 +207,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.39613526570048313
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 15,
@@ -318,7 +318,7 @@
         "n_weaknesses": 3,
         "rouge1": 0.34539813857290586
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 4.6667,
         "accepted": 1,
         "n_issues": 19,
@@ -428,7 +428,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.4320987654320988
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 17,
@@ -539,7 +539,7 @@
         "n_weaknesses": 3,
         "rouge1": 0.4331034482758621
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 19,
@@ -650,7 +650,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.4792176039119804
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 5.6,
         "accepted": 1,
         "n_issues": 12,
@@ -761,7 +761,7 @@
         "n_weaknesses": 5,
         "rouge1": 0.453781512605042
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 5.6,
         "accepted": 1,
         "n_issues": 14,
@@ -872,7 +872,7 @@
         "n_weaknesses": 2,
         "rouge1": 0.4339393939393939
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 15,
@@ -983,7 +983,7 @@
         "n_weaknesses": 1,
         "rouge1": 0.41975308641975306
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 6.0,
         "accepted": 1,
         "n_issues": 22,
@@ -1094,7 +1094,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.3773584905660378
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 5.0,
         "accepted": 1,
         "n_issues": 11,
@@ -1205,7 +1205,7 @@
         "n_weaknesses": 6,
         "rouge1": 0.4091279543602282
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 4.4,
         "accepted": 0,
         "n_issues": 15,
@@ -1316,7 +1316,7 @@
         "n_weaknesses": 5,
         "rouge1": 0.44252873563218387
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 12,
@@ -1427,7 +1427,7 @@
         "n_weaknesses": 3,
         "rouge1": 0.41016949152542376
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 13,
@@ -1538,7 +1538,7 @@
         "n_weaknesses": 3,
         "rouge1": 0.4673231871083258
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 4.5,
         "accepted": 0,
         "n_issues": 11,
@@ -1649,7 +1649,7 @@
         "n_weaknesses": 13,
         "rouge1": 0.4535840188014102
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 4.0,
         "accepted": 0,
         "n_issues": 20,
@@ -1751,7 +1751,7 @@
         "n_weaknesses": 6,
         "rouge1": 0.4178217821782178
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 1.5,
         "accepted": 0,
         "n_issues": 20,
@@ -1862,7 +1862,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.49403747870528103
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 12,
@@ -1973,7 +1973,7 @@
         "n_weaknesses": 3,
         "rouge1": 0.4755639097744361
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.0,
         "accepted": 0,
         "n_issues": 16,
@@ -2084,7 +2084,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.45270270270270274
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.0,
         "accepted": 0,
         "n_issues": 15,
@@ -2195,7 +2195,7 @@
         "n_weaknesses": 4,
         "rouge1": 0.4692737430167598
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.3333,
         "accepted": 0,
         "n_issues": 8,
@@ -2306,7 +2306,7 @@
         "n_weaknesses": 5,
         "rouge1": 0.5010660980810235
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 3.5,
         "accepted": 0,
         "n_issues": 15,
@@ -2417,7 +2417,7 @@
         "n_weaknesses": 14,
         "rouge1": 0.3796178343949045
       },
-      "v0": {
+      "v0_deepseek": {
         "human_average_rating": 2.0,
         "accepted": 0,
         "n_issues": 17,
@@ -2611,9 +2611,9 @@
           "n_with_dimensions": 0
         }
       },
-      "v0": {
-        "arm_id": "v0",
-        "label": "v0 — unmodified pipeline",
+      "v0_deepseek": {
+        "arm_id": "v0_deepseek",
+        "label": "v0 · deepseek-v4-pro",
         "origin": "v0",
         "slot": "reference",
         "use_case": "—",
@@ -5047,7 +5047,7 @@
       }
     },
     "dimension_deltas": {
-      "v0 — unmodified pipeline": {
+      "v0 · deepseek-v4-pro": {
         "originality": 2.0476190476190474,
         "importance_of_research_question": 0.3333333333333333,
         "claims_well_supported": 1.7142857142857142,
