@@ -1,0 +1,1286 @@
+{
+  "505": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2310.11511",
+      "2407.02485",
+      "2504.13079",
+      "2401.14887",
+      "2505.06914",
+      "2508.09497",
+      "2508.08742",
+      "2505.16014",
+      "2502.13847",
+      "2601.11255",
+      "2408.13533",
+      "2406.01549",
+      "2503.04789",
+      "2507.23229",
+      "2510.26205",
+      "2512.14313",
+      "2607.03615",
+      "2502.11811",
+      "2507.19333",
+      "2605.00505"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2310.11511",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection"
+      },
+      {
+        "arxiv_id": "2407.02485",
+        "title": "RankRAG: Unifying Context Ranking with Retrieval-Augmented Generation in LLMs"
+      },
+      {
+        "arxiv_id": "2504.13079",
+        "title": "Retrieval-Augmented Generation with Conflicting Evidence"
+      },
+      {
+        "arxiv_id": "2401.14887",
+        "title": "The Power of Noise: Redefining Retrieval for RAG Systems"
+      },
+      {
+        "arxiv_id": "2505.06914",
+        "title": "The Distracting Effect: Understanding Irrelevant Passages in RAG"
+      },
+      {
+        "arxiv_id": "2508.09497",
+        "title": "From Ranking to Selection: A Simple but Efficient Dynamic Passage Selector for Retrieval Augmented Generation"
+      },
+      {
+        "arxiv_id": "2508.08742",
+        "title": "SciRerankBench: Benchmarking Rerankers Towards Scientific Retrieval-Augmented Generated LLMs"
+      },
+      {
+        "arxiv_id": "2505.16014",
+        "title": "Ranking Free RAG: Replacing Re-ranking with Selection in RAG for Sensitive Domains"
+      },
+      {
+        "arxiv_id": "2502.13847",
+        "title": "DH-RAG: A Dynamic Historical Context-Powered Retrieval-Augmented Generation Method for Multi-Turn Dialogue"
+      },
+      {
+        "arxiv_id": "2601.11255",
+        "title": "Reasoning in Trees: Improving Retrieval-Augmented Generation for Multi-Hop Question Answering"
+      },
+      {
+        "arxiv_id": "2408.13533",
+        "title": "Pandora's Box or Aladdin's Lamp: A Comprehensive Analysis Revealing the Role of RAG Noise in Large Language Models"
+      },
+      {
+        "arxiv_id": "2406.01549",
+        "title": "An Information Bottleneck Perspective for Effective Noise Filtering on Retrieval-Augmented Generation"
+      },
+      {
+        "arxiv_id": "2503.04789",
+        "title": "Aligning Extraction and Generation for Robust Retrieval-Augmented Generation"
+      },
+      {
+        "arxiv_id": "2507.23229",
+        "title": "Fine-Grained Privacy Extraction from Retrieval-Augmented Generation Systems via Knowledge Asymmetry Exploitation"
+      },
+      {
+        "arxiv_id": "2510.26205",
+        "title": "Towards Global Retrieval Augmented Generation: A Benchmark for Corpus-Level Reasoning"
+      },
+      {
+        "arxiv_id": "2512.14313",
+        "title": "Dynamic Context Selection for Retrieval-Augmented Generation: Mitigating Distractors and Positional Bias"
+      },
+      {
+        "arxiv_id": "2607.03615",
+        "title": "The Powerless Noise: How Experimental Settings Shape the Reported Power of Noise"
+      },
+      {
+        "arxiv_id": "2502.11811",
+        "title": "Less is More: Compact Clue Selection for Efficient Retrieval-Augmented Generation Reasoning"
+      },
+      {
+        "arxiv_id": "2507.19333",
+        "title": "Injecting External Knowledge into the Reasoning Process Enhances Retrieval-Augmented Generation"
+      },
+      {
+        "arxiv_id": "2605.00505",
+        "title": "LLM-Oriented Information Retrieval: A Denoising-First Perspective"
+      }
+    ]
+  },
+  "506": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2506.20998",
+      "2506.09997",
+      "2412.03910",
+      "2404.01053",
+      "2312.11458",
+      "2312.09228",
+      "2607.05243",
+      "2501.13335",
+      "2510.12768",
+      "2407.21686",
+      "2508.08798",
+      "2606.28820",
+      "2506.21632",
+      "2602.04317",
+      "2407.03204",
+      "2308.16576",
+      "2311.17910",
+      "2312.00778",
+      "2607.09125",
+      "2401.05583"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2506.20998",
+        "title": "DBMovi-GS: Dynamic View Synthesis from Blurry Monocular Video via Sparse-Controlled Gaussian Splatting"
+      },
+      {
+        "arxiv_id": "2506.09997",
+        "title": "DGS-LRM: Real-Time Deformable 3D Gaussian Reconstruction From Monocular Videos"
+      },
+      {
+        "arxiv_id": "2412.03910",
+        "title": "DGNS: Deformable Gaussian Splatting and Dynamic Neural Surface for Monocular Dynamic 3D Reconstruction"
+      },
+      {
+        "arxiv_id": "2404.01053",
+        "title": "HAHA: Highly Articulated Gaussian Human Avatars with Textured Mesh Prior"
+      },
+      {
+        "arxiv_id": "2312.11458",
+        "title": "GauFRe: Gaussian Deformation Fields for Real-time Dynamic Novel View Synthesis"
+      },
+      {
+        "arxiv_id": "2312.09228",
+        "title": "3DGS-Avatar: Animatable Avatars via Deformable 3D Gaussian Splatting"
+      },
+      {
+        "arxiv_id": "2607.05243",
+        "title": "GUSH3R: Everyone Everywhere All at Once as Gaussians"
+      },
+      {
+        "arxiv_id": "2501.13335",
+        "title": "Deblur-Avatar: Animatable Avatars from Motion-Blurred Monocular Videos"
+      },
+      {
+        "arxiv_id": "2510.12768",
+        "title": "Uncertainty Matters in Dynamic Gaussian Splatting for Monocular 4D Reconstruction"
+      },
+      {
+        "arxiv_id": "2407.21686",
+        "title": "Expressive Whole-Body 3D Gaussian Avatar"
+      },
+      {
+        "arxiv_id": "2508.08798",
+        "title": "MonoPartNeRF:Human Reconstruction from Monocular Video via Part-Based Neural Radiance Fields"
+      },
+      {
+        "arxiv_id": "2606.28820",
+        "title": "CoGS: Compositional Dynamic Human-Object Scenes Gaussian Splatting from Monocular Video"
+      },
+      {
+        "arxiv_id": "2506.21632",
+        "title": "SkinningGS: Editable Dynamic Human Scene Reconstruction Using Gaussian Splatting Based on a Skinning Model"
+      },
+      {
+        "arxiv_id": "2602.04317",
+        "title": "JOintGS: Joint Optimization of Cameras, Bodies and 3D Gaussians for In-the-Wild Monocular Reconstruction"
+      },
+      {
+        "arxiv_id": "2407.03204",
+        "title": "Expressive Gaussian Human Avatars from Monocular RGB Video"
+      },
+      {
+        "arxiv_id": "2308.16576",
+        "title": "GHuNeRF: Generalizable Human NeRF from a Monocular Video"
+      },
+      {
+        "arxiv_id": "2311.17910",
+        "title": "HUGS: Human Gaussian Splats"
+      },
+      {
+        "arxiv_id": "2312.00778",
+        "title": "MorpheuS: Neural Dynamic 360° Surface Reconstruction from Monocular RGB-D Video"
+      },
+      {
+        "arxiv_id": "2607.09125",
+        "title": "4D Human-Scene Reconstruction from Low-Overlap Captures"
+      },
+      {
+        "arxiv_id": "2401.05583",
+        "title": "Diffusion Priors for Dynamic View Synthesis from Monocular Videos"
+      }
+    ]
+  },
+  "532": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2406.09790",
+      "2505.08435",
+      "2501.09749",
+      "2605.15868",
+      "2406.16989",
+      "2503.10723",
+      "2306.04833",
+      "2510.14321",
+      "2602.21222",
+      "2510.27350",
+      "2508.11442",
+      "2502.02603",
+      "2602.12727",
+      "2510.12266",
+      "2601.12193",
+      "2405.17428",
+      "2504.15477",
+      "2506.02020",
+      "2603.01509",
+      "2601.09633"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2406.09790",
+        "title": "Pcc-tuning: Breaking the Contrastive Learning Ceiling in Semantic Textual Similarity"
+      },
+      {
+        "arxiv_id": "2505.08435",
+        "title": "Hakim: Farsi Text Embedding Model"
+      },
+      {
+        "arxiv_id": "2501.09749",
+        "title": "Enhancing Lexicon-Based Text Embeddings with Large Language Models"
+      },
+      {
+        "arxiv_id": "2605.15868",
+        "title": "SOLAR: Self-supervised Joint Learning for Symmetric Multimodal Retrieval"
+      },
+      {
+        "arxiv_id": "2406.16989",
+        "title": "Retrieval-Augmented Mixture of LoRA Experts for Uploadable Machine Learning"
+      },
+      {
+        "arxiv_id": "2503.10723",
+        "title": "RankPO: Preference Optimization for Job-Talent Matching"
+      },
+      {
+        "arxiv_id": "2306.04833",
+        "title": "Unified Embedding Based Personalized Retrieval in Etsy Search"
+      },
+      {
+        "arxiv_id": "2510.14321",
+        "title": "Large Reasoning Embedding Models: Towards Next-Generation Dense Retrieval Paradigm"
+      },
+      {
+        "arxiv_id": "2602.21222",
+        "title": "Task-Aware LoRA Adapter Composition via Similarity Retrieval in Vector Databases"
+      },
+      {
+        "arxiv_id": "2510.27350",
+        "title": "RzenEmbed: Towards Comprehensive Multimodal Retrieval"
+      },
+      {
+        "arxiv_id": "2508.11442",
+        "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity"
+      },
+      {
+        "arxiv_id": "2502.02603",
+        "title": "SEAL: Speech Embedding Alignment Learning for Speech Large Language Model with Retrieval-Augmented Generation"
+      },
+      {
+        "arxiv_id": "2602.12727",
+        "title": "Training Dense Retrievers with Multiple Positive Passages"
+      },
+      {
+        "arxiv_id": "2510.12266",
+        "title": "HiLoRA: Adaptive Hierarchical LoRA Routing for Training-Free Domain Generalization"
+      },
+      {
+        "arxiv_id": "2601.12193",
+        "title": "VeRVE: Versatile Retrieval for Videos via Unified Embeddings"
+      },
+      {
+        "arxiv_id": "2405.17428",
+        "title": "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models"
+      },
+      {
+        "arxiv_id": "2504.15477",
+        "title": "In-context Ranking Preference Optimization"
+      },
+      {
+        "arxiv_id": "2506.02020",
+        "title": "Improve Multi-Modal Embedding Learning via Explicit Hard Negative Gradient Amplifying"
+      },
+      {
+        "arxiv_id": "2603.01509",
+        "title": "Retrieval, Refinement, and Ranking for Text-to-Video Generation via Prompt Optimization and Test-Time Scaling"
+      },
+      {
+        "arxiv_id": "2601.09633",
+        "title": "TaxoBell: Gaussian Box Embeddings for Self-Supervised Taxonomy Expansion"
+      }
+    ]
+  },
+  "539": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2602.04329",
+      "2603.25462",
+      "2402.06559",
+      "2601.09377",
+      "2503.05689",
+      "2604.12656",
+      "2606.24231",
+      "2503.10434",
+      "2510.26292",
+      "2605.12622",
+      "2607.03182",
+      "2511.18729",
+      "2309.10443",
+      "2512.15657",
+      "2602.17586",
+      "2604.09159",
+      "2604.27147",
+      "2404.14327",
+      "2607.09133",
+      "2308.05731"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2602.04329",
+        "title": "Safe and Stylized Trajectory Planning for Autonomous Driving via Diffusion Model"
+      },
+      {
+        "arxiv_id": "2603.25462",
+        "title": "Temporally Decoupled Diffusion Planning for Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2402.06559",
+        "title": "Diffusion-ES: Gradient-free Planning with Diffusion for Autonomous Driving and Zero-Shot Instruction Following"
+      },
+      {
+        "arxiv_id": "2601.09377",
+        "title": "ReflexDiffusion: Reflection-Enhanced Trajectory Planning for High-lateral-acceleration Scenarios in Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2503.05689",
+        "title": "GoalFlow: Goal-Driven Flow Matching for Multimodal Trajectories Generation in End-to-End Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2604.12656",
+        "title": "FeaXDrive: Feasibility-aware Trajectory-Centric Diffusion Planning for End-to-End Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2606.24231",
+        "title": "FlowR2A: Learning Reward-to-Action Distribution for Multimodal Driving Planning"
+      },
+      {
+        "arxiv_id": "2503.10434",
+        "title": "Learning Personalized Driving Styles via Reinforcement Learning from Human Feedback"
+      },
+      {
+        "arxiv_id": "2510.26292",
+        "title": "Beyond Imitation: Constraint-Aware Trajectory Generation with Flow Matching For End-to-End Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2605.12622",
+        "title": "Action Emergence from Streaming Intent"
+      },
+      {
+        "arxiv_id": "2607.03182",
+        "title": "AnchorVLA: Bridging Discrete Decisions and Continuous Trajectories for Vision-Language-Action Planning"
+      },
+      {
+        "arxiv_id": "2511.18729",
+        "title": "GuideFlow: Constraint-Guided Flow Matching for Planning in End-to-End Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2309.10443",
+        "title": "Rethinking Imitation-based Planner for Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2512.15657",
+        "title": "SoFlow: Solution Flow Models for One-Step Generative Modeling"
+      },
+      {
+        "arxiv_id": "2602.17586",
+        "title": "Conditional Flow Matching for Continuous Anomaly Detection in Autonomous Driving on a Manifold-Aware Spectral Space"
+      },
+      {
+        "arxiv_id": "2604.09159",
+        "title": "Truncated Rectified Flow Policy for Reinforcement Learning with One-Step Sampling"
+      },
+      {
+        "arxiv_id": "2604.27147",
+        "title": "How to Guide Your Flow: Few-Step Alignment via Flow Map Reward Guidance"
+      },
+      {
+        "arxiv_id": "2404.14327",
+        "title": "PLUTO: Pushing the Limit of Imitation Learning-based Planning for Autonomous Driving"
+      },
+      {
+        "arxiv_id": "2607.09133",
+        "title": "IB-Flow: Information Bottleneck-Guided CFG Distillation for Few-Step Text-to-Image Generation"
+      },
+      {
+        "arxiv_id": "2308.05731",
+        "title": "The Integration of Prediction and Planning in Deep Learning Automated Driving Systems: A Review"
+      }
+    ]
+  },
+  "546": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2402.11592",
+      "2510.00419",
+      "2406.02913",
+      "2506.05454",
+      "2502.10239",
+      "2605.28760",
+      "2607.01125",
+      "2510.18228",
+      "2402.15751",
+      "2601.04710",
+      "2605.00650",
+      "2501.19057",
+      "2404.08080",
+      "2502.19571",
+      "2505.13430",
+      "2410.07698",
+      "2508.07933",
+      "2601.17261",
+      "2605.15622",
+      "2603.21725"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2402.11592",
+        "title": "Revisiting Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning: A Benchmark"
+      },
+      {
+        "arxiv_id": "2510.00419",
+        "title": "Learning a Zeroth-Order Optimizer for Fine-Tuning LLMs"
+      },
+      {
+        "arxiv_id": "2406.02913",
+        "title": "Zeroth-Order Fine-Tuning of LLMs with Extreme Sparsity"
+      },
+      {
+        "arxiv_id": "2506.05454",
+        "title": "Zeroth-Order Optimization Finds Flat Minima"
+      },
+      {
+        "arxiv_id": "2502.10239",
+        "title": "Efficient Zeroth-Order Federated Finetuning of Language Models on Resource-Constrained Devices"
+      },
+      {
+        "arxiv_id": "2605.28760",
+        "title": "LLM Zeroth-Order Fine-Tuning is an Inference Workload"
+      },
+      {
+        "arxiv_id": "2607.01125",
+        "title": "ZO-Act: Efficient Zeroth-Order Fine-Tuning via One-Shot Activation-Informed Low-Rank Subspaces"
+      },
+      {
+        "arxiv_id": "2510.18228",
+        "title": "Towards Fast LLM Fine-tuning through Zeroth-Order Optimization with Projected Gradient-Aligned Perturbations"
+      },
+      {
+        "arxiv_id": "2402.15751",
+        "title": "Sparse MeZO: Less Parameters for Better Performance in Zeroth-Order LLM Fine-Tuning"
+      },
+      {
+        "arxiv_id": "2601.04710",
+        "title": "Steering the Noise: Turning Random Perturbations into Effective Descent for Memory-Efficient LLM Fine-Tuning"
+      },
+      {
+        "arxiv_id": "2605.00650",
+        "title": "AdaMeZO: Adam-style Zeroth-Order Optimizer for LLM Fine-tuning Without Maintaining the Moments"
+      },
+      {
+        "arxiv_id": "2501.19057",
+        "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-tuning LLMs"
+      },
+      {
+        "arxiv_id": "2404.08080",
+        "title": "Variance-reduced Zeroth-Order Methods for Fine-Tuning Language Models"
+      },
+      {
+        "arxiv_id": "2502.19571",
+        "title": "LORENZA: Enhancing Generalization in Low-Rank Gradient LLM Training via Efficient Zeroth-Order Adaptive SAM"
+      },
+      {
+        "arxiv_id": "2505.13430",
+        "title": "Fine-tuning Quantized Neural Networks with Zeroth-order Optimization"
+      },
+      {
+        "arxiv_id": "2410.07698",
+        "title": "Enhancing Zeroth-order Fine-tuning for Language Models with Low-rank Structures"
+      },
+      {
+        "arxiv_id": "2508.07933",
+        "title": "Calculating the Projective Norm of higher-order tensors using a gradient descent algorithm"
+      },
+      {
+        "arxiv_id": "2601.17261",
+        "title": "AGZO: Activation-Guided Zeroth-Order Optimization for LLM Fine-Tuning"
+      },
+      {
+        "arxiv_id": "2605.15622",
+        "title": "Position: Zeroth-Order Optimization in Deep Learning Is Underexplored, Not Underpowered"
+      },
+      {
+        "arxiv_id": "2603.21725",
+        "title": "CurvZO: Adaptive Curvature-Guided Sparse Zeroth-Order Optimization for Efficient LLM Fine-Tuning"
+      }
+    ]
+  },
+  "557": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2503.13709",
+      "2404.03854",
+      "2411.00696",
+      "2604.01924",
+      "2506.10073",
+      "2507.14847",
+      "2411.19742",
+      "2511.04158",
+      "2511.01249",
+      "2603.10043",
+      "2403.04012",
+      "2502.10973",
+      "2508.01970",
+      "2606.15038",
+      "2502.10689",
+      "2510.17532",
+      "2409.11058",
+      "2507.02998",
+      "2403.08818",
+      "2509.24118"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2503.13709",
+        "title": "Multi-modal Time Series Analysis: A Tutorial and Survey"
+      },
+      {
+        "arxiv_id": "2404.03854",
+        "title": "Distributionally Robust Alignment for Medical Federated Vision-Language Pre-training Under Data Heterogeneity"
+      },
+      {
+        "arxiv_id": "2411.00696",
+        "title": "CTPD: Cross-Modal Temporal Pattern Discovery for Enhanced Multimodal Electronic Health Records Analysis"
+      },
+      {
+        "arxiv_id": "2604.01924",
+        "title": "Is Clinical Text Enough? A Multimodal Study on Mortality Prediction in Heart Failure Patients"
+      },
+      {
+        "arxiv_id": "2506.10073",
+        "title": "Patient-Specific Deep Reinforcement Learning for Automatic Replanning in Head-and-Neck Cancer Proton Therapy"
+      },
+      {
+        "arxiv_id": "2507.14847",
+        "title": "Time-Aware Attention for Enhanced Electronic Health Records Modeling"
+      },
+      {
+        "arxiv_id": "2411.19742",
+        "title": "Graph Neural Networks for Heart Failure Prediction on an EHR-Based Patient Similarity Graph"
+      },
+      {
+        "arxiv_id": "2511.04158",
+        "title": "Deep Learning Approach for Clinical Risk Identification Using Transformer Modeling of Heterogeneous EHR Data"
+      },
+      {
+        "arxiv_id": "2511.01249",
+        "title": "KAT-GNN: A Knowledge-Augmented Temporal Graph Neural Network for Risk Prediction in Electronic Health Records"
+      },
+      {
+        "arxiv_id": "2603.10043",
+        "title": "AMB-DSGDN: Adaptive Modality-Balanced Dynamic Semantic Graph Differential Network for Multimodal Emotion Recognition"
+      },
+      {
+        "arxiv_id": "2403.04012",
+        "title": "Temporal Cross-Attention for Dynamic Embedding and Tokenization of Multimodal Electronic Health Records"
+      },
+      {
+        "arxiv_id": "2502.10973",
+        "title": "Akan Cinematic Emotions (ACE): A Multimodal Multi-party Dataset for Emotion Recognition in Movie Dialogues"
+      },
+      {
+        "arxiv_id": "2508.01970",
+        "title": "Improving Hospital Risk Prediction with Knowledge-Augmented Multimodal EHR Modeling"
+      },
+      {
+        "arxiv_id": "2606.15038",
+        "title": "Fusion is not one-size-fits-all: Cross-Modal Representation Alignment for Time-to-Event Modeling"
+      },
+      {
+        "arxiv_id": "2502.10689",
+        "title": "Self-Explaining Hypergraph Neural Networks for Diagnosis Prediction"
+      },
+      {
+        "arxiv_id": "2510.17532",
+        "title": "OncoReason: Structuring Clinical Reasoning in LLMs for Robust and Interpretable Survival Prediction"
+      },
+      {
+        "arxiv_id": "2409.11058",
+        "title": "On-policy Actor-Critic Reinforcement Learning for Multi-UAV Exploration"
+      },
+      {
+        "arxiv_id": "2507.02998",
+        "title": "A Weakly Supervised Transformer for Rare Disease Diagnosis and Subphenotyping from EHRs with Pulmonary Case Studies"
+      },
+      {
+        "arxiv_id": "2403.08818",
+        "title": "Multimodal Fusion of EHR in Structures and Semantics: Integrating Clinical Records and Notes with Hypergraph and LLM"
+      },
+      {
+        "arxiv_id": "2509.24118",
+        "title": "HyMaTE: A Hybrid Mamba and Transformer Model for EHR Representation Learning"
+      }
+    ]
+  },
+  "558": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2411.18702",
+      "2505.11306",
+      "2107.03502",
+      "2205.15370",
+      "2509.22007",
+      "2601.21812",
+      "2404.08273",
+      "2504.11034",
+      "2305.15241",
+      "2504.05662",
+      "2506.00325",
+      "2505.24145",
+      "2508.17017",
+      "2404.00237",
+      "2603.08155",
+      "2101.09258",
+      "2411.15393",
+      "2510.00815",
+      "2410.02168",
+      "2502.10574"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2411.18702",
+        "title": "Random Walks with Tweedie: A Unified View of Score-Based Diffusion Models"
+      },
+      {
+        "arxiv_id": "2505.11306",
+        "title": "Effective Probabilistic Time Series Forecasting with Fourier Adaptive Noise-Separated Diffusion"
+      },
+      {
+        "arxiv_id": "2107.03502",
+        "title": "CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation"
+      },
+      {
+        "arxiv_id": "2205.15370",
+        "title": "Guided-TTS 2: A Diffusion Model for High-quality Adaptive Text-to-Speech with Untranscribed Data"
+      },
+      {
+        "arxiv_id": "2509.22007",
+        "title": "Stage-wise Dynamics of Classifier-Free Guidance in Diffusion Models"
+      },
+      {
+        "arxiv_id": "2601.21812",
+        "title": "A Decomposable Forward Process in Diffusion Models for Time-Series Forecasting"
+      },
+      {
+        "arxiv_id": "2404.08273",
+        "title": "Struggle with Adversarial Defense? Try Diffusion"
+      },
+      {
+        "arxiv_id": "2504.11034",
+        "title": "Defending Against Frequency-Based Attacks with Diffusion Models"
+      },
+      {
+        "arxiv_id": "2305.15241",
+        "title": "Robust Classification via a Single Diffusion Model"
+      },
+      {
+        "arxiv_id": "2504.05662",
+        "title": "InvAD: Inversion-based Reconstruction-Free Anomaly Detection with Diffusion Models"
+      },
+      {
+        "arxiv_id": "2506.00325",
+        "title": "Towards Effective and Efficient Adversarial Defense with Diffusion Models for Robust Visual Tracking"
+      },
+      {
+        "arxiv_id": "2505.24145",
+        "title": "Autoregressive regularized score-based diffusion models for multi-scenarios fluid flow prediction"
+      },
+      {
+        "arxiv_id": "2508.17017",
+        "title": "Dual Orthogonal Guidance for Robust Diffusion-based Handwritten Text Generation"
+      },
+      {
+        "arxiv_id": "2404.00237",
+        "title": "Joint Pedestrian Trajectory Prediction through Posterior Sampling"
+      },
+      {
+        "arxiv_id": "2603.08155",
+        "title": "C$^2$FG: Control Classifier-Free Guidance via Score Discrepancy Analysis"
+      },
+      {
+        "arxiv_id": "2101.09258",
+        "title": "Maximum Likelihood Training of Score-Based Diffusion Models"
+      },
+      {
+        "arxiv_id": "2411.15393",
+        "title": "Gradient-Free Classifier Guidance for Diffusion Model Sampling"
+      },
+      {
+        "arxiv_id": "2510.00815",
+        "title": "Learn to Guide Your Diffusion Model"
+      },
+      {
+        "arxiv_id": "2410.02168",
+        "title": "Channel-aware Contrastive Conditional Diffusion for Multivariate Probabilistic Time Series Forecasting"
+      },
+      {
+        "arxiv_id": "2502.10574",
+        "title": "Classifier-free Guidance with Adaptive Scaling"
+      }
+    ]
+  },
+  "566": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2602.13904",
+      "2307.13702",
+      "2411.15382",
+      "2410.03768",
+      "2603.22582",
+      "2605.26893",
+      "2310.18512",
+      "2604.25053",
+      "2602.23163",
+      "2502.18848",
+      "2602.07833",
+      "2510.05942",
+      "2510.04040",
+      "2406.10625",
+      "2606.00476",
+      "2602.03994",
+      "2502.14829",
+      "2605.24396",
+      "2602.14095",
+      "2603.26410"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2602.13904",
+        "title": "Diagnosing Pathological Chain-of-Thought in Reasoning Models"
+      },
+      {
+        "arxiv_id": "2307.13702",
+        "title": "Measuring Faithfulness in Chain-of-Thought Reasoning"
+      },
+      {
+        "arxiv_id": "2411.15382",
+        "title": "On the Impact of Fine-Tuning on Chain-of-Thought Reasoning"
+      },
+      {
+        "arxiv_id": "2410.03768",
+        "title": "Hidden in Plain Text: Emergence & Mitigation of Steganographic Collusion in LLMs"
+      },
+      {
+        "arxiv_id": "2603.22582",
+        "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?"
+      },
+      {
+        "arxiv_id": "2605.26893",
+        "title": "GeoFaith: A Spatio-Temporal Dual View of Faithful Chain-of-Thought"
+      },
+      {
+        "arxiv_id": "2310.18512",
+        "title": "Preventing Language Models From Hiding Their Reasoning"
+      },
+      {
+        "arxiv_id": "2604.25053",
+        "title": "Analyzing LLM Reasoning to Uncover Mental Health Stigma"
+      },
+      {
+        "arxiv_id": "2602.23163",
+        "title": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring"
+      },
+      {
+        "arxiv_id": "2502.18848",
+        "title": "A Causal Lens for Evaluating Faithfulness Metrics"
+      },
+      {
+        "arxiv_id": "2602.07833",
+        "title": "SPD-Faith Bench: Diagnosing and Improving Faithfulness in Chain-of-Thought for Multimodal Large Language Models"
+      },
+      {
+        "arxiv_id": "2510.05942",
+        "title": "EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge Evaluation for Moral Alignment in Large Language Models"
+      },
+      {
+        "arxiv_id": "2510.04040",
+        "title": "FaithCoT-Bench: Benchmarking Instance-Level Faithfulness of Chain-of-Thought Reasoning"
+      },
+      {
+        "arxiv_id": "2406.10625",
+        "title": "On the Hardness of Faithful Chain-of-Thought Reasoning in Large Language Models"
+      },
+      {
+        "arxiv_id": "2606.00476",
+        "title": "Doing What They Say, Not What They Reason: Locating the Faithfulness Gap in LLM Agents"
+      },
+      {
+        "arxiv_id": "2602.03994",
+        "title": "Bypassing the Rationale: Causal Auditing of Implicit Reasoning in Language Models"
+      },
+      {
+        "arxiv_id": "2502.14829",
+        "title": "Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps"
+      },
+      {
+        "arxiv_id": "2605.24396",
+        "title": "Understanding and Mitigating Premature Confidence for Better LLM Reasoning"
+      },
+      {
+        "arxiv_id": "2602.14095",
+        "title": "NEST: Nascent Encoded Steganographic Thoughts"
+      },
+      {
+        "arxiv_id": "2603.26410",
+        "title": "Why Models Know But Don't Say: Chain-of-Thought Faithfulness Divergence Between Thinking Tokens and Answers in Open-Weight Reasoning Models"
+      }
+    ]
+  },
+  "572": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2206.06232",
+      "2510.18381",
+      "2306.17504",
+      "2601.10251",
+      "2506.06866",
+      "2410.10373",
+      "2404.00357",
+      "2403.10801",
+      "2306.13215",
+      "2002.10509",
+      "2308.08160",
+      "2412.14714",
+      "2404.00897",
+      "2409.01249",
+      "2104.06574",
+      "2210.05497",
+      "2306.14306",
+      "2510.00083",
+      "2410.15176",
+      "2602.09395"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2206.06232",
+        "title": "Towards Understanding Sharpness-Aware Minimization"
+      },
+      {
+        "arxiv_id": "2510.18381",
+        "title": "S2AP: Score-space Sharpness Minimization for Adversarial Pruning"
+      },
+      {
+        "arxiv_id": "2306.17504",
+        "title": "Systematic Investigation of Sparse Perturbed Sharpness-Aware Minimization Optimizer"
+      },
+      {
+        "arxiv_id": "2601.10251",
+        "title": "X-SAM: Boosting Sharpness-Aware Minimization with Dominant-Eigenvector Gradient Correction"
+      },
+      {
+        "arxiv_id": "2506.06866",
+        "title": "SAFE: Finding Sparse and Flat Minima to Improve Pruning"
+      },
+      {
+        "arxiv_id": "2410.10373",
+        "title": "Sharpness-Aware Minimization Efficiently Selects Flatter Minima Late in Training"
+      },
+      {
+        "arxiv_id": "2404.00357",
+        "title": "Revisiting Random Weight Perturbation for Efficiently Improving Generalization"
+      },
+      {
+        "arxiv_id": "2403.10801",
+        "title": "Securely Fine-tuning Pre-trained Encoders Against Adversarial Examples"
+      },
+      {
+        "arxiv_id": "2306.13215",
+        "title": "OVLA: Neural Network Ownership Verification using Latent Watermarks"
+      },
+      {
+        "arxiv_id": "2002.10509",
+        "title": "HYDRA: Pruning Adversarially Robust Neural Networks"
+      },
+      {
+        "arxiv_id": "2308.08160",
+        "title": "Benchmarking Adversarial Robustness of Compressed Deep Learning Models"
+      },
+      {
+        "arxiv_id": "2412.14714",
+        "title": "Holistic Adversarially Robust Pruning"
+      },
+      {
+        "arxiv_id": "2404.00897",
+        "title": "Machine Learning Robustness: A Primer"
+      },
+      {
+        "arxiv_id": "2409.01249",
+        "title": "Adversarial Pruning: A Survey and Benchmark of Pruning Methods for Adversarial Robustness"
+      },
+      {
+        "arxiv_id": "2104.06574",
+        "title": "Joint Negative and Positive Learning for Noisy Labels"
+      },
+      {
+        "arxiv_id": "2210.05497",
+        "title": "Improving Sharpness-Aware Minimization with Fisher Mask for Better Generalization on Language Models"
+      },
+      {
+        "arxiv_id": "2306.14306",
+        "title": "Adaptive Sharpness-Aware Pruning for Robust Sparse Networks"
+      },
+      {
+        "arxiv_id": "2510.00083",
+        "title": "Enhancing Certifiable Semantic Robustness via Robust Pruning of Deep Neural Networks"
+      },
+      {
+        "arxiv_id": "2410.15176",
+        "title": "Adaptive Pruning with Module Robustness Sensitivity: Balancing Compression and Robustness"
+      },
+      {
+        "arxiv_id": "2602.09395",
+        "title": "Sparse Layer Sharpness-Aware Minimization for Efficient Fine-Tuning"
+      }
+    ]
+  },
+  "575": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2603.03903",
+      "2406.12629",
+      "2502.03323",
+      "2504.14545",
+      "2405.11337",
+      "2403.02886",
+      "2605.08574",
+      "2503.00325",
+      "2207.07506",
+      "2301.12386",
+      "2411.14049",
+      "2410.11576",
+      "2403.00543",
+      "2405.12658",
+      "2511.02335",
+      "2507.00570",
+      "2509.05778",
+      "2212.10888",
+      "2605.21493",
+      "2308.04137"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2603.03903",
+        "title": "From Misclassifications to Outliers: Joint Reliability Assessment in Classification"
+      },
+      {
+        "arxiv_id": "2406.12629",
+        "title": "SeTAR: Out-of-Distribution Detection with Selective Low-Rank Approximation"
+      },
+      {
+        "arxiv_id": "2502.03323",
+        "title": "Out-of-Distribution Detection using Synthetic Data Generation"
+      },
+      {
+        "arxiv_id": "2504.14545",
+        "title": "TrustLoRA: Low-Rank Adaptation for Failure Detection under Out-of-distribution Data"
+      },
+      {
+        "arxiv_id": "2405.11337",
+        "title": "A Unified Approach Towards Active Learning and Out-of-Distribution Detection"
+      },
+      {
+        "arxiv_id": "2403.02886",
+        "title": "Revisiting Confidence Estimation: Towards Reliable Failure Prediction"
+      },
+      {
+        "arxiv_id": "2605.08574",
+        "title": "Post-hoc Selective Classification for Reliable Synthetic Image Detection"
+      },
+      {
+        "arxiv_id": "2503.00325",
+        "title": "CADRef: Robust Out-of-Distribution Detection via Class-Aware Decoupled Relative Feature Leveraging"
+      },
+      {
+        "arxiv_id": "2207.07506",
+        "title": "Augmenting Softmax Information for Selective Classification with Out-of-Distribution Data"
+      },
+      {
+        "arxiv_id": "2301.12386",
+        "title": "Plugin estimators for selective classification with out-of-distribution detection"
+      },
+      {
+        "arxiv_id": "2411.14049",
+        "title": "Out-Of-Distribution Detection with Diversification (Provably)"
+      },
+      {
+        "arxiv_id": "2410.11576",
+        "title": "The Best of Both Worlds: On the Dilemma of Out-of-distribution Detection"
+      },
+      {
+        "arxiv_id": "2403.00543",
+        "title": "SURE: SUrvey REcipes for building reliable and robust deep networks"
+      },
+      {
+        "arxiv_id": "2405.12658",
+        "title": "Mitigating Overconfidence in Out-of-Distribution Detection by Capturing Extreme Activations"
+      },
+      {
+        "arxiv_id": "2511.02335",
+        "title": "GAFD-CC: Global-Aware Feature Decoupling with Confidence Calibration for OOD Detection"
+      },
+      {
+        "arxiv_id": "2507.00570",
+        "title": "Out-of-distribution detection in 3D applications: a review"
+      },
+      {
+        "arxiv_id": "2509.05778",
+        "title": "DCV-ROOD Evaluation Framework: Dual Cross-Validation for Robust Out-of-Distribution Detection"
+      },
+      {
+        "arxiv_id": "2212.10888",
+        "title": "A Survey of Mix-based Data Augmentation: Taxonomy, Methods, Applications, and Explainability"
+      },
+      {
+        "arxiv_id": "2605.21493",
+        "title": "Don't Collapse Your Features: Why CenterLoss Hurts OOD Detection and Multi-Scale Mahalanobis Wins"
+      },
+      {
+        "arxiv_id": "2308.04137",
+        "title": "A Comprehensive Assessment Benchmark for Rigorously Evaluating Deep Learning Image Classifiers"
+      }
+    ]
+  },
+  "577": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2501.14304",
+      "2407.01476",
+      "2602.14083",
+      "2603.12740",
+      "2604.14687",
+      "2502.13428",
+      "2408.15978",
+      "2507.23370",
+      "2512.12692",
+      "2605.22781",
+      "2510.19838",
+      "2510.01524",
+      "2606.28011",
+      "2603.12710",
+      "2606.06324",
+      "2310.04406",
+      "2605.07110",
+      "2602.15384",
+      "2410.13825",
+      "2605.11225"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2501.14304",
+        "title": "MASTER: A Multi-Agent System with LLM Specialized MCTS"
+      },
+      {
+        "arxiv_id": "2407.01476",
+        "title": "Tree Search for Language Model Agents"
+      },
+      {
+        "arxiv_id": "2602.14083",
+        "title": "Plan-MCTS: Plan Exploration for Action Exploitation in Web Navigation"
+      },
+      {
+        "arxiv_id": "2603.12740",
+        "title": "ToolTree: Efficient LLM Agent Tool Planning via Dual-Feedback Monte Carlo Tree Search and Bidirectional Pruning"
+      },
+      {
+        "arxiv_id": "2604.14687",
+        "title": "M2-PALE: A Framework for Explaining Multi-Agent MCTS--Minimax Hybrids via Process Mining and LLMs"
+      },
+      {
+        "arxiv_id": "2502.13428",
+        "title": "MCTS-KBQA: Monte Carlo Tree Search for Knowledge Base Question Answering"
+      },
+      {
+        "arxiv_id": "2408.15978",
+        "title": "WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration"
+      },
+      {
+        "arxiv_id": "2507.23370",
+        "title": "Trae Agent: An LLM-based Agent for Software Engineering with Test-time Scaling"
+      },
+      {
+        "arxiv_id": "2512.12692",
+        "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment"
+      },
+      {
+        "arxiv_id": "2605.22781",
+        "title": "DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback"
+      },
+      {
+        "arxiv_id": "2510.19838",
+        "title": "Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory"
+      },
+      {
+        "arxiv_id": "2510.01524",
+        "title": "WALT: Web Agents that Learn Tools"
+      },
+      {
+        "arxiv_id": "2606.28011",
+        "title": "From Detection to Action: Using LLM Agents for Fault-Tolerant Control"
+      },
+      {
+        "arxiv_id": "2603.12710",
+        "title": "AI Planning Framework for LLM-Based Web Agents"
+      },
+      {
+        "arxiv_id": "2606.06324",
+        "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws"
+      },
+      {
+        "arxiv_id": "2310.04406",
+        "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models"
+      },
+      {
+        "arxiv_id": "2605.07110",
+        "title": "Securing Computer-Use Agents: A Unified Architecture-Lifecycle Framework for Deployment-Grounded Reliability"
+      },
+      {
+        "arxiv_id": "2602.15384",
+        "title": "World-Model-Augmented Web Agents with Action Correction"
+      },
+      {
+        "arxiv_id": "2410.13825",
+        "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents"
+      },
+      {
+        "arxiv_id": "2605.11225",
+        "title": "PIVOT: Bridging Planning and Execution in LLM Agents via Trajectory Refinement"
+      }
+    ]
+  },
+  "585": {
+    "num_candidates": 20,
+    "arxiv_ids": [
+      "2112.12938",
+      "2505.03019",
+      "2404.15146",
+      "2507.05578",
+      "2506.19399",
+      "2410.02650",
+      "2503.12801",
+      "2602.05252",
+      "2606.26036",
+      "2604.01904",
+      "2507.03619",
+      "2512.09872",
+      "2412.07261",
+      "2506.00688",
+      "2605.15248",
+      "2510.25941",
+      "2601.17480",
+      "2412.01014",
+      "2509.21843",
+      "2603.24213"
+    ],
+    "papers": [
+      {
+        "arxiv_id": "2112.12938",
+        "title": "Counterfactual Memorization in Neural Language Models"
+      },
+      {
+        "arxiv_id": "2505.03019",
+        "title": "Memorization or Interpolation ? Detecting LLM Memorization through Input Perturbation Analysis"
+      },
+      {
+        "arxiv_id": "2404.15146",
+        "title": "Rethinking LLM Memorization through the Lens of Adversarial Compression"
+      },
+      {
+        "arxiv_id": "2507.05578",
+        "title": "The Landscape of Memorization in LLMs: Mechanisms, Measurement, and Mitigation"
+      },
+      {
+        "arxiv_id": "2506.19399",
+        "title": "Automated Detection of Pre-training Text in Black-box LLMs"
+      },
+      {
+        "arxiv_id": "2410.02650",
+        "title": "Undesirable Memorization in Large Language Models: A Survey"
+      },
+      {
+        "arxiv_id": "2503.12801",
+        "title": "BLIA: Detect model memorization in binary classification model through passive Label Inference attack"
+      },
+      {
+        "arxiv_id": "2602.05252",
+        "title": "Copyright Detective: A Forensic System to Evidence LLMs Flickering Copyright Leakage Risks"
+      },
+      {
+        "arxiv_id": "2606.26036",
+        "title": "Detect, Unlearn, Restore: Defending Text Summarization Models Against Data Poisoning"
+      },
+      {
+        "arxiv_id": "2604.01904",
+        "title": "Combating Data Laundering in LLM Training"
+      },
+      {
+        "arxiv_id": "2507.03619",
+        "title": "Blackbox Dataset Inference for LLM"
+      },
+      {
+        "arxiv_id": "2512.09872",
+        "title": "FlipLLM: Efficient Bit-Flip Attacks on Multimodal LLMs using Reinforcement Learning"
+      },
+      {
+        "arxiv_id": "2412.07261",
+        "title": "MemHunter: Automated and Verifiable Memorization Detection at Dataset-scale in LLMs"
+      },
+      {
+        "arxiv_id": "2506.00688",
+        "title": "Existing Large Language Model Unlearning Evaluations Are Inconclusive"
+      },
+      {
+        "arxiv_id": "2605.15248",
+        "title": "Probing Privacy Leaks in LLM-based Code Generation via Test Generation"
+      },
+      {
+        "arxiv_id": "2510.25941",
+        "title": "RECAP: Reproducing Copyrighted Data from LLMs Training with an Agentic Pipeline"
+      },
+      {
+        "arxiv_id": "2601.17480",
+        "title": "Unintended Memorization of Sensitive Information in Fine-Tuned Language Models"
+      },
+      {
+        "arxiv_id": "2412.01014",
+        "title": "Detecting Memorization in Large Language Models"
+      },
+      {
+        "arxiv_id": "2509.21843",
+        "title": "SBFA: Single Sneaky Bit Flip Attack to Break Large Language Models"
+      },
+      {
+        "arxiv_id": "2603.24213",
+        "title": "Uncovering Memorization in Timeseries Imputation models: LBRM Membership Inference and its link to attribute Leakage"
+      }
+    ]
+  }
+}
