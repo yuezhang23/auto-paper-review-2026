@@ -81,6 +81,8 @@ def build_anthropic_client(api_key: str | None = None) -> anthropic.Anthropic:
 #   model    — model to request
 #   key_attr — the config attribute holding this vendor's key, read at call time
 #              so each vendor authenticates with its own credential
+#   env_var  — the .env variable behind key_attr, named so a missing key can say what to set
+#   max_tokens / timeout — optional budgets, for models that reason inside the output budget
 _VENDOR_PRESETS: dict[str, dict[str, str]] = {
     "deepseek": {
         "kind": "openai",
@@ -88,6 +90,7 @@ _VENDOR_PRESETS: dict[str, dict[str, str]] = {
         "base_url": config.DEEPSEEK_BASE_URL,
         "model": config.DEEPSEEK_MODEL,
         "key_attr": "DEEPSEEK_API_KEY",
+        "env_var": "DEEPSEEK_API_KEY",
     },
     "openai": {
         "kind": "openai",
@@ -95,6 +98,7 @@ _VENDOR_PRESETS: dict[str, dict[str, str]] = {
         "base_url": "https://api.openai.com/v1",
         "model": config.GPT4_MODEL,
         "key_attr": "OPENAI_API_KEY",
+        "env_var": "OPENAI_API_KEY",
     },
     "kimi": {
         "kind": "openai",
@@ -102,10 +106,24 @@ _VENDOR_PRESETS: dict[str, dict[str, str]] = {
         "base_url": config.KIMI_BASE_URL,
         "model": config.KIMI_MODEL,
         "key_attr": "KIMI_API_KEY",
+        "env_var": "MOONSHOT_API_KEY",
         # kimi-k3 reasons before answering and charges it to the output budget, so a review
         # written under a 4096 ceiling loses its tail to the thinking. Measured: 730
         # reasoning tokens on a one-sentence prompt. It is also slow — 41s for a 471-token
         # prompt — so the SDK's 600s read timeout is not enough for a 26k-token paper.
+        "max_tokens": "16384",
+        "timeout": "1800",
+    },
+    "qwen": {
+        "kind": "openai",
+        "provider": "dashscope",
+        "base_url": config.QWEN_BASE_URL,
+        "model": config.QWEN_MODEL,
+        "key_attr": "QWEN_API_KEY",
+        "env_var": "DASHSCOPE_API_KEY",
+        # qwen3.8-max also reasons inside the output budget (18 reasoning tokens on a
+        # two-word prompt), so it gets the same headroom as kimi rather than the review
+        # stage's 4096.
         "max_tokens": "16384",
         "timeout": "1800",
     },
@@ -115,6 +133,7 @@ _VENDOR_PRESETS: dict[str, dict[str, str]] = {
         "base_url": "",
         "model": config.CLAUDE_MODEL,
         "key_attr": "ANTHROPIC_API_KEY",
+        "env_var": "ANTHROPIC_API_KEY",
     },
 }
 # Accepted --vendor aliases → canonical preset key.
@@ -124,6 +143,8 @@ _VENDOR_ALIASES: dict[str, str] = {
     "gpt": "openai",
     "kimi": "kimi",
     "moonshot": "kimi",
+    "qwen": "qwen",
+    "dashscope": "qwen",
     "anthropic": "anthropic",
     "claude": "anthropic",
 }
@@ -171,8 +192,7 @@ def stage_env_for(vendor: str) -> dict[str, str]:
     api_key = vendor_key(preset)
     if not api_key:
         raise ValueError(
-            f"Vendor {key!r} has no API key — set {preset['key_attr'].replace('KIMI_API_KEY', 'MOONSHOT_API_KEY')} "
-            "in your .env."
+            f"Vendor {key!r} has no API key — set {preset['env_var']} in your .env."
         )
 
     env: dict[str, str] = {}

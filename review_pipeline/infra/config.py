@@ -61,6 +61,7 @@ DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
 
 #: Moonshot/Kimi credentials, read under Moonshot's own variable name.
 KIMI_API_KEY: str = os.getenv("MOONSHOT_API_KEY", "")
+QWEN_API_KEY: str = os.getenv("DASHSCOPE_API_KEY", "")
 
 
 #: Tavily search key (Module 3, Stage 4a).
@@ -82,6 +83,13 @@ DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.co
 #: keys, so this is the setting to change when authentication fails against a valid key.
 KIMI_MODEL: str = os.getenv("KIMI_MODEL", "kimi-k3")
 KIMI_BASE_URL: str = os.getenv("KIMI_BASE_URL", "https://api.moonshot.ai/v1")
+#: Alibaba Qwen model and endpoint, over DashScope's OpenAI-compatible mode. As with Kimi
+#: there are two hosts — ``dashscope-intl`` (international) and ``dashscope`` (mainland) —
+#: and a key issued for one is rejected by the other.
+QWEN_MODEL: str = os.getenv("QWEN_MODEL", "qwen3.8-max")
+QWEN_BASE_URL: str = os.getenv(
+    "QWEN_BASE_URL", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+)
 
 
 # ── the default LLM route ─────────────────────────────────────────────────────────
