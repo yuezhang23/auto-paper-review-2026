@@ -88,11 +88,12 @@ view can be reloaded, bookmarked or pasted to someone else:
 
 ### Staying current
 
-Packages, runs and documents are discovered from the directory on every request, so an
-experiment run while the page is open needs no code change and no restart — a package that
-is not in the registry yet still gets a tab, marked *not in the registry*. The page polls a
-fingerprint of `experiments/results/` and offers a **refresh** when it changes; the
-**Refresh** button drops the client cache and re-reads everything.
+Packages, runs and documents are discovered from the directory on every request and nothing
+is cached server-side, so an experiment run while the page is open needs no code change and
+no restart — a package that is not in the registry yet still gets a tab, marked *not in the
+registry*. A plain browser reload is all it takes to pick up a new run; the page polls a
+fingerprint of `experiments/results/` so an open tab is *told* when the directory changed
+underneath it, and the notice reloads on click.
 
 ## Boundaries
 

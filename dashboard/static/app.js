@@ -273,22 +273,30 @@ async function loadTabs() {
   window.__problems = data.problems;
 
   const GROUP_LABEL = {
+    overview: "overview",
     generation: "produce reviews",
     evaluation: "measure reviews",
     undeclared: "not in the registry",
   };
+  // One row per group, each labelled on the left. What produces a review and what measures
+  // one are different kinds of thing, and a single wrapping strip of buttons hid that.
   const bar = $("tabs");
   bar.replaceChildren();
-  let group = null;
+  const rows = new Map();
   for (const tab of TABS) {
-    if (tab.group !== group && GROUP_LABEL[tab.group]) {
-      bar.append(el("span", "tab-group", GROUP_LABEL[tab.group]));
+    let row = rows.get(tab.group);
+    if (!row) {
+      const wrap = el("div", "tab-row");
+      const buttons = el("div", "tab-row-buttons");
+      wrap.append(el("span", "tab-group", GROUP_LABEL[tab.group] || tab.group), buttons);
+      bar.append(wrap);
+      row = buttons;
+      rows.set(tab.group, row);
     }
-    group = tab.group;
     const b = el("button", null, tab.label);
     b.dataset.tab = tab.id;
     b.addEventListener("click", () => nav({ tab: tab.id, run: null, doc: null, sec: null, view: null }));
-    bar.append(b);
+    row.append(b);
   }
 }
 
@@ -926,6 +934,9 @@ async function renderArms(body) {
 
 /* ── freshness: the results directory is written by something else ── */
 
+/* The server re-reads the directory on every request and caches nothing, so a browser
+ * reload is all it takes to pick up a new run. The only thing the page adds is *noticing*:
+ * an open tab is told when the directory changed underneath it, and reloads on the spot. */
 let VERSION = null;
 
 async function checkVersion() {
@@ -938,25 +949,7 @@ async function checkVersion() {
   } catch { /* the server went away; the next tick will notice it came back */ }
 }
 
-async function refresh() {
-  CACHE.clear();
-  VERSION = null;
-  $("fresh-pill").classList.add("hidden");
-  await checkVersion();
-  try {
-    await loadTabs();
-  } catch (err) {
-    $("tab-body").replaceChildren(el("p", "muted", err.message));
-    return;
-  }
-  await renderTab();
-  try {
-    renderPrior(await api("/api/prior-work"));
-  } catch { /* the prior-work panel keeps whatever it last showed */ }
-}
-
-$("reload-btn").addEventListener("click", refresh);
-$("fresh-pill").addEventListener("click", refresh);
+$("fresh-pill").addEventListener("click", () => location.reload());
 
 /* ── boot ─────────────────────────────────────────────────────────── */
 

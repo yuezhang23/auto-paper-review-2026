@@ -63,17 +63,13 @@ body {
 }
 body.rail-hidden .rail-toggle-icon { border-left-width: 1.5px; border-right-width: 5px; }
 
-.ghost {
-  font: inherit; font-size: 12px; color: var(--ink-soft);
-  background: #fff; border: 1px solid var(--line); border-radius: 6px;
-  padding: 5px 10px; cursor: pointer;
-}
-.ghost:hover { border-color: var(--accent); color: var(--accent); }
 .fresh {
-  font-size: 11.5px; font-weight: 600; cursor: pointer;
+  font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
   background: var(--warn-soft); color: var(--warn);
   border: 1px solid #f0dcb4; border-radius: 20px; padding: 4px 11px;
+  white-space: nowrap;
 }
+.fresh:hover { background: #fbe8c8; }
 
 /* ── layout ──────────────────────────────────────────────── */
 .grid {
@@ -235,28 +231,44 @@ body.rail-hidden .grid { grid-template-columns: 1fr; }
 .chip.miss { background: var(--err-soft); color: var(--err); }
 
 /* ── window 3: tabs ──────────────────────────────────────── */
+/* One row per group. The group titles are a left-hand column — a caption, not something
+   clickable — so what produces a review and what measures one read as separate shelves. */
 .tabs {
-  display: flex; gap: 2px; flex-wrap: wrap;
+  display: flex; flex-direction: column;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 0;
+  padding-bottom: 4px;
 }
-.tabs button {
-  background: none; border: 0; border-bottom: 2px solid transparent;
-  padding: 7px 11px; margin-bottom: -1px;
-  font: inherit; font-size: 12.5px; color: var(--ink-soft);
-  cursor: pointer; white-space: nowrap; border-radius: 5px 5px 0 0;
+.tab-row {
+  display: grid; grid-template-columns: 112px 1fr;
+  align-items: start; gap: 10px;
+  padding: 3px 0;
 }
-.tabs button:hover { background: var(--line-soft); color: var(--ink); }
-.tabs button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.tab-row + .tab-row { border-top: 1px dashed var(--line-soft); }
+.tab-row-buttons { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
 
 .tab-group {
-  align-self: center;
   font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
   color: var(--ink-faint);
-  padding: 0 8px 0 12px; margin-left: 4px;
-  border-left: 1px solid var(--line);
+  text-align: right; padding-top: 8px;
+  cursor: default; user-select: none;
 }
-.tabs .tab-group:first-child { border-left: 0; padding-left: 2px; margin-left: 0; }
+
+.tabs button {
+  background: none; border: 1px solid transparent;
+  padding: 6px 11px;
+  font: inherit; font-size: 12.5px; color: var(--ink-soft);
+  cursor: pointer; white-space: nowrap; border-radius: 6px;
+}
+.tabs button:hover { background: var(--line-soft); color: var(--ink); }
+.tabs button.on {
+  background: var(--accent-soft); border-color: #cfdcfb;
+  color: var(--accent); font-weight: 620;
+}
+
+@media (max-width: 760px) {
+  .tab-row { grid-template-columns: 1fr; gap: 2px; }
+  .tab-group { text-align: left; padding-top: 4px; }
+}
 
 .tab-sub { font-size: 12px; color: var(--ink-soft); padding: 9px 2px 0; }
 .tab-sub .q { color: var(--ink-faint); font-style: italic; }
