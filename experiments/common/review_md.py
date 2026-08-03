@@ -120,8 +120,8 @@ def parse_review_markdown(md: str) -> ILCRReviewLike | None:
 def render_review_markdown(review: ILCRReviewLike, *, venue: str = "ICLR", year: int = 2026) -> str:
     """Render through the baseline's own formatter, so every arm looks identical.
 
-    Imported lazily: ``review_pipeline.modules.understanding`` pulls in ``infra.config``,
-    which loads a HuggingFace tokenizer at import time.
+    Imported lazily: ``review_pipeline.modules.understanding`` pulls in the API SDKs
+    (``anthropic``, ``claude_agent_sdk``, ``openai``, ``tavily``), which rendering never needs.
     """
     from review_pipeline.modules.understanding.understanding import format_review_markdown
     return format_review_markdown(review, venue=venue, year=year)

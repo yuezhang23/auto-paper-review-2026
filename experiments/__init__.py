@@ -9,9 +9,10 @@ Design rules that hold across the whole layer:
 - **The baseline is read-only.** ``review_pipeline`` is imported, never modified. Module
   swaps go through attribute assignment on a ``ReviewPipeline`` instance and new cache
   stage keys go through :mod:`experiments.common.cache`, so no baseline file changes.
-- **Lazy pipeline imports.** ``review_pipeline.infra.config`` loads a HuggingFace tokenizer
-  at import time, so anything importing ``infra.*`` does it *inside* a function. That keeps
-  ``--help``, rendering and metrics offline and instant.
+- **Lazy pipeline imports.** Reaching into ``review_pipeline.modules.*`` pulls in the API
+  SDKs (``anthropic``, ``claude_agent_sdk``, ``openai``, ``tavily``), so anything that needs
+  the baseline imports it *inside* a function. That keeps ``--help``, rendering and metrics
+  offline and instant.
 - **One results convention.** Every run writes the ``{config, papers, summary}`` envelope
   from :mod:`experiments.common.envelope` into ``experiments/results/<experiment>/``.
 - **Experiments talk through files, never imports.** One experiment reads another's run

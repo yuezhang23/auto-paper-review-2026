@@ -21,7 +21,7 @@ from experiments.p02_g2_coreviewer_chain.agents import ALL_AGENTS, run_chain
 
 
 def _target_module_base():
-    """Imported lazily — ``modules.understanding`` pulls in the heavy ``infra.config``."""
+    """Imported lazily — ``modules.understanding`` pulls in the API SDKs."""
     from review_pipeline.modules.understanding.understanding import TargetUnderstandingModule
     return TargetUnderstandingModule
 

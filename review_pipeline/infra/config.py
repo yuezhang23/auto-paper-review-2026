@@ -1,3 +1,40 @@
+"""Every tunable the review pipeline reads, and the default it falls back to.
+
+Values come from the environment — a ``.env`` at the repo root is loaded first — so pointing
+the pipeline at a different vendor, model or cache never needs a code edit.
+
+**Routing an LLM call** is three independent choices, and they are easy to confuse:
+
+``LLM_VENDOR``
+    Which *SDK and protocol* to speak: ``openai`` (OpenAI-compatible Chat Completions) or
+    ``anthropic`` (native Messages API). This decides which client object gets built.
+``LLM_BASE_URL`` + ``LLM_MODEL`` + ``LLM_API_KEY``
+    *Where* the call goes and *what* answers it. Any OpenAI-compatible endpoint works with
+    no code change — DeepSeek, OpenAI, OpenRouter, Together, Groq, Fireworks, Mistral, xAI,
+    or a local vLLM / Ollama / LM Studio server.
+``LLM_PROVIDER``
+    Which vendor *dialect* to use for reasoning parameters inside the OpenAI-compatible
+    path. It never changes the endpoint — it only shapes the chain-of-thought request, and
+    gates it under ``LLM_THINKING=auto``.
+
+**Precedence**, lowest to highest:
+
+1. the defaults in this file;
+2. ``LLM_*`` in the environment — the global default for every stage;
+3. ``LLM_<STAGE>_*`` in the environment — one stage routed elsewhere (see :data:`LLM_STAGES`);
+4. :func:`apply_llm_overrides` at runtime, from the CLI flags in ``main.py``.
+
+Per-stage environment variables outrank runtime overrides on purpose: a stage deliberately
+pinned to its own endpoint should not be dragged along by a global flag.
+
+**Configured elsewhere, deliberately.** Stage 9b's scoring agents read ``SCORE_*`` variables
+in ``modules/understanding/scorer.py`` and ``infra/clients.agent_sdk_target()``, beside the
+code that acts on them. The DeepSeek-OCR image constants (``BASE_SIZE``, ``CROP_MODE``,
+``MODEL_PATH``, the tokenizer, …) live with the backend that imports them, in
+``DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py``.
+"""
+from __future__ import annotations
+
 import os
 from pathlib import Path
 
@@ -5,49 +42,93 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# API keys — read from environment / .env file
+
+def _flag(name: str, default: str) -> str:
+    """Read an enumerated option, so ``" Auto"`` and ``"auto"`` mean the same thing."""
+    return os.getenv(name, default).strip().lower()
+
+
+# ── credentials ───────────────────────────────────────────────────────────────────
+
+#: Native Anthropic key — the Claude client, ``LLM_VENDOR=anthropic``, and the Stage 9b
+#: agents when they run on Anthropic instead of DeepSeek.
 ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "")
+
+#: Tavily search key (Module 3, Stage 4a).
 TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY", "")
+
+#: DeepSeek key. Doubles as the fallback for ``LLM_API_KEY``, so a DeepSeek-only ``.env``
+#: needs nothing else set.
 DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
 
-# Model settings
+#: Moonshot/Kimi credentials, read under Moonshot's own variable name. Nothing in the
+#: pipeline reads these today — Kimi serves an OpenAI-compatible endpoint, so it is reached
+#: through the ``LLM_*`` variables below like any other vendor.
+KIMI_API_KEY: str = os.getenv("MOONSHOT_API_KEY", "")
+
+
+# ── models ────────────────────────────────────────────────────────────────────────
+
+#: Claude model for the native Anthropic path and for Stage 9b under
+#: ``SCORE_AGENT_VENDOR=anthropic``.
 CLAUDE_MODEL: str = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
+
+#: DeepSeek model and endpoint. Also the fallbacks for ``LLM_MODEL`` / ``LLM_BASE_URL``.
 DEEPSEEK_MODEL: str = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
 DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 
-# ── Generic LLM provider (OpenAI-compatible Chat Completions API) ────────────
-# The generation/scoring stages talk to ANY vendor that exposes an
-# OpenAI-compatible endpoint — no code changes needed, just point these vars at
-# the vendor: DeepSeek, OpenAI, OpenRouter, Together, Groq, Fireworks, Mistral,
-# xAI, or a local server (vLLM, Ollama, LM Studio). Each falls back to the
-# legacy DEEPSEEK_* values so existing setups keep working unchanged.
-# Which SDK/protocol the (analysis-script) LLM calls use to reach the model:
-#   "openai"    — OpenAI-compatible Chat Completions (DeepSeek, OpenAI, vLLM, …)
-#   "anthropic" — native Anthropic Messages API (uses ANTHROPIC_API_KEY + CLAUDE_MODEL)
-# This is distinct from LLM_PROVIDER below, which only shapes reasoning params
-# within the OpenAI-compatible path.
-LLM_VENDOR: str = os.getenv("LLM_VENDOR", "openai").strip().lower()
-LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "deepseek").strip().lower()
+#: Moonshot/Kimi model — see :data:`KIMI_API_KEY`.
+KIMI_MODEL: str = os.getenv("KIMI_MODEL", "kimi-k3")
+
+
+# ── the default LLM route ─────────────────────────────────────────────────────────
+
+#: Which SDK and protocol the LLM stages speak.
+#:
+#: ``openai``    OpenAI-compatible Chat Completions — DeepSeek, OpenAI, vLLM, Ollama, …
+#: ``anthropic`` native Anthropic Messages API, on ``ANTHROPIC_API_KEY`` + ``CLAUDE_MODEL``
+#:
+#: Distinct from :data:`LLM_PROVIDER`, which only shapes reasoning params *within* the
+#: OpenAI-compatible path. Default: ``openai``.
+LLM_VENDOR: str = _flag("LLM_VENDOR", "openai")
+
+#: Which vendor dialect to use for reasoning parameters. Not an endpoint — see
+#: :data:`LLM_THINKING`. Default: ``deepseek``.
+LLM_PROVIDER: str = _flag("LLM_PROVIDER", "deepseek")
+
+#: Credentials, endpoint and model for the OpenAI-compatible path. Each falls back to its
+#: ``DEEPSEEK_*`` equivalent, so setups predating these variables keep working unchanged.
 LLM_API_KEY: str = os.getenv("LLM_API_KEY", "") or DEEPSEEK_API_KEY
 LLM_BASE_URL: str = os.getenv("LLM_BASE_URL", "") or DEEPSEEK_BASE_URL
 LLM_MODEL: str = os.getenv("LLM_MODEL", "") or DEEPSEEK_MODEL
-# Chain-of-thought / reasoning control:
-#   "auto" — enable reasoning only for providers known to support it
-#   "on"   — always request reasoning (reasoning-capable models only)
-#   "off"  — never request reasoning
-LLM_THINKING: str = os.getenv("LLM_THINKING", "auto").strip().lower()
-# Providers that accept DeepSeek/OpenAI-style reasoning params under "auto".
+
+#: Whether to request chain-of-thought.
+#:
+#: ``auto`` request it only from providers listed in :data:`LLM_THINKING_PROVIDERS`
+#: ``on``   always request it — reasoning-capable models only
+#: ``off``  never request it
+#:
+#: Default: ``auto``, which is the safe setting: a provider that does not understand the
+#: reasoning parameters is never sent them.
+LLM_THINKING: str = _flag("LLM_THINKING", "auto")
+
+#: The providers ``auto`` trusts with DeepSeek/OpenAI-style reasoning parameters.
+#: Comma-separated. Default: ``deepseek,openai``.
 LLM_THINKING_PROVIDERS: set[str] = {
     p.strip().lower()
     for p in os.getenv("LLM_THINKING_PROVIDERS", "deepseek,openai").split(",")
     if p.strip()
 }
 
-# Pipeline stages that issue OpenAI-compatible LLM calls. Each may target its
-# own vendor independently via LLM_<STAGE>_* env vars (PROVIDER / API_KEY /
-# BASE_URL / MODEL / THINKING); anything unset inherits the global LLM_* default
-# above. Stage keys mirror the function-call stages (tools.py): e.g. set
-# LLM_REVIEW_MODEL / LLM_REVIEW_BASE_URL to run only the review stage elsewhere.
+
+# ── per-stage LLM routes ──────────────────────────────────────────────────────────
+
+#: The pipeline stages that issue OpenAI-compatible LLM calls, named as in ``infra/tools.py``.
+#:
+#: Each can be routed independently with ``LLM_<STAGE>_PROVIDER`` / ``_API_KEY`` /
+#: ``_BASE_URL`` / ``_MODEL`` / ``_THINKING``; anything unset inherits the ``LLM_*`` default
+#: above. Setting ``LLM_REVIEW_MODEL`` and ``LLM_REVIEW_BASE_URL``, for instance, moves only
+#: the review stage to another vendor and leaves the other five where they are.
 LLM_STAGES: tuple[str, ...] = ("query", "relevance", "plan", "summary", "review", "score")
 
 
@@ -60,14 +141,17 @@ def apply_llm_overrides(
     vendor: str | None = None,
     anthropic_api_key: str | None = None,
 ) -> None:
-    """Override the global default LLM settings at runtime (e.g. from CLI flags).
+    """Override the global LLM default at runtime — the CLI flags in ``main.py``.
 
-    Per-stage env overrides (LLM_<STAGE>_*) still take precedence over these
-    globals — see llm_stage_settings(). Empty/None values are ignored.
+    Empty and ``None`` arguments are ignored, so a caller can pass every flag it has and let
+    the unset ones fall through. ``vendor`` selects the SDK and ``anthropic_api_key`` the
+    native-Claude key; the rest tune the OpenAI-compatible path.
 
-    ``vendor`` selects the SDK/protocol (``"openai"`` vs ``"anthropic"``) and
-    ``anthropic_api_key`` overrides the native-Claude key; the rest tune the
-    OpenAI-compatible path.
+    Per-stage ``LLM_<STAGE>_*`` environment variables still win over anything set here — see
+    :func:`llm_stage_settings`.
+
+    This mutates module-level globals, so it is not safe to call concurrently with differing
+    values; ``experiments/common/driver.py`` calls it once per paper for exactly that reason.
     """
     global LLM_PROVIDER, LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, LLM_THINKING
     global LLM_VENDOR, ANTHROPIC_API_KEY
@@ -88,77 +172,87 @@ def apply_llm_overrides(
 
 
 def llm_stage_settings(stage: str) -> dict[str, str]:
-    """Resolve (provider, api_key, base_url, model, thinking) for one stage.
+    """Resolve ``provider``, ``api_key``, ``base_url``, ``model`` and ``thinking`` for one stage.
 
-    Reads LLM_<STAGE>_* env vars, each falling back to the global LLM_* default,
-    so a stage only needs env overrides for the fields it wants to change.
-    Reads the globals at call time so runtime apply_llm_overrides() is honored.
+    Every field reads ``LLM_<STAGE>_*`` first and falls back to the global default, so a
+    stage only needs an override for the fields it actually wants to move. The globals are
+    read at call time, so a runtime :func:`apply_llm_overrides` is honoured.
     """
     s = stage.upper()
     return {
-        "provider": os.getenv(f"LLM_{s}_PROVIDER", "").strip().lower() or LLM_PROVIDER,
+        "provider": _flag(f"LLM_{s}_PROVIDER", "") or LLM_PROVIDER,
         "api_key": os.getenv(f"LLM_{s}_API_KEY", "") or LLM_API_KEY,
         "base_url": os.getenv(f"LLM_{s}_BASE_URL", "") or LLM_BASE_URL,
         "model": os.getenv(f"LLM_{s}_MODEL", "") or LLM_MODEL,
-        "thinking": os.getenv(f"LLM_{s}_THINKING", "").strip().lower() or LLM_THINKING,
+        "thinking": _flag(f"LLM_{s}_THINKING", "") or LLM_THINKING,
     }
 
-# Paths
+
+# ── paths ─────────────────────────────────────────────────────────────────────────
+
+#: Where :class:`infra.cache.StageCache` keeps one file per stage per paper. The default
+#: lives under ``/tmp`` and does not survive a reboot; ``main.py`` mirrors every stage to
+#: ``step_outputs/`` so a wipe costs no API calls.
 CACHE_DIR: Path = Path(os.getenv("REVIEWER_CACHE_DIR", "/tmp/paper_reviewer_cache"))
 
-# Pipeline tuning
-# Module 3 Stage 4: cap on how many generated queries are actually sent to Tavily. The
-# profile-driven query tool can emit up to 20 queries; each query is one Tavily API call, so
-# this bounds Stage 4 cost. The highest-priority queries (methodology + target-problem) are
-# ordered first, so the cap keeps them.
+
+# ── Module 3: how much related work to look for ───────────────────────────────────
+
+#: How many generated queries actually reach Tavily (Stage 4a). The query tool can emit up
+#: to 20 and each one is a Tavily call, so this bounds the stage's cost. The highest-priority
+#: queries — methodology and target problem — are ordered first, so the cap keeps them.
 NUM_SEARCH_QUERIES: int = int(os.getenv("NUM_SEARCH_QUERIES", "10"))
-TOP_K_PAPERS: int = int(os.getenv("TOP_K_PAPERS", "10"))
-# Module 3 keeps only this many related papers after relevance ranking (the ~6 most
-# relevant). Kept separate from TOP_K_PAPERS so other consumers/defaults are unaffected.
-TOP_K_RELATED: int = int(os.getenv("TOP_K_RELATED", "10"))
-MAX_FULL_TEXT_PAPERS: int = int(os.getenv("MAX_FULL_TEXT_PAPERS", "5"))
+
+#: Results requested per Tavily query.
 MAX_TAVILY_RESULTS: int = int(os.getenv("MAX_TAVILY_RESULTS", "5"))
-# Module 3 Stage 5/6: hard cap on the candidate pool sent to metadata fetch + relevance
-# ranking. Across all queries Tavily can yield 80+ unique arXiv hits; scoring them all in one
-# relevance call overflows the LLM output and truncates the tool-call JSON (json.loads then
-# fails with "Unterminated string"). Keep the top-scored N by Tavily relevance, then rank
-# those down to TOP_K_RELATED.
+
+#: Ceiling on the candidate pool that reaches metadata fetch and relevance ranking
+#: (Stages 5-6). Across all queries Tavily can return 80+ unique arXiv hits, and scoring
+#: that many in one relevance call overflows the model's output: the tool-call JSON is
+#: truncated and ``json.loads`` fails with "Unterminated string". Keep the top N by Tavily
+#: relevance and rank those.
 MAX_RELATED_CANDIDATES: int = int(os.getenv("MAX_RELATED_CANDIDATES", "20"))
-# Module 3 Stage 4b: cap on how many arXiv-id references cited by the paper enter the candidate
-# pool. Cited references are the paper's own baselines (the strongest novelty signal), so they
-# get priority — they fill the pool first, then Tavily fills the remaining slots up to
-# MAX_RELATED_CANDIDATES. A paper can cite 50+ arXiv works, so this bounds the merged pool.
+
+#: Ceiling on the paper's *own* arXiv-id references entering that pool (Stage 4b). Cited
+#: references are the paper's baselines — the strongest novelty signal — so they fill the
+#: pool first and Tavily takes the remaining slots. A paper can cite 50+ arXiv works, so
+#: this is what keeps the merged pool bounded.
 MAX_CITED_REFERENCES: int = int(os.getenv("MAX_CITED_REFERENCES", "15"))
-# Module 3 Stage 6: max share of the FINAL ranked_papers that may be cited references. Cited
-# baselines tend to rank as highly relevant, so without this the top-TOP_K_RELATED could be all
-# cited — wasting the Tavily search. Capping cited at this fraction reserves the rest of the
-# slots for Tavily-discovered work. Relaxed only when Tavily under-delivers (to preserve the
-# related-work set size). 0.6 → cited ≤ 60% of the ranked set.
+
+#: How many related papers survive relevance ranking (Stage 6) into ``ranked_papers``.
+TOP_K_RELATED: int = int(os.getenv("TOP_K_RELATED", "10"))
+
+#: The same cap for callers of ``relevance.rank_papers()`` that pass no ``top_k`` of their
+#: own. Module 3 always passes :data:`TOP_K_RELATED`; this is kept separate so tuning the
+#: pipeline's related-work set does not move every other caller's default.
+TOP_K_PAPERS: int = int(os.getenv("TOP_K_PAPERS", "10"))
+
+#: Largest share of the final ranked set that may be cited references, ``0.0``-``1.0``.
+#: Cited baselines tend to score as highly relevant, so without this the whole top-K could
+#: be work the paper already cites — wasting the Tavily search entirely. Relaxed only when
+#: Tavily under-delivers, so the related-work set keeps its size. Default ``0.6``: cited
+#: references take at most 60% of the slots.
 MAX_CITED_RATIO: float = float(os.getenv("MAX_CITED_RATIO", "0.6"))
+
+#: Venue whose reviewing standards the review and scoring prompts are written against.
 DEFAULT_VENUE: str = os.getenv("DEFAULT_VENUE", "ICLR")
 
-# Concurrency — tune to stay within API rate limits
-# Stage 4: parallel Tavily search workers (free tier: 1 req/s → keep ≤4)
+#: Related papers that get full-text treatment rather than abstract-only (Stage 7). Each one
+#: is a PDF download, and under ``--skip-ocr-related`` an OCR pass as well.
+MAX_FULL_TEXT_PAPERS: int = int(os.getenv("MAX_FULL_TEXT_PAPERS", "5"))
+
+
+# ── concurrency ───────────────────────────────────────────────────────────────────
+# All three are tuned to API rate limits rather than to local CPU. Raising one trades
+# wall-clock time for 429s.
+
+#: Parallel Tavily searches in Stage 4a. The free tier allows 1 req/s — keep this ≤ 4.
 TAVILY_SEARCH_WORKERS: int = int(os.getenv("TAVILY_SEARCH_WORKERS", "4"))
-# Stage 8: parallel summary workers per paper (DeepSeek RPM limit → keep ≤8)
+
+#: Parallel related-paper summaries within one paper (Stage 8), against the DeepSeek
+#: requests-per-minute limit. Keep this ≤ 8.
 SUMMARY_WORKERS: int = int(os.getenv("SUMMARY_WORKERS", "6"))
-# Batch mode: papers processed in parallel (each paper ~17 DeepSeek calls → keep ≤3)
+
+#: Papers processed in parallel in batch mode. Each paper is roughly 17 DeepSeek calls, and
+#: this multiplies :data:`SUMMARY_WORKERS`, so keep it ≤ 3.
 PIPELINE_WORKERS: int = int(os.getenv("PIPELINE_WORKERS", "3"))
-
-
-BASE_SIZE = 1024
-IMAGE_SIZE = 640
-CROP_MODE = True
-MIN_CROPS= 2
-MAX_CROPS= 6 # max:9; If your GPU memory is small, it is recommended to set it to 6.
-MAX_CONCURRENCY = 100 # If you have limited GPU memory, lower the concurrency count.
-NUM_WORKERS = 64 # image pre-process (resize/padding) workers 
-PRINT_NUM_VIS_TOKENS = False
-SKIP_REPEAT = True
-MODEL_PATH = 'deepseek-ai/DeepSeek-OCR' # change to your model path
-PROMPT = '<image>\n<|grounding|>Convert the document to markdown.'
-
-
-from transformers import AutoTokenizer
-
-TOKENIZER = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=True)

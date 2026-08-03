@@ -152,8 +152,8 @@ FLAG_TOOL: dict[str, Any] = {
 def _renamed_review_tool() -> dict[str, Any]:
     """``REVIEW_TOOL`` with a new name and description, parameters untouched.
 
-    Imported lazily: ``infra.tools`` pulls in ``infra.config``, which loads a HuggingFace
-    tokenizer at import time.
+    Imported lazily, per the experiments layer's rule that the baseline is reached into
+    inside a function rather than at module import.
     """
     from review_pipeline.infra.tools import REVIEW_TOOL
 
