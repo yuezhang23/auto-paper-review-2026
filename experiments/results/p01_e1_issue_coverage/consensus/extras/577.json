@@ -1,0 +1,71 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E02",
+        "E04",
+        "E05",
+        "E07"
+      ],
+      "statement": "The WebVoyager evaluation uses a 129-task subset with no documented selection procedure.",
+      "detail": "The paper never states whether the 129 tasks were chosen randomly, stratified by website, or by some other criterion, nor whether any tasks or websites were excluded. Without this, readers cannot judge whether the 14.7-point gain over AgentOccam reflects generalization or selection bias.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E03",
+        "E06"
+      ],
+      "statement": "The reproducibility statement is vague and the Context Variation mechanism in Section 3.1 is underspecified.",
+      "detail": "Code is promised 'in the near future' with no artifact at submission time, and the paper mentions only 'varying task history length and retrieval' without enumerating the full set of input variations used across the b=3 generation calls, preventing independent reimplementation.",
+      "category": "clarity",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E01"
+      ],
+      "statement": "The action merging criteria in Section A.2.6 may be too narrow.",
+      "detail": "Only exact matches, stop actions, and normalized fills are merged; semantically equivalent actions such as two different links leading to the same page are not merged, which could cause unnecessary branching in the tree.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E08"
+      ],
+      "statement": "Using Go-Browse trajectory data (Section A.1.5) may introduce data leakage.",
+      "detail": "Go-Browse collected data on WebArena environments, and overlaps between the retrieval database and the evaluation tasks could inflate the reported success rates.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E09"
+      ],
+      "statement": "The speculative backtracking reliability is unquantified (Appendix F).",
+      "detail": "The accessibility tree comparison used to validate state matches can produce false negatives that reject valid backtracking and false positives that accept invalid states, but neither rate is reported, leaving the mechanism's practical reliability unknown.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X05"
+    }
+  ],
+  "stats": {
+    "n_extras": 9,
+    "n_clusters": 5,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "9d0fcd169ff9f615"
+  }
+}

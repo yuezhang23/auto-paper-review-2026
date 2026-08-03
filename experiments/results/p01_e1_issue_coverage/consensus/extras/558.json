@@ -1,0 +1,122 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E03",
+        "E05",
+        "E10",
+        "E11",
+        "E13",
+        "E16",
+        "E18",
+        "E24"
+      ],
+      "statement": "Theorem 3.1 relies on strong assumptions (Lipschitz conditional scores A1, strong log-concavity A2–A3) whose realism for trained neural score networks and real-world time-series data is neither discussed nor empirically validated.",
+      "detail": "The assumptions are unlikely to hold for neural score networks or heavy-tailed/multimodal time-series distributions. No empirical evidence is provided — e.g., Hessian eigenvalue analysis of the learned score, Jacobian inspection, or synthetic tests on known conditionally Gaussian models — to assess whether the conditions are even approximately satisfied, making the practical relevance of the derived sensitivity bounds unclear.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E01",
+        "E09",
+        "E14"
+      ],
+      "statement": "Performance claims in the abstract and introduction are overstated: SFdiff-CFG ties with multiple baselines on Exchange (0.005) and Electricity (0.015) rather than outperforming them.",
+      "detail": "The abstract states the method 'outperforms other condition generation methods' and the introduction claims state-of-the-art 'in all cases,' but on Exchange SFdiff-CFG ties with VES, VAR, and Transformer MAF, and on Electricity it ties with MG-TSD. These should be reported as ties, not wins, and the margin on Wiki (0.046 vs 0.047) is negligible.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E07",
+        "E08",
+        "E12",
+        "E15"
+      ],
+      "statement": "No computational cost or runtime analysis is provided, despite diffusion models being known to be slow at inference and Self-Generation requiring generation of the full history-plus-prediction sequence.",
+      "detail": "The paper acknowledges the limitation in Section 7 but provides no wall-clock times, FLOP counts, or sampling-time comparisons against even a subset of baselines (e.g., the fastest classical method VAR and the closest diffusion competitor CSDI or TimeGrad). This makes the practical trade-off unevaluable.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E04",
+        "E21"
+      ],
+      "statement": "Technical notation in Section 3.1 is unclear or ambiguous: the loss function dimensions and mask definition are confusing.",
+      "detail": "The loss l(θ) is defined as a squared L2 norm (a scalar), yet a Hadamard product with mask m is applied, making it unclear whether operations are element-wise or on the full vector. Additionally, the mask vector m definition is confusing (x_ij = 1 if i ≤ N, but the mask should distinguish history from prediction by time index, not generic position), and the bridge between the VP SDE and the DDPPM loss in Eq. (1)-(2) is not clearly explained.",
+      "category": "clarity",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E02",
+        "E06"
+      ],
+      "statement": "The claim in Section 3.1 that p(x^total | x^hist) = p(x^pred | x^hist) is mathematically incorrect.",
+      "detail": "The distribution p(x^total | x^hist) includes a degenerate/deterministic component for the observed history, whereas p(x^pred | x^hist) is the conditional predictive distribution over only the future time steps. These are different mathematical objects and the equality as stated is false.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E17"
+      ],
+      "statement": "The paper does not discuss concrete failure modes of SFdiff under extreme distribution shifts, such as financial regime changes or medical sensor malfunctions.",
+      "detail": "It is unclear whether the model's predictive uncertainty remains well-calibrated under such shifts or whether the purification mechanism over-smooths genuine anomalies that should be preserved in the forecast.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X06"
+    },
+    {
+      "members": [
+        "E19"
+      ],
+      "statement": "The claim in Section 3.2 of being the first to adapt classifier-free guidance (CFG) to score-based diffusion models is overstated.",
+      "detail": "CFG has been applied in continuous-time score-based settings in prior work. The novelty claim about CFG adaptation should be tempered or more precisely scoped.",
+      "category": "novelty",
+      "repaired": false,
+      "cluster_id": "X07"
+    },
+    {
+      "members": [
+        "E20",
+        "E23"
+      ],
+      "statement": "The loss function in Section 3.1 uses an L1 norm for score-matching error, which is unconventional and not justified, while standard diffusion model training uses L2.",
+      "detail": "The loss is written as L(θ) = E[λ(t)||γ m ⊗ l(θ) + (1−m) ⊗ l(θ)||₁]. Using an L1 norm significantly affects optimization behavior and is not standard in score matching. The paper does not explain this choice or discuss whether L2 would produce comparable or different results; it may be a typo.",
+      "category": "clarity",
+      "repaired": false,
+      "cluster_id": "X08"
+    },
+    {
+      "members": [
+        "E22"
+      ],
+      "statement": "The writing quality is uneven, with grammatical errors, inconsistent notation, and missing references.",
+      "detail": "Notation is inconsistent (x^{hist} is used both as a condition input and as part of the total sequence being denoised), footnotes 1–3 lack actual references, and Figure 3's orange dividing line between history and prediction is not clearly distinguishable.",
+      "category": "presentation",
+      "repaired": false,
+      "cluster_id": "X09"
+    }
+  ],
+  "stats": {
+    "n_extras": 24,
+    "n_clusters": 9,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "ac6b609fae474728"
+  }
+}

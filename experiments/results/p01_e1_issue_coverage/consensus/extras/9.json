@@ -1,0 +1,89 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E01",
+        "E04",
+        "E07",
+        "E12"
+      ],
+      "statement": "The four benchmarks use SAM-generated masks as pseudo ground truth, but no mask quality metrics (e.g., boundary IoU, over-segmentation rates, fraction of rejected masks, inter-annotator agreement for DSEC-Part) are reported.",
+      "detail": "SAM is known to produce inconsistent mask granularity — over-segmenting uniform regions and missing small or thin objects. Without quality metrics or a human-verification study, readers cannot assess whether measured performance differences reflect model capability or SAM's mask-quality variations across benchmarks.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E02",
+        "E05",
+        "E06",
+        "E09",
+        "E11",
+        "E14"
+      ],
+      "statement": "The MHSG text-guidance relies on Osprey-generated captions, yet no analysis of caption quality, hallucination rates, or the impact of caption noise on learned representations is provided.",
+      "detail": "Table 4 shows that adding text guidance yields consistent gains (1.8–4.0 AP), but without caption quality analysis readers cannot determine whether these gains come from genuine semantic supervision or from the model exploiting spurious correlations in noisy captions. No ablation with alternative captioning models, filtered captions, or ground-truth class names is reported.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E08",
+        "E13",
+        "E16"
+      ],
+      "statement": "The method requires paired event-image data (Mixed-24K from DDD17-Seg and DSEC-Semantic) for training, which precludes training on event-only datasets that are common in the event-vision community.",
+      "detail": "Table 9 shows cross-dataset AP drops of 5–10 points when training and testing domains differ, confirming domain sensitivity. The paper does not discuss whether the framework could be adapted to event-only streams via synthetic image generation or self-supervised pretraining.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E10",
+        "E15"
+      ],
+      "statement": "The class-imbalance issue behind SEAL++'s vehicle-subclass confusion in Table 11 is acknowledged but no mitigation strategies within the MHSG framework are explored.",
+      "detail": "The paper explains the confusion (e.g., bus vs. truck) by car-dominated training distributions, but does not investigate whether caption-level interventions (e.g., generating captions that mention fine-grained vehicle types more explicitly or applying re-weighting in the mask-feature alignment loss) could address this.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E03"
+      ],
+      "statement": "Cross-dataset generalization in Table 9 is evaluated in only one direction and compared only against AF-DA baselines, omitting Hybrid baselines that would better contextualize SEAL's generalization.",
+      "detail": "Including the Hybrid baselines in this comparison would help readers assess whether SEAL's generalization advantage is due to the MHSG framework or to the image-pretrained classifiers already present in the Hybrid baselines.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E17",
+        "E18"
+      ],
+      "statement": "The MHSG pipeline inherits biases and failure modes from its pretrained components (CLIP, SAM, Osprey), and no analysis of how mask or caption noise from these models affects final performance is provided.",
+      "detail": "The method depends on SAM for hierarchical mask generation and Osprey for caption generation. No ablation with ground-truth masks or human-written captions is reported to quantify the sensitivity of SEAL's training to noise from these foundation models.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X06"
+    }
+  ],
+  "stats": {
+    "n_extras": 18,
+    "n_clusters": 6,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "db03931deab85a15"
+  }
+}

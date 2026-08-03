@@ -1,0 +1,133 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E05",
+        "E10"
+      ],
+      "statement": "The KL and KS tests are applied to rows of a pairwise distance matrix whose entries are inherently dependent, and this dependence may affect the validity or calibration of the test statistics and p-values.",
+      "detail": "E05 notes that each row shares a reference orientation and entries are constrained by triangle inequalities on SO(3). E10 makes the same point and suggests a permutation-based alternative, noting the split-sample procedure (Appendix C.2) only partly mitigates the problem.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E06",
+        "E07",
+        "E09",
+        "E12"
+      ],
+      "statement": "The paper's practical recommendations are too generic; it should provide specific actionable guidance such as KL/KS thresholds, which datasets or subsets are risky, which architecture classes are most vulnerable, and when augmentation alone suffices.",
+      "detail": "E06 and E09 both state that 'use data augmentation' and 'evaluate on randomly rotated test sets' are standard advice and request specifics: KL/KS thresholds, vulnerable architectures, problematic OMol25 subsets, augmentation-vs-equivariance guidance. E07 and E12 focus the same concern on what KL/KS threshold would classify a dataset as 'safe' or 'risky.'",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E08",
+        "E13"
+      ],
+      "statement": "The investigation is limited to scalar properties and does not explore whether orientation bias is more consequential for vectorial or tensorial targets such as dipole moments, polarizability tensors, or forces.",
+      "detail": "Both concerns note that the PC1 regression proxy experiment (Table 6c) hints that vector-like quantities may be more affected, and ask for elaboration on whether equivariance errors in force predictions could be systematically biased by canonical orientations.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E01",
+        "E03"
+      ],
+      "statement": "The paper's bias-detection conclusions may depend on the specific PCA-based orientation function (Equation 2), and robustness to alternative canonicalization schemes is not verified.",
+      "detail": "E01 notes the PCA orientation is 'somewhat arbitrary' and asks whether different orientation functions yield consistent results. E03 asks the same, specifically naming moment-of-inertia and learned schemes, and wonders whether a different mapping would change KL divergence estimates.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E02"
+      ],
+      "statement": "The Graphormer experiment (Table 6, Appendix E.5) reports a ~27% MSE reduction for the canonical-trained model on ZPVE/QM9 but does not report statistical significance across multiple seeds or whether the effect persists at larger model capacities.",
+      "detail": "E02 asks how statistically significant the MSE difference (0.000045 vs 0.000062) is across multiple random seeds, and whether the effect holds for larger Graphormer model sizes.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E04"
+      ],
+      "statement": "For charge density prediction (Appendix E.1), the Cartesian grid evaluation may introduce systematic bias even for equivariant architectures due to loss-function non-invariance, but the magnitude of this effect is not quantified.",
+      "detail": "E04 asks whether the authors have measured the magnitude of this effect, for instance by comparing losses on axis-aligned versus randomly rotated grids.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X06"
+    },
+    {
+      "members": [
+        "E11"
+      ],
+      "statement": "In the Graphormer experiment (Table 6), the canonical-trained model improves MSE but worsens MAE compared to the randomized-trained model on QM9 ZPVE, and the paper does not explain this divergence.",
+      "detail": "E11 asks whether the canonical model is fitting outliers better (reducing MSE) while sacrificing typical-case accuracy (increasing MAE), and suggests this pattern could be diagnostic of when orientation bias distorts model behaviour.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X07"
+    },
+    {
+      "members": [
+        "E14"
+      ],
+      "statement": "The 'most common orientation' identification in Section 3.2 depends on the kernel bandwidth σ, but only σ=0.5 is reported without a sensitivity analysis or principled selection method.",
+      "detail": "E14 acknowledges the authors' claim of robustness but notes that no evidence for other bandwidth values is provided.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X08"
+    },
+    {
+      "members": [
+        "E15"
+      ],
+      "statement": "Key evidence including rMD17, electron density datasets, and full property prediction tables is relegated to the appendix, which may cause readers to underestimate the breadth of the investigation.",
+      "detail": "E15 notes that some of the strongest supporting results are placed in the appendix rather than the main text.",
+      "category": "presentation",
+      "repaired": false,
+      "cluster_id": "X09"
+    },
+    {
+      "members": [
+        "E16"
+      ],
+      "statement": "The paper does not compare its KL-divergence and KS-test metrics to the MMD-based approach of Lawrence et al. (2025a) in terms of sensitivity, computational cost, or interpretability.",
+      "detail": "E16 asks for a brief comparison to help readers choose the right tool for their own analyses.",
+      "category": "related_work",
+      "repaired": false,
+      "cluster_id": "X10"
+    },
+    {
+      "members": [
+        "E17"
+      ],
+      "statement": "When practitioners follow the recommendation to evaluate on randomly rotated test sets and observe a performance drop, the paper provides no guidance on how to interpret the magnitude of the drop or what constitutes an acceptable tolerance.",
+      "detail": "E17 asks whether any drop is evidence of overfitting to orientation, or whether there is an acceptable range.",
+      "category": "clarity",
+      "repaired": false,
+      "cluster_id": "X11"
+    }
+  ],
+  "stats": {
+    "n_extras": 17,
+    "n_clusters": 11,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "391750e37508bfe1"
+  }
+}

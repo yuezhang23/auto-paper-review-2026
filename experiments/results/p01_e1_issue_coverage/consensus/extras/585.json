@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E03",
+        "E04",
+        "E08",
+        "E13",
+        "E21"
+      ],
+      "statement": "The ACR comparison in Section 5 on 100 FamousQuotes samples shows 50% disagreement but no qualitative error analysis of the mismatched instances is provided.",
+      "detail": "Without characterizing the eight cases where PEARL and ACR disagree, it is impossible to determine whether PEARL-only detections are false positives, whether ACR-only detections are false negatives for PEARL, or whether the two methods capture genuinely different memorization phenomena. Extending the comparison to additional datasets would also strengthen the evaluation.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E06",
+        "E10",
+        "E17",
+        "E20"
+      ],
+      "statement": "The task-dependence analysis in RQ3 (Figure 6) is underdeveloped, offering no ablations, controlled experiments, or practical guidance.",
+      "detail": "The finding that summarization dramatically reduces sensitivity is attributed to 'sufficient context' without ablations on context length, extractive vs. abstractive summarization, or information content. The paper does not advise practitioners on which tasks are suitable for PEARL or whether signals from multiple tasks should be combined.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E02",
+        "E05"
+      ],
+      "statement": "The claims about NYT article memorization are internally inconsistent between the abstract and Section 5.",
+      "detail": "The abstract suggests PEARL provided evidence that NYT articles were likely in the training set, while Section 5 reports only 5/100 flagged and states that PEARL detects minimal memorization. These contradictory statements are never reconciled, and the 100-article sample is too small to support either conclusion confidently.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E07",
+        "E11"
+      ],
+      "statement": "Critical methodological and practical deployment details are missing from the paper.",
+      "detail": "Normalized Compression Distance (NCD) is never formally defined; prompt templates for completion and summarization are not provided; the synonym dictionary size and source are unspecified; and the computational cost in API calls per sample, rate-limit constraints, or estimated dollar cost is never discussed despite the method being positioned for black-box API models.",
+      "category": "presentation",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E09",
+        "E14"
+      ],
+      "statement": "The choice and stability of the perplexity threshold of 60 for MIA in Table 4 is unjustified, and the reliability of MIA on LLMs is not discussed.",
+      "detail": "No rationale is given for the perplexity threshold of 60, nor is its stability across epochs examined. Given that Duan et al. (2024) is cited and questions MIA reliability on LLMs, the paper should discuss whether the 99.1% membership vs. 11% memorization gap reflects genuine disparity or metric artifacts.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E12",
+        "E15",
+        "E18"
+      ],
+      "statement": "The three theoretical failure cases described in Appendix A.1 (boundary of competence, robust memorization, mismatched task-metric pair) are never empirically tested or discussed in relation to experimental results.",
+      "detail": "The paper identifies important theoretical limitations of IPSH but treats them as post-hoc; none of the experiments probe whether these failure modes actually occur in practice. Additionally, the memorization advantage equation in Section 2 appears truncated, making the formal setup difficult to assess.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X06"
+    },
+    {
+      "members": [
+        "E01"
+      ],
+      "statement": "There is no comparison against existing black-box memorization detection methods beyond ACR.",
+      "detail": "Methods such as Carlini et al. (2023), Golchin & Surdeanu (2024), and Zhou et al. (2024) are never evaluated against, so the claim of state-of-the-art parity rests solely on one small-scale ACR experiment.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X07"
+    },
+    {
+      "members": [
+        "E16"
+      ],
+      "statement": "Only two perturbation strategies (bit flips and synonym substitution) are explored, with synonym substitution relegated to the appendix.",
+      "detail": "Additional perturbation types such as paraphrasing, character-level noise, or word reordering would strengthen the claim that IPSH is perturbation-agnostic rather than an artifact of the two specific transformations chosen.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X08"
+    },
+    {
+      "members": [
+        "E19"
+      ],
+      "statement": "The NYT results (5/100 at the most permissive threshold) lack any statistical significance test to distinguish genuine memorization from noise.",
+      "detail": "Given that the LBPP baseline also shows 2 false positives in Table 6, a significance test or bootstrap confidence interval is needed to determine whether these five detections are meaningful or could arise by chance.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X09"
+    }
+  ],
+  "stats": {
+    "n_extras": 21,
+    "n_clusters": 9,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "04dc050369fad632"
+  }
+}

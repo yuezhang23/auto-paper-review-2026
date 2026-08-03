@@ -1,0 +1,128 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E01",
+        "E05",
+        "E17",
+        "E18",
+        "E20"
+      ],
+      "statement": "The belief update in Eq. 7 defaults to a uniform evader transition model, but the paper does not analyze how sensitive pursuit performance is to this assumption or how an adversarial evader could exploit it.",
+      "detail": "Table 4 shows that using the true opponent policy improves success substantially (e.g., 0.23→0.54 on The Bund), suggesting the uniform assumption is a significant limitation. The paper does not discuss online estimation of the evader's policy or test against an evader that deliberately deviates from uniformity to degrade pursuit.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E10",
+        "E15",
+        "E21"
+      ],
+      "statement": "The paper does not characterize the specific failure modes on the graphs where performance is weakest (Sagrada Familia, The Bund, Hollywood).",
+      "detail": "It is unclear whether the evader exploits large cycles to loop indefinitely, whether belief distributions become too diffuse to guide action selection, or whether structural bottlenecks allow the evader to slip past. Identifying these patterns and the graph properties responsible would help readers assess applicability and limitations.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E07",
+        "E12"
+      ],
+      "statement": "Absolute success rates on several real-world test graphs are low (0.10–0.38), which substantially qualifies the claim of delivering worst-case robust pursuit strategies.",
+      "detail": "Against DP_async, success rates are 0.20 (Sagrada Familia), 0.25 (The Bund), 0.38 (Hollywood Walk of Fame), dropping to 0.10–0.23 against BR_async. The pursuers fail in 62–80% of episodes on these graphs, indicating that robustness is graph-dependent and absent on a non-trivial fraction of test graphs.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E08",
+        "E16"
+      ],
+      "statement": "The paper does not verify that the training and test graph distributions are topologically distinct, undermining the zero-shot generalization claim.",
+      "detail": "The training set includes 150 random Google Maps urban locations and several test graphs are also Google-Maps-derived (Downtown Map, Times Square, etc.). Without analyzing topological overlap or reporting held-out validation graphs for hyperparameter selection, apparent generalization may be inflated.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E09",
+        "E13"
+      ],
+      "statement": "The comparison with PSRO may not be compute-fair because total wall-clock time or environment steps are not reported for either method.",
+      "detail": "PSRO runs 10 iterations × 10,000 episodes per test graph (in-graph training, 1M total episodes), while the proposed method trains 100,000 episodes across 300 graphs but requires expensive DP preprocessing on all training graphs. Without total compute accounting, it is unclear whether outperformance reflects algorithmic superiority or a larger effective budget.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E02",
+        "E04"
+      ],
+      "statement": "Theorem 1's optimality guarantee depends on the existence of a pure-strategy Nash equilibrium, but the paper does not characterize when this condition holds for graph-based PEGs or what happens when only mixed-strategy equilibria exist.",
+      "detail": "The paper provides no characterization of which graph-based PEG classes admit pure-strategy Nash equilibria, nor does it analyze empirically or theoretically how DP policies degrade when only mixed-strategy equilibria are available.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X06"
+    },
+    {
+      "members": [
+        "E03",
+        "E06"
+      ],
+      "statement": "The composition and structural diversity of the 300-graph training set (150 synthetic Dungeon graphs, 150 Google Maps urban locations) are insufficiently characterized.",
+      "detail": "Size distribution, structural diversity metrics, and the relationship between training and test graph properties are not analyzed, leaving it unclear whether the corpus is representative and whether test-time failures trace to underrepresented graph properties.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X07"
+    },
+    {
+      "members": [
+        "E11"
+      ],
+      "statement": "There is no theoretical guarantee that the SAC-trained policy inherits the DP policies' optimality under partial observability.",
+      "detail": "Lemma 2 only covers the degenerate case where Pos is a singleton (full observability). The paper provides no analysis of whether training against DP opponents converges to a policy that retains any of the minimax properties proved for the tabular DP strategies.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X08"
+    },
+    {
+      "members": [
+        "E14"
+      ],
+      "statement": "The belief mechanism assumes the evader's initial position is known to the pursuers (Eq. 4 initializes Pos = {s_e}), which does not hold in many security scenarios.",
+      "detail": "In scenarios where an intruder enters a protected area at an unknown point, this assumption is violated, yet the paper does not discuss how performance degrades or how the approach would be adapted when the initial evader position is uncertain.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X09"
+    },
+    {
+      "members": [
+        "E19"
+      ],
+      "statement": "The observation model (fixed range from each pursuer, Eq. 4) is simplistic and does not account for line-of-sight occlusions, sensor noise, or intermittent observations common in real-world settings.",
+      "detail": "The paper does not discuss how the belief mechanism or pursuit performance would degrade under more realistic partial-observability models involving occlusions, sensor noise, or irregular observation availability.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X10"
+    }
+  ],
+  "stats": {
+    "n_extras": 21,
+    "n_clusters": 10,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "a7d3758edf905a20"
+  }
+}

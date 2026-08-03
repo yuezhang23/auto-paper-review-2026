@@ -1,0 +1,79 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E01"
+      ],
+      "statement": "Recent strong baselines VideoGlaMM and SA2VA are cited but not compared on STVG benchmarks; comparison in Table 3 is only on MeViS.",
+      "detail": "The paper acknowledges these models in related work and compares them on MeViS, but no STVG-task numbers are reported, leaving the relative performance on the paper's core task unclear.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E02"
+      ],
+      "statement": "The impact of COCO taxonomy misclassifications by the detector (e.g., fish as bird) is discussed qualitatively but never quantified.",
+      "detail": "Figure 10 shows a compelling example, but no breakdown is provided for how often such misclassifications occur or whether they degrade the VLM's semantic reasoning when the text query describes category-specific attributes.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E03"
+      ],
+      "statement": "The model is trained only on single-object STVG data but evaluated on multi-object RVOS on MeViS; the paper does not explain what prompt modifications or post-processing are needed for this transfer.",
+      "detail": "Appendix Figures 8-9 show the model outputs comma-separated IDs, but the authors do not elaborate on why single-object RL training transfers effectively to multi-object scenarios or whether any special handling is required.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E04",
+        "E05"
+      ],
+      "statement": "The two-stage zero-shot baseline evaluation protocol (temporal grounding first, spatial only on intersection frames) may systematically disadvantage baselines compared to the visual-prompt method, which uses the entire video for spatial predictions.",
+      "detail": "Both concerns question whether the protocol is fair and whether alternative designs — such as giving baselines the ground-truth temporal segment — would change the conclusions about the visual-prompt method's spatial contribution.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E06"
+      ],
+      "statement": "The scalability of the approach to videos with very dense instances (50+ objects per frame) is not explored, and the paper does not identify the point at which visual clutter from numeric prompts degrades VLM reasoning.",
+      "detail": "Table 6 provides mask filtering analysis within the studied datasets, but the question of how visual clutter from many overlaid numeric prompts affects reasoning remains unanswered.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E07",
+        "E08"
+      ],
+      "statement": "On Charades-STA and TVGBench (Table 4), STVG-R1 underperforms Time-R1 despite both using GRPO, and the paper does not explain whether this gap stems from visual-prompt interference or from not fine-tuning on those datasets.",
+      "detail": "E07 notes the absence of direct experimental comparisons with concurrent RL-based methods like Time-R1. E08 asks whether the gap would close with joint training on STVG+VTG data or whether visual prompts inherently interfere with temporal-only reasoning.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X06"
+    }
+  ],
+  "stats": {
+    "n_extras": 8,
+    "n_clusters": 6,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "5e7ed2c98cbe192b"
+  }
+}

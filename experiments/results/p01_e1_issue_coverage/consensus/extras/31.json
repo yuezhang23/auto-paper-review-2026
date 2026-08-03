@@ -1,0 +1,83 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E04",
+        "E09"
+      ],
+      "statement": "Narrative coherence — the paper's central claim — is evaluated solely by Gemini 2.5 Flash as an automatic judge (Table 2) with no human evaluation, and using Gemini for both data annotation (§3.1) and evaluation creates a potential circular dependency.",
+      "detail": "Both reviewers flag that the same proprietary model family is used for annotation and evaluation, which may inflate perceived performance, and that no human judgment of narrative quality is reported.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E05",
+        "E07",
+        "E11",
+        "E12"
+      ],
+      "statement": "There is an internal discrepancy in reported training steps: main text §4 states 40,000 steps for keyframe models, while Appendix Table 4 lists 20,000 steps per stage.",
+      "detail": "It is unclear whether these refer to the same training run, how many progressive stages were used, or which number is correct. E07 and E12 additionally ask at which stage the checkpoint at step 40,000 in Fig. 7 was taken.",
+      "category": "clarity",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E06",
+        "E10"
+      ],
+      "statement": "The 'short movie generation' framing overpromises relative to the demonstrated capability, as the method produces silent visual sequences without dialogue, audio, or editing rhythm.",
+      "detail": "The paper does not report how many distinct scenes are in generated examples, whether scene transitions are narratively coherent, or whether supplementary video demos actually show multi-scene narrative progression rather than merely visually consistent adjacent shots.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E01"
+      ],
+      "statement": "Heavy reliance on proprietary, closed-source Google models (Gemini 2.0 Flash for annotation, Gemini 2.5 Flash for evaluation in Table 2) undermines reproducibility.",
+      "detail": "Because these models are proprietary, their behavior may change or they may become unavailable, making exact reproduction impossible and raising concerns about evaluation stability.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E02"
+      ],
+      "statement": "The sensitivity of results to the choice of annotator/evaluator model is unexplored, given the reliance on Gemini for both data annotation and evaluation.",
+      "detail": "It is unclear whether open-source alternatives such as LLaVA or Qwen-VL would produce consistent findings, which is important for validating that results are not an artifact of the specific proprietary model used.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E03",
+        "E08"
+      ],
+      "statement": "Methods discussed as closely related (VideoAuteur, StoryDiffusion, Diffusion Forcing) are absent from the empirical comparison in Table 1.",
+      "detail": "Only two baselines (LCT and IC-LoRA+I2V) are evaluated despite a rich related-work section. E03 notes this undermines state-of-the-art claims; E08 asks whether there were technical incompatibilities or a scope limitation.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X06"
+    }
+  ],
+  "stats": {
+    "n_extras": 12,
+    "n_clusters": 6,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "b6446fa9fd690660"
+  }
+}

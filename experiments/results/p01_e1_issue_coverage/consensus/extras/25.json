@@ -1,0 +1,173 @@
+{
+  "clusters": [
+    {
+      "members": [
+        "E04",
+        "E08",
+        "E13"
+      ],
+      "statement": "The optimal batch size finding depends on hardware- and implementation-specific factors, and the paper provides no practical diagnostic or rule of thumb for practitioners to identify the sweet spot without replicating the full ~100K GPU-hour ablation.",
+      "detail": "The sublinear-to-linear transition point in generation time shifts with context length and across hardware setups. A simple diagnostic such as measuring generation time at a few batch sizes and fitting a curve is not offered.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X01"
+    },
+    {
+      "members": [
+        "E01",
+        "E11"
+      ],
+      "statement": "The gradient magnitude analysis in Appendix D provides only an upper bound via Jensen and Cauchy-Schwarz inequalities, not a rigorous characterization of the relationship between p(x) and gradient norms.",
+      "detail": "The derivation does not establish that the actual gradient norm is maximized at p(x)=0.5, only that an upper bound is. The result is a supporting argument rather than a theoretical guarantee, and it is not referenced in the main text.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X02"
+    },
+    {
+      "members": [
+        "E06",
+        "E10"
+      ],
+      "statement": "Baseline comparisons are asymmetric because SPEED runs crashed within a few hours on most settings and GRESO could not be evaluated on DeepScaleR due to its reliance on multi-epoch dictionary accumulation.",
+      "detail": "While these failures partly reflect real-world robustness issues, they weaken the empirical comparison: PCL's convergence-time advantage over a crashed SPEED is uninformative, and it is unclear whether PCL is faster than a correctly functioning SPEED or GRESO. The summary's 18–47% figure should only reference properly running baselines.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X03"
+    },
+    {
+      "members": [
+        "E07",
+        "E12"
+      ],
+      "statement": "The value model is trained exclusively on prompts filtered to be near τ=0.5, which may cause distributional drift as the policy improves and previously hard prompts become intermediate in difficulty.",
+      "detail": "The value model, having never seen these transitioning prompts in its training data, could systematically misestimate their difficulty, causing PCL to miss the very prompts it should select. It is unclear whether the k× oversampling of the candidate pool provides sufficient coverage or whether periodic unfiltered retraining of the value model is needed.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X04"
+    },
+    {
+      "members": [
+        "E02"
+      ],
+      "statement": "The optimal batch size investigation in Section 3.1 and the PCL algorithm in Section 3.2 feel like separate, decoupled studies.",
+      "detail": "PCL does not explicitly leverage the batch size insight and uses a fixed (m=512, n=16) configuration rather than adapting to the identified sweet spot.",
+      "category": "presentation",
+      "repaired": false,
+      "cluster_id": "X05"
+    },
+    {
+      "members": [
+        "E03"
+      ],
+      "statement": "The purely on-policy setup and 2–3 day training horizon limit the generalizability of findings to production-scale asynchronous RL pipelines.",
+      "detail": "In production settings such as LlamaRL or AREAL, off-policy data reuse and longer training are standard, and the findings may not transfer to those regimes.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X06"
+    },
+    {
+      "members": [
+        "E05"
+      ],
+      "statement": "Alternative prompt selection strategies beyond proximity to τ=0.5 are not explored.",
+      "detail": "Strategies such as prioritizing prompts where the value model is most uncertain (active learning) or where the value is changing fastest could provide complementary efficiency signals.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X07"
+    },
+    {
+      "members": [
+        "E09"
+      ],
+      "statement": "The 1.7B value model substantially underperforms the 4B and 8B value models on DeepScaleR, and no recommended minimum value-model-to-policy size ratio is provided.",
+      "detail": "It is unclear whether the 1.7B model would catch up with more training or whether capacity is the fundamental bottleneck. Practical guidance on sizing the value model relative to the policy is absent.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X08"
+    },
+    {
+      "members": [
+        "E14"
+      ],
+      "statement": "The claim that a universal optimal batch size exists at the sublinear-to-linear generation-time transition point is asserted without a formal model or theorem justifying why this transition should be optimal.",
+      "detail": "The empirical evidence is strong but the argument in Section 3.1 remains post-hoc and qualitative, with no rigorous theoretical underpinning.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X09"
+    },
+    {
+      "members": [
+        "E15",
+        "E17"
+      ],
+      "statement": "The intermediate-difficulty ablation in Section 3.2 uses a total batch size of 4096, but the optimal batch size identified in Section 3.1 is approximately 8K; this discrepancy is not discussed.",
+      "detail": "It is unclear whether the p(x)≈0.5 findings hold at the larger optimal batch size and what (m, n) decomposition works best when constrained to intermediate-difficulty prompts at that scale.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X10"
+    },
+    {
+      "members": [
+        "E16"
+      ],
+      "statement": "Baseline comparisons do not control for total FLOPs or GPU-hours in a normalized fashion, making wall-clock comparisons apples-to-oranges.",
+      "detail": "Different methods use different amounts of compute (e.g., DS generates for km prompts and discards most; GRESO uses a dictionary), yet the paper does not normalize comparisons by total compute expenditure.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X11"
+    },
+    {
+      "members": [
+        "E18"
+      ],
+      "statement": "The value model is one step behind the policy, and it is unclear whether more frequent value model updates could improve performance.",
+      "detail": "Experimenting with multiple value updates per policy step or a separate, more frequent value update schedule could narrow the gap between PCL and DS on some configurations.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X12"
+    },
+    {
+      "members": [
+        "E19"
+      ],
+      "statement": "The failure mode of SPEED runs crashing within a few hours is not elaborated.",
+      "detail": "It is unclear whether the crash was due to off-policyness leading to degenerate policies or a software issue, which is important for understanding the practical trade-offs between PCL and SPEED.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X13"
+    },
+    {
+      "members": [
+        "E20"
+      ],
+      "statement": "PCL's sensitivity to the initial value model is not examined; with a randomly initialized value head, the first few batches would be essentially random.",
+      "detail": "It is unclear whether PCL suffers from instability or wasted steps early in training, and whether a brief warmup phase without filtering would mitigate this.",
+      "category": "soundness",
+      "repaired": false,
+      "cluster_id": "X14"
+    },
+    {
+      "members": [
+        "E21"
+      ],
+      "statement": "The potential to reuse PCL's value model as a baseline for advantage estimation in GRPO is not explored.",
+      "detail": "Using the value model to replace the group-based mean baseline in the policy gradient could further amortize the cost of training the value model, but this possibility is not investigated.",
+      "category": "experiments",
+      "repaired": false,
+      "cluster_id": "X15"
+    }
+  ],
+  "stats": {
+    "n_extras": 21,
+    "n_clusters": 15,
+    "repairs": 0,
+    "n_hallucinated_labels": 0,
+    "n_duplicate_labels": 0,
+    "n_orphan_labels": 0
+  },
+  "_meta": {
+    "kind": "extras",
+    "prompt_version": "1",
+    "input_hash": "36157219c14c5a37"
+  }
+}
