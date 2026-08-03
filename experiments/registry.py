@@ -36,6 +36,7 @@ cross-experiment comparison and its charts) picks them up with no further wiring
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -304,6 +305,52 @@ def _most_complete(pattern: str) -> Path | None:
 BASE_ARM = "v0"
 
 
+#: The vendor whose v0 run *is* the reference arm. Runs on any other vendor sit beside it in
+#: ``v0_pipeline/`` and are compared against it; they never become it.
+BASE_VENDOR = "deepseek"
+
+
+def _run_vendor(run_dir: Path) -> str:
+    """Which LLM vendor produced a run, from its manifest.
+
+    Runs written before ``--vendor`` existed record no vendor and were all DeepSeek, so an
+    absent value reads as the base vendor rather than as unknown.
+    """
+    envelope = run_dir.parent / "run.json"
+    if not envelope.is_file():
+        return BASE_VENDOR
+    try:
+        payload = json.loads(envelope.read_text())
+    except (OSError, json.JSONDecodeError):
+        return BASE_VENDOR
+    params = ((payload.get("config") or {}).get("params") or {}).get("params") or {}
+    return params.get("vendor") or BASE_VENDOR
+
+
+def _v0_reviews(vendor: str = BASE_VENDOR) -> Path | None:
+    """The richest v0 reviews directory produced by one vendor.
+
+    Filtering by the manifest rather than by directory name is what keeps the reference arm
+    still: ``_most_complete`` breaks ties on name, so a ``v0-kimi-…`` run with the same paper
+    count would otherwise take over ``v0`` and silently re-baseline every comparison in the
+    project.
+    """
+    candidates = [d for d in RESULTS_ROOT.glob("v0_pipeline/*/reviews")
+                  if d.is_dir() and _run_vendor(d) == vendor]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda d: (len(list(d.rglob("*"))), d.name))
+
+
+def v0_vendors() -> dict[str, Path]:
+    """``{vendor: reviews dir}`` for every vendor v0 has been run on."""
+    out: dict[str, Path] = {}
+    for d in sorted(RESULTS_ROOT.glob("v0_pipeline/*/reviews")):
+        if d.is_dir():
+            out.setdefault(_run_vendor(d), d)
+    return out
+
+
 def all_arms() -> list[Arm]:
     """Every arm currently on disk, in display order.
 
@@ -311,7 +358,7 @@ def all_arms() -> list[Arm]:
     simply reports ``available=False``, so the comparison degrades to the arms that exist
     instead of failing.
     """
-    v0_reviews = _most_complete("v0_pipeline/*/reviews")
+    v0_reviews = _v0_reviews(BASE_VENDOR)
     cr = _most_complete("p02_g2_coreviewer_chain/*/reviews")
     dr_parsed = RESULTS_ROOT / "p01_g1_deepreviewer_model" / "parsed"
 

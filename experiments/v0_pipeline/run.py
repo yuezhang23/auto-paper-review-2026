@@ -8,6 +8,13 @@ modules, so any difference from `python -m review_pipeline.main` would be a bug 
     python -m experiments.v0_pipeline.run --limit 1        # one paper, ~1 LLM call
     python -m experiments.v0_pipeline.run --dry-run        # price it first
     python -m experiments.v0_pipeline.run                  # the whole corpus
+    python -m experiments.v0_pipeline.run --vendor kimi    # the same arm, another model
+
+**One vendor per arm.** ``--vendor`` routes every stage at one provider and renames the arm
+to ``v0-<vendor>``. The rename is not cosmetic: :class:`experiments.common.cache.ArmStageCache`
+keys its private layer on the *arm name*, so a second vendor running under the name ``v0``
+would read the first vendor's cached review and emit it verbatim. DeepSeek keeps the bare
+``v0`` name, so the reference arm every comparison is taken against never moves.
 
 Related work (Modules 3+4) is **off** by default: it costs roughly a dozen extra LLM calls
 and ten Tavily searches per paper, and none of the prior-work comparisons use it. Pass
@@ -25,14 +32,30 @@ from experiments.common import envelope as E
 from experiments.common.corpus import add_corpus_args, corpus_from_args
 from experiments.v0_pipeline import ARM as ARM_NAME, EXPERIMENT
 
+#: The vendor that keeps the bare ``v0`` arm name — the reference every arm is measured against.
+BASE_VENDOR = "deepseek"
 
-def v0_arm(*, related_work: bool = False, venue: str = "ICLR") -> D.ArmSpec:
+
+def arm_name_for(vendor: str) -> str:
+    return ARM_NAME if vendor == BASE_VENDOR else f"{ARM_NAME}-{vendor}"
+
+
+def v0_arm(*, related_work: bool = False, venue: str = "ICLR",
+           vendor: str = BASE_VENDOR) -> D.ArmSpec:
+    from review_pipeline.infra import clients
+
+    vendor = clients.resolve_vendor(vendor)
+    # The base vendor takes no env overrides at all, so its arm is bit-for-bit what it was
+    # before --vendor existed.
+    env = {} if vendor == BASE_VENDOR else clients.stage_env_for(vendor)
     return D.ArmSpec(
         experiment=EXPERIMENT,
-        name=ARM_NAME,
-        params={"related_work": related_work, "venue": venue, "stage": "9a"},
+        name=arm_name_for(vendor),
+        params={"related_work": related_work, "venue": venue, "stage": "9a",
+                "vendor": vendor},
         module_overrides={},                      # the point: nothing is swapped
         private_stages=frozenset({"review"}),     # keep the review out of the shared layer
+        env=env,
         venue=venue,
         skip_related=not related_work,
         skip_ocr_related=True,
@@ -50,6 +73,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--related-work", action="store_true",
                         help="Enable Modules 3+4 (~13 LLM calls + 10 Tavily searches per paper).")
     parser.add_argument("--venue", default="ICLR")
+    parser.add_argument("--vendor", default=BASE_VENDOR,
+                        help="LLM vendor for every stage: deepseek (default), kimi, gpt. "
+                             "Anything but deepseek runs as arm 'v0-<vendor>'.")
     parser.add_argument("--run-id", default=None,
                         help="Reuse an existing run id to resume into the same directory.")
     parser.add_argument("--force-rerun", action="store_true",
@@ -66,10 +92,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("No papers matched the corpus filters.", file=sys.stderr)
         return 1
 
-    arm = v0_arm(related_work=args.related_work, venue=args.venue)
+    try:
+        arm = v0_arm(related_work=args.related_work, venue=args.venue, vendor=args.vendor)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
 
     # Resume: an existing run directory with reviews already on disk.
-    run_id = args.run_id or E.new_run_id(EXPERIMENT, ARM_NAME, arm.params)
+    run_id = args.run_id or E.new_run_id(EXPERIMENT, arm.name, arm.params)
     out_dir = E.run_dir(EXPERIMENT, run_id)
     reviews_dir = out_dir / "reviews"
     reviews_dir.mkdir(parents=True, exist_ok=True)
@@ -79,14 +109,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         D.print_cost_estimate(D.estimate_cost(corpus, [arm], skip=done))
         return 0
 
-    print(f"\n[{EXPERIMENT}/{ARM_NAME}] run {run_id} — {len(corpus)} papers"
+    print(f"\n[{EXPERIMENT}/{arm.name}] run {run_id} — {len(corpus)} papers"
           + (f", {len(done)} already done" if done else ""))
 
     D.assert_pipeline_contract()
     clients = D.build_clients(arm)
 
     env = E.RunEnvelope.create(
-        EXPERIMENT, arm=ARM_NAME, corpus=corpus.describe(), params=arm.describe(),
+        EXPERIMENT, arm=arm.name, corpus=corpus.describe(), params=arm.describe(),
         vendors=D.describe_vendors(clients), run_id=run_id,
     )
     for stem in sorted(done):
@@ -119,7 +149,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "failures": {s: o.error for s, o in outcomes.items() if not o.ok},
     })
 
-    print(f"\n[{EXPERIMENT}/{ARM_NAME}] {n_ok} ok, {n_failed} failed → {reviews_dir}")
+    print(f"\n[{EXPERIMENT}/{arm.name}] {n_ok} ok, {n_failed} failed → {reviews_dir}")
     if n_failed:
         for stem, outcome in sorted(outcomes.items()):
             if not outcome.ok:

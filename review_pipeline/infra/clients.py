@@ -31,6 +31,7 @@ logger = logging.getLogger(__name__)
 def build_llm_client(
     api_key: str | None = None,
     base_url: str | None = None,
+    timeout: float | None = None,
 ) -> OpenAI:
     """Construct the OpenAI-compatible client for the configured LLM vendor.
 
@@ -38,11 +39,26 @@ def build_llm_client(
     pipeline and the standalone analysis scripts) talks to the same vendor.
     Falls back to config.LLM_* (which themselves fall back to the legacy
     DEEPSEEK_* values).
+
+    ``timeout`` overrides the SDK default of a 600s read timeout with 2 retries — which,
+    against a model that thinks for minutes, means ~30 minutes of waiting per call before
+    anything surfaces. Reasoning vendors set this from their preset.
     """
-    return OpenAI(
-        api_key=api_key or config.LLM_API_KEY,
-        base_url=base_url or config.LLM_BASE_URL,
-    )
+    kwargs: dict[str, Any] = {
+        "api_key": api_key or config.LLM_API_KEY,
+        "base_url": base_url or config.LLM_BASE_URL,
+    }
+    if timeout:
+        kwargs["timeout"] = float(timeout)
+    return OpenAI(**kwargs)
+
+
+def _num(value: Any, default: float = 0.0) -> float:
+    """Parse a possibly-empty setting string. Unparseable reads as unset, never as an error."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
 
 
 def build_anthropic_client(api_key: str | None = None) -> anthropic.Anthropic:
@@ -55,31 +71,50 @@ def build_anthropic_client(api_key: str | None = None) -> anthropic.Anthropic:
     return anthropic.Anthropic(api_key=api_key or config.ANTHROPIC_API_KEY)
 
 
-# ── Friendly --vendor presets (for standalone analysis scripts) ──────────────
-# Map a user-facing vendor name to how its client should be built. DeepSeek is
-# the default/backup; "gpt"/"openai" and "anthropic"/"claude" switch targets.
+# ── Vendor presets ───────────────────────────────────────────────────────────
+# One table mapping a user-facing vendor name to how to reach it. Used by the
+# standalone analysis scripts' --vendor flag and by stage_env_for(), which routes
+# a whole experiment arm at one vendor.
 #   kind     — "openai" (Chat Completions) or "anthropic" (native Messages API)
 #   provider — config.LLM_PROVIDER value (shapes reasoning params, openai path)
-#   base_url — default endpoint (openai path only)
-#   model    — default model when LLM_MODEL is left unset
+#   base_url — endpoint (openai path only; the Anthropic SDK carries its own)
+#   model    — model to request
+#   key_attr — the config attribute holding this vendor's key, read at call time
+#              so each vendor authenticates with its own credential
 _VENDOR_PRESETS: dict[str, dict[str, str]] = {
     "deepseek": {
         "kind": "openai",
         "provider": "deepseek",
         "base_url": config.DEEPSEEK_BASE_URL,
         "model": config.DEEPSEEK_MODEL,
+        "key_attr": "DEEPSEEK_API_KEY",
     },
     "openai": {
         "kind": "openai",
         "provider": "openai",
         "base_url": "https://api.openai.com/v1",
-        "model": "gpt-4o",
+        "model": config.GPT4_MODEL,
+        "key_attr": "OPENAI_API_KEY",
+    },
+    "kimi": {
+        "kind": "openai",
+        "provider": "moonshot",
+        "base_url": config.KIMI_BASE_URL,
+        "model": config.KIMI_MODEL,
+        "key_attr": "KIMI_API_KEY",
+        # kimi-k3 reasons before answering and charges it to the output budget, so a review
+        # written under a 4096 ceiling loses its tail to the thinking. Measured: 730
+        # reasoning tokens on a one-sentence prompt. It is also slow — 41s for a 471-token
+        # prompt — so the SDK's 600s read timeout is not enough for a 26k-token paper.
+        "max_tokens": "16384",
+        "timeout": "1800",
     },
     "anthropic": {
         "kind": "anthropic",
         "provider": "anthropic",
         "base_url": "",
         "model": config.CLAUDE_MODEL,
+        "key_attr": "ANTHROPIC_API_KEY",
     },
 }
 # Accepted --vendor aliases → canonical preset key.
@@ -87,6 +122,8 @@ _VENDOR_ALIASES: dict[str, str] = {
     "deepseek": "deepseek",
     "openai": "openai",
     "gpt": "openai",
+    "kimi": "kimi",
+    "moonshot": "kimi",
     "anthropic": "anthropic",
     "claude": "anthropic",
 }
@@ -105,6 +142,50 @@ def resolve_vendor(vendor: str | None) -> str:
             f"{', '.join(sorted(_VENDOR_ALIASES))}."
         )
     return _VENDOR_ALIASES[name]
+
+
+def vendor_key(preset: dict[str, str]) -> str:
+    """This vendor's own API key, read from config at call time."""
+    return getattr(config, preset["key_attr"], "") or ""
+
+
+def stage_env_for(vendor: str) -> dict[str, str]:
+    """``LLM_<STAGE>_*`` overrides that route **every** pipeline stage at one vendor.
+
+    This is the per-arm form of vendor selection, for ``experiments/common/driver.py``'s
+    ``ArmSpec.env``. It writes the *per-stage* variables rather than the global ``LLM_*``
+    ones deliberately: ``config.LLM_MODEL`` and friends are resolved once at import, so
+    setting them in ``os.environ`` after the fact changes nothing, whereas
+    ``config.llm_stage_settings()`` re-reads ``LLM_<STAGE>_*`` on every call.
+
+    Raises ValueError for a vendor with no key configured — a run that would produce 22
+    authentication failures should not start.
+    """
+    key = resolve_vendor(vendor)
+    preset = _VENDOR_PRESETS[key]
+    if preset["kind"] != "openai":
+        raise ValueError(
+            f"Vendor {key!r} speaks the native Anthropic API, which the pipeline stages do "
+            "not use. Route it through an OpenAI-compatible endpoint instead."
+        )
+    api_key = vendor_key(preset)
+    if not api_key:
+        raise ValueError(
+            f"Vendor {key!r} has no API key — set {preset['key_attr'].replace('KIMI_API_KEY', 'MOONSHOT_API_KEY')} "
+            "in your .env."
+        )
+
+    env: dict[str, str] = {}
+    for stage in config.LLM_STAGES:
+        s = stage.upper()
+        env[f"LLM_{s}_PROVIDER"] = preset["provider"]
+        env[f"LLM_{s}_API_KEY"] = api_key
+        env[f"LLM_{s}_BASE_URL"] = preset["base_url"]
+        env[f"LLM_{s}_MODEL"] = preset["model"]
+        for budget in ("max_tokens", "timeout"):
+            if preset.get(budget):
+                env[f"LLM_{s}_{budget.upper()}"] = preset[budget]
+    return env
 
 
 # ── Claude Agent SDK target (Stage 9b multi-agent scorer) ────────────────────
@@ -201,11 +282,13 @@ def setup_analysis_client(
             )
         client: OpenAI | anthropic.Anthropic = build_anthropic_client()
     else:
-        # OpenAI-compatible path (DeepSeek default, or OpenAI/gpt).
+        # OpenAI-compatible path (DeepSeek default, or OpenAI/gpt/Kimi). Without an
+        # explicit --api, use *this vendor's* key: config.LLM_API_KEY falls back to
+        # DEEPSEEK_API_KEY, so inheriting it would send the DeepSeek key to OpenAI.
         config.apply_llm_overrides(
             vendor="openai",
             provider=preset["provider"],
-            api_key=api_key,
+            api_key=api_key or vendor_key(preset),
             base_url=preset["base_url"],
             model=preset["model"],
         )
@@ -365,13 +448,17 @@ class LLMVendor:
     base_url: str
     api_key: str = field(default="", repr=False)
     thinking: str = "auto"  # auto / on / off
+    #: Output ceiling and request timeout; 0 means "whatever the call site asks for".
+    max_tokens: int = 0
+    timeout: float = 0.0
     _client: OpenAI | None = field(default=None, init=False, repr=False)
 
     @property
     def client(self) -> OpenAI:
         """Lazily construct (and reuse) the underlying OpenAI-compatible client."""
         if self._client is None:
-            self._client = build_llm_client(api_key=self.api_key, base_url=self.base_url)
+            self._client = build_llm_client(api_key=self.api_key, base_url=self.base_url,
+                                            timeout=self.timeout)
         return self._client
 
     @classmethod
@@ -383,6 +470,8 @@ class LLMVendor:
             base_url=config.LLM_BASE_URL,
             api_key=config.LLM_API_KEY,
             thinking=config.LLM_THINKING,
+            max_tokens=int(_num(config.LLM_MAX_TOKENS)),
+            timeout=_num(config.LLM_TIMEOUT),
         )
 
     @classmethod
@@ -395,6 +484,8 @@ class LLMVendor:
             base_url=s["base_url"],
             api_key=s["api_key"],
             thinking=s["thinking"],
+            max_tokens=int(_num(s["max_tokens"])),
+            timeout=_num(s["timeout"]),
         )
 
     def chat(
@@ -407,12 +498,17 @@ class LLMVendor:
         thinking: bool = True,
         max_retries: int = 3,
     ):
-        """Run a chat completion on this vendor. See llm_chat for arg semantics."""
+        """Run a chat completion on this vendor. See llm_chat for arg semantics.
+
+        A configured ``max_tokens`` wins over the stage's own value: the stage picks a budget
+        for the answer it wants, but only the routing layer knows the model spends part of
+        that budget reasoning first.
+        """
         return llm_chat(
             self.client,
             system=system,
             user=user,
-            max_tokens=max_tokens,
+            max_tokens=self.max_tokens or max_tokens,
             tools=tools,
             tool_choice=tool_choice,
             thinking=thinking,

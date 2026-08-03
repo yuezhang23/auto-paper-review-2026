@@ -53,32 +53,35 @@ def _flag(name: str, default: str) -> str:
 #: Native Anthropic key — the Claude client, ``LLM_VENDOR=anthropic``, and the Stage 9b
 #: agents when they run on Anthropic instead of DeepSeek.
 ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "")
-
-#: Tavily search key (Module 3, Stage 4a).
-TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY", "")
+OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
 
 #: DeepSeek key. Doubles as the fallback for ``LLM_API_KEY``, so a DeepSeek-only ``.env``
 #: needs nothing else set.
 DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
 
-#: Moonshot/Kimi credentials, read under Moonshot's own variable name. Nothing in the
-#: pipeline reads these today — Kimi serves an OpenAI-compatible endpoint, so it is reached
-#: through the ``LLM_*`` variables below like any other vendor.
+#: Moonshot/Kimi credentials, read under Moonshot's own variable name.
 KIMI_API_KEY: str = os.getenv("MOONSHOT_API_KEY", "")
 
+
+#: Tavily search key (Module 3, Stage 4a).
+TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY", "")
 
 # ── models ────────────────────────────────────────────────────────────────────────
 
 #: Claude model for the native Anthropic path and for Stage 9b under
 #: ``SCORE_AGENT_VENDOR=anthropic``.
 CLAUDE_MODEL: str = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
+GPT4_MODEL: str = os.getenv("GPT_MODEL", "gpt-5")
 
 #: DeepSeek model and endpoint. Also the fallbacks for ``LLM_MODEL`` / ``LLM_BASE_URL``.
 DEEPSEEK_MODEL: str = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
 DEEPSEEK_BASE_URL: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 
-#: Moonshot/Kimi model — see :data:`KIMI_API_KEY`.
+#: Moonshot/Kimi model and endpoint. ``api.moonshot.ai`` is the international host; the
+#: mainland host is ``https://api.moonshot.cn/v1`` and the two do not accept each other's
+#: keys, so this is the setting to change when authentication fails against a valid key.
 KIMI_MODEL: str = os.getenv("KIMI_MODEL", "kimi-k3")
+KIMI_BASE_URL: str = os.getenv("KIMI_BASE_URL", "https://api.moonshot.ai/v1")
 
 
 # ── the default LLM route ─────────────────────────────────────────────────────────
@@ -112,6 +115,20 @@ LLM_MODEL: str = os.getenv("LLM_MODEL", "") or DEEPSEEK_MODEL
 #: reasoning parameters is never sent them.
 LLM_THINKING: str = _flag("LLM_THINKING", "auto")
 
+#: Output-token ceiling, overriding whatever a stage asks for. Empty (the default) means the
+#: call site's own value stands.
+#:
+#: This exists for reasoning models, which spend part of the output budget thinking before
+#: they answer: ``kimi-k3`` returns 700+ ``reasoning_tokens`` on a trivial prompt, all of it
+#: charged against ``max_tokens``, so a budget sized for a non-reasoning model truncates the
+#: answer rather than the reasoning.
+LLM_MAX_TOKENS: str = os.getenv("LLM_MAX_TOKENS", "")
+
+#: Per-request timeout in seconds. Empty means the OpenAI SDK default, which is a 600s read
+#: timeout with 2 automatic retries — so a slow vendor fails after ~30 minutes per call
+#: having produced nothing. Raise it for models that think for minutes before answering.
+LLM_TIMEOUT: str = os.getenv("LLM_TIMEOUT", "")
+
 #: The providers ``auto`` trusts with DeepSeek/OpenAI-style reasoning parameters.
 #: Comma-separated. Default: ``deepseek,openai``.
 LLM_THINKING_PROVIDERS: set[str] = {
@@ -126,9 +143,10 @@ LLM_THINKING_PROVIDERS: set[str] = {
 #: The pipeline stages that issue OpenAI-compatible LLM calls, named as in ``infra/tools.py``.
 #:
 #: Each can be routed independently with ``LLM_<STAGE>_PROVIDER`` / ``_API_KEY`` /
-#: ``_BASE_URL`` / ``_MODEL`` / ``_THINKING``; anything unset inherits the ``LLM_*`` default
-#: above. Setting ``LLM_REVIEW_MODEL`` and ``LLM_REVIEW_BASE_URL``, for instance, moves only
-#: the review stage to another vendor and leaves the other five where they are.
+#: ``_BASE_URL`` / ``_MODEL`` / ``_THINKING`` / ``_MAX_TOKENS`` / ``_TIMEOUT``; anything unset
+#: inherits the ``LLM_*`` default above. Setting ``LLM_REVIEW_MODEL`` and
+#: ``LLM_REVIEW_BASE_URL``, for instance, moves only the review stage to another vendor and
+#: leaves the other five where they are.
 LLM_STAGES: tuple[str, ...] = ("query", "relevance", "plan", "summary", "review", "score")
 
 
@@ -172,11 +190,14 @@ def apply_llm_overrides(
 
 
 def llm_stage_settings(stage: str) -> dict[str, str]:
-    """Resolve ``provider``, ``api_key``, ``base_url``, ``model`` and ``thinking`` for one stage.
+    """Resolve every routing field for one stage.
 
     Every field reads ``LLM_<STAGE>_*`` first and falls back to the global default, so a
     stage only needs an override for the fields it actually wants to move. The globals are
     read at call time, so a runtime :func:`apply_llm_overrides` is honoured.
+
+    ``max_tokens`` and ``timeout`` come back as strings, empty when unset — the caller's own
+    value stands in that case, and only an explicit setting overrides it.
     """
     s = stage.upper()
     return {
@@ -185,6 +206,8 @@ def llm_stage_settings(stage: str) -> dict[str, str]:
         "base_url": os.getenv(f"LLM_{s}_BASE_URL", "") or LLM_BASE_URL,
         "model": os.getenv(f"LLM_{s}_MODEL", "") or LLM_MODEL,
         "thinking": _flag(f"LLM_{s}_THINKING", "") or LLM_THINKING,
+        "max_tokens": os.getenv(f"LLM_{s}_MAX_TOKENS", "") or LLM_MAX_TOKENS,
+        "timeout": os.getenv(f"LLM_{s}_TIMEOUT", "") or LLM_TIMEOUT,
     }
 
 
