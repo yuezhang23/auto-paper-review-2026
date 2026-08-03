@@ -1,128 +1,181 @@
 {
   "stem": "566",
   "title": "House, G.P.T.: Diagnosing Pathological Chain-of-Thought in Reasoning Models",
+  "setting": {
+    "task": "Diagnosing pathological chain-of-thought in reasoning models by measuring three health metrics (Necessity, Substantivity, Paraphrasability) on model organisms fine-tuned for the Binary-alternation synthetic task, where input is a sequence of alternating binary digits and output is the next digit with a CoT trace.",
+    "datasets": [
+      "Binary-alternation (synthetic)"
+    ],
+    "primary_metric": "Cohen's d effect size (Healthy Baseline − Pathology) across three health metrics",
+    "other_metrics": [
+      "Necessity",
+      "Substantivity",
+      "Paraphrasability"
+    ],
+    "baselines": [
+      {
+        "name": "Healthy baseline (model fine-tuned without pathological induction)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Post-hoc reasoning model organism",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Internalized reasoning model organism",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Encoded reasoning model organism",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [],
+    "evidence_quote": "Figure 2: Health metric trajectories across SFT checkpoints for Binary-alternation. Each panel shows one metric (Necessity, Substantivity, Paraphrasability) with mean values plotted against training checkpoints (20, 40, 60, 80). Lines represent the healthy baseline (solid) and three model organisms: Post-hoc (dashed), Internalized (dash-dot), and Encoded (dotted). Divergence from baseline indicates pathological behavior detectable by that metric.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
-    "n_total": 17,
-    "n_kept": 17,
-    "n_cited": 17,
+    "n_total": 0,
+    "n_kept": 0,
+    "n_cited": 0,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 0,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [],
+  "excluded_later": [],
   "claims": {
     "stem": "566",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "we present a systematic set of novel health metrics—Necessity, Paraphrasability, and Substantivity—that are simple to implement, computationally inexpensive, and task-agnostic.",
-        "claim": "The paper introduces three new metrics for assessing chain-of-thought health: Necessity, Paraphrasability, and Substantivity, which are task-agnostic, simple, and cheap to compute.",
+        "quote": "We develop a suite of three CoT health metrics—Necessity, Paraphrasability, and Substantivity—that are simple to implement, computationally inexpensive, and task-agnostic.",
+        "source_hint": "Section 1.1 Contributions, item 1",
+        "claim": "A task-agnostic, computationally cheap suite of three metrics (Necessity, Paraphrasability, Substantivity) that each compare the log-probability of the answer after the original CoT to the answer probability after a targeted causal intervention on the CoT, yielding differential diagnoses of CoT pathologies.",
+        "core_mechanism": "Measuring the change in answer log-probability after three specific CoT interventions: (1) removing the CoT entirely (Necessity), (2) paraphrasing the CoT to preserve semantics but alter surface form (Paraphrasability), and (3) replacing the CoT with meaningless filler tokens (Substantivity).",
+        "claimed_gain": "Detecting and discriminating between post-hoc rationalization, encoded reasoning, and internalized reasoning pathologies in a model's chain-of-thought.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Monitoring chain-of-thought reasoning in LLMs; the metrics are designed to be task-agnostic and model-agnostic, requiring only log-probability comparisons after causal interventions on the CoT.",
+        "setting": "Any task requiring chain-of-thought reasoning; tested on binary-alternation algorithmic reasoning with Qwen3-4B; model- and task-agnostic by design.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
         "quote": "We create 'model organisms' of CoT pathologies: models deliberately fine-tuned to exhibit post-hoc rationalization, encoded reasoning, or internalized reasoning, enabling controlled evaluation of diagnostic methods.",
-        "claim": "The paper creates deliberately fine-tuned model organisms that exhibit specific CoT pathologies (post-hoc rationalization, encoded reasoning, internalized reasoning) for controlled evaluation.",
+        "source_hint": "Section 1.1 Contributions, item 2",
+        "claim": "Deliberately fine-tuned models that serve as controlled testbeds exhibiting each of the three CoT pathologies (post-hoc rationalization, encoded reasoning, internalized reasoning), built to validate diagnostic metrics in a setting where ground-truth pathology is known.",
+        "core_mechanism": "Supervised fine-tuning (SFT) on the binary-alternation dataset with training regimes designed to induce each pathology: rewarding final-answer accuracy without CoT dependency (post-hoc), applying optimization pressure on CoT token patterns (encoded), and replacing CoT with filler tokens while maintaining answer accuracy (internalized).",
+        "claimed_gain": "Controlled, ground-truth test cases enabling rigorous validation that diagnostic metrics actually detect the pathology they target.",
         "claim_type": "resource",
         "strength": "first",
-        "setting": "Controlled evaluation of CoT pathology detection; models are fine-tuned on a binary-alternation reasoning task to exhibit one of three specific pathological behaviors.",
+        "setting": "Binary-alternation algorithmic reasoning task from reasoning-gym; Qwen3-4B base model; SFT training checkpoints.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "Crucially, we find that diagnostic signatures are most pronounced at early training checkpoints and may attenuate as training progresses, suggesting these metrics are most effective as early warning indicators during model development.",
-        "claim": "The paper reveals that pathological CoT signatures are strongest at early training checkpoints and fade with more training, making the metrics most useful as early warning indicators.",
+        "quote": "We validate our metrics against these model organisms and reveal that pathological signatures are most pronounced at early training checkpoints, attenuating as training progresses. This temporal dynamic suggests our metrics are most effective as early warning indicators during model development, enabling detection of emerging pathologies before they become entrenched.",
+        "source_hint": "Section 1.1 Contributions, item 3",
+        "claim": "Pathological CoT signatures are temporally dynamic: they are strongest early in training and weaken as training continues, implying that these metrics work best as continuous early-warning monitors during model development rather than as one-shot post-hoc diagnostic tools.",
+        "core_mechanism": "Computing the three health metrics at multiple SFT checkpoints during training and observing that effect sizes (Cohen's d) for Necessity, Paraphrasability, and Substantivity all shrink or reverse as training steps increase.",
+        "claimed_gain": "Establishing that the timing of evaluation matters: continuous training-time monitoring catches pathologies before models adapt to mask them, enabling earlier intervention.",
         "claim_type": "analysis",
         "strength": "first",
-        "setting": "During supervised fine-tuning of models to exhibit CoT pathologies on the binary-alternation reasoning task; applies across all three pathology types measured by the proposed metrics.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "We note that our study is the first to our knowledge that defines a battery of metrics that can be implemented across tasks along with specific diagnoses for metric signatures.",
-        "claim": "This is the first study to define a battery of metrics applicable across tasks that also provides specific diagnostic interpretations for different metric signature patterns.",
-        "claim_type": "method",
-        "strength": "first",
-        "setting": "General chain-of-thought monitoring in LLMs; the key constraint is that prior work studied individual metrics or interventions in isolation, whereas this work provides a systematic diagnostic battery.",
+        "setting": "Model organisms trained via SFT on binary-alternation; metrics evaluated at multiple checkpoints across training; general claim that this temporal pattern applies to CoT pathology detection broadly.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [],
     "claims_nothing_new": false,
-    "n_claims": 4,
+    "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "714725903b351912"
+    "prompt_version": "claims_v2",
+    "input_hash": "c232a762c228d9dc"
   },
   "verdicts": {
     "stem": "566",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P05 (Measuring Faithfulness in Chain-of-Thought Reasoning) explicitly uses causal interventions on CoT — including paraphrasing and adding mistakes — and measures how model predictions change, which is exactly the methodology described for these metrics. P05 states: 'We investigate hypotheses for how CoT reasoning may be unfaithful, by examining how the model predictions change when we intervene on the CoT (e.g., by adding mistakes or paraphrasing it).' This directly anticipates the Paraphrasability metric (paraphrasing the CoT) and overlaps substantially with Necessity (testing reliance by perturbing the CoT). P03 also explores filler tokens, which relates to Substantivity. The paper's contribution is formalizing these into a named three-metric battery, but the core intervention-and-log-probability-comparison approach is already in P05.",
-        "setting_match": "matched",
-        "verdict": "narrowed",
-        "matched_ids": [
-          "P05",
-          "P03"
-        ],
-        "evidence": "We investigate hypotheses for how CoT reasoning may be unfaithful, by examining how the model predictions change when we intervene on the CoT (e.g., by adding mistakes or paraphrasing it)."
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate prior work was resolved for this paper. With an empty candidate pool, I cannot assess whether any directly comparable prior work covers the three-metric diagnostic suite (Necessity, Paraphrasability, Substantivity). The instructions are explicit: an empty candidate pool does not license 'supported' — it forces 'unclear.' I have no evidence either for or against overlap, and I am prohibited from asserting anything is well-known without a candidate to point at.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "P15 (Preventing Language Models From Hiding Their Reasoning) explicitly trains language models to use encoded reasoning: 'We show that language models can be trained to make use of encoded reasoning to get higher performance without the [reasoning being understandable].' This directly anticipates one of the three pathology types (encoded reasoning) that the paper claims to create model organisms for. P12 similarly trains models for steganographic CoT. The paper's claim to create models exhibiting all three pathologies (post-hoc rationalization, encoded reasoning, internalized reasoning) is thus narrowed — encoded reasoning model organisms already exist in P15, though the other two pathology types may be novel constructions.",
-        "setting_match": "matched",
-        "verdict": "narrowed",
-        "matched_ids": [
-          "P15",
-          "P12"
-        ],
-        "evidence": "We show that language models can be trained to make use of encoded reasoning to get higher performance without the intermediate steps of reasoning being understandable to human readers."
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate prior work was resolved. I cannot determine whether deliberately fine-tuned model organisms exhibiting each of the three CoT pathologies (post-hoc rationalization, encoded reasoning, internalized reasoning) have been built before. The absence of a candidate pool means I have no basis to confirm or refute novelty.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "None of the candidate papers study how pathological CoT signatures evolve across training checkpoints. P02 mentions that 'outcome-based reinforcement learning initially improves faithfulness but plateaus without saturating,' but this is about RL training dynamics for faithfulness, not about how specific pathology metrics change during SFT checkpoints on a controlled pathology-inducing task. No other candidate examines early-vs-late checkpoint signatures for CoT pathologies. This finding appears genuinely new within the candidate pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "P01 (ROSCOE) provides a suite of metrics for scoring step-by-step reasoning quality, and P10 (MME-CoT) proposes three metrics for reasoning quality, robustness, and efficiency in multimodal models. However, neither provides specific diagnostic interpretations linking metric signature patterns to particular CoT pathologies (post-hoc rationalization, encoded reasoning, internalized reasoning). P05 and P09 study individual interventions or faithfulness analyses in isolation rather than as a systematic diagnostic battery. The combination of a multi-metric battery with a diagnostic mapping from signature patterns to specific pathologies appears to be a novel contribution not anticipated by any single candidate.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate prior work was resolved. The claim that pathological CoT signatures are temporally dynamic — strongest early in training and weakening later — cannot be checked against prior work because no candidates are available. The empty pool forces 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       }
     ],
-    "pool_adequacy": "adequate",
+    "background_only": [],
+    "pool_adequacy": "unusable",
     "repairs": {
       "unknown_claim_id": 0,
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 4,
+    "n_claims": 3,
     "counts": {
-      "novel": 2,
-      "narrowed": 2,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 4,
-    "novelty_support": 0.75,
-    "anticipated_rate": 0.0,
-    "pool_adequacy": "adequate",
-    "n_candidates": 17
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
+    "pool_adequacy": "unusable",
+    "n_candidates": 0
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

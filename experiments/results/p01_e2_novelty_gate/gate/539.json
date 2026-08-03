@@ -1,105 +1,578 @@
 {
   "stem": "539",
   "title": "FlowDrive: moderated flow matching with data balancing for trajectory planning",
+  "setting": {
+    "task": "Closed-loop trajectory planning for autonomous driving: given a scene context (maps, agent states, history), output a planned trajectory for the ego vehicle, evaluated in closed-loop simulation under non-reactive and reactive modes.",
+    "datasets": [
+      "nuPlan Val14",
+      "nuPlan Test14",
+      "nuPlan Test14-hard",
+      "interPlan"
+    ],
+    "primary_metric": "Composite closed-loop driving score (0–100, combining safety, progress, and comfort)",
+    "other_metrics": [],
+    "baselines": [
+      {
+        "name": "Log-replay",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "IDM",
+        "citation": "(Treiber et al., 2000)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PDM-Open",
+        "citation": "(Chitta et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PDM-Closed",
+        "citation": "(Chitta et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PDM-Hybrid",
+        "citation": "(Chitta et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GameFormer w/o refine.",
+        "citation": "(Huang et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GameFormer",
+        "citation": "(Huang et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PlanTF",
+        "citation": "(Cheng et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PLUTO w/o refine.",
+        "citation": "(Cheng et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PLUTO",
+        "citation": "(Cheng et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Diffusion Planner",
+        "citation": "(Zheng et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Diffusion Planner w/ refine.",
+        "citation": "(Zheng et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Diffusion Planner (balanced)",
+        "citation": "(Zheng et al., 2025)",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "Log-replay",
+      "IDM",
+      "PDM-Open",
+      "PDM-Closed",
+      "PDM-Hybrid",
+      "GameFormer w/o refine.",
+      "GameFormer",
+      "PlanTF",
+      "PLUTO w/o refine.",
+      "PLUTO",
+      "Diffusion Planner",
+      "Diffusion Planner w/ refine.",
+      "Diffusion Planner (balanced)"
+    ],
+    "evidence_quote": "We evaluate FlowDrive on the large-scale nuPlan benchmark (Karnchanachari et al., 2024) and the interaction-focused interPlan benchmark (Hallgarten et al., 2024). On nuPlan, we report results on the official Val14, Test14, and Test14-hard splits in both non-reactive and reactive simulator modes.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 24,
     "n_kept": 24,
     "n_cited": 24,
     "n_retrieved": 0,
+    "n_baselines": 3,
+    "n_baselines_found": 3,
+    "n_baselines_sought": 19,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2309.10443",
+      "title": "Rethinking Imitation-based Planner for Autonomous Driving",
+      "abstract": "In recent years, imitation-based driving planners have reported considerable success. However, due to the absence of a standardized benchmark, the effectiveness of various designs remains unclear. The newly released nuPlan addresses this issue by offering a large-scale real-world dataset and a standardized closed-loop benchmark for equitable comparisons. Utilizing this platform, we conduct a comprehensive study on two fundamental yet underexplored aspects of imitation-based planners: the essential features for ego planning and the effective data augmentation techniques to reduce compounding errors. Furthermore, we highlight an imitation gap that has been overlooked by current learning systems. Finally, integrating our findings, we propose a strong baseline model-PlanTF. Our results demonstrate that a well-designed, purely imitation-based planner can achieve highly competitive performance compared to state-of-the-art methods involving hand-crafted rules and exhibit superior generalization capabilities in long-tail cases. Our models and benchmarks are publicly available. Project website https://jchengai.github.io/planTF.",
+      "published": "2023-09-19",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "plantf",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2404.14327",
+      "title": "PLUTO: Pushing the Limit of Imitation Learning-based Planning for Autonomous Driving",
+      "abstract": "We present PLUTO, a powerful framework that pushes the limit of imitation learning-based planning for autonomous driving. Our improvements stem from three pivotal aspects: a longitudinal-lateral aware model architecture that enables flexible and diverse driving behaviors; An innovative auxiliary loss computation method that is broadly applicable and efficient for batch-wise calculation; A novel training framework that leverages contrastive learning, augmented by a suite of new data augmentations to regulate driving behaviors and facilitate the understanding of underlying interactions. We assessed our framework using the large-scale real-world nuPlan dataset and its associated standardized planning benchmark. Impressively, PLUTO achieves state-of-the-art closed-loop performance, beating other competing learning-based methods and surpassing the current top-performed rule-based planner for the first time. Results and code are available at https://jchengai.github.io/pluto.",
+      "published": "2024-04-22",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "pluto",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2303.05760",
+      "title": "GameFormer: Game-theoretic Modeling and Learning of Transformer-based Interactive Prediction and Planning for Autonomous Driving",
+      "abstract": "Autonomous vehicles operating in complex real-world environments require accurate predictions of interactive behaviors between traffic participants. This paper tackles the interaction prediction problem by formulating it with hierarchical game theory and proposing the GameFormer model for its implementation. The model incorporates a Transformer encoder, which effectively models the relationships between scene elements, alongside a novel hierarchical Transformer decoder structure. At each decoding level, the decoder utilizes the prediction outcomes from the previous level, in addition to the shared environmental context, to iteratively refine the interaction process. Moreover, we propose a learning process that regulates an agent’s behavior at the current level to respond to other agents’ behaviors from the preceding level. Through comprehensive experiments on large-scale real-world driving datasets, we demonstrate the state-of-the-art accuracy of our model on the Waymo interaction prediction task. Additionally, we validate the model’s capacity to jointly reason about the motion plan of the ego agent and the behaviors of multiple agents in both open-loop and closed-loop planning tests, outperforming various baseline methods. Furthermore, we evaluate the efficacy of our model on the nuPlan planning benchmark, where it achieves leading performance. Project website: https://mczhi.github.io/GameFormer/",
+      "published": "2023-03-10",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "gameformer",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2502.02150",
+      "title": "On the Guidance of Flow Matching",
+      "abstract": "Flow matching has shown state-of-the-art performance in various generative tasks, ranging from image generation to decision-making, where generation under energy guidance (abbreviated as guidance in the following) is pivotal. However, the guidance of flow matching is more general than and thus substantially different from that of its predecessor, diffusion models. Therefore, the challenge in guidance for general flow matching remains largely underexplored. In this paper, we propose the first framework of general guidance for flow matching. From this framework, we derive a family of guidance techniques that can be applied to general flow matching. These include a new training-free asymptotically exact guidance, novel training losses for training-based guidance, and two classes of approximate guidance that cover classical gradient guidance methods as special cases. We theoretically investigate these different methods to give a practical guideline for choosing suitable methods in different scenarios. Experiments on synthetic datasets, image inverse problems, and offline reinforcement learning demonstrate the effectiveness of our proposed guidance methods and verify the correctness of our flow matching guidance framework. Code to reproduce the experiments can be found at https://github.com/AI4Science-WestlakeU/flow_guidance.",
+      "published": "2025-02-04",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2301.04104",
+      "title": "Mastering Diverse Domains through World Models",
+      "abstract": "Developing a general algorithm that learns to solve tasks across a wide range of applications has been a fundamental challenge in artificial intelligence. Although current reinforcement learning algorithms can be readily applied to tasks similar to what they have been developed for, configuring them for new application domains requires significant human expertise and experimentation. We present DreamerV3, a general algorithm that outperforms specialized methods across over 150 diverse tasks, with a single configuration. Dreamer learns a model of the environment and improves its behavior by imagining future scenarios. Robustness techniques based on normalization, balancing, and transformations enable stable learning across domains. Applied out of the box, Dreamer is the first algorithm to collect diamonds in Minecraft from scratch without human data or curricula. This achievement has been posed as a significant challenge in artificial intelligence that requires exploring farsighted strategies from pixels and sparse rewards in an open world. Our work allows solving challenging control problems without extensive experimentation, making reinforcement learning broadly applicable.",
+      "published": "2023-01-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2404.07569",
+      "title": "Can Vehicle Motion Planning Generalize to Realistic Long-tail Scenarios?",
+      "abstract": "Real-world autonomous driving systems must make safe decisions in the face of rare and diverse traffic scenarios. Current state-of-the-art planners are mostly evaluated on real-world datasets like nuScenes (open-loop) or nuPlan (closed-loop). In particular nuPlan seems to be an expressive evaluation method since it is based on real-world data and closed-loop, yet it mostly covers basic driving scenarios. This makes it difficult to judge a planner’s capabilities to generalize to rarely-seen situations. Therefore, we propose a novel closed-loop benchmark interPlan containing several edge cases and challenging driving scenarios. We assess existing state-of-the-art planners on our benchmark and show that neither rule-based nor learning-based planners can safely navigate the interPlan scenarios.A recently evolving direction is the usage of foundation models like large language models (LLM) to handle generalization. We evaluate an LLM-only planner and introduce a novel hybrid planner that combines an LLM-based behavior planner with a rule-based motion planner that achieves state-of-the-art performance on our benchmark.",
+      "published": "2024-04-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2207.12598",
+      "title": "Classifier-Free Diffusion Guidance",
+      "abstract": "Classifier guidance is a recently introduced method to trade off mode coverage and sample fidelity in conditional diffusion models post training, in the same spirit as low temperature sampling or truncation in other types of generative models. Classifier guidance combines the score estimate of a diffusion model with the gradient of an image classifier and thereby requires training an image classifier separate from the diffusion model. It also raises the question of whether guidance can be performed without a classifier. We show that guidance can be indeed performed by a pure generative model without such a classifier: in what we call classifier-free guidance, we jointly train a conditional and an unconditional diffusion model, and we combine the resulting conditional and unconditional score estimates to attain a trade-off between sample quality and diversity similar to that obtained using classifier guidance.",
+      "published": "2022-07-26",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2403.04133",
+      "title": "Towards learning-based planning: The nuPlan benchmark for real-world autonomous driving",
+      "abstract": "Machine Learning (ML) has replaced handcrafted methods for perception and prediction in autonomous vehicles. Yet for the equally important planning task, the adoption of ML-based techniques is slow. We present nuPlan, the world’s first real-world autonomous driving dataset and benchmark. The benchmark is designed to test the ability of ML-based planners to handle diverse driving situations and to make safe and efficient decisions. We introduce a new large-scale dataset that consists of 1282 hours of diverse driving scenarios from 4 cities (Las Vegas, Boston, Pittsburgh, and Singapore) and includes high-quality auto-labeled object tracks and traffic light data. We mine and taxonomize common & rare driving scenarios which are used during evaluation to get fine-grained insights into the performance and characteristics of a planner. Beyond the dataset, we provide a simulation and evaluation framework that enables a planner’s actions to be simulated in closed-loop to account for interactions with other traffic participants. We present a detailed analysis of numerous baselines and investigate gaps between ML-based and traditional methods. Find the nuPlan dataset and code at nuplan.org.",
+      "published": "2024-03-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2405.20320",
+      "title": "Improving the Training of Rectified Flows",
+      "abstract": "Diffusion models have shown great promise for image and video generation, but sampling from state-of-the-art models requires expensive numerical integration of a generative ODE. One approach for tackling this problem is rectified flows, which iteratively learn smooth ODE paths that are less susceptible to truncation error. However, rectified flows still require a relatively large number of function evaluations (NFEs). In this work, we propose improved techniques for training rectified flows, allowing them to compete with \\emph{knowledge distillation} methods even in the low NFE setting. Our main insight is that under realistic settings, a single iteration of the Reflow algorithm for training rectified flows is sufficient to learn nearly straight trajectories; hence, the current practice of using multiple Reflow iterations is unnecessary. We thus propose techniques to improve one-round training of rectified flows, including a U-shaped timestep distribution and LPIPS-Huber premetric. With these techniques, we improve the FID of the previous 2-rectified flow by up to 75\\% in the 1 NFE setting on CIFAR-10. On ImageNet 64$\\times$64, our improved rectified flow outperforms the state-of-the-art distillation methods such as consistency distillation and progressive distillation in both one-step and two-step settings and rivals the performance of improved consistency training (iCT) in FID. Code is available at https://github.com/sangyun884/rfpp.",
+      "published": "2024-05-30",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2411.15139",
+      "title": "DiffusionDrive: Truncated Diffusion Model for End-to-End Autonomous Driving",
+      "abstract": "Recently, the diffusion model has emerged as a powerful generative technique for robotic policy learning, capable of modeling multi-mode action distributions. Leveraging its capability for end-to-end autonomous driving is a promising direction. However, the numerous denoising steps in the robotic diffusion policy and the more dynamic, open-world nature of traffic scenes pose substantial challenges for generating diverse driving actions at a real-time speed. To address these challenges, we propose a novel truncated diffusion policy that incorporates prior multi-mode anchors and truncates the diffusion schedule, enabling the model to learn denoising from anchored Gaussian distribution to the multi-mode driving action distribution. Additionally, we design an efficient cascade diffusion decoder for enhanced interaction with conditional scene context. The proposed model, DiffusionDrive, demonstrates 10× reduction in denoising steps compared to vanilla diffusion policy, delivering superior diversity and quality in just 2 steps. On the planning-oriented NAVSIM dataset, with aligned ResNet-34 backbone, DiffusionDrive achieves 88.1 PDMS without bells and whistles, setting a new record, while running at a real-time speed of 45 FPS on an NVIDIA 4090. Qualitative results on challenging scenarios further confirm that DiffusionDrive can robustly generate diverse plausible driving actions.",
+      "published": "2024-11-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2210.02747",
+      "title": "Flow Matching for Generative Modeling",
+      "abstract": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers.",
+      "published": "2022-10-06",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2209.03003",
+      "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+      "abstract": "We present rectified flow, a surprisingly simple approach to learning (neural) ordinary differential equation (ODE) models to transport between two empirically observed distributions \\pi_0 and \\pi_1, hence providing a unified solution to generative modeling and domain transfer, among various other tasks involving distribution transport. The idea of rectified flow is to learn the ODE to follow the straight paths connecting the points drawn from \\pi_0 and \\pi_1 as much as possible. This is achieved by solving a straightforward nonlinear least squares optimization problem, which can be easily scaled to large models without introducing extra parameters beyond standard supervised learning. The straight paths are special and preferred because they are the shortest paths between two points, and can be simulated exactly without time discretization and hence yield computationally efficient models. We show that the procedure of learning a rectified flow from data, called rectification, turns an arbitrary coupling of \\pi_0 and \\pi_1 to a new deterministic coupling with provably non-increasing convex transport costs. In addition, recursively applying rectification allows us to obtain a sequence of flows with increasingly straight paths, which can be simulated accurately with coarse time discretization in the inference phase. In empirical studies, we show that rectified flow performs superbly on image generation, image-to-image translation, and domain adaptation. In particular, on image generation and translation, our method yields nearly straight flows that give high quality results even with a single Euler discretization step.",
+      "published": "2022-09-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2507.21053",
+      "title": "Flow Matching Policy Gradients",
+      "abstract": "Flow-based generative models, including diffusion models, excel at modeling continuous distributions in high-dimensional spaces. In this work, we introduce Flow Policy Optimization (FPO), a simple on-policy reinforcement learning algorithm that brings flow matching into the policy gradient framework. FPO casts policy optimization as maximizing an advantage-weighted ratio computed from the conditional flow matching loss, in a manner compatible with the popular PPO-clip framework. It sidesteps the need for exact likelihood computation while preserving the generative capabilities of flow-based models. Unlike prior approaches for diffusion-based reinforcement learning that bind training to a specific sampling method, FPO is agnostic to the choice of diffusion or flow integration at both training and inference time. We show that FPO can train diffusion-style policies from scratch in a variety of continuous control tasks. We find that flow-based models can capture multimodal action distributions and achieve higher performance than Gaussian policies, particularly in under-conditioned settings.",
+      "published": "2025-07-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2411.18704",
+      "title": "Exponential Moving Average of Weights in Deep Learning: Dynamics and Benefits",
+      "abstract": "Weight averaging of Stochastic Gradient Descent (SGD) iterates is a popular method for training deep learning models. While it is often used as part of complex training pipelines to improve generalization or serve as a `teacher' model, weight averaging lacks proper evaluation on its own. In this work, we present a systematic study of the Exponential Moving Average (EMA) of weights. We first explore the training dynamics of EMA, give guidelines for hyperparameter tuning, and highlight its good early performance, partly explaining its success as a teacher. We also observe that EMA requires less learning rate decay compared to SGD since averaging naturally reduces noise, introducing a form of implicit regularization. Through extensive experiments, we show that EMA solutions differ from last-iterate solutions. EMA models not only generalize better but also exhibit improved i) robustness to noisy labels, ii) prediction consistency, iii) calibration and iv) transfer learning. Therefore, we suggest that an EMA of weights is a simple yet effective plug-in to improve the performance of deep learning models.",
+      "published": "2024-11-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2503.06135",
+      "title": "FlowMP: Learning Motion Fields for Robot Planning with Conditional Flow Matching",
+      "abstract": "Prior flow matching methods in robotics have primarily learned velocity fields to morph one distribution of trajectories into another. In this work, we extend flow matching to capture second-order trajectory dynamics, incorporating acceleration effects either explicitly in the model or implicitly through the learning objective. Unlike diffusion models, which rely on a noisy forward process and iterative denoising steps, flow matching trains a continuous transformation (flow) that directly maps a simple prior distribution to the target trajectory distribution without any denoising procedure. By modeling trajectories with second-order dynamics, our approach ensures that the generated robot motions are smooth and physically executable, avoiding the jerky or dynamically infeasible trajectories that first-order models might produce. We empirically demonstrate that this second-order conditional flow matching yields superior performance on motion planning benchmarks, achieving smoother trajectories and higher success rates than baseline planners. These findings highlight the advantage of learning acceleration-aware motion fields, as our method outperforms existing motion planning methods in terms of trajectory quality and planning success. Our source code is available at: https://github.com/mkhangg/flow_mp.",
+      "published": "2025-03-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2508.06319",
+      "title": "Towards balanced behavior cloning from imbalanced datasets",
+      "abstract": "Robots should be able to learn complex behaviors from human demonstrations. In practice, these human-provided datasets are inevitably imbalanced: i.e., the human demonstrates some subtasks more frequently than others. State-of-the-art methods default to treating each element of the human’s dataset as equally important. So if—for instance—the majority of the human’s data focuses on reaching a goal, and only a few state-action pairs move to avoid an obstacle, the learning algorithm will place greater emphasis on goal reaching. More generally, misalignment between the relative amounts of data and the importance of that data causes fundamental problems for imitation learning approaches. In this paper we analyze and develop learning methods that automatically account for mixed datasets. We formally prove that imbalanced data leads to imbalanced policies when each state-action pair is weighted equally; these policies emulate the most represented behaviors, and not the human’s complex, multi-task demonstrations. We next explore algorithms that rebalance offline datasets (i.e., reweight the importance of different state-action pairs) without human oversight. Reweighting the dataset can enhance the overall policy performance. However, there is no free lunch: each method for autonomously rebalancing brings its own pros and cons. We formulate these advantages and disadvantages, helping other researchers identify when each type of approach is most appropriate. We conclude by introducing a novel meta-gradient rebalancing algorithm that addresses the primary limitations behind existing approaches. Our experiments show that dataset rebalancing leads to better downstream learning, improving the performance of general imitation learning algorithms without requiring additional data collection. See our project website: https://collab.me.vt.edu/data_curation/.",
+      "published": "2025-08-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2505.17659",
+      "title": "Plan-R1: Safe and Feasible Trajectory Planning as Language Modeling",
+      "abstract": "Safe and feasible trajectory planning is critical for real-world autonomous driving systems. However, existing learning-based planners rely heavily on expert demonstrations, which not only lack explicit safety awareness but also risk inheriting undesirable behaviors such as speeding from suboptimal human driving data. Inspired by the success of large language models, we propose Plan-R1, a two-stage trajectory planning framework that decouples principle alignment from behavior learning. In the first stage, a general trajectory predictor is pre-trained on expert data to capture diverse, human-like driving behaviors. In the second stage, the model is fine-tuned with rule-based rewards using Group Relative Policy Optimization (GRPO), explicitly aligning ego planning with principles such as safety, comfort, and traffic rule compliance. This two-stage paradigm retains human-like behaviors while enhancing safety awareness and discarding undesirable patterns from demonstrations. Furthermore, we identify a key limitation of directly applying GRPO to planning: group-wise normalization erases cross-group scale differences, causing rare, high-variance safety-violation groups to have similar advantages as abundant low-variance safe groups, thereby suppressing optimization for safety-critical objectives. To address this, we propose Variance-Decoupled GRPO (VD-GRPO), which replaces normalization with centering and fixed scaling to preserve absolute reward magnitudes, ensuring that safety-critical objectives remain dominant throughout training. Experiments on the nuPlan benchmark demonstrate that Plan-R1 significantly improves planning safety and feasibility, achieving state-of-the-art performance, particularly in realistic reactive settings. Our code is available at https://github.com/XiaolongTang23/Plan-R1.",
+      "published": "2025-05-23",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2406.11624",
+      "title": "Words in Motion: Extracting Interpretable Control Vectors for Motion Transformers",
+      "abstract": "Transformer-based models generate hidden states that are difficult to interpret. In this work, we analyze hidden states and modify them at inference, with a focus on motion forecasting. We use linear probing to analyze whether interpretable features are embedded in hidden states. Our experiments reveal high probing accuracy, indicating latent space regularities with functionally important directions. Building on this, we use the directions between hidden states with opposing features to fit control vectors. At inference, we add our control vectors to hidden states and evaluate their impact on predictions. Remarkably, such modifications preserve the feasibility of predictions. We further refine our control vectors using sparse autoencoders (SAEs). This leads to more linear changes in predictions when scaling control vectors. Our approach enables mechanistic interpretation as well as zero-shot generalization to unseen dataset characteristics with negligible computational overhead.",
+      "published": "2024-06-17",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "2503.03957",
+      "title": "Enhancing Autonomous Driving Safety with Collision Scenario Integration",
+      "abstract": "Autonomous vehicle safety is crucial for the successful deployment of self-driving cars. However, most existing planning methods rely heavily on imitation learning, which limits their ability to leverage collision data effectively. Moreover, collecting collision or near-collision data is inherently challenging, as it involves risks and raises ethical and practical concerns. In this paper, we propose SafeFusion, a training framework to learn from collision data. Instead of over-relying on imitation learning, SafeFusion integrates safety-oriented metrics during training to enable collision avoidance learning. In addition, to address the scarcity of collision data, we propose CollisionGen, a scalable data generation pipeline to generate diverse, high-quality scenarios using natural language prompts, generative models, and rule-based filtering. Experimental results show that our approach improves planning performance in collision-prone scenarios by 56% over previous state-of-the-art planners while maintaining effectiveness in regular driving situations. Our work provides a scalable and effective solution for advancing the safety of autonomous driving systems.",
+      "published": "2025-03-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2409.03698",
+      "title": "Quantum optimal transport with convex regularization",
+      "abstract": "The goal of this paper is to settle the study of non-commutative optimal transport problems with convex regularization, in their static and finite-dimensional formulations. We consider both the balanced and unbalanced problem and show in both cases a duality result, characterizations of minimizers (for the primal) and maximizers (for the dual). An important tool we define is a non-commutative version of the classical $(c,\\psi)$-transforms associated with a general convex regularization, which we employ to prove the convergence of Sinkhorn iterations in the balanced case. Finally, we show the convergence of the unbalanced transport problems towards the balanced one, as well as the convergence of transforms, as the marginal penalization parameters go to $+\\infty$.",
+      "published": "2024-09-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2402.06559",
+      "title": "Diffusion-ES: Gradient-free Planning with Diffusion for Autonomous Driving and Zero-Shot Instruction Following",
+      "abstract": "Diffusion models excel at modeling complex and multimodal trajectory distributions for decision-making and control. Reward-gradient guided denoising has been recently proposed to generate trajectories that maximize both a differentiable reward function and the likelihood under the data distribution captured by a diffusion model. Reward-gradient guided denoising requires a differentiable reward function fitted to both clean and noised samples, limiting its applicability as a general trajectory optimizer. In this paper, we propose DiffusionES, a method that combines gradient-free optimization with trajectory denoising to optimize black-box non-differentiable objectives while staying in the data manifold. Diffusion-ES samples trajectories during evolutionary search from a diffusion model and scores them using a black-box reward function. It mutates high-scoring trajectories using a truncated diffusion process that applies a small number of noising and denoising steps, allowing for much more efficient exploration of the solution space. We show that DiffusionES achieves state-of-the-art performance on nuPlan, an established closed-loop planning benchmark for autonomous driving. Diffusion-ES outperforms existing sampling-based planners, reactive deterministic or diffusion-based policies, and reward-gradient guidance. Additionally, we show that unlike prior guidance methods, our method can optimize non-differentiable language-shaped reward functions generated by few-shot LLM prompting. When guided by a human teacher that issues instructions to follow, our method can generate novel, highly complex behaviors, such as aggressive lane weaving, which are not present in the training data. This allows us to solve the hardest nuPlan scenarios which are beyond the capabilities of existing trajectory optimization methods and driving policies.",
+      "published": "2024-02-09",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    },
+    {
+      "arxiv_id": "2502.19908",
+      "title": "CarPlanner: Consistent Auto-regressive Trajectory Planning for Large-scale Reinforcement Learning in Autonomous Driving",
+      "abstract": "Trajectory planning is vital for autonomous driving, ensuring safe and efficient navigation in complex environments. While recent learning-based methods, particularly reinforcement learning (RL), have shown promise in specific scenarios, RL planners struggle with training inefficiencies and managing large-scale, real-world driving scenarios. In this paper, we introduce CarPlanner, a Consistent auto-regressive Planner that uses RL to generate multi-modal trajectories. The auto-regressive structure enables efficient large-scale RL training, while the incorporation of consistency ensures stable policy learning by maintaining coherent temporal consistency across time steps. Moreover, Car-Planner employs a generation-selection framework with an expert-guided reward function and an invariant-view module, simplifying RL training and enhancing policy performance. Extensive analysis demonstrates that our proposed RL framework effectively addresses the challenges of training efficiency and performance enhancement, positioning CarPlanner as a promising solution for trajectory planning in autonomous driving. To the best of our knowledge, we are the first to demonstrate that the RL-based planner can surpass both IL-and rule-based state-of-the-arts (SOTAs) on the challenging large-scale real-world dataset nuPlan. Our proposed CarPlanner surpasses RL-, IL-, and rule-based SOTA approaches within this demanding dataset.",
+      "published": "2025-02-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P22"
+    },
+    {
+      "arxiv_id": "2505.22094",
+      "title": "ReinFlow: Fine-tuning Flow Matching Policy with Online Reinforcement Learning",
+      "abstract": "We propose ReinFlow, a simple yet effective online reinforcement learning (RL) framework that fine-tunes a family of flow matching policies for continuous robotic control. Derived from rigorous RL theory, ReinFlow injects learnable noise into a flow policy's deterministic path, converting the flow into a discrete-time Markov Process for exact and straightforward likelihood computation. This conversion facilitates exploration and ensures training stability, enabling ReinFlow to fine-tune diverse flow model variants, including Rectified Flow [35] and Shortcut Models [19], particularly at very few or even one denoising step. We benchmark ReinFlow in representative locomotion and manipulation tasks, including long-horizon planning with visual input and sparse reward. The episode reward of Rectified Flow policies obtained an average net growth of 135.36% after fine-tuning in challenging legged locomotion tasks while saving denoising steps and 82.63% of wall time compared to state-of-the-art diffusion RL fine-tuning method DPPO [43]. The success rate of the Shortcut Model policies in state and visual manipulation tasks achieved an average net increase of 40.34% after fine-tuning with ReinFlow at four or even one denoising step, whose performance is comparable to fine-tuned DDIM policies while saving computation time for an average of 23.20%. Project webpage: https://reinflow.github.io/",
+      "published": "2025-05-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P23"
+    },
+    {
+      "arxiv_id": "2412.13607",
+      "title": "PreMixer: MLP-Based Pre-training Enhanced MLP-Mixers for Large-scale Traffic Forecasting",
+      "abstract": "In urban computing, precise and swift forecasting of multivariate time series data from traffic networks is crucial. This data incorporates additional spatial contexts such as sensor placements and road network layouts, and exhibits complex temporal patterns that amplify challenges for predictive learning in traffic management, smart mobility demand, and urban planning. Consequently, there is an increasing need to forecast traffic flow across broader geographic regions and for higher temporal coverage. However, current research encounters limitations because of the inherent inefficiency of model and their unsuitability for large-scale traffic network applications due to model complexity. This paper proposes a novel framework, named PreMixer, designed to bridge this gap. It features a predictive model and a pre-training mechanism, both based on the principles of Multi-Layer Perceptrons (MLP). The PreMixer comprehensively consider temporal dependencies of traffic patterns in different time windows and processes the spatial dynamics as well. Additionally, we integrate spatio-temporal positional encoding to manage spatiotemporal heterogeneity without relying on predefined graphs. Furthermore, our innovative pre-training model uses a simple patch-wise MLP to conduct masked time series modeling, learning from long-term historical data segmented into patches to generate enriched contextual representations. This approach enhances the downstream forecasting model without incurring significant time consumption or computational resource demands owing to improved learning efficiency and data handling flexibility. Our framework achieves comparable state-of-the-art performance while maintaining high computational efficiency, as verified by extensive experiments on large-scale traffic datasets.",
+      "published": "2024-12-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P24"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "539",
     "claims": [
       {
         "claim_id": "C01",
         "quote": "We identify the impact of unbalanced training data on planning performance and propose a data-balancing strategy to improve robustness to rare scenarios.",
-        "claim": "A cluster-based trajectory reweighting strategy for balancing training data in imitation-learning-based planners, improving robustness to rare/underrepresented driving scenarios.",
+        "source_hint": "Introduction, contributions list ¶1",
+        "claim": "A cluster-based data balancing strategy that reweights training samples by ego-trajectory pattern (clustering trajectories and weighting clusters inversely to frequency) increases coverage of rare motion modes, improving robustness to long-tail scenarios.",
+        "core_mechanism": "Clustering ego-trajectories into patterns, then reweighting training samples inversely by cluster frequency so that rare trajectory modes (e.g., sharp turns, interactions) are upweighted relative to common ones (e.g., straight lane-following).",
+        "claimed_gain": "Improved planning robustness on rare/critical scenarios by mitigating long-tail distribution bias in driving datasets.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Imitation-learning-based trajectory planning for autonomous driving; training data drawn from standard driving datasets (nuPlan, interPlan) exhibiting long-tailed distributions of driving maneuvers.",
+        "setting": "Imitation-learning-based trajectory planning; nuPlan and interPlan benchmarks; ego-vehicle trajectory prediction; standard driving dataset with long-tail maneuver distribution.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "we present FlowDrive, a flow-matching trajectory planner that efficiently generates feasible driving trajectories for autonomous vehicles.",
-        "claim": "A conditional rectified-flow-based trajectory planner that directly maps noise to trajectory distributions with few flow-matching steps, applying flow matching (rather than diffusion) to autonomous driving trajectory planning.",
+        "quote": "We present FlowDrive, a flow-matching trajectory planner that efficiently generates feasible driving trajectories for autonomous vehicles.",
+        "source_hint": "Introduction, contributions list ¶1",
+        "claim": "A trajectory planner built on conditional rectified flow matching that maps Gaussian noise directly to trajectory distributions, enabling few-step sampling while modeling multimodal behaviors — in contrast to diffusion-based planners that require many denoising steps.",
+        "core_mechanism": "Training a conditional velocity field network via the rectified flow matching objective (equation 4) with a linear (1−t)z + tx interpolation path, then sampling trajectories by integrating the learned ODE with a small number of solver steps, using a DiT-based decoder with adaptive layer norm and cross-attention to scene context.",
+        "claimed_gain": "Faster trajectory sampling than diffusion planners while preserving multimodal trajectory generation capability.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Trajectory planning for autonomous driving; generative-model-based planners; few-step sampling via rectified flow matching (as opposed to multi-step diffusion denoising).",
+        "setting": "Trajectory planning for autonomous driving; conditional generative modeling over waypoint vectors; nuPlan and interPlan benchmarks; scene context from HD maps, traffic lights, static objects, and dynamic agents.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
         "quote": "We introduce a guidance mechanism that steers FlowDrive's outputs to produce more diverse trajectory samples.",
-        "claim": "A moderated, in-the-loop guidance mechanism that injects small perturbations between flow-matching steps at inference time to systematically increase trajectory diversity while remaining scene-consistent.",
+        "source_hint": "Introduction, contributions list ¶1",
+        "claim": "A moderated in-the-loop guidance mechanism that injects small perturbations between flow-matching integration steps at inference time to systematically increase trajectory diversity while maintaining scene consistency.",
+        "core_mechanism": "Between successive ODE integration steps during inference, injecting small perturbations to the intermediate trajectory representation, with a constraint or moderation that ensures the perturbed trajectory remains consistent with the scene context (e.g., does not violate map constraints or collide).",
+        "claimed_gain": "Systematically increased diversity of generated trajectory candidates without sacrificing scene consistency, enabling better coverage of feasible driving options.",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Flow-matching-based trajectory planning for autonomous driving; inference-time guidance for trajectory diversity; scene-consistent perturbation during flow integration.",
+        "strength": "first",
+        "setting": "Inference-time guidance for flow-matching trajectory planners; nuPlan and interPlan benchmarks; requires scene context conditioning from the flow-matching model.",
         "quote_verified": true
       }
+    ],
+    "excluded_performance_only": [
+      "FlowDrive achieves state-of-the-art results among learning-based planners and approaches methods with rule-based refinements (Abstract).",
+      "After adding moderated guidance and light postprocessing (FlowDrive*), it achieves overall state-of-the-art performance across nearly all benchmark splits (Abstract).",
+      "This enables state-of-the-art performance on the nuPlan and interPlan benchmarks, outperforming previous rule-based, learning-based and hybrid baselines (Introduction, contributions).",
+      "On nuPlan and interPlan, FlowDrive outperforms all previous learning-based methods by large margins (Conclusion)."
     ],
     "claims_nothing_new": false,
     "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "d3cfa9dc32f28d82"
+    "prompt_version": "claims_v2",
+    "input_hash": "c434b19fda24411d"
   },
   "verdicts": {
     "stem": "539",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The closest candidate is P09 ('Towards Balanced Behavior Cloning from Imbalanced Datasets'), which addresses data imbalance in imitation learning through reweighting. However, P09 operates in a general robotics/behavior-cloning setting, not autonomous driving trajectory planning, and does not describe a cluster-based trajectory reweighting strategy. P01, P06, and P20 all address imitation-based driving planners but none propose cluster-based data reweighting for balancing long-tailed maneuver distributions. P01 uses contrastive learning and data augmentations; P06 studies feature selection and augmentations; P20 focuses on collision data integration. None matches the specific mechanism. P09 is conceptually adjacent but in a different domain (robotics manipulation, not driving).",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P16",
+            "candidate_quote": "Robots should be able to learn complex behaviors from human demonstrations. In practice, these human-provided datasets are inevitably imbalanced: i.e., the human demonstrates some subtasks more frequently than others. State-of-the-art methods default to treating each element of the human's dataset as equally important. So if—for instance—the majority of the human's data focuses on reaching a goal, and only a few state-action pairs move to avoid an obstacle, the learning algorithm will place greater emphasis on goal reaching.",
+            "does_what": "Addresses data imbalance in imitation learning — proposes to reweight or rebalance behavior-cloning datasets so that rare behaviors are not drowned out by common ones.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "we conduct a comprehensive study on two fundamental yet underexplored aspects of imitation-based planners: the essential features for ego planning and the effective data augmentation techniques to reduce compounding errors.",
+            "does_what": "Studies feature selection and data augmentation (to reduce compounding errors) for imitation-based planners on nuPlan; does not propose cluster-based trajectory reweighting.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P16 addresses the same motivation (long-tail imbalance in imitation-learning datasets) and could, in principle, use a cluster-based reweighting scheme, but its abstract discloses neither the method nor the domain/dataset/metric, so the comparability gate cannot be closed. P01 is directly comparable in setting (nuPlan closed-loop, imitation-based planning) but its mechanism — data augmentation against compounding errors — is unrelated to cluster-based frequency reweighting. With one candidate that might overlap but is unconfirmable and another that is comparable but mechanism-mismatched, the evidence is insufficient to call overlap or support.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P01"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "The closest candidates are P17 (FlowMP), which uses conditional flow matching for robot planning, and P12 (DiffusionDrive), which uses a truncated diffusion model for end-to-end autonomous driving. P17 applies flow matching to robot motion planning, not autonomous driving trajectory planning — adjacent domain. P12 uses diffusion (not flow matching) for driving. P05 and P08 introduce flow matching and rectified flow respectively but are general generative modeling works with no driving application. P22 improves rectified flow training but is domain-agnostic. No candidate combines rectified flow matching with autonomous driving trajectory planning in a matched setting.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P15",
+            "candidate_quote": "Unlike diffusion models, which rely on a noisy forward process and iterative denoising steps, flow matching trains a continuous transformation (flow) that directly maps a simple prior distribution to the target trajectory distribution without any denoising procedure.",
+            "does_what": "Uses conditional flow matching for robot trajectory planning, mapping a prior distribution directly to trajectory distributions and thus enabling few-step generation — the same generative-model substitution (flow matching instead of diffusion) that C02 claims.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": true,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P10",
+            "candidate_quote": "we propose a novel truncated diffusion policy that incorporates prior multi-mode anchors and truncates the diffusion schedule, enabling the model to learn denoising from anchored Gaussian distribution to the …",
+            "does_what": "Uses truncated diffusion (not flow matching) with anchor priors for end-to-end autonomous driving; reduces denoising steps but stays within the diffusion family.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P15 (FlowMP) already does conditional flow matching for trajectory planning, explicitly motivated by the same contrast with diffusion (few-step sampling without iterative denoising). Its abstract says 'robot planning' broadly and does not name a dataset or metric, so the gate is not fully closed, but the core mechanism match is unambiguous. P10 is directly on autonomous driving but uses truncated diffusion, not flow matching, so it does not cover the mechanism. The claim is therefore partially overlapped: the flow-matching-for-trajectory-planning idea is anticipated by P15, but the specific instantiation for autonomous driving on nuPlan with a DiT-based decoder, adaptive layer norm, and cross-attention to HD-map scene context is a residual axis.",
+        "verdict": "unclear",
+        "residual_novelty": "Application of conditional rectified flow matching specifically to closed-loop autonomous driving trajectory planning on nuPlan/interPlan benchmarks with a DiT-based architecture (adaptive layer norm, cross-attention to HD maps, traffic lights, and dynamic agents).",
+        "confidence": "medium",
+        "required_repositioning": "The authors should narrow the claim from 'first flow-matching trajectory planner' to 'first flow-matching trajectory planner for autonomous driving evaluated in closed-loop on nuPlan.' Revised wording: 'We introduce a conditional rectified flow matching planner tailored to autonomous driving, integrating HD-map scene context via a DiT decoder with adaptive layer norm and cross-attention, and demonstrate that flow matching matches or exceeds diffusion-based planners on nuPlan closed-loop benchmarks while requiring fewer sampling steps.'",
+        "evidence_ids": [
+          "P10"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "The closest candidate is P19 ('On the Guidance of Flow Matching'), which proposes a general framework for guidance in flow matching models. However, P19 is a general-purpose guidance framework (covering classifier-based, classifier-free, and training-free variants), not a moderated in-the-loop perturbation mechanism specifically designed to increase trajectory diversity while maintaining scene consistency in autonomous driving. P03 ('Words in Motion') modifies hidden states at inference for motion forecasting with transformers, but uses a different paradigm (control vectors, not flow matching perturbations). P10 covers classifier-free guidance for diffusion models, not flow matching. No candidate describes injecting small perturbations between flow-matching steps at inference time for trajectory diversity in driving.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P04",
+            "candidate_quote": "the guidance of flow matching is more general than and thus substantially different from that of its predecessor, diffusion models. Therefore, the challenge in guidance for general flow matching remains largely underexplored. In this paper, we propose the first framework of general guidance for flow matching.",
+            "does_what": "Proposes a general mathematical framework for guidance in flow matching models (training-free and training-based variants), but does not address trajectory planning or the specific mechanism of injecting moderated perturbations between ODE integration steps.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P04 is the only candidate that addresses guidance for flow matching, but it is a general framework paper with no connection to trajectory planning, autonomous driving, or the specific mechanism of moderated in-the-loop perturbations between integration steps. No other candidate in the pool approaches this mechanism. Because the pool contains no directly comparable prior work and is thin for this specific mechanism, the evidence is insufficient to either confirm or refute novelty.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       }
     ],
-    "pool_adequacy": "adequate",
+    "background_only": [
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "DreamerV3 is a general world-model RL algorithm; its 'balancing' refers to training robustness techniques (normalization, reward scaling) for RL, not cluster-based trajectory reweighting for imitation-learning driving planners."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Proposes the interPlan benchmark itself; not a planning method and does not propose data balancing, flow matching, or inference-time guidance."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "Classifier-free guidance for diffusion models — different generative model family (diffusion, not flow matching) and not applied to trajectory planning."
+      },
+      {
+        "candidate_id": "P08",
+        "why_not_comparable": "Introduces the nuPlan dataset and benchmark; not a planning method."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Improves training of rectified flows for image/video generation; not applied to trajectory planning or autonomous driving."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Foundational flow matching paper; proposes the general generative modeling framework but does not address trajectory planning."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "Foundational rectified flow paper; proposes straight-path ODEs for generative modeling and domain transfer but does not address trajectory planning."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "Applies flow matching to RL policy optimization (policy gradients); not trajectory planning for autonomous driving."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "Uses language-model-based planning with rule-based reward fine-tuning; different generative paradigm and not flow-matching-based."
+      },
+      {
+        "candidate_id": "P18",
+        "why_not_comparable": "Modifies transformer hidden states at inference for motion forecasting (prediction, not planning); different task and mechanism."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "Integrates collision data into training via safety metrics and synthetic collision generation; not cluster-based reweighting or flow matching."
+      },
+      {
+        "candidate_id": "P21",
+        "why_not_comparable": "Gradient-free diffusion-based trajectory optimization; uses diffusion, not flow matching, and the guidance mechanism is reward-based evolutionary search, not moderated in-the-loop perturbations."
+      },
+      {
+        "candidate_id": "P22",
+        "why_not_comparable": "RL-based autoregressive planner; not flow-matching-based and does not use data balancing or inference-time perturbation guidance."
+      },
+      {
+        "candidate_id": "P23",
+        "why_not_comparable": "Fine-tunes flow matching policies with online RL for robotic control; not trajectory planning for autonomous driving."
+      }
+    ],
+    "pool_adequacy": "thin",
     "repairs": {
       "unknown_claim_id": 0,
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 1,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
     "n_claims": 3,
     "counts": {
-      "novel": 3,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 3,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
-    "pool_adequacy": "adequate",
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
+    "pool_adequacy": "thin",
     "n_candidates": 24
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

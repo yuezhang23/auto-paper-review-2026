@@ -1,139 +1,677 @@
 {
   "stem": "505",
   "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+  "setting": {
+    "task": "Given a natural-language query and a set of initially retrieved documents, extract relevant knowledge snippets from each document by iteratively scoring snippet-level query relevance, then generate a final answer using the filtered context — a retrieval-augmented generation (RAG) setting evaluated on both single-hop and multi-hop question answering.",
+    "datasets": [
+      "PopQA",
+      "PubMed Health",
+      "ARC-Challenge",
+      "HotpotQA",
+      "2WikiMultihopQA",
+      "MuSiQue",
+      "LongBench-v2"
+    ],
+    "primary_metric": "LLM-EM (LLM-based Exact Match)",
+    "other_metrics": [
+      "Accuracy (acc)",
+      "Exact Match (EM)",
+      "Golden passage retention ratio (rete)",
+      "Proportion of golden-passage tokens in extracted documents (p_ext)",
+      "Noise filtering rate (η)"
+    ],
+    "baselines": [
+      {
+        "name": "DeepSeek-v3",
+        "citation": "(Liu et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GPT-4o",
+        "citation": "(Achiam et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Llama3-8B-Instruct (no retrieval)",
+        "citation": "(Meta AI, 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen2-7B-Instruct (no retrieval)",
+        "citation": "(Yang et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ChatQA-1.5-8B",
+        "citation": "(Liu et al., 2024c)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ChatQA-1.5-70B",
+        "citation": "(Liu et al., 2024c)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GPT-4 (simulated)",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Alpaca 7B",
+        "citation": "(Dubois et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Alpaca 13B",
+        "citation": "(Dubois et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Llama3-8B-Instruct (naive RAG)",
+        "citation": "(Meta AI, 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen2-7B-Instruct (naive RAG)",
+        "citation": "(Yang et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ChatQA-1.5-8B (naive RAG)",
+        "citation": "(Liu et al., 2024c)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ChatQA-1.5-70B (naive RAG)",
+        "citation": "(Liu et al., 2024c)",
+        "role": "compared_against"
+      },
+      {
+        "name": "RankGPT",
+        "citation": "(Sun et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SelfRAG",
+        "citation": "(Asai et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "RECOMP",
+        "citation": "(Xu et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Rewrite-Retrieve-Read",
+        "citation": "(Ma et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "RQ-RAG",
+        "citation": "(Chan et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ActiveRAG",
+        "citation": "(Xu et al., 2024c)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SAIL",
+        "citation": "(Luo et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "RA-DIT",
+        "citation": "(Lin et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "REPLUG",
+        "citation": "(Shi et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LongRAG",
+        "citation": "(Zhao et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Search-o1",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "HippoRAG",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "LLAMA-65B REPLUG",
+        "citation": "(Shi et al., 2024)",
+        "role": "cited_for_context"
+      },
+      {
+        "name": "Alpaca 7B/13B (SelfRAG)",
+        "citation": "(Dubois et al., 2023)",
+        "role": "cited_for_context"
+      }
+    ],
+    "compared_against": [
+      "DeepSeek-v3",
+      "GPT-4o",
+      "Llama3-8B-Instruct (no retrieval)",
+      "Qwen2-7B-Instruct (no retrieval)",
+      "ChatQA-1.5-8B",
+      "ChatQA-1.5-70B",
+      "GPT-4 (simulated)",
+      "Alpaca 7B",
+      "Alpaca 13B",
+      "Llama3-8B-Instruct (naive RAG)",
+      "Qwen2-7B-Instruct (naive RAG)",
+      "ChatQA-1.5-8B (naive RAG)",
+      "ChatQA-1.5-70B (naive RAG)",
+      "RankGPT",
+      "SelfRAG",
+      "RECOMP",
+      "Rewrite-Retrieve-Read",
+      "RQ-RAG",
+      "ActiveRAG",
+      "SAIL",
+      "RA-DIT",
+      "REPLUG",
+      "LongRAG",
+      "Search-o1",
+      "HippoRAG"
+    ],
+    "evidence_quote": "We evaluate FRAG on three simple single-hop datasets — PopQA (Mallen et al., 2023), PubMed Health (Akhtar et al., 2022), and ARC-Challenge (Clark et al., 2018) — and on four complex datasets, including three multi-hop datasets (HotpotQA (Yang et al., 2018), 2WikiMultihopQA (Ho et al., 2020), and MuSiQue (Trivedi et al., 2022)) and one long-context task (LongBench-v2 (Bai et al., 2024)). For single-hop and long-context datasets, we use accuracy (acc) as the evaluation metric; For multi-hop datasets, we evaluate using Exact Match (em) (Rajpurkar et al., 2016). However, since em may yield inaccurate assessments … we use LLM-em (Yu et al., 2024a).",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
-    "n_total": 24,
-    "n_kept": 24,
-    "n_cited": 24,
+    "n_total": 23,
+    "n_kept": 23,
+    "n_cited": 23,
     "n_retrieved": 0,
+    "n_baselines": 3,
+    "n_baselines_found": 3,
+    "n_baselines_sought": 37,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2404.00610",
+      "title": "RQ-RAG: Learning to Refine Queries for Retrieval Augmented Generation",
+      "abstract": "Large Language Models (LLMs) exhibit remarkable capabilities but are prone to generating inaccurate or hallucinatory responses. This limitation stems from their reliance on vast pretraining datasets, making them susceptible to errors in unseen scenarios. To tackle these challenges, Retrieval-Augmented Generation (RAG) addresses this by incorporating external, relevant documents into the response generation process, thus leveraging non-parametric knowledge alongside LLMs' in-context learning abilities. However, existing RAG implementations primarily focus on initial input for context retrieval, overlooking the nuances of ambiguous or complex queries that necessitate further clarification or decomposition for accurate responses. To this end, we propose learning to Refine Query for Retrieval Augmented Generation (RQ-RAG) in this paper, endeavoring to enhance the model by equipping it with capabilities for explicit rewriting, decomposition, and disambiguation. Our experimental results indicate that our method, when applied to a 7B Llama2 model, surpasses the previous state-of-the-art (SOTA) by an average of 1.9\\% across three single-hop QA datasets, and also demonstrates enhanced performance in handling complex, multi-hop QA datasets. Our code is available at https://github.com/chanchimin/RQ-RAG.",
+      "published": "2024-03-31",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "rq-rag",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2501.05366",
+      "title": "Search-o1: Agentic Search-Enhanced Large Reasoning Models",
+      "abstract": "Large reasoning models (LRMs) like OpenAI-o1 have demonstrated impressive long stepwise reasoning capabilities through large-scale reinforcement learning. However, their extended reasoning processes often suffer from knowledge insufficiency, leading to frequent uncertainties and potential errors. To address this limitation, we introduce \\textbf{Search-o1}, a framework that enhances LRMs with an agentic retrieval-augmented generation (RAG) mechanism and a Reason-in-Documents module for refining retrieved documents. Search-o1 integrates an agentic search workflow into the reasoning process, enabling dynamic retrieval of external knowledge when LRMs encounter uncertain knowledge points. Additionally, due to the verbose nature of retrieved documents, we design a separate Reason-in-Documents module to deeply analyze the retrieved information before injecting it into the reasoning chain, minimizing noise and preserving coherent reasoning flow. Extensive experiments on complex reasoning tasks in science, mathematics, and coding, as well as six open-domain QA benchmarks, demonstrate the strong performance of Search-o1. This approach enhances the trustworthiness and applicability of LRMs in complex reasoning tasks, paving the way for more reliable and versatile intelligent systems. The code is available at \\url{https://github.com/sunnynexus/Search-o1}.",
+      "published": "2025-01-09",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "search-o1",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2412.19437",
+      "title": "DeepSeek-V3 Technical Report",
+      "abstract": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for load balancing and sets a multi-token prediction training objective for stronger performance. We pre-train DeepSeek-V3 on 14.8 trillion diverse and high-quality tokens, followed by Supervised Fine-Tuning and Reinforcement Learning stages to fully harness its capabilities. Comprehensive evaluations reveal that DeepSeek-V3 outperforms other open-source models and achieves performance comparable to leading closed-source models. Despite its excellent performance, DeepSeek-V3 requires only 2.788M H800 GPU hours for its full training. In addition, its training process is remarkably stable. Throughout the entire training process, we did not experience any irrecoverable loss spikes or perform any rollbacks. The model checkpoints are available at https://github.com/deepseek-ai/DeepSeek-V3.",
+      "published": "2024-12-27",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "deepseek-v3",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2303.08774",
+      "title": "GPT-4 Technical Report",
+      "abstract": "We report the development of GPT-4, a large-scale, multimodal model which can accept image and text inputs and produce text outputs. While less capable than humans in many real-world scenarios, GPT-4 exhibits human-level performance on various professional and academic benchmarks, including passing a simulated bar exam with a score around the top 10% of test takers. GPT-4 is a Transformer-based model pre-trained to predict the next token in a document. The post-training alignment process results in improved performance on measures of factuality and adherence to desired behavior. A core component of this project was developing infrastructure and optimization methods that behave predictably across a wide range of scales. This allowed us to accurately predict some aspects of GPT-4's performance based on models trained with no more than 1/1,000th the compute of GPT-4.",
+      "published": "2023-03-15",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2412.15204",
+      "title": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks",
+      "abstract": "This paper introduces LongBench v2, a benchmark designed to assess the ability of LLMs to handle long-context problems requiring deep understanding and reasoning across real-world multitasks. LongBench v2 consists of 503 challenging multiple-choice questions, with contexts ranging from 8k to 2M words, across six major task categories: single-document QA, multi-document QA, long in-context learning, long-dialogue history understanding, code repository understanding, and long structured data understanding. To ensure the breadth and the practicality, we collect data from nearly 100 highly educated individuals with diverse professional backgrounds. We employ both automated and manual review processes to maintain high quality and difficulty, resulting in human experts achieving only 53.7% accuracy under a 15-minute time constraint. Our evaluation reveals that the best-performing model, when directly answers the questions, achieves only 50.1% accuracy. In contrast, the o1-preview model, which includes longer reasoning, achieves 57.7%, surpassing the human baseline by 4%. These results highlight the importance of enhanced reasoning ability and scaling inference-time compute to tackle the long-context challenges in LongBench v2. The project is available at https://longbench2.github.io.",
+      "published": "2024-12-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "1707.03904",
+      "title": "Quasar: Datasets for Question Answering by Search and Reading",
+      "abstract": "We present two new large-scale datasets aimed at evaluating systems designed to comprehend a natural language query and extract its answer from a large corpus of text. The Quasar-S dataset consists of 37000 cloze-style (fill-in-the-gap) queries constructed from definitions of software entity tags on the popular website Stack Overflow. The posts and comments on the website serve as the background corpus for answering the cloze questions. The Quasar-T dataset consists of 43000 open-domain trivia questions and their answers obtained from various internet sources. ClueWeb09 serves as the background corpus for extracting these answers. We pose these datasets as a challenge for two related subtasks of factoid Question Answering: (1) searching for relevant pieces of text that include the correct answer to a query, and (2) reading the retrieved text to answer the query. We also describe a retrieval system for extracting relevant sentences and documents from the corpus given a query, and include these in the release for researchers wishing to only focus on (2). We evaluate several baselines on both datasets, ranging from simple heuristics to powerful neural models, and show that these lag behind human performance by 16.4% and 32.1% for Quasar-S and -T respectively. The datasets are available at this https URL .",
+      "published": "2017-07-12",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "1704.05179",
+      "title": "SearchQA: A New Q&A Dataset Augmented with Context from a Search Engine",
+      "abstract": "We publicly release a new large-scale dataset, called SearchQA, for machine comprehension, or question-answering. Unlike recently released datasets, such as DeepMind CNN/DailyMail and SQuAD, the proposed SearchQA was constructed to reflect a full pipeline of general question-answering. That is, we start not from an existing article and generate a question-answer pair, but start from an existing question-answer pair, crawled from J! Archive, and augment it with text snippets retrieved by Google. Following this approach, we built SearchQA, which consists of more than 140k question-answer pairs with each pair having 49.6 snippets on average. Each question-answer-context tuple of the SearchQA comes with additional meta-data such as the snippet's URL, which we believe will be valuable resources for future research. We conduct human evaluation as well as test two baseline methods, one simple word selection and the other deep learning based, on the SearchQA. We show that there is a meaningful gap between the human and machine performances. This suggests that the proposed dataset could well serve as a benchmark for question-answering.",
+      "published": "2017-04-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2404.16130",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "abstract": "The use of retrieval-augmented generation (RAG) to retrieve relevant information from an external knowledge source enables large language models (LLMs) to answer questions over private and/or previously unseen document collections. However, RAG fails on global questions directed at an entire text corpus, such as\"What are the main themes in the dataset?\", since this is inherently a query-focused summarization (QFS) task, rather than an explicit retrieval task. Prior QFS methods, meanwhile, do not scale to the quantities of text indexed by typical RAG systems. To combine the strengths of these contrasting methods, we propose GraphRAG, a graph-based approach to question answering over private text corpora that scales with both the generality of user questions and the quantity of source text. Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities. Given a question, each community summary is used to generate a partial response, before all partial responses are again summarized in a final response to the user. For a class of global sensemaking questions over datasets in the 1 million token range, we show that GraphRAG leads to substantial improvements over a conventional RAG baseline for both the comprehensiveness and diversity of generated answers.",
+      "published": "2024-04-24",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2312.10997",
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "abstract": "Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domain-specific information. RAG synergistically merges LLMs' intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive review paper offers a detailed examination of the progression of RAG paradigms, encompassing the Naive RAG, the Advanced RAG, and the Modular RAG. It meticulously scrutinizes the tripartite foundation of RAG frameworks, which includes the retrieval, the generation and the augmentation techniques. The paper highlights the state-of-the-art technologies embedded in each of these critical components, providing a profound understanding of the advancements in RAG systems. Furthermore, this paper introduces up-to-date evaluation framework and benchmark. At the end, this article delineates the challenges currently faced and points out prospective avenues for research and development.",
+      "published": "2023-12-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2112.09118",
+      "title": "Unsupervised Dense Information Retrieval with Contrastive Learning",
+      "abstract": "Recently, information retrieval has seen the emergence of dense retrievers, using neural networks, as an alternative to classical sparse methods based on term-frequency. These models have obtained state-of-the-art results on datasets and tasks where large training sets are available. However, they do not transfer well to new applications with no training data, and are outperformed by unsupervised term-frequency methods such as BM25. In this work, we explore the limits of contrastive learning as a way to train unsupervised dense retrievers and show that it leads to strong performance in various retrieval settings. On the BEIR benchmark our unsupervised model outperforms BM25 on 11 out of 15 datasets for the Recall@100. When used as pre-training before fine-tuning, either on a few thousands in-domain examples or on the large MS~MARCO dataset, our contrastive model leads to improvements on the BEIR benchmark. Finally, we evaluate our approach for multi-lingual retrieval, where training data is even scarcer than for English, and show that our approach leads to strong unsupervised performance. Our model also exhibits strong cross-lingual transfer when fine-tuned on supervised English data only and evaluated on low resources language such as Swahili. We show that our unsupervised models can perform cross-lingual retrieval between different scripts, such as retrieving English documents from Arabic queries, which would not be possible with term matching methods.",
+      "published": "2021-12-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2208.03299",
+      "title": "Few-shot Learning with Retrieval Augmented Language Models",
+      "abstract": "Large language models have shown impressive few-shot results on a wide range of tasks. However, when knowledge is key for such results, as is the case for tasks such as question answering and fact checking, massive parameter counts to store knowledge seem to be needed. Retrieval augmented models are known to excel at knowledge intensive tasks without the need for as many parameters, but it is unclear whether they work in few-shot settings. In this work we present Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples. We perform evaluations on a wide range of tasks, including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index, showing that it can easily be updated. Notably, Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+      "published": "2022-08-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "1705.03551",
+      "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension",
+      "abstract": "We present TriviaQA, a challenging reading comprehension dataset containing over 650K question-answer-evidence triples. TriviaQA includes 95K question-answer pairs authored by trivia enthusiasts and independently gathered evidence documents, six per question on average, that provide high quality distant supervision for answering the questions. We show that, in comparison to other recently introduced large-scale datasets, TriviaQA (1) has relatively complex, compositional questions, (2) has considerable syntactic and lexical variability between questions and corresponding answer-evidence sentences, and (3) requires more cross sentence reasoning to find answers. We also present two baseline algorithms: a feature-based classifier and a state-of-the-art neural network, that performs well on SQuAD reading comprehension. Neither approach comes close to human performance (23% and 40% vs. 80%), suggesting that TriviaQA is a challenging testbed that is worth significant future study.",
+      "published": "2017-05-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2410.04199",
+      "title": "LongGenBench: Long-context Generation Benchmark",
+      "abstract": "Current long-context benchmarks primarily focus on retrieval-based tests, requiring Large Language Models (LLMs) to locate specific information within extensive input contexts, such as the needle-in-a-haystack (NIAH) benchmark. Long-context generation refers to the ability of a language model to generate coherent and contextually accurate text that spans across lengthy passages or documents. While recent studies show strong performance on NIAH and other retrieval-based long-context benchmarks, there is a significant lack of benchmarks for evaluating long-context generation capabilities. To bridge this gap and offer a comprehensive assessment, we introduce a synthetic benchmark, LongGenBench, which allows for flexible configurations of customized generation context lengths. LongGenBench advances beyond traditional benchmarks by redesigning the format of questions and necessitating that LLMs respond with a single, cohesive long-context answer. Upon extensive evaluation using LongGenBench, we observe that: (1) both API accessed and open source models exhibit performance degradation in long-context generation scenarios, ranging from 1.2% to 47.1%; (2) different series of LLMs exhibit varying trends of performance degradation, with the Gemini-1.5-Flash model showing the least degradation among API accessed models, and the Qwen2 series exhibiting the least degradation in LongGenBench among open source models.",
+      "published": "2024-10-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2204.09140",
+      "title": "Multi-hop Question Answering",
+      "abstract": "The task of Question Answering (QA) has attracted significant research interest for long. Its relevance to language understanding and knowledge retrieval tasks, along with the simple setting makes the task of QA crucial for strong AI systems. Recent success on simple QA tasks has shifted the focus to more complex settings. Among these, Multi-Hop QA (MHQA) is one of the most researched tasks over the recent years. In broad terms, MHQA is the task of answering natural language questions that involve extracting and combining multiple pieces of information and doing multiple steps of reasoning. An example of a multi-hop question would be\"The Argentine PGA Championship record holder has won how many tournaments worldwide?\". Answering the question would need two pieces of information:\"Who is the record holder for Argentine PGA Championship tournaments?\"and\"How many tournaments did [Answer of Sub Q1] win?\". The ability to answer multi-hop questions and perform multi step reasoning can significantly improve the utility of NLP systems. Consequently, the field has seen a surge with high quality datasets, models and evaluation strategies. The notion of 'multiple hops' is somewhat abstract which results in a large variety of tasks that require multi-hop reasoning. This leads to different datasets and models that differ significantly from each other and makes the field challenging to generalize and survey. We aim to provide a general and formal definition of the MHQA task, and organize and summarize existing MHQA frameworks. We also outline some best practices for building MHQA datasets. This book provides a systematic and thorough introduction as well as the structuring of the existing attempts to this highly interesting, yet quite challenging task.",
+      "published": "2022-04-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2307.06435",
+      "title": "A Comprehensive Overview of Large Language Models",
+      "abstract": "Large Language Models (LLMs) have recently demonstrated remarkable capabilities in natural language processing tasks and beyond. This success of LLMs has led to a large influx of research contributions in this direction. These works encompass diverse topics such as architectural innovations, better training strategies, context length improvements, fine-tuning, multimodal LLMs, robotics, datasets, benchmarking, efficiency, and more. With the rapid development of techniques and regular breakthroughs in LLM research, it has become considerably challenging to perceive the bigger picture of the advances in this direction. Considering the rapidly emerging plethora of literature on LLMs, it is imperative that the research community is able to benefit from a concise yet comprehensive overview of the recent developments in this field. This article provides an overview of the literature on a broad range of LLM-related concepts. Our self-contained comprehensive overview of LLMs discusses relevant background concepts along with covering the advanced topics at the frontier of research in LLMs. This review article is intended to provide not only a systematic survey but also a quick, comprehensive reference for the researchers and practitioners to draw insights from extensive, informative summaries of the existing works to advance the LLM research.",
+      "published": "2023-07-12",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2407.10671",
+      "title": "Qwen2 Technical Report",
+      "abstract": "This report introduces the Qwen2 series, the latest addition to our large language models and large multimodal models. We release a comprehensive suite of foundational and instruction-tuned language models, encompassing a parameter range from 0.5 to 72 billion, featuring dense models and a Mixture-of-Experts model. Qwen2 surpasses most prior open-weight models, including its predecessor Qwen1.5, and exhibits competitive performance relative to proprietary models across diverse benchmarks on language understanding, generation, multilingual proficiency, coding, mathematics, and reasoning. The flagship model, Qwen2-72B, showcases remarkable performance: 84.2 on MMLU, 37.9 on GPQA, 64.6 on HumanEval, 89.5 on GSM8K, and 82.4 on BBH as a base language model. The instruction-tuned variant, Qwen2-72B-Instruct, attains 9.1 on MT-Bench, 48.1 on Arena-Hard, and 35.7 on LiveCodeBench. Moreover, Qwen2 demonstrates robust multilingual capabilities, proficient in approximately 30 languages, spanning English, Chinese, Spanish, French, German, Arabic, Russian, Korean, Japanese, Thai, Vietnamese, and more, underscoring its versatility and global reach. To foster community innovation and accessibility, we have made the Qwen2 model weights openly available on Hugging Face and ModelScope, and the supplementary materials including example code on GitHub. These platforms also include resources for quantization, fine-tuning, and deployment, facilitating a wide range of applications and research endeavors.",
+      "published": "2024-07-15",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2402.05672",
+      "title": "Multilingual E5 Text Embeddings: A Technical Report",
+      "abstract": "This technical report presents the training methodology and evaluation results of the open-source multilingual E5 text embedding models, released in mid-2023. Three embedding models of different sizes (small / base / large) are provided, offering a balance between the inference efficiency and embedding quality. The training procedure adheres to the English E5 model recipe, involving contrastive pre-training on 1 billion multilingual text pairs, followed by fine-tuning on a combination of labeled datasets. Additionally, we introduce a new instruction-tuned embedding model, whose performance is on par with state-of-the-art, English-only models of similar sizes. Information regarding the model release can be found at https://github.com/microsoft/unilm/tree/master/e5 .",
+      "published": "2024-02-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2311.08377",
+      "title": "Learning to Filter Context for Retrieval-Augmented Generation",
+      "abstract": "On-the-fly retrieval of relevant knowledge has proven an essential element of reliable systems for tasks such as open-domain question answering and fact verification. However, because retrieval systems are not perfect, generation models are required to generate outputs given partially or entirely irrelevant passages. This can cause over- or under-reliance on context, and result in problems in the generated output such as hallucinations. To alleviate these problems, we propose FILCO, a method that improves the quality of the context provided to the generator by (1) identifying useful context based on lexical and information-theoretic approaches, and (2) training context filtering models that can filter retrieved contexts at test time. We experiment on six knowledge-intensive tasks with FLAN-T5 and LLaMa2, and demonstrate that our method outperforms existing approaches on extractive question answering (QA), complex multi-hop and long-form QA, fact verification, and dialog generation tasks. FILCO effectively improves the quality of context, whether or not it supports the canonical output.",
+      "published": "2023-11-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "2401.11817",
+      "title": "Hallucination is Inevitable: An Innate Limitation of Large Language Models",
+      "abstract": "Hallucination has been widely recognized to be a significant drawback for large language models (LLMs). There have been many works that attempt to reduce the extent of hallucination. These efforts have mostly been empirical so far, which cannot answer the fundamental question whether it can be completely eliminated. In this paper, we formalize the problem and show that it is impossible to eliminate hallucination in LLMs. Specifically, we define a formal world where hallucination is defined as inconsistencies between a computable LLM and a computable ground truth function. By employing results from learning theory, we show that LLMs cannot learn all the computable functions and will therefore inevitably hallucinate if used as general problem solvers. Since the formal world is a part of the real world which is much more complicated, hallucinations are also inevitable for real world LLMs. Furthermore, for real world LLMs constrained by provable time complexity, we describe the hallucination-prone tasks and empirically validate our claims. Finally, using the formal world framework, we discuss the possible mechanisms and efficacies of existing hallucination mitigators as well as the practical implications on the safe deployment of LLMs.",
+      "published": "2024-01-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2402.13547",
+      "title": "ThinkNote: Enhancing Knowledge Integration and Utilization of Large Language Models via Constructivist Cognition Modeling",
+      "abstract": "Large Language Models (LLMs) have demonstrated strong performance across a wide range of NLP tasks. However, they often exhibit suboptimal behaviors and inconsistencies when exposed to unfamiliar external information, underscoring their limitations in effectively leveraging such knowledge. Inspired by constructivist learning theory, we propose ThinkNote, a novel framework that enhances the external knowledge utilization of LLMs through a two-stage constructivist cognitive modeling process. Specifically, ThinkNote performs knowledge assimilation to align new information with the model's parametric memory, forming a coherent internal representation. It then applies thought accommodation to adapt internal reasoning, thereby promoting more consistent and reliable outputs. Extensive experimental results demonstrate that ThinkNote achieves a 10% improvement over strong baseline methods on various question-answering benchmarks. Further analysis indicates that ThinkNote effectively integrates and utilizes external knowledge to help LLMs generate accurate responses and improves their self-consistency. All data and codes are available at https://github.com/OpenMatch/ThinkNote.",
+      "published": "2024-02-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2409.13694",
+      "title": "Multi-Source Knowledge Pruning for Retrieval-Augmented Generation: A Benchmark and Empirical Study",
+      "abstract": "Retrieval-augmented generation (RAG) is increasingly recognized as an effective approach to mitigating the hallucination of large language models (LLMs) through the integration of external knowledge. While numerous efforts, most studies focus on a single type of external knowledge source. However, in real-world applications, most situations involve diverse knowledge from various sources, yet this area has been less explored. The main dilemma is the lack of a suitable dataset containing multiple knowledge sources and pre-exploration of the associated issues. To address these challenges, we standardize a benchmark dataset that combines structured and unstructured knowledge across diverse and complementary domains. Based on this dataset, we further develop a plug-and-play RAG framework, PruningRAG, whose main characteristic is the use of multi-granularity pruning strategies to optimize the integration of relevant information while minimizing misleading context. It consistently improves performance across various existing RAG variants, demonstrating its robustness and broad applicability. Building upon the standardized dataset and PruningRAG, we also report a series of experimental results, as well as insightful findings. Our dataset and code are publicly available. https://github.com/USTCAGI/PruningRAG, with the aim of advancing future research in the RAG community.",
+      "published": "2024-09-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    },
+    {
+      "arxiv_id": "2409.01666",
+      "title": "In Defense of RAG in the Era of Long-Context Language Models",
+      "abstract": "Overcoming the limited context limitations in early-generation LLMs, retrieval-augmented generation (RAG) has been a reliable solution for context-based answer generation in the past. Recently, the emergence of long-context LLMs allows the models to incorporate much longer text sequences, making RAG less attractive. Recent studies show that long-context LLMs significantly outperform RAG in long-context applications. Unlike the existing works favoring the long-context LLM over RAG, we argue that the extremely long context in LLMs suffers from a diminished focus on relevant information and leads to potential degradation in answer quality. This paper revisits the RAG in long-context answer generation. We propose an order-preserve retrieval-augmented generation (OP-RAG) mechanism, which significantly improves the performance of RAG for long-context question-answer applications. With OP-RAG, as the number of retrieved chunks increases, the answer quality initially rises, and then declines, forming an inverted U-shaped curve. There exist sweet points where OP-RAG could achieve higher answer quality with much less tokens than long-context LLM taking the whole context as input. Extensive experiments on public benchmark demonstrate the superiority of our OP-RAG.",
+      "published": "2024-09-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P22"
+    },
+    {
+      "arxiv_id": "2406.01549",
+      "title": "An Information Bottleneck Perspective for Effective Noise Filtering on Retrieval-Augmented Generation",
+      "abstract": "Retrieval-augmented generation integrates the capabilities of large language models with relevant information retrieved from an extensive corpus, yet encounters challenges when confronted with real-world noisy data. One recent solution is to train a filter module to find relevant content but only achieve suboptimal noise compression. In this paper, we propose to introduce the information bottleneck theory into retrieval-augmented generation. Our approach involves the filtration of noise by simultaneously maximizing the mutual information between compression and ground output, while minimizing the mutual information between compression and retrieved passage. In addition, we derive the formula of information bottleneck to facilitate its application in novel comprehensive evaluations, the selection of supervised fine-tuning data, and the construction of reinforcement learning rewards. Experimental results demonstrate that our approach achieves significant improvements across various question answering datasets, not only in terms of the correctness of answer generation but also in the conciseness with $2.5\\%$ compression rate.",
+      "published": "2024-06-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P23"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "505",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "we propose Fine-Grained RAG (FRAG), which identifies key snippets from query and extracts relevant information while filtering noise from retrievals using snippet-level query relevance.",
-        "claim": "FRAG introduces a fine-grained extraction method that identifies key sequence snippets from the query and uses snippet-level query relevance to filter noise from retrieved documents in RAG.",
+        "quote": "To mitigate this, we propose Fine-Grained RAG (FRAG), which identifies key snippets from query and extracts relevant information while filtering noise from retrievals using snippet-level query relevance.",
+        "source_hint": "Abstract",
+        "claim": "FRAG introduces snippet-level query relevance: it identifies key sequence snippets from the query and uses them as explicit query-augmented signals during extraction, filtering noise at a finer granularity than passage-level methods.",
+        "core_mechanism": "Decomposing the query into key vs. non-key sequence snippets, appending the key snippets as explicit query-augmented context during per-passage extraction, and using the relevance of each extracted sequence to those key snippets (rather than to the whole query) to decide what counts as noise.",
+        "claimed_gain": "Better noise filtering — retains relevant information while discarding irrelevant content, reducing attention distraction during RAG generation (proved via Theorem 3.2).",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "RAG with LLMs; retrievals from external knowledge bases; the method uses an extractor model to construct generation context by filtering noise from initial retrieved passages; operates on both simple and complex (multi-hop) RAG tasks.",
+        "strength": "first",
+        "setting": "Retrieval-Augmented Generation (RAG) for knowledge-intensive tasks; operates on initial retrieved documents from any retriever; model-family agnostic; both simple and complex queries.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "we propose Self-Recognition, which extracts inference-based knowledge by leveraging historically extracted knowledge as contextual references.",
-        "claim": "Self-Recognition restores implicit multi-hop logical relationships during extraction by using previously extracted knowledge as contextual reference, enabling inference-based knowledge extraction that would otherwise be lost in stepwise per-passage filtering.",
+        "quote": "To address this, we propose Self-Recognition, which extracts inference-based knowledge by leveraging historically extracted knowledge as contextual references.",
+        "source_hint": "Abstract",
+        "claim": "Self-Recognition restores implicit multi-hop logical relationships that are lost when extraction is decomposed into per-passage steps, by feeding previously extracted knowledge back as contextual reference for subsequent extraction steps.",
+        "core_mechanism": "During stepwise per-passage extraction, historically extracted knowledge from prior steps is explicitly injected as contextual reference into the extractor's prompt, so that inference-based knowledge (which depends on prerequisite facts from other passages) can be recognized and extracted rather than omitted.",
+        "claimed_gain": "Enables extraction of inference-based knowledge in complex multi-hop RAG tasks that would otherwise be lost due to decomposed per-passage extraction, yielding accuracy gains on complex tasks.",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Complex RAG tasks requiring multi-hop reasoning where relevant knowledge pieces have implicit logical relationships; stepwise extraction from single shorter-context passages where prerequisite knowledge may be missing.",
+        "strength": "first",
+        "setting": "Complex multi-hop RAG queries where relevant knowledge pieces have implicit logical relationships spanning multiple retrieved passages; any LLM-based extractor.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "We demonstrate the negative impact of noise on RAG performance (Theorem 2.2), motivating the promising direction of extracting relevant information and filtering noise from the initial retrieved documents to enhance RAG accuracy.",
-        "claim": "Theorem 2.2 formally proves that as irrelevant content in the retrieval document grows, the model's attention shifts from relevant to irrelevant content, degrading generation accuracy.",
-        "claim_type": "theory",
-        "strength": "improvement",
-        "setting": "RALM generation under the assumptions that (1) the model lacks parameterized knowledge for the query, (2) relevant and irrelevant content are semantically distant (WMD large), and (3) attention focuses on query-correlated input parts.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "we present FRAG-ip, a fine-tuned framework which markedly accelerates FRAG by approximately \\(10 \\times\\).",
-        "claim": "FRAG-ip is a wrapper-based dual-stage fine-tuning framework that achieves roughly 10× speedup over the base FRAG method while preserving its extraction quality.",
+        "quote": "To alleviate this, we present FRAG-ip, a fine-tuned framework which markedly accelerates FRAG by approximately 10×.",
+        "source_hint": "Abstract",
+        "claim": "FRAG-ip is a wrapper-based dual-stage fine-tuning framework that replaces repeated LLM calls during extraction with a fine-tuned model, achieving roughly a 10× speedup over the base FRAG pipeline.",
+        "core_mechanism": "A dual-stage fine-tuning procedure: first fine-tuning on extraction tasks to replicate the extractor's behavior, then wrapping the fine-tuned model as a drop-in replacement for the LLM in the FRAG extraction pipeline to eliminate the per-passage LLM inference overhead.",
+        "claimed_gain": "Approximately 10× acceleration of the FRAG extraction pipeline while preserving the noise-filtering and knowledge-extraction benefits.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Same RAG setting as FRAG; the acceleration is achieved via fine-tuning the extractor model to reduce the number of LLM calls needed for extraction.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "FRAG achieves state-of-the-art performance, yielding average accuracy gains of \\(4.94\\% /13.44\\%\\) on simple/complex tasks over naive RAG for the best-performing test model (Table 2).",
-        "claim": "FRAG establishes new state-of-the-art results on RAG benchmarks, with 4.94% average accuracy improvement on simple tasks and 13.44% on complex tasks over naive RAG.",
-        "claim_type": "task",
-        "strength": "improvement",
-        "setting": "RAG benchmarks covering both simple and complex (multi-hop) tasks; evaluated against concurrent baselines including SelfRAG, RECOMP, and RankRAG; best-performing test model.",
+        "setting": "Same RAG extraction setting as FRAG; requires supervised fine-tuning data from FRAG extraction traces.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Third contribution bullet: 'Extensive experiments show that FRAG markedly boosts RALM performance, demonstrating state-of-the-art performance. For the best-performing model, FRAG yields average accuracy gains of 4.94%/13.44% on simple/complex tasks compared to naive RAG (Table 2).' — This asserts a performance result, not a novel conceptual intervention.",
+      "Theorem 2.2 / Remark 2.3: The formal proof that noise distracts attention and degrades RAG accuracy. While listed as a contribution, it is a motivating analysis (foundation) rather than a stand-alone novel mechanism; it justifies the FRAG method but is not itself proposed as a reusable tool or technique."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 5,
+    "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "027d5f2412a8e529"
+    "prompt_version": "claims_v2",
+    "input_hash": "0a6422c9bc667fd2"
   },
   "verdicts": {
     "stem": "505",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The closest candidates are P13 (Compact Clue Selection for RAG), P20 (Information Bottleneck for Noise Filtering on RAG), and P21 (FILCO: Learning to Filter Context for RAG). All three operate in the same space of filtering noise from retrieved documents in RAG. However, each uses a different mechanism: P13 frames clue selection as MinMax optimization, P20 uses information bottleneck theory, and P21 uses lexical/information-theoretic filtering. None of these explicitly uses snippet-level query relevance — extracting key sequence snippets from the query itself to guide fine-grained noise filtering. The general idea of filtering RAG context is anticipated in spirit, but the specific mechanism (snippet-level query relevance) is not matched by any candidate.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P18",
+            "candidate_quote": "we propose FILCO, a method that improves the quality of the context provided to the generator by (1) identifying useful context based on lexical and information-theoretic approaches, and (2) training context filtering models that can filter retrieved contexts at inference time.",
+            "does_what": "FILCO filters retrieved contexts for RAG using lexical and information-theoretic signals, then trains a model to perform that filtering at inference time. It operates at the passage/context level, not at sub-passage snippet granularity, and does not decompose the query into key vs. non-key sequence snippets.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P23",
+            "candidate_quote": "Our approach involves the filtration of noise by simultaneously maximizing the mutual information between compression and ground output, while minimizing the mutual information between compression and retrieved passage.",
+            "does_what": "Uses information bottleneck theory to compress/filter retrieved passages in RAG — maximizing relevance to the output while minimizing dependence on the raw passage. This is a compression-based noise filter, not a snippet-level query-relevance scorer that decomposes the query into key snippets.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "Both P18 (FILCO) and P23 (InfoBottleneck) perform noise/context filtering in RAG — the same high-level task as C01. However, neither decomposes the query into key vs. non-key sequence snippets, appends those snippets as query-augmented extraction context, or scores relevance at sub-passage snippet granularity. P18 uses lexical and information-theoretic features at passage level; P23 uses information-bottleneck compression. The general idea of filtering context in RAG is therefore known, but the specific mechanism — snippet-level query relevance via explicit query decomposition — is novel. This is a partial overlap: the broad problem space is shared but the granularity and mechanism differ.",
+        "verdict": "unclear",
+        "residual_novelty": "Snippet-level (sub-passage) granularity with explicit decomposition of the query into key vs. non-key sequence snippets used as query-augmented signals during extraction — as opposed to prior work that filters at passage granularity using lexical, information-theoretic, or information-bottleneck signals without query decomposition.",
+        "confidence": "medium",
+        "required_repositioning": "Scope bound: The claim should acknowledge that context-filtering methods for RAG already exist (FILCO, information-bottleneck filtering) and narrow the novelty claim to the specific mechanism of snippet-level query decomposition. Revised wording: 'While prior work filters retrieved passages using lexical or information-theoretic signals, FRAG is the first to filter at sub-passage snippet granularity by decomposing the query into key sequence snippets and using snippet-level relevance scores to identify and retain only the most pertinent extracted sequences.'",
+        "evidence_ids": [
+          "P18",
+          "P23"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim describes Self-Recognition: using previously extracted knowledge as a contextual reference to restore implicit multi-hop logical relationships during stepwise extraction. Among candidates, P02 is a survey on Multi-hop QA (no specific method), P07 (GraphRAG) uses graph-based community summarization for global questions — a different mechanism and setting, and P23 (Search-o1) injects agentic retrieval into reasoning but does not describe recursive self-referencing extraction. No candidate proposes or describes using previously extracted knowledge as contextual reference for stepwise multi-hop extraction from single passages.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "Search-o1 integrates an agentic search workflow into the reasoning process, enabling dynamic retrieval of external knowledge when LRMs encounter uncertain knowledge points.",
+            "does_what": "Search-o1 adds an agentic retrieval loop into the reasoning chain of large reasoning models — it searches for external knowledge dynamically when the model is uncertain. It does not perform stepwise per-passage extraction from a fixed set of pre-retrieved documents, nor does it inject historically extracted knowledge from prior passages back into the extraction prompt.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P08",
+            "candidate_quote": "we propose GraphRAG, a graph-based approach to question answering over private text corpora, with a focus on query-focused summarization for global sensemaking questions.",
+            "does_what": "GraphRAG builds entity-relationship graphs from a corpus and uses community detection for query-focused summarization. It addresses global sensemaking (e.g., 'What are the main themes?'), not multi-hop QA where facts are distributed across discrete passages and require stepwise extraction with cross-passage knowledge injection.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P02 (Search-o1) is the closest candidate — it does multi-step RAG with reasoning, but its mechanism is agentic search triggered by uncertainty during reasoning, not stepwise per-passage extraction from a fixed retrieved set with historical knowledge injection. P08 (GraphRAG) addresses a different task (query-focused summarization / global sensemaking), not multi-hop QA extraction. Neither candidate injects previously extracted knowledge from prior passages as contextual reference into subsequent extraction steps. No candidate in the pool covers the Self-Recognition mechanism. Because P02 is at least partially comparable (RAG for complex QA) and does not cover the mechanism, C02 is supported.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "P18 ('In Defense of RAG in the Era of Long-Context Language Models') argues empirically that extremely long context suffers from diminished focus on relevant information, which is the same phenomenon. However, P18 provides empirical evidence, not a formal theorem with assumptions about WMD distance, lack of parameterized knowledge, and attention mechanisms. P05 proves hallucination is inevitable under learning-theoretic assumptions — a different formal result. No candidate provides a formal proof comparable to Theorem 2.2 with the stated assumptions.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "FRAG-ip is a speedup optimization of the FRAG method itself, using dual-stage fine-tuning to reduce LLM calls. Since no candidate is FRAG or describes accelerating FRAG's extraction pipeline, there is no direct anticipation. The general technique of fine-tuning to reduce inference cost (e.g., distillation) is widespread, but the specific wrapper-based dual-stage fine-tuning framework targeting FRAG's extraction calls is not present in any candidate.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C05",
-        "reasoning": "The claim asserts new SOTA on RAG benchmarks against baselines like SelfRAG, RECOMP, and RankRAG. The candidate pool does not include any of these baseline methods, nor does it contain any work that reports directly competing benchmark numbers on the same RAG evaluation setup. P20 and P21 are noise-filtering methods that might have reported results, but the pool lacks the specific baselines needed to verify or refute a SOTA claim. The candidate pool is insufficient to judge this claim.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P18",
+            "candidate_quote": "we propose FILCO, a method that improves the quality of the context provided to the generator by (1) identifying useful context based on lexical and information-theoretic approaches, and (2) training context filtering models that can filter retrieved contexts at inference time.",
+            "does_what": "FILCO trains a dedicated filtering model to replace heuristic context-filtering at inference time. It is a single-purpose filtering model, not a dual-stage fine-tuning framework that first replicates the extractor's behavior and then serves as a drop-in replacement for all LLM extraction calls in a RAG pipeline.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P18 (FILCO) is the only candidate that trains a model to replace an LLM-based step in a RAG pipeline, but it trains a context filter — not an extractor — and uses a single-stage training approach, not the dual-stage extraction-then-wrapping procedure of FRAG-ip. No other candidate in the pool describes fine-tuning a model to replace repeated LLM calls in a RAG extraction pipeline. Because P18 provides a partially comparable point (model training for RAG pipeline efficiency) but does not cover the dual-stage extraction-replacement mechanism, C03 is supported.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       }
     ],
-    "pool_adequacy": "thin",
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "RQ-RAG refines queries for better retrieval, not snippet-level extraction or filtering from already-retrieved documents."
+      },
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "DeepSeek-V3 is a foundation model technical report; it is a model being evaluated against, not a method for snippet-level extraction or RAG filtering."
+      },
+      {
+        "candidate_id": "P04",
+        "why_not_comparable": "GPT-4 technical report; a model baseline, not a RAG extraction or filtering method."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "LongBench-v2 is a benchmark paper (used as one of the target's evaluation datasets), not a method."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Quasar is a dataset paper for QA by search and reading; not a method for snippet-level extraction."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "SearchQA is a dataset paper; not a method."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "RAG survey paper; a review, not a novel method."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Unsupervised dense retrieval with contrastive learning; about retrieval model training, not post-retrieval snippet extraction or filtering."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Atlas is a pre-trained retrieval-augmented LM for few-shot learning; it is an end-to-end RAG model, not a post-retrieval extraction/filtering method."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "TriviaQA is a dataset paper; not a method."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "LongGenBench is a long-context generation benchmark; different task (generation evaluation, not RAG extraction)."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Multi-hop QA survey; a review paper, not a method."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "LLM survey; a review paper, not a method."
+      },
+      {
+        "candidate_id": "P16",
+        "why_not_comparable": "Qwen2 technical report; a foundation model, not a RAG extraction method."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "Multilingual E5 text embeddings; about embedding model training, not RAG extraction or filtering."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "Hallucination theory paper; formal analysis of LLM limitations, not a RAG extraction method."
+      },
+      {
+        "candidate_id": "P20",
+        "why_not_comparable": "ThinkNote is about constructivist cognitive modeling for knowledge integration into LLM parametric memory; not a RAG extraction or filtering method."
+      },
+      {
+        "candidate_id": "P21",
+        "why_not_comparable": "Multi-source knowledge pruning benchmark; about combining structured and unstructured knowledge sources, not snippet-level extraction from retrieved passages."
+      },
+      {
+        "candidate_id": "P22",
+        "why_not_comparable": "In Defense of RAG compares RAG against long-context LLMs; an analysis paper, not a method for snippet-level extraction or filtering."
+      }
+    ],
+    "pool_adequacy": "adequate",
     "repairs": {
       "unknown_claim_id": 0,
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 2,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 3,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 5,
+    "n_claims": 3,
     "counts": {
-      "novel": 5,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 5,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
-    "pool_adequacy": "thin",
-    "n_candidates": 24
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
+    "pool_adequacy": "adequate",
+    "n_candidates": 23
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

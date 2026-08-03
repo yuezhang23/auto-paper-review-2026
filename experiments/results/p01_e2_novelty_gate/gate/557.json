@@ -1,93 +1,246 @@
 {
   "stem": "557",
   "title": "LLM-HFR-RL: Large Language Model (LLM)-Driven Cross-Modal Fine-Grained Alignment and Reinforcement Learning for the Prediction of Heart Failure Risk",
+  "setting": {
+    "task": "Predict heart failure risk from longitudinal patient EHR data: input includes structured clinical entities (diseases, medications, laboratory tests, vital signs) and unstructured clinical notes; output is a binary heart failure risk classification.",
+    "datasets": [
+      "MIMIC-III",
+      "eICU"
+    ],
+    "primary_metric": "AUC",
+    "other_metrics": [
+      "F1-score",
+      "ACC"
+    ],
+    "baselines": [
+      {
+        "name": "LSTM",
+        "citation": "(Graves, 2012)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Transformer",
+        "citation": "(Vaswani et al., 2017)",
+        "role": "compared_against"
+      },
+      {
+        "name": "RETAIN",
+        "citation": "(Choi et al., 2016)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Chet",
+        "citation": "(Lu et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "HAR-LSTM",
+        "citation": "(Wang et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SHy",
+        "citation": "(Yu et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "CGL",
+        "citation": "(Lu et al., 2021)",
+        "role": "compared_against"
+      },
+      {
+        "name": "tBNA-PR",
+        "citation": "(Liang & Guo, 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Timeline",
+        "citation": "(Bai et al., 2018)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Without Lab Text",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Without Notes Text",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Without Full Text",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Without L_sim (triplet alignment loss)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Without PPO",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Without Q-Learning",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Supervised learning-only baseline",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "LSTM",
+      "Transformer",
+      "RETAIN",
+      "Chet",
+      "HAR-LSTM",
+      "SHy",
+      "CGL",
+      "tBNA-PR",
+      "Timeline"
+    ],
+    "evidence_quote": "Following Chet (Lu et al., 2022), we adopt AUC and F1-score as primary metrics, with accuracy (ACC) included as a supplementary measure. /// LLM-HFR-RL was benchmarked against: Two classical sequence models (spec.,LSTM (Graves, 2012) and Transformer (Vaswani et al., 2017)) and seven state-of-the-art clinical prediction methods (spec. RETAIN (Choi et al., 2016), Chet (Lu et al., 2022), HAR-LSTM (Wang et al., 2024), SHy (Yu et al., 2025), CGL (Lu et al., 2021), tBNA-PR (Liang & Guo, 2023), and Timeline (Bai et al., 2018)).",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 2,
     "n_kept": 2,
     "n_cited": 2,
     "n_retrieved": 0,
+    "n_baselines": 1,
+    "n_baselines_found": 1,
+    "n_baselines_sought": 15,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2502.10689",
+      "title": "Self-Explaining Hypergraph Neural Networks for Diagnosis Prediction",
+      "abstract": "The burgeoning volume of electronic health records (EHRs) has enabled deep learning models to excel in predictive healthcare. However, for high-stakes applications such as diagnosis prediction, model interpretability remains paramount. Existing deep learning diagnosis prediction models with intrinsic interpretability often assign attention weights to every past diagnosis or hospital visit, providing explanations lacking flexibility and succinctness. In this paper, we introduce SHy, a self-explaining hypergraph neural network model, designed to offer personalized, concise and faithful explanations that allow for interventions from clinical experts. By modeling each patient as a unique hypergraph and employing a message-passing mechanism, SHy captures higher-order disease interactions and extracts distinct temporal phenotypes as personalized explanations. It also addresses the incompleteness of the EHR data by accounting for essential false negatives in the original diagnosis record. A qualitative case study and extensive quantitative evaluations on two real-world EHR datasets demonstrate the superior predictive performance and interpretability of SHy over existing state-of-the-art models.",
+      "published": "2025-02-15",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "shy",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2501.12948",
+      "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "abstract": "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI). Recent breakthroughs, exemplified by large language models (LLMs)1,2 and chain-of-thought (CoT) prompting3, have achieved considerable success on foundational reasoning tasks. However, this success is heavily contingent on extensive human-annotated demonstrations and the capabilities of models are still insufficient for more complex problems. Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories. The proposed RL framework facilitates the emergent development of advanced reasoning patterns, such as self-reflection, verification and dynamic strategy adaptation. Consequently, the trained model achieves superior performance on verifiable tasks such as mathematics, coding competitions and STEM fields, surpassing its counterparts trained through conventional supervised learning on human demonstrations. Moreover, the emergent reasoning patterns exhibited by these large-scale models can be systematically used to guide and enhance the reasoning capabilities of smaller models. A new artificial intelligence model, DeepSeek-R1, is introduced, demonstrating that the reasoning abilities of large language models can be incentivized through pure reinforcement learning, removing the need for human-annotated demonstrations.",
+      "published": "2025-01-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "557",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "(1) a longitudinal laboratory index summarization method leveraging large language models (LLMs), which transforms discrete test value sequences into clinically meaningful trend summaries",
-        "claim": "A method that uses LLMs to convert sequences of discrete lab test values into clinically meaningful textual trend summaries for EHR-based prediction.",
+        "quote": "a longitudinal laboratory index summarization method leveraging large language models (LLMs), which transforms discrete test value sequences into clinically meaningful trend summaries",
+        "source_hint": "Abstract",
+        "claim": "An LLM-based method that converts raw, non-uniform laboratory test value sequences into natural-language clinical trend summaries, which are then encoded via a domain-specific BERT model and modeled longitudinally with an LSTM.",
+        "core_mechanism": "A frozen LLM (DeepSeek) takes per-indicator non-uniform temporal subsequences of lab values (value–timestamp pairs plus the medical term) and generates a free-text trend description; this text is embedded via Bio_ClinicalBERT (mean-pooled last hidden state), and the resulting visit-level semantic vectors are fed into an LSTM to model the patient's longitudinal trajectory.",
+        "claimed_gain": "Transcends conventional numerical analysis by producing clinically meaningful trend summaries that capture pathophysiological significance of temporal biomarker evolution.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Heart failure risk prediction from EHR data; laboratory test value sequences over multiple visits; any model family — the claim is about the representation method itself.",
+        "setting": "Heart failure risk prediction using EHR lab data (MIMIC-III); any lab-indicator time series with non-uniform sampling.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "(2) a ternary cross-modal fine-alignment architecture that integrates semantic representations across structured test sequences, LLM-generated trend summaries, and clinical text",
-        "claim": "A ternary cross-modal fine-alignment architecture that jointly aligns three modalities: structured lab test sequences, LLM-generated trend summaries, and clinical text.",
+        "quote": "a ternary cross-modal fine-alignment architecture that integrates semantic representations across structured test sequences, LLM-generated trend summaries, and clinical text",
+        "source_hint": "Abstract",
+        "claim": "A three-way fine-grained alignment architecture that jointly aligns structured temporal lab-test representations, LLM-generated textual trend summaries, and clinical text into a unified patient representation.",
+        "core_mechanism": "A ternary (three-modality) alignment mechanism that fuses: (1) structured temporal lab-test sequence embeddings, (2) semantic vectors from LLM-generated trend summaries, and (3) clinical text representations — going beyond the pairwise (binary) cross-modal fusion or simple vector addition used in prior work.",
+        "claimed_gain": "Overcomes fragmented multimodal semantics and captures deep clinical interrelations and complementary information that simple fusion (early, late, or additive) misses.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Multimodal EHR-based heart failure risk prediction; three specific modalities (structured test sequences, LLM summaries, clinical text); deep learning fusion architectures.",
+        "setting": "Multimodal EHR-based heart failure risk prediction with structured lab tests, LLM-generated summaries, and unstructured clinical notes.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "(3) the novel integration of a Reinforcement Learning (RL)-driven decision engine, which learns optimal testing strategies via a multi-objective reward function to dynamically refine clinical decisions",
-        "claim": "An RL-driven decision engine integrated with a multimodal risk predictor that learns optimal lab-testing strategies using a multi-objective reward function (balancing accuracy, cost, etc.).",
+        "quote": "the novel integration of a Reinforcement Learning (RL)-driven decision engine, which learns optimal testing strategies via a multi-objective reward function to dynamically refine clinical decisions",
+        "source_hint": "Abstract",
+        "claim": "An RL-driven decision engine integrated into the multimodal risk prediction framework that learns optimal laboratory testing strategies using a multi-objective reward function.",
+        "core_mechanism": "A Markov Decision Process where the state is the patient health profile from the multimodal encoder, actions are discrete selections from available lab tests, and the reward is a multi-objective function jointly accounting for prediction accuracy and testing cost; policy gradients are co-optimized with the predictive loss to learn which tests to select.",
+        "claimed_gain": "Translates risk predictions into actionable, cost-effective clinical intervention suggestions — bridging the gap from prediction to decision-making with multi-objective optimization.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "EHR-based heart failure risk prediction extended to clinical decision support; RL policy learned jointly with risk predictor; multi-objective reward in state and action design; discrete action space of lab test selections.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "this paper proposes the LLM-HFR-RL framework, bridging the gap from risk prediction to clinical decision-making",
-        "claim": "An end-to-end framework that jointly performs heart failure risk prediction and clinical decision-making (testing strategy generation) within a single unified architecture.",
-        "claim_type": "method",
-        "strength": "unification",
-        "setting": "EHR-based heart failure analysis; joint risk prediction and clinical decision optimization via co-optimization of predictive loss and policy gradients; multimodal longitudinal EHR data.",
+        "setting": "Clinical decision support for heart failure; lab test selection from a discrete set; multi-objective constraints (accuracy + cost).",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Experimental results demonstrate that LLM-HFR-RL not only significantly improves HFR prediction performance but also forms a high-precision and cost-effective clinical decision support system, providing a new paradigm for intelligent medical intervention. (Abstract — asserts only performance gain with no additional conceptual intervention beyond the three claims already extracted)"
+    ],
     "claims_nothing_new": false,
-    "n_claims": 4,
+    "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "66803ea5d8425259"
+    "prompt_version": "claims_v2",
+    "input_hash": "ca507185c2b0e1ac"
   },
   "verdicts": {
     "stem": "557",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P01 (DeepSeek-R1) is about RL for LLM reasoning on math/code tasks — no EHR, no lab values, no clinical text generation. P02 (SHy) uses hypergraph neural networks for diagnosis prediction from EHRs, but it does not use LLMs to convert lab test sequences into textual trend summaries; it operates on past diagnoses/visits and produces explanations via attention, not LLM-generated text. Neither candidate addresses LLM-based conversion of discrete lab values into clinical narratives.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P01 (SHy) uses hypergraph neural networks for diagnosis prediction with interpretability — a different task (diagnosis prediction vs. heart failure risk), a different core mechanism (hypergraph attention vs. LLM-generated lab-trend summaries with Bio_ClinicalBERT + LSTM), and no use of LLMs for text generation from lab values. It fails all three gate criteria: task mismatch, dataset unknown from abstract, metric unknown. P02 describes DeepSeek-R1's RL-based reasoning training — it is about LLM pretraining methodology, not EHR-based clinical prediction, and shares no mechanism with C01. Neither candidate is directly comparable. With an empty gate-passing candidate pool, 'supported' is not licensed; the only honest verdict is 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "P01 is entirely about LLM reasoning via RL — no multimodal fusion, no EHR modalities. P02 models patients as hypergraphs for diagnosis prediction but does not perform ternary cross-modal alignment of structured lab sequences, LLM-generated summaries, and clinical text; it is a single-modality graph-based approach to diagnosis, not a multimodal fusion architecture. No candidate does cross-modal alignment of these three specific modalities.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P01 addresses diagnosis prediction via hypergraph neural networks; it does not perform any cross-modal alignment between structured lab data, LLM-generated text, and clinical notes — the ternary alignment mechanism of C02 is entirely absent. P02 concerns LLM reasoning via RL and has no bearing on multimodal EHR fusion architectures. Neither candidate passes the task gate (heart failure risk prediction from EHR), nor do they share the core mechanism of three-way fine-grained alignment. The candidate pool contains no directly comparable prior work, making a 'supported' finding impossible; the verdict must be 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "P01 does use RL (incentivizing reasoning in LLMs), but the setting is wholly different: it is about improving chain-of-thought reasoning for math/code, not clinical decision support or lab-testing strategy optimization. There is no risk predictor, no multi-objective reward over accuracy and cost, and no discrete action space of lab tests. P02 does diagnosis prediction without any RL component. Neither work is close to an RL-driven lab-testing decision engine.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P01 (SHy) is a hypergraph-based diagnosis prediction model with no RL component and no lab-test selection mechanism — completely disjoint from C03's MDP-based RL decision engine for optimal lab testing. P02 uses RL but in the context of LLM reasoning (chain-of-thought emergence), not clinical decision support or lab-test selection; the state space, action space, and reward function bear no resemblance to C03's clinical MDP formulation. Neither candidate is directly comparable under the matched-setting gate. The candidate pool offers no evidence either for or against novelty on this claim, so the verdict is 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Different task (diagnosis prediction, not heart failure risk); different core mechanism (self-explaining hypergraph neural networks with attention, not LLM-based lab-trend summarization, ternary multimodal alignment, or RL-driven lab selection). Dataset and metric unknown from abstract."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "P01 has no EHR component, no risk prediction, and no clinical decision-making. P02 does diagnosis prediction from EHRs (adjacent in using EHR data) but there is no joint co-optimization of prediction and policy gradients, no clinical decision-making module, and no RL component — it is purely a supervised diagnosis prediction model with self-explanation. Neither candidate unifies risk prediction and clinical decision optimization in a single architecture.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Completely different domain (LLM reasoning training via RL, not EHR-based clinical prediction). No shared task, dataset, metric, or mechanism with any of the three claims. Cited in the target paper likely as the DeepSeek model provenance, not as competing prior work."
       }
     ],
     "pool_adequacy": "thin",
@@ -96,27 +249,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 4,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 4,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
     "n_candidates": 2
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

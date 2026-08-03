@@ -1,160 +1,393 @@
 {
   "stem": "577",
   "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+  "setting": {
+    "task": "Autonomous web navigation: given a natural language goal and the current web page observation (accessibility tree / HTML), the agent must generate a sequence of actions (click, type, select, etc.) to complete the task in an interactive web environment, with a fixed per-task search budget of steps.",
+    "datasets": [
+      "WebArena (812 tasks, 4 domains)",
+      "WebArena-lite (155-task subset)",
+      "WebVoyager subset (129 tasks, real-world websites)"
+    ],
+    "primary_metric": "Success Rate (SR %)",
+    "other_metrics": [
+      "Average Generated Actions",
+      "Accuracy (%)"
+    ],
+    "baselines": [
+      {
+        "name": "LM-TS",
+        "citation": "(Koh et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "WebPilot",
+        "citation": "(Zhang et al., 2025a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Branch-n-Browse",
+        "citation": "(He et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "BrowserGym",
+        "citation": "(Drouin et al.)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Go-Browse",
+        "citation": "(Gandhi et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "AWM",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "AgentOccam",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "AgentSymbiotic",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "ScribeAgent",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Base ReAct Agent",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Dynamic Action Space",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Action Validation",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Multi-Action",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Action Merging",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Context Variation",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Tree Search",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Destruction-Aware",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Selection Heuristic",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+ Speculative-Backtracking",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "LM-TS",
+      "WebPilot",
+      "Branch-n-Browse",
+      "BrowserGym",
+      "Go-Browse",
+      "AWM",
+      "AgentOccam",
+      "AgentSymbiotic",
+      "ScribeAgent"
+    ],
+    "evidence_quote": "\"Table 2 presents our main results on WebArena, comparing WebOperator against tree search baselines. With a search budget of 20, our method achieves a 54.6% overall success rate, substantially outperforming Branch-n-Browse (35.8%) and WebPilot (37.2%).\"",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 6,
-    "n_kept": 6,
-    "n_cited": 6,
+    "n_kept": 5,
+    "n_cited": 5,
     "n_retrieved": 0,
+    "n_baselines": 1,
+    "n_baselines_found": 1,
+    "n_baselines_sought": 12,
+    "n_excluded_later": 1,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2506.03533",
+      "title": "Go-Browse: Training Web Agents with Structured Exploration",
+      "abstract": "One of the fundamental problems in digital agents is their lack of understanding of their environment. For instance, a web browsing agent may get lost in unfamiliar websites, uncertain what pages must be visited to achieve its goals. To address this, we propose Go-Browse, a method for automatically collecting diverse and realistic web agent data at scale through structured exploration of web environments. Go-Browse achieves efficient exploration by framing data collection as a graph search, enabling reuse of information across exploration episodes. We instantiate our method on the WebArena benchmark, collecting a dataset of 10K successful task-solving trajectories and 40K interaction steps across 100 URLs. Fine-tuning a 7B parameter language model on this dataset achieves a success rate of 21.7% on the WebArena benchmark, beating GPT-4o mini by 2.4% and exceeding current state-of-the-art results for sub-10B parameter models by 2.9%.",
+      "published": "2025-06-04",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "go-browse",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2505.15277",
+      "title": "Web-Shepherd: Advancing PRMs for Reinforcing Web Agents",
+      "abstract": "Web navigation is a unique domain that can automate many repetitive real-life tasks and is challenging as it requires long-horizon sequential decision making beyond typical multimodal large language model (MLLM) tasks. Yet, specialized reward models for web navigation that can be utilized during both training and test-time have been absent until now. Despite the importance of speed and cost-effectiveness, prior works have utilized MLLMs as reward models, which poses significant constraints for real-world deployment. To address this, in this work, we propose the first process reward model (PRM) called Web-Shepherd which could assess web navigation trajectories in a step-level. To achieve this, we first construct the WebPRM Collection, a large-scale dataset with 40K step-level preference pairs and annotated checklists spanning diverse domains and difficulty levels. Next, we also introduce the WebRewardBench, the first meta-evaluation benchmark for evaluating PRMs. In our experiments, we observe that our Web-Shepherd achieves about 30 points better accuracy compared to using GPT-4o on WebRewardBench. Furthermore, when testing on WebArena-lite by using GPT-4o-mini as the policy and Web-Shepherd as the verifier, we achieve 10.9 points better performance, in 10 less cost compared to using GPT-4o-mini as the verifier. Our model, dataset, and code are publicly available at LINK.",
+      "published": "2025-05-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2407.01476",
+      "title": "Tree Search for Language Model Agents",
+      "abstract": "Autonomous agents powered by language models (LMs) have demonstrated promise in their ability to perform decision-making tasks such as web automation. However, a key limitation remains: LMs, primarily optimized for natural language understanding and generation, struggle with multi-step reasoning, planning, and using environmental feedback when attempting to solve realistic computer tasks. Towards addressing this, we propose an inference-time search algorithm for LM agents to explicitly perform exploration and multi-step planning in interactive web environments. Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most existing state-of-the-art agents. It is the first tree search algorithm for LM agents that shows effectiveness on realistic web tasks. On the challenging VisualWebArena benchmark, applying our search algorithm on top of a GPT-4o agent yields a 39.7% relative increase in success rate compared to the same baseline without search, setting a state-of-the-art success rate of 26.4%. On WebArena, search also yields a 28.0% relative improvement over a baseline agent, setting a competitive success rate of 19.2%. Our experiments highlight the effectiveness of search for web agents, and we demonstrate that performance scales with increased test-time compute. We conduct a thorough analysis of our results to highlight improvements from search, limitations, and promising directions for future work. Our code and models are publicly released at https://jykoh.com/search-agents.",
+      "published": "2024-07-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2504.11788",
+      "title": "WebRollback: Enhancing Web Agents with Explicit Rollback Mechanisms",
+      "abstract": "With recent advancements in large language models, web agents have been greatly improved. However, dealing with complex and dynamic web environments requires more advanced planning and search abilities. Previous studies usually adopt a greedy one-way search strategy, which may struggle to recover from erroneous states. In this work, we enhance web agents with an explicit rollback mechanism, enabling the agent to revert back to a previous state in its navigation trajectory. This mechanism gives models the flexibility to directly control the search process, leading to an effective and efficient web navigation method. We conduct experiments on two live web navigation benchmarks with zero-shot and fine-tuning settings. The results demonstrate the effectiveness of our proposed approach.",
+      "published": "2025-04-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2507.14293",
+      "title": "WebGuard: Building a Generalizable Guardrail for Web Agents",
+      "abstract": "The rapid development of autonomous web agents powered by Large Language Models (LLMs), while greatly elevating efficiency, exposes the frontier risk of taking unintended or harmful actions. This situation underscores an urgent need for effective safety measures, akin to access controls for human users. To address this critical challenge, we introduce WebGuard, the first comprehensive dataset designed to support the assessment of web agent action risks and facilitate the development of guardrails for real-world online environments. In doing so, WebGuard specifically focuses on predicting the outcome of state-changing actions and contains 4,939 human-annotated actions from 193 websites across 22 diverse domains, including often-overlooked long-tail websites. These actions are categorized using a novel three-tier risk schema: SAFE, LOW, and HIGH. The dataset includes designated training and test splits to support evaluation under diverse generalization settings. Our initial evaluations reveal a concerning deficiency: even frontier LLMs achieve less than 60% accuracy in predicting action outcomes and less than 60% recall in lagging HIGH-risk actions, highlighting the risks of deploying current-generation agents without dedicated safeguards. We therefore investigate fine-tuning specialized guardrail models using WebGuard. We conduct comprehensive evaluations across multiple generalization settings and find that a fine-tuned Qwen2.5VL-7B model yields a substantial improvement in performance, boosting accuracy from 37% to 80% and HIGH-risk action recall from 20% to 76%. Despite these improvements, the performance still falls short of the reliability required for high-stakes deployment, where guardrails must approach near-perfect accuracy and recall.",
+      "published": "2025-07-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    }
+  ],
+  "excluded_later": [
+    {
+      "arxiv_id": "2510.19838",
+      "title": "Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory",
+      "published": "2025-10-18",
+      "source": "cited"
+    }
+  ],
   "claims": {
     "stem": "577",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "WebOperator pioneers a redefinition of web environments by extending the notions of state (temporary and persistent) and actions (safe and destructive).",
-        "claim": "Introduces a novel action classification for tree search in web environments that partitions state into temporary vs. persistent and actions into safe vs. destructive, enabling the search to reason about risk and reversibility.",
+        "quote": "a robust backtracking mechanism that verifies the feasibility of previously visited paths before replaying them, preventing unintended side effects.",
+        "source_hint": "Abstract",
+        "claim": "WebOperator introduces a speculative backtracking mechanism that, before replaying a previously executed action sequence to restore a prior tree-search state, first replays the path in a sandboxed environment and validates that the resulting state snapshot matches the stored one; if mismatched, the path is aborted to avoid corrupting the main environment.",
+        "core_mechanism": "Speculative execution of the backtrack path in a sandbox, followed by snapshot comparison against the stored target-node state; abort if snapshots diverge — enabling reliable backtracking in non-deterministic web environments where DOM mutations, async updates, or navigation effects could otherwise make replay unreliable.",
+        "claimed_gain": "Reliable backtracking in non-deterministic, partially observable web environments, enabling tree search to explore alternative branches without corrupting the main execution state.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Tree-search-based LLM agents operating in realistic, partially observable web environments (e.g., WebArena, WebVoyager) where some actions irreversibly modify server-side state.",
+        "setting": "Web automation tasks on WebArena and WebVoyager; LLM-based agents operating in browser environments with non-deterministic DOM/network behavior; any model family (GPT-4o used).",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "Dynamic adaptation of the action space at each step based on the current observation, along with validation of generated actions to reject those that are invalid or have no meaningful effect.",
-        "claim": "Proposes dynamic, observation-conditional adaptation of the action space during tree search, coupled with pre-execution validation to filter out invalid or no-effect actions.",
+        "quote": "Pre- and post-execution heuristics to identify potentially destructive actions based solely on observable content. ... Efficient traversal via a best-first search strategy that prioritizes safe, reversible actions early and defers destructive actions, replacing costly random-rollout methods like MCTS.",
+        "source_hint": "Introduction ¶5 (items d–e)",
+        "claim": "WebOperator classifies web actions into safe (reversible, temporary-state only) and destructive (persistent-state-modifying) using heuristics operating solely on observable DOM/page content, and integrates this classification into a best-first tree-search traversal that prioritizes safe actions and defers destructive ones.",
+        "core_mechanism": "Pre-execution heuristics that inspect the DOM/content of the current page to flag actions like form submissions, deletions, or logouts as potentially destructive; post-execution heuristics that detect persistent state changes. A best-first search scoring function ranks candidate actions by both reward estimates and a safety penalty that defers destructive actions, avoiding costly MCTS-style random rollouts.",
+        "claimed_gain": "Safe exploration in environments with irreversible actions; avoids prematurely executing destructive actions that would invalidate previously visited states and block alternative-path exploration.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Tree-search web agents; prior methods (LM-TS, LA-TS, WebPilot, Branch-n-Browse, WebRollback) all use a static action space without validation.",
-        "quote_verified": true
+        "setting": "Web automation tasks on WebArena and WebVoyager; tree-search agents operating in realistic web environments with form submissions, deletions, logouts, and other persistent-state-modifying actions; GPT-4o.",
+        "quote_verified": false
       },
       {
         "claim_id": "C03",
-        "quote": "Variation of the LLM input context to generate diverse candidate actions, combined with consolidation of redundant actions to ensure meaningful exploration.",
-        "claim": "Introduces context variation (multiple reasoning formulations) during action generation and post-generation merging of semantically equivalent actions to reduce redundancy in tree search.",
+        "quote": "Variation of the LLM input context to generate diverse candidate actions, combined with consolidation of redundant actions to ensure meaningful exploration. ... Dynamic adaptation of the action space at each step based on the current observation, along with validation of generated actions to reject those that are invalid or have no meaningful effect.",
+        "source_hint": "Introduction ¶5 (items a–b)",
+        "claim": "WebOperator improves action-generation quality for tree search by (1) dynamically adapting the action space per step based on the current observation, (2) prompting the LLM with multiple varied formulations of the context to elicit diverse candidate actions, (3) validating generated actions pre-execution via rule-based checks and URL-existence tests to filter out invalid ones, and (4) merging semantically equivalent actions to reduce redundant exploration.",
+        "core_mechanism": "Context variation: generating action candidates by querying the LLM with multiple distinct reformulations of the current page state. Validation: rule-based analysis (e.g., rejecting go_back on a start page, rejecting clicks on disabled/non-existent elements) plus simple URL-existence checks applied pre-execution. Merging: consolidating actions that lead to semantically equivalent outcomes before adding them to the search frontier.",
+        "claimed_gain": "Higher-quality and more diverse action candidates per tree node, reducing wasted computation on invalid or redundant branches and improving search efficiency.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Tree-search web agents; all prior methods lack both context variation and action merging (Table 1).",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "Reliable backtracking using speculative execution and snapshot validation, allowing previously executed actions to be replayed or aborted without corrupting the main environment.",
-        "claim": "Proposes a speculative backtracking mechanism that verifies the feasibility of previously visited paths by replaying actions in a sandboxed context before committing to the main environment, preventing corruption from non-deterministic state changes.",
-        "claim_type": "method",
-        "strength": "first",
-        "setting": "Non-deterministic web environments where naive backtracking (re-executing previously taken actions) can fail due to asynchronous DOM updates, mutations, or navigation side effects; all prior tree-search web agents assume deterministic reversibility.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "Pre- and post-execution heuristics to identify potentially destructive actions based solely on observable content.",
-        "claim": "Introduces heuristics that detect potentially destructive (persistent-state-altering) actions from observable page content alone, before and after execution, to guide safe scheduling.",
-        "claim_type": "method",
-        "strength": "first",
-        "setting": "Tree-search web agents; prior methods (LM-TS, LA-TS, WebPilot, etc.) assume all actions are reversible and have no mechanism for identifying or handling destructive actions.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C06",
-        "quote": "Efficient traversal via a best-first search strategy that prioritizes safe, reversible actions early and defers destructive actions, replacing costly random-rollout methods like MCTS.",
-        "claim": "Proposes a best-first tree-search strategy that ranks actions by both reward estimates and safety, prioritizing safe reversible actions and deferring destructive ones, as an efficient alternative to MCTS rollouts.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Tree-search for web automation; replaces MCTS-based exploration (used in prior work like WebPilot, LA-TS) with a more efficient best-first traversal under computational constraints.",
-        "quote_verified": true
+        "setting": "Web automation tasks on WebArena and WebVoyager; LLM-based tree-search agents where action proposal quality directly determines search efficiency; model-agnostic but demonstrated with GPT-4o.",
+        "quote_verified": false
       }
     ],
+    "excluded_performance_only": [
+      "On WebArena, WebOperator achieves state-of-the-art performance with gpt-4o, achieving a 54.56% success rate (Abstract) — this is a result claim tied to the mechanisms above, not a standalone conceptual contribution."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 6,
-    "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "a5f049a0481dbe7c"
+    "n_claims": 3,
+    "quote_verified_rate": 0.3333333333333333,
+    "prompt_version": "claims_v2",
+    "input_hash": "48545e73ac6374d7"
   },
   "verdicts": {
     "stem": "577",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "C01 claims a novel action classification that partitions state into temporary vs. persistent and actions into safe vs. destructive for tree search. P05 (WebGuard) is the closest candidate — it focuses on predicting the outcome of state-changing actions and assessing action risks, which is related to the safe/destructive distinction. However, P05 is a guardrail/dataset work, not a tree-search method; it does not operate within a tree-search framework, does not partition state into temporary/persistent, and does not use the classification to guide search. P01 (WebRollback) deals with rollback but does not classify actions. P04 and P06 do tree search but without any action/state classification into safe/destructive and temporary/persistent. The specific taxonomy for tree-search reasoning about risk and reversibility appears novel.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P04",
+            "candidate_quote": "We enhance web agents with an explicit rollback mechanism, enabling the agent to revert back to a previous state in its navigation trajectory. This mechanism gives models the flexibility to directly control the search process, leading to an effective and efficient web navigation method.",
+            "does_what": "Introduces an explicit rollback mechanism for web agents, allowing them to revert to a prior state in the navigation trajectory by replaying the action sequence, giving the model direct control over the search process.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "We propose an inference-time search algorithm for LM agents to explicitly perform exploration and multi-step planning in interactive web environments. Our approach is a form of best-first tree search that operates within the actual environment space.",
+            "does_what": "Best-first tree search for LM agents in web environments, performing exploration and multi-step planning. As a tree search method it inherently involves state management and revisiting nodes, but the abstract does not describe any rollback or state-restoration mechanism, let alone sandboxed speculative validation.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P04 (WebRollback) is the closest candidate: it explicitly introduces a rollback mechanism for web agents, which is the same problem space as C01's backtracking. However, P04's abstract describes a generic rollback — reverting to a previous state by replaying the action trajectory — without any mention of sandboxed speculative execution, snapshot comparison, or abort-on-mismatch logic. The core mechanism C01 claims is specifically the sandbox-based validation layer on top of backtracking, which P04 does not describe. P03 (Tree Search) does best-first tree search, which may involve revisiting states, but the abstract gives no indication of any backtracking mechanism at all, speculative or otherwise. No candidate covers the specific sandbox-validated backtracking mechanism. However, P04 clearly anticipates the broader concept of rollback/backtracking in web agents, so the claim cannot stand as wholly 'supported.'",
+        "verdict": "unclear",
+        "residual_novelty": "The sandbox-based speculative validation layer: replaying the backtrack path in a sandboxed environment, comparing the resulting state snapshot against the stored target-node state, and aborting on mismatch to avoid corrupting the main environment. WebRollback introduced rollback but did not address the non-determinism problem (DOM mutations, async updates, navigation side effects) that makes naive replay unreliable.",
+        "confidence": "medium",
+        "required_repositioning": "The claim should be narrowed from 'introduces a speculative backtracking mechanism' to 'introduces a sandbox-validated backtracking mechanism that handles non-deterministic web environments.' Suggested revised wording: 'While prior work (WebRollback) introduced explicit rollback for web agents, WebOperator is the first to address the reliability problem in non-deterministic environments by validating backtrack paths in a sandbox before replaying them in the live environment, aborting when state snapshots diverge.'",
+        "evidence_ids": [
+          "P04",
+          "P03"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "C02 claims dynamic, observation-conditional adaptation of the action space during tree search with pre-execution validation. No candidate describes anything like this. P06 uses best-first tree search but with a static action space. P04 (Branch-and-Browse) uses tree-structured reasoning and memory but does not mention dynamic action space adaptation or pre-execution validation. P01, P02, P03, and P05 are about rollback, reward models, data collection, and guardrails respectively — none address action space adaptation during tree search. The combination of observation-conditional action space dynamics and pre-execution validation is absent from all candidates.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P05",
+            "candidate_quote": "WebGuard specifically focuses on predicting the outcome of state-changing actions and contains 4,939 human-annotated actions from 193 websites.",
+            "does_what": "Builds a dataset and approach for predicting the outcome of state-changing (potentially destructive) web actions — classifying actions by risk. This is a guardrail/classification system for web agent safety.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most existing LM agent designs.",
+            "does_what": "Best-first tree search for LM web agents. Provides the search infrastructure that C02 integrates safety classification into, but does not itself classify actions as safe/destructive or use safety penalties in the scoring function.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P05 (WebGuard) addresses the problem of predicting outcomes of state-changing actions — conceptually related to the safe/destructive classification in C02. However, WebGuard's abstract describes a dataset-driven guardrail approach (human-annotated actions for risk prediction), not the heuristic DOM-based pre-execution classification that C02 claims. More importantly, WebGuard does not mention integration into a best-first tree search with a safety-penalized scoring function. P03 (Tree Search) provides the best-first search framework but says nothing about classifying actions by safety or deferring destructive ones. Each candidate covers one wing of C02 (risk classification, tree search) but neither covers the specific integration: pre-execution DOM heuristics + post-execution detection + safety-penalized best-first scoring. The claim has genuine novelty in the synthesis, but the individual components have precedent.",
+        "verdict": "unclear",
+        "residual_novelty": "The integration axis: (1) lightweight DOM-based heuristics (not a trained classifier) that operate pre-execution to flag destructive actions, (2) post-execution detection of persistent state changes, and (3) a unified best-first search scoring function that balances reward estimates against a safety penalty to defer destructive actions — all working together in a single tree-search traversal policy.",
+        "confidence": "medium",
+        "required_repositioning": "Scope the claim to the integration, not the individual ideas. Suggested revised wording: 'WebOperator unifies action-safety classification with tree-search traversal by introducing lightweight DOM-based heuristics that flag destructive actions pre-execution and a safety-aware scoring function that defers them during best-first search — integrating risk awareness directly into the search policy rather than treating it as a separate guardrail.'",
+        "evidence_ids": [
+          "P05",
+          "P03"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "C03 claims context variation (multiple reasoning formulations) during action generation and post-generation merging of semantically equivalent actions to reduce redundancy in tree search. None of the six candidates mention anything about generating actions under multiple reasoning formulations or merging semantically equivalent actions. P04, P06 do tree search but without these mechanisms. P01-P03 and P05 are on unrelated topics (rollback, reward models, data collection, guardrails). The claimed techniques are absent from the pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "C04 claims speculative backtracking that verifies previously visited paths by replaying actions in a sandboxed context before committing to the main environment. P01 (WebRollback) is about explicit rollback mechanisms — 'enabling the agent to revert back to a previous state in its navigation trajectory.' However, P01's abstract describes straightforward rollback, not speculative verification via sandboxed replay before committing. It does not mention sandboxing, replay validation, or handling non-deterministic state changes. The speculative sandbox-verification mechanism is a specific refinement beyond simple rollback. No other candidate is close.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C05",
-        "reasoning": "C05 claims heuristics that detect potentially destructive (persistent-state-altering) actions from observable page content alone, before and after execution, to guide safe scheduling. P05 (WebGuard) directly anticipates the core idea: its abstract states it 'specifically focuses on predicting the outcome of state-changing actions' using a dataset of '4,939 human-annotated actions from 193 websites.' This is fundamentally the same as detecting destructive/persistent-state-altering actions from page content. The difference is that C05 applies this detection to guide scheduling in tree search, whereas P05 frames it as a general guardrail. Under the instruction to be generous about wording, the detection mechanism itself is anticipated by P05; C05 narrows the contribution to the tree-search scheduling application.",
-        "setting_match": "matched",
-        "verdict": "narrowed",
-        "matched_ids": [
-          "P05"
+        "comparisons": [
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "We propose an inference-time search algorithm for LM agents to explicitly perform exploration and multi-step planning in interactive web environments. Our approach is a form of best-first tree search that operates within the actual environment space.",
+            "does_what": "Best-first tree search for LM agents. The abstract describes the search algorithm at a high level — exploration and planning — but gives no detail about how action candidates are generated, validated, or deduplicated.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
         ],
-        "evidence": "specifically focuses on predicting the outcome of state-changing actions and contains 4,939 human-annotated actions from 193 websites"
-      },
-      {
-        "claim_id": "C06",
-        "reasoning": "C06 claims a best-first tree-search strategy that ranks actions by both reward estimates and safety, prioritizing safe actions and deferring destructive ones, as an alternative to MCTS rollouts. P06 (Tree Search for Language Model Agents) explicitly proposes 'a form of best-first tree search that operates within the actual environment space' as an alternative to other exploration strategies including MCTS. This anticipates the best-first tree search architecture and the positioning as an MCTS alternative. However, P06's abstract does not mention safety-aware ranking — it does not describe ranking by both reward and safety or prioritizing safe/reversible actions over destructive ones. The specific safety-aware ranking and destructive-action deferral is the narrowing contribution.",
-        "setting_match": "matched",
-        "verdict": "narrowed",
-        "matched_ids": [
-          "P06"
-        ],
-        "evidence": "Our approach is a form of best-first tree search that operates within the actual environment space, and is complementary with most…"
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P03 is the only candidate that could plausibly overlap with C03's mechanism, since it also does tree search for web agents. However, P03's abstract says nothing about any of the four specific techniques C03 claims: (1) dynamic action-space adaptation, (2) context variation prompting (multiple reformulations to elicit diverse candidates), (3) pre-execution rule-based validation and URL-existence checks, or (4) semantic merging of equivalent actions. The abstract describes best-first tree search at the architectural level without discussing action proposal quality. None of the other candidates (P01 data collection, P02 reward models, P04 rollback, P05 guardrails) are relevant to action-generation improvements. Based on the evidence available, no candidate covers the core mechanism.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P03"
+        ]
       }
     ],
-    "pool_adequacy": "adequate",
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Go-Browse is about data collection through structured exploration (graph search for gathering training trajectories), not about the agent execution mechanisms claimed in C01–C03. Different task: data collection vs. agent action generation/backtracking."
+      },
+      {
+        "candidate_id": "P02",
+        "why_not_comparable": "Web-Shepherd proposes a process reward model (PRM) for evaluating web navigation trajectories at the step level. This is a reward-modeling contribution, not about backtracking mechanisms, action-safety classification integrated into search, or action-generation quality improvements. Different mechanism entirely."
+      }
+    ],
+    "pool_adequacy": "thin",
     "repairs": {
       "unknown_claim_id": 0,
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 2,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 2,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 6,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 2,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 1,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 2
     },
-    "n_judged": 6,
-    "novelty_support": 0.8333333333333334,
-    "anticipated_rate": 0.0,
-    "pool_adequacy": "adequate",
-    "n_candidates": 6
+    "n_decided": 1,
+    "n_unclear": 2,
+    "unclear_rate": 0.6666666666666666,
+    "novelty_support": 1.0,
+    "overlap_rate": 0.0,
+    "assessable": true,
+    "pool_adequacy": "thin",
+    "n_candidates": 5
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

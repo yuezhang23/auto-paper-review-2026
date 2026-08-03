@@ -105,16 +105,22 @@ leniency in the table above is not the model failing to notice problems — the 
 them, and the number does not follow. Full report:
 `results/p02_e2_score_recovery/sr-22/report.md`.
 
-**p01 · 2.2 — the novelty gate is sound and the pool is not.** 102 novelty claims across 22
-papers; 6 were anticipated by work the paper itself cites, and the individual verdicts read
-well. But 14 of 22 papers scored maximum support, so there is almost no variance for an
-originality score to track and every correlation lands near zero for that reason rather than
-because the scores are unrelated to novelty. The cause is the candidate pool: it drew **0**
-retrieved candidates corpus-wide, because the reviews were generated with Module 3 off, so
-it is built entirely from each paper's own citations — and a paper does not cite the work
-that scoops it. Running the corpus with retrieval enabled is the fix and needs no code
-change. Until then the `anticipated` verdicts are the usable output and the rates are not.
-Full report: `results/p01_e2_novelty_gate/gate-22/report.md`.
+**p01 · 2.2 — the first implementation was wrong, and the correction is instructive.** Built
+from the paper alone, it used three tags and repaired every unsupported verdict toward
+`novel`. The authors' released prompt says the opposite — *if the evidence gate is not met, do
+not output `supported`; downgrade to `unclear`* — so absence of evidence was being scored as
+evidence of novelty, which drove 14 of 22 papers to maximum support. The gate now implements
+their four conservative tags, extracts the target's own task/dataset/metric so the
+comparability gate has both sides, promotes the paper's actual baselines into the pool, and
+excludes work published after submission. Every verdict is written out with both sides quoted
+in `results/p01_e2_novelty_gate/matrix/<paper>.md`. Read `p01_e2_novelty_gate/REFERENCE.md`
+first — it quotes the contract and lists where we deviate and why. Corrected result on the 22-paper corpus: **78% of claims come back `unclear`** and only
+7 of 22 papers have any claim that can be decided at all — none of them on a fully confirmed
+comparability gate. That is the conservative rule working, and it is a statement about the
+candidate pool rather than about the papers: retrieval was off, so the pool is each paper's
+own citations, and abstracts rarely name the benchmark the gate needs. Re-adjudicating every
+paper a second time agrees on 81% of claims, which bounds how much any of it can mean.
+Headline numbers: `results/p01_e2_novelty_gate/gate-22/report.md`.
 
 ## Charts
 

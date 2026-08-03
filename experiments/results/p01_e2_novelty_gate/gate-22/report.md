@@ -8,20 +8,25 @@
 
 ## How to read this report
 
-Three steps run per paper, none of which look at any review:
+Four steps run per paper, none of which look at any review:
 
-1. **Extract claims.** One LLM call reads the paper's abstract and introduction and transcribes the novelty claims *the authors themselves make*, each with a verbatim quote and the setting it is claimed in. It is a transcriber, not a reviewer: it does not judge, and it does not invent claims the paper never made.
-2. **Build the candidate pool.** The paper's own References section is parsed and every entry with an inline arXiv id is resolved to a title and abstract. Where a cached Module 3 retrieval exists, those neighbours are merged in first. No LLM call.
-3. **Adjudicate.** One LLM call puts every claim next to the whole pool and returns a verdict per claim, with its reasoning written *before* the verdict.
+1. **Extract the setting.** One LLM call records the paper's own task, datasets, primary metric and the baselines it runs against. The comparability gate compares *two* settings, so it cannot be applied without this half of it.
+2. **Build the candidate pool.** The References section is parsed and every entry with an inline arXiv id is resolved to title, abstract and publication date. Works named as baselines lead the pool — their setting is matched by construction. Works published after the target's submission are excluded: they cannot have anticipated it. No LLM call.
+3. **Extract claims.** One LLM call transcribes at most three novelty claims *the authors themselves make*, from Title/Abstract/Introduction/Conclusion, each with a verbatim quote and the **core mechanism** another paper would have to also do. Performance-only claims are excluded: "we score 4 points higher" is a result, not a novelty.
+4. **Adjudicate.** One LLM call weighs every claim against the pool candidate by candidate, setting three comparability criteria per candidate before naming a tag.
 
-The three verdicts:
+**The comparability gate.** A candidate counts as overlap evidence only if it shares the target's task, dataset and primary metric. We show the judge abstracts, which usually do not name a benchmark, so each criterion is `yes`/`no`/`unknown`: the task must positively match, and neither other criterion may positively *mismatch*. Each verdict records whether its evidence was **fully** confirmed (all three `yes`) or **partly** (task confirmed, the rest unknown). A candidate that fails the gate is recorded as background context, never as evidence.
 
-- **`novel`** — no work in the pool does this in a matched setting. Note what this does *not* say: it means "not anticipated by work this paper knows about".
-- **`narrowed`** — a listed work does the general thing; the claim survives only under a restriction the paper does not foreground.
-- **`anticipated`** — a listed work already does this, in a setting that matches. The judge must name the work; a verdict with nothing to point at is rejected.
-- **`unjudged`** — the judge returned nothing for this claim. Excluded from the denominator rather than counted either way.
+**The four verdicts**, DeepReviewer's conservative tags:
 
-Per paper, **`novelty_support = (novel + ½·narrowed) / judged`** — the share of the paper's own novelty that survived contact with its prior work. A `narrowed` claim counts half: it survived, but only under a caveat the paper does not make.
+- **`supported`** — directly comparable work was examined and does not cover the claim's core mechanism. A positive finding, not a default.
+- **`partially_overlapping`** — comparable work overlaps AND a named residual novelty axis remains.
+- **`substantially_overlapped`** — comparable work already covers the core mechanism. The judge must name the work.
+- **`unclear`** — mandatory when the evidence is insufficient or contradictory. This is a statement about our candidate pool, not about the paper.
+
+**The rule that governs all four**, quoted from the authors' released prompt: *if the evidence gate is not met, do not output `supported`; downgrade to `unclear` or overlap tags.* Every repair this code makes moves away from `supported`, never toward it, and each is counted below. The first version of this package inverted that rule — it repaired unsupported verdicts toward `novel` "in the paper's favour" — which turned thin pools into novel papers and drove 14 of 22 papers to maximum support.
+
+Per paper, **`novelty_support = (supported + ½·partially_overlapping) / decided`**. `unclear` is excluded from **both** numerator and denominator, so a paper nothing could be decided about has *no* support value rather than a perfect one.
 
 **No verified 1-10 score is manufactured from this.** Mapping a support fraction onto the rubric's scale would make the mapping, not the evidence, do the work. The evidence stays on its own scale and the check is a *relationship*: does a higher originality score correspond to claims that actually held up?
 
@@ -47,77 +52,95 @@ Per paper, **`novelty_support = (novel + ½·narrowed) / judged`** — the share
 | corpus | 22 papers from `samples` |
 | papers | `6`, `9`, `14`, `16`, `23`, `25`, `26`, `30`, `31`, `32`, `505`, `506`, `532`, `539`, `546`, `557`, `558`, `566`, `572`, `575`, `577`, `585` |
 | model | claims + adjudication: `deepseek:deepseek-v4-pro @ https://api.deepseek.com` |
-| code | `e618c97 *(working tree had uncommitted changes)*` |
+| code | `6103c42 *(working tree had uncommitted changes)*` |
 | started | 2026-08-02T19:35:35Z |
 | python | 3.12.0 |
 | gate cost | 2 LLM calls × 22 papers = 44 calls, **arm-independent** (paid once; every arm is checked for free) |
-| prompt versions | `claims`: `claims_v1`, `adjudicate`: `adjudicate_v1` |
+| prompt versions | `setting`: `setting_v1`, `claims`: `claims_v2`, `adjudicate`: `adjudicate_v2` |
 | thresholds | over-credit = originality ≥ 8 with support ≤ 0.4; under-credit = originality ≤ 4 with support ≥ 0.8 |
 
 ## What the gate found
 
-- **102 novelty claims** across 22 papers. **6** were anticipated by work the paper itself cites and **8** held only in a narrowed form.
-- Mean novelty support: **0.91**.
-- Candidate pool: 400 cited works and 0 retrieved ones, corpus-wide.
-- **Judge repairs: 0.** Protocol health, not a result. Counts verdicts naming a candidate that does not exist, missing verdicts, and duplicates — all repaired in the paper's favour, so a hallucinating judge cannot manufacture an `anticipated`.
-- **Claim quotes found verbatim in the paper: 86%.** Also protocol health. A falling rate means the extractor is paraphrasing the authors rather than transcribing them.
-- Papers where the judge itself called the pool thin or unusable: **11** (16, 23, 26, 505, 506, 532, 557, 572, 575, 6, 9).
+- **64 novelty claims** across 22 papers → **14 supported**, **0 partially overlapping**, **0 substantially overlapped**, **50 unclear**.
+- **14 claims were decidable** at all; 15 papers had none and carry no support value (16, 23, 25, 26, 30, 505, 532, 539, 546, 557, 566, 572, 575, 6, 9).
+- Mean novelty support over assessable papers: **1.00**.
+- **0 of 14** decided verdicts rest on a **fully confirmed** gate (task, dataset and metric all positively matched); the rest matched on task with the other criteria unknown from the candidate's abstract.
+- Candidate pool: 318 cited works and 0 retrieved ones, corpus-wide. **44 of 294** baselines the papers actually run against were located and promoted to the front of their pool.
+- **3 candidates excluded as published after the target's submission** — they could not have anticipated it.
+- **Judge repairs: 11.** Protocol health, not a result. Verdicts naming a candidate that does not exist, missing or duplicate verdicts, an overlap claim with nothing comparable to point at, and `supported` without examined comparable work. Every repair moves **away from `supported`**, never toward it — so neither a hallucinating judge nor an empty pool can manufacture a novelty finding.
+- **Claim quotes found verbatim in the paper: 87%.** Also protocol health. A falling rate means the extractor is paraphrasing the authors rather than transcribing them.
+- Papers where the judge itself called the pool thin or unusable: **16** (16, 23, 25, 26, 30, 506, 532, 539, 546, 557, 566, 572, 575, 577, 6, 9).
 
-> **The check does not discriminate on this corpus — read the per-paper verdicts, not the rates.**
+> **The evidence does not support a corpus-level rate. Read the per-paper verdicts.**
 >
-> 14 of 22 papers scored the maximum support: not one of their novelty claims was anticipated by anything in their pool. With almost no variance in the evidence, there is nothing for an originality score to track, and every correlation below is near zero for *that* reason rather than because the scores are unrelated to novelty.
+> **78% of claims came back `unclear`**, and only 7 of 22 papers had any claim that could be decided at all. Of the 14 decided, **0 rest on a fully confirmed comparability gate** — the rest matched on task alone, with dataset and metric unknown from the candidate's abstract. The assessable papers then all landed at the same value, so there is no variance for an originality score to track and every correlation below is near zero for *that* reason.
 >
-> The cause is the candidate pool. It drew **0 retrieved candidates** across the whole corpus against 400 cited ones, because these reviews were generated with Module 3 retrieval switched off — so the pool is built entirely from each paper's own citations, and a paper's citations are the prior work its authors already positioned against. Re-running the corpus with retrieval enabled is the fix and needs no code change: `evidence.py` merges cached `ranked_papers` automatically.
+> This is the conservative rule working as specified, not a failure: `unclear` is mandatory when the evidence is insufficient, and on this pool it usually is. The cause is the pool. It drew **0 retrieved candidates** corpus-wide against 318 cited ones, because these reviews were generated with Module 3 retrieval switched off — so it is built from each paper's own citations, which are the prior work its authors already positioned against, and abstracts rarely state the benchmark the gate needs. Two fixes, neither needing a code change here: re-run the corpus with retrieval enabled (`evidence.py` merges cached `ranked_papers` automatically), and give the judge candidate full text rather than abstracts.
 
 ### Per paper
 
-_Sorted by support, least-supported first. **claims** = novelty claims the paper makes; **candidates** = prior works it was judged against; **novel / narrowed / anticipated** = the verdicts; **pool** = the judge's own assessment of whether the candidate set was rich enough to decide anything._
+_Sorted by support, least-supported first. Each paper links to its full **Novelty Verification & Related-Work Matrix**, where both sides of every verdict are quoted. **candidates** shows the pool size with the number of the paper's own baselines in it; **pool** is the judge's own assessment of whether the candidate set was rich enough to decide anything._
 
-| paper | claims | candidates | novel | narrowed | anticipated | support | pool |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 31 | 6 | 15 | 3 | 0 | 3 | 0.50 | adequate |
-| 14 | 2 | 32 | 1 | 1 | 0 | 0.75 | adequate |
-| 25 | 6 | 40 | 4 | 1 | 1 | 0.75 | adequate |
-| 566 | 4 | 17 | 2 | 2 | 0 | 0.75 | adequate |
-| 32 | 5 | 40 | 4 | 0 | 1 | 0.80 | adequate |
-| 585 | 5 | 16 | 4 | 0 | 1 | 0.80 | adequate |
-| 30 | 6 | 40 | 4 | 2 | 0 | 0.83 | adequate |
-| 577 | 6 | 6 | 4 | 2 | 0 | 0.83 | adequate |
-| 6 | 5 | 24 | 5 | 0 | 0 | 1.00 | thin |
-| 9 | 6 | 15 | 6 | 0 | 0 | 1.00 | thin |
-| 16 | 3 | 10 | 3 | 0 | 0 | 1.00 | thin |
-| 23 | 6 | 18 | 6 | 0 | 0 | 1.00 | thin |
-| 26 | 5 | 3 | 5 | 0 | 0 | 1.00 | thin |
-| 505 | 5 | 24 | 5 | 0 | 0 | 1.00 | thin |
-| 506 | 4 | 3 | 4 | 0 | 0 | 1.00 | thin |
-| 532 | 5 | 21 | 5 | 0 | 0 | 1.00 | thin |
-| 539 | 3 | 24 | 3 | 0 | 0 | 1.00 | adequate |
-| 546 | 4 | 21 | 4 | 0 | 0 | 1.00 | adequate |
-| 557 | 4 | 2 | 4 | 0 | 0 | 1.00 | thin |
-| 558 | 4 | 22 | 4 | 0 | 0 | 1.00 | adequate |
-| 572 | 4 | 5 | 4 | 0 | 0 | 1.00 | thin |
-| 575 | 4 | 2 | 4 | 0 | 0 | 1.00 | thin |
+| paper | claims | candidates | supported | partial | overlapped | unclear | support | pool |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [14](../matrix/14.md) | 2 | 32 (6b) | 2 | 0 | 0 | 0 | 1.00 | adequate |
+| [31](../matrix/31.md) | 3 | 15 (2b) | 2 | 0 | 0 | 1 | 1.00 | adequate |
+| [32](../matrix/32.md) | 3 | 40 (6b) | 3 | 0 | 0 | 0 | 1.00 | adequate |
+| [506](../matrix/506.md) | 3 | 3 (0b) | 1 | 0 | 0 | 2 | 1.00 | thin |
+| [558](../matrix/558.md) | 3 | 22 (5b) | 2 | 0 | 0 | 1 | 1.00 | adequate |
+| [577](../matrix/577.md) | 3 | 5 (1b) | 1 | 0 | 0 | 2 | 1.00 | thin |
+| [585](../matrix/585.md) | 3 | 16 (1b) | 3 | 0 | 0 | 0 | 1.00 | adequate |
+| [6](../matrix/6.md) | 3 | 23 (3b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [9](../matrix/9.md) | 3 | 14 (5b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [16](../matrix/16.md) | 3 | 10 (0b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [23](../matrix/23.md) | 3 | 18 (0b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [25](../matrix/25.md) | 2 | 0 (0b) | 0 | 0 | 0 | 2 | n/a | unusable |
+| [26](../matrix/26.md) | 3 | 3 (0b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [30](../matrix/30.md) | 3 | 40 (8b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [505](../matrix/505.md) | 3 | 23 (3b) | 0 | 0 | 0 | 3 | n/a | adequate |
+| [532](../matrix/532.md) | 3 | 21 (0b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [539](../matrix/539.md) | 3 | 24 (3b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [546](../matrix/546.md) | 3 | 0 (0b) | 0 | 0 | 0 | 3 | n/a | unusable |
+| [557](../matrix/557.md) | 3 | 2 (1b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [566](../matrix/566.md) | 3 | 0 (0b) | 0 | 0 | 0 | 3 | n/a | unusable |
+| [572](../matrix/572.md) | 3 | 5 (0b) | 0 | 0 | 0 | 3 | n/a | thin |
+| [575](../matrix/575.md) | 3 | 2 (0b) | 0 | 0 | 0 | 3 | n/a | unusable |
 
 ### A worked example
 
-_What a single row above is made of._
+_What a single row above is made of. Full detail for every paper is under `results/p01_e2_novelty_gate/matrix/`._
 
-Paper `31` — *Captain Cinema: Towards Short Movie Generation*, 6 claims against 15 candidate works.
+Paper `9` — *Segment Any Events with Language*, 3 claims against 14 candidate works.
 
-| id | claim (as the paper states it) | type/strength | verdict | setting | matched |
+| id | claim (as the paper states it) | type/strength | verdict | gate basis | evidence |
 | --- | --- | --- | --- | --- | --- |
-| C01 | A two-stage framework for short movie generation that first produces a sequence of narrative keyframes (top-down planning) and then interpolates full … | method/first | **anticipated** | matched | P14 |
-| C02 | GoldenMem: a memory mechanism that selectively retains and compresses contextual information from past keyframes to preserve character and scene consi… | method/improvement | **novel** | none_close | — |
-| C03 | An interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) adapted to long-context video data for multi-scene cinematic generatio… | method/improvement | **novel** | adjacent | — |
-| C04 | Multi-shot interleaved conditioning for video generation — explicitly modeling cross-shot coherence, going beyond prior work that supports only single… | method/first | **anticipated** | matched | P09 |
-| C05 | Training movie generation models directly from entire full-length movies rather than from single-scene data. | task/first | **novel** | adjacent | — |
-| C06 | Explicit disentanglement of long-form video generation into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video compl… | method/improvement | **anticipated** | matched | P14 |
+| C01 | SEAL is the first framework to address Open-Vocabulary Event Instance Segmentation (OV-EIS), performing both event instance segmentation and open-voca… | task/first | **unclear** | none | — |
+| C02 | MHSG (Multimodal Hierarchical Semantic Guidance) is a novel multimodal learning framework that, together with a lightweight Multimodal Fusion Network,… | method/first | **unclear** | none | — |
+| C03 | Four curated benchmarks are introduced for OV-EIS, spanning coarse-to-fine label granularity and instance-level to part-level semantic granularity, fi… | resource/first | **unclear** | none | — |
 
-Support = (3 novel + ½·0 narrowed) / 6 judged = **0.50**.
+Support = (0 supported + ½·0 partial) / 0 decided = **n/a (nothing decidable)**  ·  3 unclear, excluded from both sides.
 
-The judge's reasoning for `C01` (**anticipated**), verbatim:
+### Verdict stability
 
-> P14 (MovieDreamer) proposes 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity.' Its approach 'utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering.' This is the same two-stage paradigm: top-down planning via keyframe-like visual tokens (narrative coherence), then bottom-up synthesis via diffusion. Setting matches: long-duration/movie-scale video generation from narrative descriptions, requiring multi-scene coherence.
+
+Every paper was adjudicated **twice on identical inputs**. The two runs agreed on **81%** of claims (52/64).
+
+_This bounds everything above._ The judge is sampled, not deterministic — v0's chat wrapper exposes no temperature — so a rate computed from one pass carries this much churn underneath it. Treat differences smaller than the disagreement rate as noise.
+
+| paper | claim | first run | second run |
+| --- | --- | --- | --- |
+| 14 | C01 | narrowed | unclear |
+| 14 | C02 | novel | unclear |
+| 506 | C02 | supported | unclear |
+| 505 | C01 | unclear | supported |
+| 505 | C02 | unclear | supported |
+| 505 | C03 | unclear | supported |
+| 32 | C01 | supported | partially_overlapping |
+| 32 | C02 | supported | unclear |
+| 32 | C03 | supported | unclear |
+| 558 | C02 | supported | unclear |
+| 558 | C03 | supported | unclear |
+| 577 | C03 | supported | unclear |
 
 ## Does the originality score track the evidence?
 
@@ -125,18 +148,21 @@ _Each row is a scorer's `originality` dimension across the same papers, compared
 
 | scorer | n | mean originality | r(originality, support) | over-credit rate | under-credit rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| v0 — unmodified pipeline | 22 | 6.59 [6.00, 7.14] | -0.216 [-0.584, 0.227] † | 0.0% [0.0%, 0.0%] | 9.1% [0.0%, 22.7%] |
-| p02 · 1.2 chain, 2 agents | 22 | 6.41 [6.00, 6.86] | 0.099 [-0.337, 0.499] † | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |
-| p02 · 1.2 chain, 4 agents | 21 | 6.33 [5.81, 6.95] | 0.277 [-0.176, 0.633] † | 0.0% [0.0%, 0.0%] | 4.8% [0.0%, 14.3%] |
-| p03 · 1.2 bias-controlled prompt | 22 | 6.95 [6.32, 7.50] | -0.265 [-0.618, 0.176] † | 0.0% [0.0%, 0.0%] | 4.5% [0.0%, 13.6%] |
-| p01 · 1.1 DeepReviewer-14B | 2 | 5.50 [5.00, 6.00] † | n/a (n=2) | 0.0% [0.0%, 0.0%] † | 0.0% [0.0%, 0.0%] † |
-| Human committee (real reviewers, aligned) | 21 | 4.57 [4.14, 5.00] | 0.046 [-0.394, 0.468] † | 0.0% [0.0%, 0.0%] | 33.3% [14.3%, 52.4%] |
+| v0 — unmodified pipeline | 7 | 6.14 [5.43, 7.00] † | n/a (n=7) | 0.0% [0.0%, 0.0%] † | 0.0% [0.0%, 0.0%] † |
+| p02 · 1.2 chain, 2 agents | 7 | 6.57 [5.86, 7.29] † | n/a (n=7) | 0.0% [0.0%, 0.0%] † | 0.0% [0.0%, 0.0%] † |
+| p02 · 1.2 chain, 4 agents | 6 | 6.00 [5.00, 6.83] † | n/a (n=6) | 0.0% [0.0%, 0.0%] † | 16.7% [0.0%, 50.0%] † |
+| p03 · 1.2 bias-controlled prompt | 7 | 7.29 [6.71, 7.86] † | n/a (n=7) | 0.0% [0.0%, 0.0%] † | 0.0% [0.0%, 0.0%] † |
+| p01 · 1.1 DeepReviewer-14B | 1 | 5.00 † | n/a (n=1) | 0.0% † | 0.0% † |
+| Human committee (real reviewers, aligned) | 6 | 4.17 [3.33, 5.00] † | n/a (n=6) | 0.0% [0.0%, 0.0%] † | 66.7% [33.3%, 100.0%] † |
 
 _Why some rows cover fewer than 22 papers — a paper is dropped from a row when that scorer has no `originality` score for it:_
 
-- `coreviewer4` (n=21) — stem `14` was lost to an un-retried failure in the dimension aligner
-- `deepreviewer14b_standard` (n=2) — the GPU run is still held; only the 2-paper fixture has been ingested
-- `human_committee` (n=21) — `human_ds.json` does not cover stem `32` (`eval/review_scoring.py` hardcodes `meta[200:]`)
+- `coreviewer2` (n=7) — no score recorded
+- `coreviewer4` (n=6) — stem `14` was lost to an un-retried failure in the dimension aligner
+- `debias_prompt` (n=7) — no score recorded
+- `deepreviewer14b_standard` (n=1) — the GPU run is still held; only the 2-paper fixture has been ingested
+- `human_committee` (n=6) — `human_ds.json` does not cover stem `32` (`eval/review_scoring.py` hardcodes `meta[200:]`)
+- `v0` (n=7) — no score recorded
 
 _**over-credit** = scored ≥ 8 on originality for a paper whose claims mostly did not survive (support ≤ 0.4). **under-credit** = scored ≤ 4 where they all did (support ≥ 0.8). While support stays as high as it is here, the over-credit column is empty **by construction** — no paper reaches the low-support side of the threshold — so a zero there is not evidence that no arm over-credits novelty. Only the under-credit column carries information in this run._
 
@@ -146,28 +172,17 @@ _These are the deliverable. A correlation at n=22 cannot resolve much; a list of
 
 | scorer | paper | direction | novelty support |
 | --- | --- | --- | --- |
-| v0 — unmodified pipeline | 23 | under-credit | 1.00 |
-| v0 — unmodified pipeline | 575 | under-credit | 1.00 |
 | p02 · 1.2 chain, 4 agents | 506 | under-credit | 1.00 |
-| p03 · 1.2 bias-controlled prompt | 575 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 31 | under-credit | 1.00 |
 | Human committee (real reviewers, aligned) | 506 | under-credit | 1.00 |
-| Human committee (real reviewers, aligned) | 532 | under-credit | 1.00 |
-| Human committee (real reviewers, aligned) | 539 | under-credit | 1.00 |
-| Human committee (real reviewers, aligned) | 557 | under-credit | 1.00 |
-| Human committee (real reviewers, aligned) | 575 | under-credit | 1.00 |
-| Human committee (real reviewers, aligned) | 577 | under-credit | 0.83 |
-| Human committee (real reviewers, aligned) | 585 | under-credit | 0.80 |
+| Human committee (real reviewers, aligned) | 577 | under-credit | 1.00 |
+| Human committee (real reviewers, aligned) | 585 | under-credit | 1.00 |
 
 ### Against the human control
 
 _Real reviewers scored the same papers on the same dimension, so they are the control: if their originality tracks the evidence and ours does not, the difference is about our scorer rather than about the gate. Δr is the arm's correlation minus the humans'; Steiger's test is the right one here because both correlations share the same evidence variable on the same papers._
 
-| arm | n | r(arm, evidence) | r(human, evidence) | Δr | Steiger p |
-| --- | --- | --- | --- | --- | --- |
-| v0 — unmodified pipeline | 21 | -0.236 [-0.606, 0.217] † | 0.046 [-0.394, 0.468] † | -0.282 | 0.299 |
-| p02 · 1.2 chain, 2 agents | 21 | 0.085 [-0.360, 0.499] † | 0.046 [-0.394, 0.468] † | +0.040 | 0.857 |
-| p02 · 1.2 chain, 4 agents | 20 | 0.272 [-0.194, 0.638] † | 0.141 [-0.322, 0.549] † | +0.131 | 0.664 |
-| p03 · 1.2 bias-controlled prompt | 21 | -0.268 [-0.627, 0.185] † | 0.046 [-0.394, 0.468] † | -0.314 | 0.209 |
+_(not computable — no human originality scores)_
 
 ## Caveats
 

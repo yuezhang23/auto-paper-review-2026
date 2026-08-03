@@ -1,122 +1,254 @@
 {
   "stem": "546",
   "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-tuning LLMs",
+  "setting": {
+    "task": "Zeroth-order optimization for fine-tuning large language models: given a pre-trained LLM and a downstream NLP task (classification, QA, NLI), the method estimates gradients without backpropagation by using low-rank temporal subspace projections of zeroth-order gradient estimates, and updates model weights to minimize task loss.",
+    "datasets": [
+      "SST-2",
+      "CB",
+      "BoolQ",
+      "WIC",
+      "MultiRC",
+      "SQuAD",
+      "DROP",
+      "RTE"
+    ],
+    "primary_metric": "accuracy",
+    "other_metrics": [
+      "GPU memory usage",
+      "wall-clock time"
+    ],
+    "baselines": [
+      {
+        "name": "FT",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "ZERO-SHOT",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "MeZO",
+        "citation": "(Malladi et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SubZO",
+        "citation": "(Yu et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LOZO",
+        "citation": "(Chen et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MeZO-m",
+        "citation": "(Malladi et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SubZO-m",
+        "citation": "(Yu et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LOZO-m",
+        "citation": "(Chen et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ZO-AdamU",
+        "citation": "(Jiang et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MeZO-Adam",
+        "citation": "(Malladi et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SubZO-Adam",
+        "citation": "(Yu et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LOZO-Adam",
+        "citation": "(Chen et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TeZO-m",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "TeZO-Adam",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "FT",
+      "ZERO-SHOT",
+      "MeZO",
+      "SubZO",
+      "LOZO",
+      "MeZO-m",
+      "SubZO-m",
+      "LOZO-m",
+      "ZO-AdamU",
+      "MeZO-Adam",
+      "SubZO-Adam",
+      "LOZO-Adam"
+    ],
+    "evidence_quote": "We select recent advances of ZO and low-rank ZO methods on fine-tuning LLM tasks as baselines, including MeZO (Malladi et al., 2023), LOZO (Chen et al., 2024), SubZO (Yu et al., 2024), and their variants of momentum-based and Adam-based extensions in their works. We also compare ZO-AdamU (Jiang et al., 2024) which focuses on adaptivity. Similar to these works, we conducted tests on different models, including RoBERTa-large (Liu et al., 1907), OPT (Zhang et al., 2022), and LLaMA (Touvron et al., 2023). We select a total of 16 datasets for testing and compute the final average performance to fairly compare the overall efficiency of each method.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
-    "n_total": 21,
-    "n_kept": 21,
-    "n_cited": 21,
+    "n_total": 0,
+    "n_kept": 0,
+    "n_cited": 0,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 14,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [],
+  "excluded_later": [],
   "claims": {
     "stem": "546",
     "claims": [
       {
         "claim_id": "C01",
         "quote": "In this paper, we consider two factors together and propose a novel low-rank ZO estimator, TeZO, which captures the low-rankness across both the model and temporal dimension. Specifically, we represent ZO perturbations along the temporal dimension as a 3D tensor and employ Canonical Polyadic Decomposition (CPD) to extract each low-rank 2D matrix, significantly reducing the training cost.",
-        "claim": "TeZO is the first low-rank ZO estimator that jointly models low-rankness across two dimensions — the model (per-gradient) dimension and the temporal (across-iterations) dimension — by representing ZO perturbations as a 3D tensor and decomposing it via CPD.",
+        "source_hint": "Abstract",
+        "claim": "TeZO is a new low-rank ZO estimator that jointly exploits low-rankness of individual gradients and the fact that all gradients across training lie in a similar subspace, by modeling the full set of perturbations as a 3D tensor (model dims × time) and factorizing it via CPD.",
+        "core_mechanism": "ZO perturbations across T iterations are stacked into a 3D tensor of size m×n×T; Canonical Polyadic Decomposition (CPD) factorizes this into the sum of r rank-1 tensors. At each iteration t, only a temporal factor vector needs to be generated to extract a low-rank 2D perturbation matrix, reducing generation cost from O(√d·T) to O(√d + T).",
+        "claimed_gain": "Reduces training-time memory and computation by jointly compressing along both model and temporal dimensions, and naturally enables memory-efficient low-rank representations of optimizer states (e.g., momentum, Adam).",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Zeroth-order optimization for fine-tuning LLMs, where gradients exhibit both per-iteration low-rankness and across-iteration subspace similarity.",
+        "setting": "Zeroth-order fine-tuning of LLMs (OPT, LLaMA families); tasks include SST-2 and other GLUE/SuperGLUE benchmarks; standard ZO-SPSA perturbation regime with ρ perturbation rate.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
         "quote": "We introduce an auxiliary technique to dynamically select the rank for each layer to further reduce storage requirements. The dynamic rank assigns different rank coefficients to each layer based on the low-rank characteristics of its parameters, providing a fine-grained allocation scheme and effectively avoiding performance degradation caused by improper r.",
-        "claim": "A dynamic per-layer rank selection technique that assigns different rank coefficients to each layer based on its parameter low-rank characteristics, avoiding performance degradation from a single fixed rank.",
+        "source_hint": "Introduction (contributions bullet 2)",
+        "claim": "A per-layer dynamic rank selection technique that assigns different rank values r_l to each layer according to that layer's intrinsic low-rank characteristics, rather than using a single global rank.",
+        "core_mechanism": "For each layer l, a rank r_l is chosen based on the low-rank properties (singular value decay) of that layer's parameters, yielding fine-grained, layer-specific allocation instead of a uniform r across all layers.",
+        "claimed_gain": "Further reduces memory/storage requirements and prevents performance degradation from a poorly chosen global rank r.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Low-rank ZO estimation for fine-tuning LLMs, where layer-wise rank selection is applied.",
+        "setting": "Same LLM ZO fine-tuning setting as above; applies to models where different layers exhibit different degrees of low-rankness.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "TeZO can also be easily extended to the Adam variant while consuming less memory than MeZO-SGD, and requiring about only 35% memory of MeZO-Adam.",
-        "claim": "TeZO naturally extends to an Adam variant that uses less memory than MeZO-SGD and approximately 35% of the memory required by MeZO-Adam.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "ZO Adam optimization for fine-tuning LLMs; memory-constrained setting where prior low-rank ZO methods could not efficiently support Adam optimizer states.",
-        "quote_verified": false
-      },
-      {
-        "claim_id": "C04",
         "quote": "We prove that TeZO is an unbiased estimator of FO gradient, maintaining the comparable variance and convergence rate as existing ZO methods with less memory requirements.",
-        "claim": "TeZO is proven to be an unbiased estimator of the first-order gradient with variance and convergence rate comparable to existing ZO methods, while requiring less memory.",
+        "source_hint": "Introduction (contributions bullet 3)",
+        "claim": "TeZO is proven to be an unbiased estimator of the first-order gradient with variance and convergence rate comparable to existing ZO methods, but at lower memory cost.",
+        "core_mechanism": "The CPD-based 3D tensor factorization of ZO perturbations preserves the SPSA expectation properties (zero-mean isotropic perturbation), so E[TeZO estimator] = ∇f(w) and the variance bound matches that of standard SPSA / low-rank ZO, while the factorized representation reduces the per-iteration memory footprint.",
+        "claimed_gain": "Theoretical guarantee that the memory savings from temporal low-rank factorization do not come at the cost of statistical efficiency or convergence speed.",
         "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Zeroth-order optimization theoretical analysis, comparing estimator bias, variance, and convergence rates under the same assumptions as prior ZO methods.",
+        "strength": "first",
+        "setting": "General ZO stochastic optimization; non-convex smooth objectives; standard assumptions (L-smoothness, bounded variance); applies to the LLM fine-tuning setting.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "TeZO-Adam consumes less memory than MeZO-SGD, requiring about only 35% memory of MeZO-Adam (Figure 1c / Abstract). This is a quantitative result of the mechanism, not a separate conceptual claim.",
+      "Extensive experiments validate efficiency and SOTA-comparable performance — pure empirical validation statement.",
+      "TeZO-Adam achieves SOTA-comparable performance while requiring only the memory overhead of general ZO-SGD — this is the realized benefit, not a novel mechanism."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 4,
-    "quote_verified_rate": 0.75,
-    "prompt_version": "claims_v1",
-    "input_hash": "9280adcb71c78880"
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v2",
+    "input_hash": "e53df3f2c8496913"
   },
   "verdicts": {
     "stem": "546",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The claim describes a specific method: representing ZO perturbations as a 3D tensor and decomposing it via CPD (CANDECOMP/PARAFAC) to jointly capture low-rankness in both the per-gradient (model) dimension and the temporal (across-iterations) dimension. I examined every ZO-related candidate: P12 (low-rank structures for ZO fine-tuning) deals with low-rank gradient structure but the abstract mentions only capturing the low-rank gradient structure common in LLM fine-tuning, not a joint two-dimensional model with temporal subspace similarity via CPD. P21 (AdaZeta) uses tensor-train decomposition, a different tensor factorization, and does not claim joint model+temporal low-rankness. P14 (SubZero) uses random subspace low-rank perturbation, not structured CPD across two dimensions. P05 (LeZO) applies layer-wise sparsity, not tensor decomposition. No candidate proposes CPD-based ZO perturbation decomposition jointly across model and temporal dimensions.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate prior work was resolved for this paper. The candidate pool is empty. Under the comparability gate rules, an empty candidate pool does not license a 'supported' finding — 'supported' requires having examined directly comparable prior work and confirmed it does not cover the claim. The situation forces 'unclear': there is no evidence either way because there is no pool to judge against.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim is about dynamic per-layer rank selection in low-rank ZO estimation, assigning different rank coefficients per layer based on low-rank characteristics. The closest candidates are P12 (low-rank structures for ZO fine-tuning) and P15 (non-uniform low-rank properties of weight matrices via gradient subspace stabilization). P12's abstract does not mention per-layer adaptive rank selection. P15 studies how different LLM components exhibit varying levels of low-rankness and connects gradient dynamics to low-rank expressiveness, but it is not a ZO optimization method — it operates in a first-order setting studying gradient subspace stabilization. The setting mismatch (FO vs ZO) means it cannot anticipate a claim about ZO perturbation rank selection. No ZO candidate describes dynamic per-layer rank assignment.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "Same as C01: the candidate pool is empty. Without any candidates to compare against, I cannot determine whether per-layer dynamic rank selection in ZO fine-tuning has been done before. The rules are explicit that an empty pool forces 'unclear', not 'supported'.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "The claim is that TeZO extends to a ZO Adam variant with memory below MeZO-SGD and ~35% of MeZO-Adam's memory. Among ZO candidates with adaptive/Adam-like optimization: P20 (HiZOO) uses diagonal Hessian as a preconditioner but is not described as an Adam variant and the abstract does not claim memory comparisons against MeZO-Adam. P21 (AdaZeta) is an adaptive ZO method but the abstract does not claim specific Adam-memory savings. P01 (HELENE) uses second-order preconditioning, not Adam. P10 is variance-reduced ZO-SGD, not Adam. No candidate describes an Adam variant for low-rank ZO with quantified memory savings relative to MeZO-Adam.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "The claim concerns theoretical analysis: proving TeZO is an unbiased estimator of the first-order gradient with comparable variance and convergence rate to existing ZO methods while using less memory. Theoretical ZO analysis appears in P10 (variance-reduced ZO with convergence guarantees), P14 (SubZero, which likely has variance analysis for random subspace ZO), and P11 (Gradientless Descent, a theoretical ZO paper). However, these analyze different estimators: P10 analyzes variance-reduced ZO-SGD, P14 analyzes random subspace perturbation, P11 analyzes gradientless descent. None addresses the theoretical properties (unbiasedness, variance, convergence) of a CPD-based low-rank ZO estimator that jointly models temporal and model dimensions. The specific estimator under analysis is different.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "Same as C01 and C02: no candidates available. The theoretical claim about unbiasedness and variance bounds for a CPD-based ZO estimator cannot be checked against prior work when no prior work is in the pool. This is 'unclear' by rule.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       }
     ],
-    "pool_adequacy": "adequate",
+    "background_only": [],
+    "pool_adequacy": "unusable",
     "repairs": {
       "unknown_claim_id": 0,
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 4,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 4,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
-    "pool_adequacy": "adequate",
-    "n_candidates": 21
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
+    "pool_adequacy": "unusable",
+    "n_candidates": 0
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

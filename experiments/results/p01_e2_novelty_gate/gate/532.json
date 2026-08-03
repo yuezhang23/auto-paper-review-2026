@@ -1,110 +1,485 @@
 {
   "stem": "532",
   "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity",
+  "setting": {
+    "task": "Given a text pair, produce an embedding representation that serves both information retrieval (query-document matching) and semantic textual similarity (sentence-pair similarity scoring), evaluated under a unified multi-task setting.",
+    "datasets": [
+      "CMTEB"
+    ],
+    "primary_metric": "Overall Score (sum of average nDCG@10 across 8 IR tasks and average Spearman correlation across 7 STS tasks)",
+    "other_metrics": [
+      "nDCG@10",
+      "Spearman correlation",
+      "Token Similarity",
+      "Rank",
+      "SVD Entropy",
+      "Condition Number"
+    ],
+    "baselines": [
+      {
+        "name": "InfoNCE",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "CoSENT",
+        "citation": "(Li et al., 2024; Yu et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Mixed",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "IR-only",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "STS-only",
+        "citation": "",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "InfoNCE",
+      "CoSENT",
+      "Mixed",
+      "IR-only",
+      "STS-only"
+    ],
+    "evidence_quote": "Our experiments are primarily conducted on the well-established CMTEB leaderboard (Xiao et al., 2024), which comprises 7 STS tasks and 8 IR tasks spanning diverse domains such as news, medicine, finance and general knowledge. Table 1 summarizes the overall performance of different methods on the full suite of CMTEB STS and IR tasks... Avg. IR and Avg. STS report the average nDCG@10 across 8 IR tasks and the average Spearman correlation across 7 STS tasks, respectively. The Overall Score equals the sum of these two metrics.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 21,
     "n_kept": 21,
     "n_cited": 21,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 5,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2211.09260",
+      "title": "Task-aware Retrieval with Instructions",
+      "abstract": "We study the problem of retrieval with instructions, where users of a retrieval system explicitly describe their intent along with their queries. We aim to develop a general-purpose task-aware retrieval system using multi-task instruction tuning, which can follow human-written instructions to find the best documents for a given query. We introduce the first large-scale collection of approximately 40 retrieval datasets with instructions, BERRI, and present TART, a multi-task retrieval system trained on BERRI with instructions. TART shows strong capabilities to adapt to a new retrieval task via instructions and advances the state of the art on two zero-shot retrieval benchmarks, BEIR and LOTTE, outperforming models up to three times larger. We further introduce a new evaluation setup, X^2-Retrieval to better reflect real-world scenarios, where diverse domains and tasks are pooled and a system needs to find documents aligning users' intents. In this setup, TART significantly outperforms competitive baselines, further demonstrating the effectiveness of guiding retrieval with instructions.",
+      "published": "2022-11-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2108.13897",
+      "title": "mMARCO: A Multilingual Version of the MS MARCO Passage Ranking Dataset",
+      "abstract": "The MS MARCO ranking dataset has been widely used for training deep learning models for IR tasks, achieving considerable effectiveness on diverse zero-shot scenarios. However, this type of resource is scarce in languages other than English. In this work, we present mMARCO, a multilingual version of the MS MARCO passage ranking dataset comprising 13 languages that was created using machine translation. We evaluated mMARCO by finetuning monolingual and multilingual reranking models, as well as a multilingual dense retrieval model on this dataset. We also evaluated models finetuned using the mMARCO dataset in a zero-shot scenario on Mr. TyDi dataset, demonstrating that multilingual models finetuned on our translated dataset achieve superior effectiveness to models finetuned on the original English version alone. Our experiments also show that a distilled multilingual reranker is competitive with non-distilled models while having 5.4 times fewer parameters. Lastly, we show a positive correlation between translation quality and retrieval effectiveness, providing evidence that improvements in translation methods might lead to improvements in multilingual information retrieval. The translated datasets and finetuned models are available at https://github.com/unicamp-dl/mMARCO.",
+      "published": "2021-08-31",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "1708.00055",
+      "title": "SemEval-2017 Task 1: Semantic Textual Similarity Multilingual and Crosslingual Focused Evaluation",
+      "abstract": "Semantic Textual Similarity (STS) measures the meaning similarity of sentences. Applications include machine translation (MT), summarization, generation, question answering (QA), short answer grading, semantic search, dialog and conversational systems. The STS shared task is a venue for assessing the current state-of-the-art. The 2017 task focuses on multilingual and cross-lingual pairs with one sub-track exploring MT quality estimation (MTQE) data. The task obtained strong participation from 31 teams, with 17 participating in all language tracks. We summarize performance and review a selection of well performing methods. Analysis highlights common errors, providing insight into the limitations of existing models. To support ongoing work on semantic representations, the STS Benchmark is introduced as a new shared training and evaluation set carefully selected from the corpus of English STS shared task data (2012-2017).",
+      "published": "2017-07-31",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2404.06395",
+      "title": "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies",
+      "abstract": "The burgeoning interest in developing Large Language Models (LLMs) with up to trillion parameters has been met with concerns regarding resource efficiency and practical expense, particularly given the immense cost of experimentation. This scenario underscores the importance of exploring the potential of Small Language Models (SLMs) as a resource-efficient alternative. In this context, we introduce MiniCPM, specifically the 1.2B and 2.4B non-embedding parameter variants, not only excel in their respective categories but also demonstrate capabilities on par with 7B-13B LLMs. While focusing on SLMs, our approach exhibits scalability in both model and data dimensions for future LLM research. Regarding model scaling, we employ extensive model wind tunnel experiments for stable and optimal scaling. For data scaling, we introduce a Warmup-Stable-Decay (WSD) learning rate scheduler (LRS), conducive to continuous training and domain adaptation. We present an in-depth analysis of the intriguing training dynamics that occurred in the WSD LRS. With WSD LRS, we are now able to efficiently study data-model scaling law without extensive retraining experiments on both axes of model and data, from which we derive the much higher compute optimal data-model ratio than Chinchilla Optimal. Additionally, we introduce MiniCPM family, including MiniCPM-DPO, MiniCPM-MoE and MiniCPM-128K, whose excellent performance further cementing MiniCPM's foundation in diverse SLM applications. MiniCPM models are available publicly at https://github.com/OpenBMB/MiniCPM .",
+      "published": "2024-04-09",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2405.17428",
+      "title": "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models",
+      "abstract": "Decoder-only LLM-based embedding models are beginning to outperform BERT or T5-based embedding models in general-purpose text embedding tasks, including dense vector-based retrieval. In this work, we introduce NV-Embed, incorporating architectural designs, training procedures, and curated datasets to significantly enhance the performance of LLM as a versatile embedding model, while maintaining its simplicity and reproducibility. For model architecture, we propose a latent attention layer to obtain pooled embeddings, which consistently improves retrieval and downstream task accuracy compared to mean pooling or using the lasttoken embedding from LLMs. To enhance representation learning, we remove the causal attention mask of LLMs during contrastive training. For training algorithm, we introduce a two-stage contrastive instruction-tuning method. It first applies contrastive training with instructions on retrieval datasets, utilizing in-batch negatives and curated hard negative examples. At stage-2, it blends various non-retrieval into instruction tuning, which not only enhances non-retrieval task accuracy but also improves retrieval performance. For training data, we utilize the hard-negative mining, synthetic data generation and existing public available datasets to boost the performance of embedding model. By combining these techniques, our NV-Embed-v1 and NV-Embed-v2 models obtained the No.1 position on the MTEB leaderboard (as of May 24 and August 30, 2024, respectively) across 56 tasks, demonstrating the sustained effectiveness of the proposed methods over time. It also achieved the highest scores in the Long Doc section and the second-highest scores in the QA section of the AIR Benchmark, which covers a range of out-of-domain information retrieval topics beyond those in MTEB. We further provide the analysis of model compression techniques for generalist embedding models.",
+      "published": "2024-05-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2403.20237",
+      "title": "Evolving Semantic Communication with Generative Modelling",
+      "abstract": "Learning-based semantic communication (SemCom) has emerged as a promising solution for the upcoming 6G networks. In this paper, we explore an evolving SemCom system for image transmission, which can continuously adapt and enhance its transmission efficiency by exploiting knowledge accumulated during previous transmissions. Specifically, we propose a novel channel-aware semantic encoder that utilizes a pretrained generative model to extract channel-correlated latent variables consisting of several semantic vectors from the input images, which can be directly transmitted over a noisy channel without further channel coding. Moreover, we introduce a dynamic code construction mechanism that dynamically updates the codebook with transmitted semantic vectors to eliminate the need to transmit similar codes in subsequent transmissions, thus further reducing the communication overhead. Simulation results highlight the evolving performance of the proposed system in terms of transmission efficiency, achieving superior perceptual quality with an average bandwidth compression ratio (BCR) of $1 / 192$ for a sequence of 100 test images compared to DeepJSCC and InverseJSCC. Code used in this paper is available at https://github.com/recusant7/GAN_SeCom.",
+      "published": "2024-03-29",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2503.07891",
+      "title": "Gemini Embedding: Generalizable Embeddings from Gemini",
+      "abstract": "In this report, we introduce Gemini Embedding, a state-of-the-art embedding model leveraging the power of Gemini, Google's most capable large language model. Capitalizing on Gemini's inherent multilingual and code understanding capabilities, Gemini Embedding produces highly generalizable embeddings for text spanning numerous languages and textual modalities. The representations generated by Gemini Embedding can be precomputed and applied to a variety of downstream tasks including classification, similarity, clustering, ranking, and retrieval. Evaluated on the Massive Multilingual Text Embedding Benchmark (MMTEB), which includes over one hundred tasks across 250+ languages, Gemini Embedding substantially outperforms prior state-of-the-art models, demonstrating considerable improvements in embedding quality. Achieving state-of-the-art performance across MMTEB's multilingual, English, and code benchmarks, our unified model demonstrates strong capabilities across a broad selection of tasks and surpasses specialized domain-specific models.",
+      "published": "2025-03-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2408.15710",
+      "title": "Conan-embedding: General Text Embedding with More and Better Negative Samples",
+      "abstract": "With the growing popularity of RAG, the capabilities of embedding models are gaining increasing attention. Embedding models are primarily trained through contrastive loss learning, with negative examples being a key component. Previous work has proposed various hard negative mining strategies, but these strategies are typically employed as preprocessing steps. In this paper, we propose the conan-embedding model, which maximizes the utilization of more and higher-quality negative examples. Specifically, since the model's ability to handle preprocessed negative examples evolves during training, we propose dynamic hard negative mining method to expose the model to more challenging negative examples throughout the training process. Secondly, contrastive learning requires as many negative examples as possible but is limited by GPU memory constraints. Therefore, we use a Cross-GPU balancing Loss to provide more negative examples for embedding training and balance the batch size across multiple tasks. Moreover, we also discovered that the prompt-response pairs from LLMs can be used for embedding training. Our approach effectively enhances the capabilities of embedding models, currently ranking first on the Chinese leaderboard of Massive text embedding benchmark",
+      "published": "2024-08-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2308.03281",
+      "title": "Towards General Text Embeddings with Multi-stage Contrastive Learning",
+      "abstract": "We present GTE, a general-purpose text embedding model trained with multi-stage contrastive learning. In line with recent advancements in unifying various NLP tasks into a single format, we train a unified text embedding model by employing contrastive learning over a diverse mixture of datasets from multiple sources. By significantly increasing the number of training data during both unsupervised pre-training and supervised fine-tuning stages, we achieve substantial performance gains over existing embedding models. Notably, even with a relatively modest parameter count of 110M, GTE$_\\text{base}$ outperforms the black-box embedding API provided by OpenAI and even surpasses 10x larger text embedding models on the massive text embedding benchmark. Furthermore, without additional fine-tuning on each programming language individually, our model outperforms previous best code retrievers of similar size by treating code as text. In summary, our model achieves impressive results by effectively harnessing multi-stage contrastive learning, offering a powerful and efficient text embedding model with broad applicability across various NLP and code-related tasks.",
+      "published": "2023-08-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "1301.3781",
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "abstract": "We propose two novel model architectures for computing continuous vector representations of words from very large data sets. The quality of these representations is measured in a word similarity task, and the results are compared to the previously best performing techniques based on different types of neural networks. We observe large improvements in accuracy at much lower computational cost, i.e. it takes less than a day to learn high quality word vectors from a 1.6 billion words data set. Furthermore, we show that these vectors provide state-of-the-art performance on our test set for measuring syntactic and semantic word similarities.",
+      "published": "2013-01-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2402.01613",
+      "title": "Nomic Embed: Training a Reproducible Long Context Text Embedder",
+      "abstract": "This technical report describes the training of nomic-embed-text-v1, the first fully reproducible, open-source, open-weights, open-data, 8192 context length English text embedding model that outperforms both OpenAI Ada-002 and OpenAI text-embedding-3-small on the short-context MTEB benchmark and the long context LoCo benchmark. We release the training code and model weights under an Apache 2.0 license. In contrast with other open-source models, we release the full curated training data and code that allows for full replication of nomic-embed-text-v1. You can find code and data to replicate the model at https://github.com/nomic-ai/contrastors.",
+      "published": "2024-02-02",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "1807.03748",
+      "title": "Representation Learning with Contrastive Predictive Coding",
+      "abstract": "While supervised learning has enabled great progress in many applications, unsupervised learning has not seen such widespread adoption, and remains an important and challenging endeavor for artificial intelligence. In this work, we propose a universal unsupervised learning approach to extract useful representations from high-dimensional data, which we call Contrastive Predictive Coding. The key insight of our model is to learn such representations by predicting the future in latent space by using powerful autoregressive models. We use a probabilistic contrastive loss which induces the latent space to capture information that is maximally useful to predict future samples. It also makes the model tractable by using negative sampling. While most prior work has focused on evaluating representations for a particular modality, we demonstrate that our approach is able to learn useful representations achieving strong performance on four distinct domains: speech, images, text and reinforcement learning in 3D environments.",
+      "published": "2018-07-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2203.10232",
+      "title": "DuReader-Retrieval: A Large-scale Chinese Benchmark for Passage Retrieval from Web Search Engine",
+      "abstract": "In this paper, we present DuReader-retrieval, a large-scale Chinese dataset for passage retrieval. DuReader-retrieval contains more than 90K queries and over 8M unique passages from a commercial search engine. To alleviate the shortcomings of other datasets and ensure the quality of our benchmark, we (1) reduce the false negatives in development and test sets by manually annotating results pooled from multiple retrievers, and (2) remove the training queries that are semantically similar to the development and testing queries. Additionally, we provide two out-of-domain testing sets for cross-domain evaluation, as well as a set of human translated queries for for cross-lingual retrieval evaluation. The experiments demonstrate that DuReader-retrieval is challenging and a number of problems remain unsolved, such as the salient phrase mismatch and the syntactic mismatch between queries and paragraphs. These experiments also show that dense retrievers do not generalize well across domains, and cross-lingual retrieval is essentially challenging. DuReader-retrieval is publicly available at https://github.com/baidu/DuReader/tree/master/DuReader-Retrieval.",
+      "published": "2022-03-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2202.08625",
+      "title": "Revisiting Over-smoothing in BERT from the Perspective of Graph",
+      "abstract": "Recently over-smoothing phenomenon of Transformer-based models is observed in both vision and language fields. However, no existing work has delved deeper to further investigate the main cause of this phenomenon. In this work, we make the attempt to analyze the over-smoothing problem from the perspective of graph, where such problem was first discovered and explored. Intuitively, the self-attention matrix can be seen as a normalized adjacent matrix of a corresponding graph. Based on the above connection, we provide some theoretical analysis and find that layer normalization plays a key role in the over-smoothing issue of Transformer-based models. Specifically, if the standard deviation of layer normalization is sufficiently large, the output of Transformer stacks will converge to a specific low-rank subspace and result in over-smoothing. To alleviate the over-smoothing problem, we consider hierarchical fusion strategies, which combine the representations from different layers adaptively to make the output more diverse. Extensive experiment results on various data sets illustrate the effect of our fusion method.",
+      "published": "2022-02-17",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2409.10173",
+      "title": "jina-embeddings-v3: Multilingual Embeddings With Task LoRA",
+      "abstract": "We introduce jina-embeddings-v3, a novel text embedding model with 570 million parameters, achieves state-of-the-art performance on multilingual data and long-context retrieval tasks, supporting context lengths of up to 8192 tokens. The model includes a set of task-specific Low-Rank Adaptation (LoRA) adapters to generate high-quality embeddings for query-document retrieval, clustering, classification, and text matching. Evaluation on the MTEB benchmark shows that jina-embeddings-v3 outperforms the latest proprietary embeddings from OpenAI and Cohere on English tasks, while achieving superior performance compared to multilingual-e5-large-instruct across all multilingual tasks. With a default output dimension of 1024, users can flexibly reduce the embedding dimensions to as low as 32 without compromising performance, enabled by Matryoshka Representation Learning.",
+      "published": "2024-09-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2505.07233",
+      "title": "DynamicRAG: Leveraging Outputs of Large Language Model as Feedback for Dynamic Reranking in Retrieval-Augmented Generation",
+      "abstract": "Retrieval-augmented generation (RAG) systems combine large language models (LLMs) with external knowledge retrieval, making them highly effective for knowledge-intensive tasks. A crucial but often under-explored component of these systems is the reranker. Since irrelevant documents in RAG systems can mislead the generator, the reranker plays a vital role in refining retrieved documents to enhance generation quality and explainability. However, it is challenging to determine the appropriate number of documents ($k$) that the reranker should select: too few may result in missing critical information, while too many introduce noise and inefficiencies. Although recent studies have explored LLM-based rerankers, they primarily leverage internal model knowledge and overlook the rich supervisory signals that LLMs can provide, such as using response quality as feedback for optimizing reranking decisions. In this paper, we propose DynamicRAG, a novel RAG framework where the reranker dynamically adjusts both the order and number of retrieved documents based on the query. We model the reranker as an agent optimized through reinforcement learning (RL), using rewards derived from LLM output quality. Across seven knowledge-intensive datasets, DynamicRAG demonstrates superior performance, achieving state-of-the-art results among models of same parameter sizes. The model, data and code are available at https://github.com/GasolSun36/DynamicRAG.",
+      "published": "2025-05-12",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2212.03533",
+      "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+      "abstract": "This paper presents E5, a family of state-of-the-art text embeddings that transfer well to a wide range of tasks. The model is trained in a contrastive manner with weak supervision signals from our curated large-scale text pair dataset (called CCPairs). E5 can be readily used as a general-purpose embedding model for any tasks requiring a single-vector representation of texts such as retrieval, clustering, and classification, achieving strong performance in both zero-shot and fine-tuned settings. We conduct extensive evaluations on 56 datasets from the BEIR and MTEB benchmarks. For zero-shot settings, E5 is the first model that outperforms the strong BM25 baseline on the BEIR retrieval benchmark without using any labeled data. When fine-tuned, E5 obtains the best results on the MTEB benchmark, beating existing embedding models with 40x more parameters.",
+      "published": "2022-12-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2402.05672",
+      "title": "Multilingual E5 Text Embeddings: A Technical Report",
+      "abstract": "This technical report presents the training methodology and evaluation results of the open-source multilingual E5 text embedding models, released in mid-2023. Three embedding models of different sizes (small / base / large) are provided, offering a balance between the inference efficiency and embedding quality. The training procedure adheres to the English E5 model recipe, involving contrastive pre-training on 1 billion multilingual text pairs, followed by fine-tuning on a combination of labeled datasets. Additionally, we introduce a new instruction-tuned embedding model, whose performance is on par with state-of-the-art, English-only models of similar sizes. Information regarding the model release can be found at https://github.com/microsoft/unilm/tree/master/e5 .",
+      "published": "2024-02-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "1908.11828",
+      "title": "PAWS-X: A Cross-lingual Adversarial Dataset for Paraphrase Identification",
+      "abstract": "Most existing work on adversarial data generation focuses on English. For example, PAWS (Paraphrase Adversaries from Word Scrambling) consists of challenging English paraphrase identification pairs from Wikipedia and Quora. We remedy this gap with PAWS-X, a new dataset of 23,659 human translated PAWS evaluation pairs in six typologically distinct languages: French, Spanish, German, Chinese, Japanese, and Korean. We provide baseline numbers for three models with different capacity to capture non-local context and sentence structure, and using different multilingual training and evaluation regimes. Multilingual BERT fine-tuned on PAWS English plus machine-translated data performs the best, with a range of 83.1-90.8 accuracy across the non-English languages and an average accuracy gain of 23% over the next best model. PAWS-X shows the effectiveness of deep, multilingual pre-training while also leaving considerable headroom as a new challenge to drive multilingual research that better captures structure and contextual information.",
+      "published": "2019-08-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2508.21632",
+      "title": "QZhou-Embedding Technical Report",
+      "abstract": "We present QZhou-Embedding, a general-purpose contextual text embedding model with exceptional text representation capabilities. Built upon the Qwen2.5-7B-Instruct foundation model, we designed a unified multi-task framework comprising specialized data transformation and training strategies. The data transformation scheme enables the incorporation of more diverse textual training datasets, while the task-specific training strategies enhance model learning efficiency. We developed a data synthesis pipeline leveraging LLM API, incorporating techniques such as paraphrasing, augmentation, and hard negative example generation to improve the semantic richness and sample difficulty of the training set. Additionally, we employ a two-stage training strategy, comprising initial retrieval-focused pretraining followed by full-task fine-tuning, enabling the embedding model to extend its capabilities based on robust retrieval performance. Our model achieves state-of-the-art results on the MTEB and CMTEB benchmarks, ranking first on both leaderboards (August 27 2025), and simultaneously achieves state-of-the-art performance on tasks including reranking, clustering, etc. Our findings demonstrate that higher-quality, more diverse data is crucial for advancing retrieval model performance, and that leveraging LLMs generative capabilities can further optimize data quality for embedding model breakthroughs. Our model weights are released on HuggingFace under Apache 2.0 license. For reproducibility, we provide evaluation code and instructions on GitHub.",
+      "published": "2025-08-29",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2506.05176",
+      "title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
+      "abstract": "In this work, we introduce the Qwen3 Embedding series, a significant advancement over its predecessor, the GTE-Qwen series, in text embedding and reranking capabilities, built upon the Qwen3 foundation models. Leveraging the Qwen3 LLMs' robust capabilities in multilingual text understanding and generation, our innovative multi-stage training pipeline combines large-scale unsupervised pre-training with supervised fine-tuning on high-quality datasets. Effective model merging strategies further ensure the robustness and adaptability of the Qwen3 Embedding series. During the training process, the Qwen3 LLMs serve not only as backbone models but also play a crucial role in synthesizing high-quality, rich, and diverse training data across multiple domains and languages, thus enhancing the training pipeline. The Qwen3 Embedding series offers a spectrum of model sizes (0.6B, 4B, 8B) for both embedding and reranking tasks, addressing diverse deployment scenarios where users can optimize for either efficiency or effectiveness. Empirical evaluations demonstrate that the Qwen3 Embedding series achieves state-of-the-art results across diverse benchmarks. Notably, it excels on the multilingual evaluation benchmark MTEB for text embedding, as well as in various retrieval tasks, including code retrieval, cross-lingual retrieval and multilingual retrieval. To facilitate reproducibility and promote community-driven research and development, the Qwen3 Embedding models are publicly available under the Apache 2.0 license.",
+      "published": "2025-06-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "532",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "Unlike previous methods, CoDiEmb achieves superior performance under joint optimization without requiring complex multi-stage training pipelines or additional learnable components.",
-        "claim": "CoDiEmb is a unified framework that jointly optimizes IR and STS in a single training stage, without needing multi-stage pipelines or adapter modules (like Task LoRA).",
+        "quote": "CoDiEmb introduces three key innovations: (1) a unified data format compatible with inputs of any granularity.",
+        "source_hint": "Abstract",
+        "claim": "A single data schema — (t, q, {d⁺}₁ⁿ, {d⁻}₁ⁿ, {y⁺}₁ᵐ, {y⁻}₁ⁿ) — unifies IR, STS, and other task data so that no samples need to be discarded during joint training; task-absent fields get default placeholders ignored at forward-pass time.",
+        "core_mechanism": "A task-identifier-tagged tuple format that carries query, positive/negative document sets, and positive/negative score sets in one schema, with placeholder filling for fields irrelevant to a given task, enabling a single dataloader to serve structurally heterogeneous tasks without data loss.",
+        "claimed_gain": "Eliminates the need to discard any samples (e.g., low-score STS pairs that prior work's IR-format conversion forces out) and makes the framework extensible to classification/clustering tasks.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Joint optimization of Information Retrieval and Semantic Textual Similarity tasks on text embeddings; single-stage end-to-end training without additional learnable components (e.g., adapters, LoRA modules).",
+        "setting": "Joint training on IR and STS datasets with MiniCPM, E5, and BGE base encoders; evaluated across 8 IR and 7 STS benchmarks.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "CoDiEmb introduces three key innovations: (1) a unified data format compatible with inputs of any granularity. (2) task-specific objective functions aligned with evaluation metrics; and (3) a dynamic single-source data sampling strategy.",
-        "claim": "CoDiEmb contributes three novel components: a unified task-agnostic data format, task-specific loss functions matched to evaluation metrics, and a dynamic single-source data sampler.",
+        "quote": "task-specific objective functions aligned with evaluation metrics",
+        "source_hint": "Abstract",
+        "claim": "IR is optimized with a contrastive loss supporting multiple positives and hard negatives plus cross-device negative sampling; STS is optimized with order-consistency losses (modified KL-divergence loss and PRO loss, built on Pearson loss) that directly target Spearman correlation rather than binary classification.",
+        "core_mechanism": "IR branch: multi-positive contrastive loss augmented with cross-device negatives for sharper separability. STS branch: losses that penalize violations of ranking order consistency (KL-divergence between predicted and true score distributions; PRO loss for pairwise ranking), aligned with Spearman's ρ rather than binarizing fine-grained labels.",
+        "claimed_gain": "Each task receives gradient signals that align with its own evaluation metric (nDCG@k for IR, Spearman's ρ for STS), preventing the performance trade-offs that arise when one task's loss is naively applied to the other.",
         "claim_type": "method",
-        "strength": "first",
-        "setting": "Unified representation learning across IR and STS; the data format handles any granularity, the losses are aligned with IR (nDCG) and STS (Spearman) metrics, and the sampler prevents mixed-task gradient interference.",
+        "strength": "improvement",
+        "setting": "Joint training on IR and STS datasets with MiniCPM, E5, and BGE base encoders; evaluated across 8 IR and 7 STS benchmarks.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "We propose CoDiEmb, a framework that enables a model to converge effectively on both IR and STS tasks within a single training stage. CoDiEmb requires no adapter components, and its unified data format is fully compatible with corpora of arbitrary granularity, eliminating the need to discard any samples.",
-        "claim": "The framework converges on IR and STS simultaneously in one stage, without adapters, and its data format accepts all granularities so no samples need to be thrown out.",
+        "quote": "a dynamic single-source data sampling strategy",
+        "source_hint": "Abstract",
+        "claim": "A custom dynamic sampler ensures that in each training iteration all GPUs draw samples strictly from disjoint subsets of a single data file (single task), providing pure task gradients rather than mixed-task batches.",
+        "core_mechanism": "Per-iteration, all GPU workers read disjoint shards from exactly one dataset file identified by its task type, so the batch is homogeneous in task origin; across iterations the sampler switches files to balance per-task update counts, with dataset-specific batch sizes.",
+        "claimed_gain": "Prevents gradient interference from mixed-task batches while balancing per-task iteration counts, enabling stable joint convergence without multi-stage training.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Single-stage joint training of IR and STS; data format supports both binary IR relevance pairs and fine-grained STS score triplets without discarding low-score data.",
-        "quote_verified": false
-      },
-      {
-        "claim_id": "C04",
-        "quote": "We formulate specialized loss functions tailored to the distinct characteristics of IR and STS. In conjunction with our custom dynamic sampler, this approach not only balances per-task iteration counts but also prevents the gradient interference induced by mixed-task batches.",
-        "claim": "The combination of task-specific loss functions and a custom dynamic sampler balances per-task updates and eliminates gradient interference from mixed-task batches.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Multi-task training of IR and STS, where the dynamic sampler draws samples from only one data source per iteration across all GPUs, ensuring pure single-task gradients.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "Our results and analysis demonstrate that the framework not only mitigates inter-task conflicts but also substantially alleviates the issues of anisotropy and over-smoothing in the semantic space.",
-        "claim": "CoDiEmb's joint optimization strategy alleviates anisotropy and over-smoothing in the learned representation space.",
-        "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Representation space of text encoders jointly trained on IR and STS; evaluated via metrics of anisotropy and over-smoothing relative to single-task or naively co-trained baselines.",
+        "setting": "Multi-GPU joint training on IR and STS datasets with MiniCPM, E5, and BGE base encoders; evaluated across 8 IR and 7 STS benchmarks.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Extensive experiments on 15 standard IR and STS benchmarks across three base encoders thoroughly validate the effectiveness of CoDiEmb (Abstract)",
+      "CoDiEmb strikes a robust balance between IR and STS during collaborative training, approaching or even surpassing the performance of single-task fine-tuning (Introduction)",
+      "CoDiEmb delivers significant performance gains across a broad range of tasks (Conclusion)"
+    ],
     "claims_nothing_new": false,
-    "n_claims": 5,
-    "quote_verified_rate": 0.8,
-    "prompt_version": "claims_v1",
-    "input_hash": "7b7167ebd2717bb0"
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v2",
+    "input_hash": "9c60de40029b3095"
   },
   "verdicts": {
     "stem": "532",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "C01 claims single-stage joint IR+STS optimization without adapters or multi-stage pipelines. P06 (jina-embeddings-v3) explicitly uses task-specific LoRA adapters — exactly what C01 avoids. P02 (GTE) and P08 (Qwen3 Embedding) both use multi-stage training pipelines. P17 (QZhou-Embedding) has a 'unified multi-task framework' but is built on Qwen2.5-7B-Instruct and does not claim to avoid adapters or achieve single-stage convergence specifically for IR+STS. P05/P11 (E5 family) use contrastive pre-training followed by fine-tuning (two-stage). No candidate proposes a genuinely single-stage, adapter-free joint optimization of IR and STS.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "we train a unified text embedding model by employing contrastive learning over a diverse mixture of datasets from multiple sources. By significantly increasing the number of training data during both unsupervised pre-training and supervised fine-tuning stages, we achieve substantial performance gains over existing embedding models.",
+            "does_what": "Unifies diverse NLP datasets into a single contrastive-learning format for training a general-purpose text embedding model, evaluated on MTEB.",
+            "task_match": "yes",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P20",
+            "candidate_quote": "we designed a unified multi-task framework comprising specialized data transformation and training strategies. The data transformation scheme enables the incorporation of more diverse textual training datasets, while the task-specific training strategies enhance model learning efficiency.",
+            "does_what": "Proposes a unified multi-task framework with data transformation to incorporate diverse textual training datasets, plus task-specific training strategies.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P15",
+            "candidate_quote": "The model includes a set of task-specific Low-Rank Adaptation (LoRA) adapters to generate high-quality embeddings for query-document retrieval, clustering, classification, and text matching.",
+            "does_what": "Uses task-specific LoRA adapters to handle different embedding tasks, rather than a unified data schema.",
+            "task_match": "yes",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P09 and P20 both describe unifying diverse task data for embedding training, which is topically adjacent to C01's unified schema, but neither describes the specific mechanism of a task-identifier-tagged tuple with placeholder-filled absent fields. P09 fails the gate on dataset (MTEB ≠ CMTEB). P20 passes the gate (no positive mismatch) but its abstract only mentions 'data transformation' at a high level — no evidence of the tuple-with-placeholders mechanism. P15 uses LoRA adapters, a fundamentally different approach to multi-task handling. No candidate in the pool demonstrates the specific tuple-format schema claimed. However, because the candidate pool contains only one gate-passing comparable (P20) and its abstract is too vague to confirm or rule out overlap, the evidence is insufficient for a 'supported' finding. 'Unclear' is the honest verdict.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P20"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "C02 claims three novel components: (1) unified task-agnostic data format, (2) task-specific loss functions aligned with nDCG and Spearman, and (3) dynamic single-source data sampler. P17 mentions 'specialized data transformation' and 'task-specific training strategies' but does not detail a format that handles all granularities, nor loss functions matched to IR/STS evaluation metrics, nor a sampler that prevents mixed-task gradient interference. P19 (TART) does multi-task instruction tuning but with a different mechanism. No candidate combines all three, and none individually covers the dynamic single-source sampler or metric-aligned dual-task losses.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P08",
+            "candidate_quote": "we propose the conan-embedding model, which maximizes the utilization of more and higher-quality negative examples. Specifically, since the model's ability to handle preprocessed negative examples evolves during training, we propose dynamic hard negative mining method to expose the model to more challenging negative examples.",
+            "does_what": "Dynamic hard negative mining for contrastive embedding training, adjusting negative example difficulty as the model evolves.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P05",
+            "candidate_quote": "we introduce NV-Embed, incorporating architectural designs, training procedures, and curated datasets to significantly enhance the performance of LLM as a versatile embedding model, while maintaining its simplicity and reproducibility.",
+            "does_what": "General improvements to LLM-based embedding training including architecture and training procedures.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "we train a unified text embedding model by employing contrastive learning over a diverse mixture of datasets from multiple sources.",
+            "does_what": "Multi-stage contrastive learning over diverse datasets for unified text embeddings.",
+            "task_match": "yes",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P08 covers hard negative mining for contrastive embedding training, which overlaps with one component of C02's IR branch (hard negatives). However, P08 does not claim multi-positive contrastive loss, cross-device negative sampling, or — critically — the STS branch with KL-divergence and PRO loss targeting Spearman correlation. P05 and P09 are too vague in their abstracts to show the specific loss combination. The overlap is genuine but partial: the hard-negative-mining idea exists in prior work (P08), but the specific recipe — multi-positive + cross-device negatives for IR combined with order-consistency losses directly optimizing for Spearman's ρ on STS — is not covered by any single candidate or combination. The residual novelty axis is the STS-specific loss design and the joint formulation.",
+        "verdict": "unclear",
+        "residual_novelty": "The STS branch: order-consistency losses (modified KL-divergence + PRO loss built on Pearson loss) that directly target Spearman correlation rather than binary classification, combined with the joint IR+STS loss formulation. The IR hard-negative component overlaps with P08.",
+        "confidence": "medium",
+        "required_repositioning": "The authors should bound the novelty claim to the STS-specific loss design and the joint formulation. Suggested revision: 'While hard negative mining for contrastive embedding training has been explored (Conan-embedding, P08), our key contribution is the joint optimization framework that pairs multi-positive contrastive IR loss with order-consistency STS losses (KL-divergence and PRO) directly targeting Spearman's ρ, enabling a single model to excel at both retrieval and semantic similarity without binarizing fine-grained labels.'",
+        "evidence_ids": [
+          "P08",
+          "P05"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "C03 extends C01 with the specific claim that the data format accepts all granularities (binary IR pairs and fine-grained STS triplets) without discarding low-score data. This is a refinement of the unified format claim. No candidate describes a data format that handles both binary relevance pairs and fine-grained score triplets in a single unified schema without discarding data. P17's data transformation is oriented toward synthesis and augmentation, not granularity unification. P06, P04, P05/P11 do not address this at all.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate in the pool describes a dynamic sampler that ensures per-iteration homogeneous task batches via GPU workers reading disjoint shards from a single dataset file. P09 mentions multi-stage training and P20 mentions task-specific training strategies, but neither abstract describes anything resembling the claimed mechanism — a sampler that deterministically assigns all GPUs to disjoint shards of one task-identified file per iteration and switches files across iterations. The candidate pool is thin for training-infrastructure claims; none are directly comparable. With no gate-passing comparable to check against, 'supported' is not licensed. The honest verdict given the evidence is 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Task mismatch: instruction-following retrieval with natural-language task descriptions, not unified IR+STS embedding training."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "C04 is about the dynamic single-source sampler that draws from only one data source per iteration across all GPUs, ensuring pure single-task gradients. This is a specific training infrastructure claim. None of the candidates describe a sampler with this property. P17 mentions 'task-specific training strategies' but not a cross-GPU single-source sampling mechanism. P19 does multi-task instruction tuning but batches mixed tasks. No candidate anticipates this mechanism.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Dataset paper (mMARCO), not a training method for unified embeddings."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "C05 claims that CoDiEmb's joint IR+STS optimization alleviates anisotropy and over-smoothing. P10 (arXiv:2202.08625) discusses over-smoothing in BERT from a graph perspective and identifies layer normalization's role, but it is purely analytical — it does not propose joint IR+STS training as a remedy, nor does it evaluate such a setting. The setting is different: P10 analyses standard BERT representations, not a joint multi-task embedding space. No other candidate touches on anisotropy or over-smoothing in the context of IR+STS co-training.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P03",
+        "why_not_comparable": "Benchmark paper (SemEval STS task), not a method."
+      },
+      {
+        "candidate_id": "P04",
+        "why_not_comparable": "Model architecture paper (MiniCPM); used as a backbone in the target paper but not a unified IR+STS training method."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Irrelevant: semantic communication for image transmission."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "Different benchmark (MMTEB, not CMTEB); abstract describes a general embedding model without the specific mechanisms claimed."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Word-level embeddings (Word2Vec), not sentence/passage embeddings for IR+STS."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Different benchmark (MTEB short-context + LoCo); focuses on reproducibility and long-context, not the claimed mechanisms."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "Unsupervised contrastive predictive coding for general representation learning, not supervised multi-task IR+STS embedding."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "Dataset paper (DuReader-retrieval), not a training method."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Irrelevant: over-smoothing analysis in BERT from a graph perspective."
+      },
+      {
+        "candidate_id": "P16",
+        "why_not_comparable": "Task mismatch: dynamic reranking in RAG systems, not embedding model training."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "Baseline cited by the authors; evaluated on BEIR/MTEB (not CMTEB); uses contrastive pre-training with weak supervision, not the claimed tuple schema, joint losses, or dynamic sampler."
+      },
+      {
+        "candidate_id": "P18",
+        "why_not_comparable": "Multilingual variant of E5 (P17); same reasons — different method and benchmarks."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "Paraphrase identification dataset (PAWS-X), not an embedding training method."
+      },
+      {
+        "candidate_id": "P21",
+        "why_not_comparable": "Multi-stage training pipeline with model merging for Qwen3-based embeddings; evaluated on different benchmarks and does not describe the claimed tuple schema, specific loss combination, or dynamic homogeneous-batch sampler."
       }
     ],
     "pool_adequacy": "thin",
@@ -113,27 +488,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 1,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 5,
+    "n_claims": 3,
     "counts": {
-      "novel": 5,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 5,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
     "n_candidates": 21
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

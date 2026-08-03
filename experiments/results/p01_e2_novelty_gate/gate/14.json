@@ -1,61 +1,686 @@
 {
   "stem": "14",
   "title": "STVG-R1: Incentivizing Instance-Level Reasoning and Grounding in Videos via Reinforcement Learning",
+  "setting": {
+    "task": "Spatio-Temporal Video Grounding (STVG): given a video and a natural language query describing a target object or person, predict both the temporal interval and the spatial bounding boxes (or segmentation masks) for the referred instance throughout the video. Also evaluated on Video Spatial Grounding (spatial-only), Video Temporal Grounding (temporal-only), and mask-level Referring Video Object Segmentation.",
+    "datasets": [
+      "HCSTVG-v1",
+      "HCSTVG-v2",
+      "ST-Align",
+      "MeViS",
+      "Charades-STA",
+      "TVGBench"
+    ],
+    "primary_metric": "m_vIoU",
+    "other_metrics": [
+      "m_tIoU",
+      "vIoU@0.3",
+      "vIoU@0.5",
+      "tIoU@0.3",
+      "tIoU@0.5",
+      "J",
+      "F",
+      "J&F"
+    ],
+    "baselines": [
+      {
+        "name": "TubeDETR",
+        "citation": "(Yang et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "STVGFormer",
+        "citation": "(Lin et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "CG-STVG",
+        "citation": "(Gu et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TA-STVG",
+        "citation": "(Gu et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GroundingGPT-7B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "SpaceVLLM-7B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "InternVL3-8B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen2.5-VL-7B",
+        "citation": "(Bai et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen2.5-VL-72B",
+        "citation": "(Bai et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen3-VL-8B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "VTimeLLM-7B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Grounded-VideoLLM-7B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "LLaVA-ST-7B",
+        "citation": "(Li et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "URVOS",
+        "citation": "(Seo et al., 2020)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MTTR",
+        "citation": "(Botach et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "ReferFormer",
+        "citation": "(Wu et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LMPM",
+        "citation": "(Ding et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LISA",
+        "citation": "(Lai et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TrackGPT",
+        "citation": "(Stroh, 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "VISA",
+        "citation": "(Yan et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "VideoGlaMM",
+        "citation": "(Munasinghe et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TimeSuite",
+        "citation": "(Zeng et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TRACE",
+        "citation": "(Guo et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Time-R1",
+        "citation": "(Wang et al., 2025b)",
+        "role": "compared_against"
+      },
+      {
+        "name": "+VisualPrompt (on InternVL3-8B)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+VisualPrompt (on Qwen2.5-VL-7B)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+VisualPrompt (on Qwen2.5-VL-72B)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+VisualPrompt (on Qwen3-VL-8B)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+GRPO",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+VisualPrompt-SFT",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "+VisualPrompt-GRPO",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "TubeDETR",
+      "STVGFormer",
+      "CG-STVG",
+      "TA-STVG",
+      "GroundingGPT-7B",
+      "SpaceVLLM-7B",
+      "InternVL3-8B",
+      "Qwen2.5-VL-7B",
+      "Qwen2.5-VL-72B",
+      "Qwen3-VL-8B",
+      "VTimeLLM-7B",
+      "Grounded-VideoLLM-7B",
+      "LLaVA-ST-7B",
+      "URVOS",
+      "MTTR",
+      "ReferFormer",
+      "LMPM",
+      "LISA",
+      "TrackGPT",
+      "VISA",
+      "VideoGlaMM",
+      "TimeSuite",
+      "TRACE",
+      "Time-R1"
+    ],
+    "evidence_quote": "For STVG, HCSTVG-v1 and HCSTVG-v2 (Tang et al., 2021) are widely used for human-centric grounding, while ST-Align (Li et al., 2025) extends evaluation to both humans and objects and supports spatial video grounding (SVG). To capture fine-grained spatial understanding, MeViS (Ding et al., 2023) evaluates mask-level grounding under complex multi-object scenarios. Beyond STVG and SVG, we also consider video temporal grounding (VTG) with Charades-STA (Gao et al., 2017) and TVGBench (Wang et al., 2025b) to evaluate generalization.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 32,
     "n_kept": 32,
     "n_cited": 32,
     "n_retrieved": 0,
+    "n_baselines": 6,
+    "n_baselines_found": 6,
+    "n_baselines_sought": 37,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2502.13923",
+      "title": "Qwen2.5-VL Technical Report",
+      "abstract": "We introduce Qwen2.5-VL, the latest flagship model of Qwen vision-language series, which demonstrates significant advancements in both foundational capabilities and innovative functionalities. Qwen2.5-VL achieves a major leap forward in understanding and interacting with the world through enhanced visual recognition, precise object localization, robust document parsing, and long-video comprehension. A standout feature of Qwen2.5-VL is its ability to localize objects using bounding boxes or points accurately. It provides robust structured data extraction from invoices, forms, and tables, as well as detailed analysis of charts, diagrams, and layouts. To handle complex inputs, Qwen2.5-VL introduces dynamic resolution processing and absolute time encoding, enabling it to process images of varying sizes and videos of extended durations (up to hours) with second-level event localization. This allows the model to natively perceive spatial scales and temporal dynamics without relying on traditional normalization techniques. By training a native dynamic-resolution Vision Transformer (ViT) from scratch and incorporating Window Attention, we reduce computational overhead while maintaining native resolution. As a result, Qwen2.5-VL excels not only in static image and document understanding but also as an interactive visual agent capable of reasoning, tool usage, and task execution in real-world scenarios such as operating computers and mobile devices. Qwen2.5-VL is available in three sizes, addressing diverse use cases from edge AI to high-performance computing. The flagship Qwen2.5-VL-72B model matches state-of-the-art models like GPT-4o and Claude 3.5 Sonnet, particularly excelling in document and diagram understanding. Additionally, Qwen2.5-VL maintains robust linguistic performance, preserving the core language competencies of the Qwen2.5 LLM.",
+      "published": "2025-02-19",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "qwen2.5-vl-72b",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2502.11168",
+      "title": "Knowing Your Target: Target-Aware Transformer Makes Better Spatio-Temporal Video Grounding",
+      "abstract": "Transformer has attracted increasing interest in STVG, owing to its end-to-end pipeline and promising result. Existing Transformer-based STVG approaches often leverage a set of object queries, which are initialized simply using zeros and then gradually learn target position information via iterative interactions with multimodal features, for spatial and temporal localization. Despite simplicity, these zero object queries, due to lacking target-specific cues, are hard to learn discriminative target information from interactions with multimodal features in complicated scenarios (\\e.g., with distractors or occlusion), resulting in degradation. Addressing this, we introduce a novel Target-Aware Transformer for STVG (TA-STVG), which seeks to adaptively generate object queries via exploring target-specific cues from the given video-text pair, for improving STVG. The key lies in two simple yet effective modules, comprising text-guided temporal sampling (TTS) and attribute-aware spatial activation (ASA), working in a cascade. The former focuses on selecting target-relevant temporal cues from a video utilizing holistic text information, while the latter aims at further exploiting the fine-grained visual attribute information of the object from previous target-aware temporal cues, which is applied for object query initialization. Compared to existing methods leveraging zero-initialized queries, object queries in our TA-STVG, directly generated from a given video-text pair, naturally carry target-specific cues, making them adaptive and better interact with multimodal features for learning more discriminative information to improve STVG. In our experiments on three benchmarks, TA-STVG achieves state-of-the-art performance and significantly outperforms the baseline, validating its efficacy.",
+      "published": "2025-02-16",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "ta-stvg",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2410.05643",
+      "title": "TRACE: Temporal Grounding Video LLM via Causal Event Modeling",
+      "abstract": "Video Temporal Grounding (VTG) is a crucial capability for video understanding models and plays a vital role in downstream tasks such as video browsing and editing. To effectively handle various tasks simultaneously and enable zero-shot prediction, there is a growing trend in employing video LLMs for VTG tasks. However, current video LLM-based methods rely exclusively on natural language generation, lacking the ability to model the clear structure inherent in videos, which restricts their effectiveness in tackling VTG tasks. To address this issue, this paper first formally introduces causal event modeling framework, which represents video LLM outputs as sequences of events, and predict the current event using previous events, video inputs, and textural instructions. Each event consists of three components: timestamps, salient scores, and textual captions. We then propose a novel task-interleaved video LLM called TRACE to effectively implement the causal event modeling framework in practice. The TRACE process visual frames, timestamps, salient scores, and text as distinct tasks, employing various encoders and decoding heads for each. Task tokens are arranged in an interleaved sequence according to the causal event modeling framework's formulation. Extensive experiments on various VTG tasks and datasets demonstrate the superior performance of TRACE compared to state-of-the-art video LLMs. Our model and code are available at https://github.com/gyxxyg/TRACE.",
+      "published": "2024-10-08",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "trace",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2402.00066",
+      "title": "TrackGPT - A generative pre-trained transformer for cross-domain entity trajectory forecasting",
+      "abstract": "The forecasting of entity trajectories at future points in time is a critical capability gap in applications across both Commercial and Defense sectors. Transformers, and specifically Generative Pre-trained Transformer (GPT) networks have recently revolutionized several fields of Artificial Intelligence, most notably Natural Language Processing (NLP) with the advent of Large Language Models (LLM) like OpenAI's ChatGPT. In this research paper, we introduce TrackGPT, a GPT-based model for entity trajectory forecasting that has shown utility across both maritime and air domains, and we expect to perform well in others. TrackGPT stands as a pioneering GPT model capable of producing accurate predictions across diverse entity time series datasets, demonstrating proficiency in generating both long-term forecasts with sustained accuracy and short-term forecasts with high precision. We present benchmarks against state-of-the-art deep learning techniques, showing that TrackGPT's forecasting capability excels in terms of accuracy, reliability, and modularity. Importantly, TrackGPT achieves these results while remaining domain-agnostic and requiring minimal data features (only location and time) compared to models achieving similar performance. In conclusion, our findings underscore the immense potential of applying GPT architectures to the task of entity trajectory forecasting, exemplified by the innovative TrackGPT model.",
+      "published": "2024-01-29",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "trackgpt",
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2503.13377",
+      "title": "Time-R1: Post-Training Large Vision Language Model for Temporal Video Grounding",
+      "abstract": "Temporal Video Grounding (TVG), the task of locating specific video segments based on language queries, is a core challenge in long-form video understanding. While recent Large Vision-Language Models (LVLMs) have shown early promise in tackling TVG through supervised fine-tuning (SFT), their abilities to generalize remain limited. To address this, we propose a novel post-training framework that enhances the generalization capabilities of LVLMs via reinforcement learning (RL). Specifically, our contributions span three key directions: (1) Time-R1: we introduce a reasoning-guided post-training framework via RL with verifiable reward to enhance the capabilities of LVLMs on the TVG task. (2) TimeRFT: we explore data-efficient post-training strategies on our curated RL-friendly dataset, which trains the model to progressively comprehend difficult samples, leading to better generalization. (3) TVGBench: we carefully construct a small yet comprehensive benchmark for LVLM evaluation, assessing 11 types of queries and featuring balanced distributions across both videos and queries. Extensive experiments demonstrate that Time-R1 achieves state-of-the-art performance across multiple downstream datasets using only 2.5K training data, while improving its general video understanding capabilities.",
+      "published": "2025-03-17",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "time-r1",
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2410.19702",
+      "title": "TimeSuite: Improving MLLMs for Long Video Understanding via Grounded Tuning",
+      "abstract": "Multimodal Large Language Models (MLLMs) have demonstrated impressive performance in short video understanding. However, understanding long-form videos still remains challenging for MLLMs. This paper proposes TimeSuite, a collection of new designs to adapt the existing short-form video MLLMs for long video understanding, including a simple yet efficient framework to process long video sequence, a high-quality video dataset for grounded tuning of MLLMs, and a carefully-designed instruction tuning task to explicitly incorporate the grounding supervision in the traditional QA format. Specifically, based on VideoChat, we propose our long-video MLLM, coined as VideoChat-T, by implementing a token shuffling to compress long video tokens and introducing Temporal Adaptive Position Encoding (TAPE) to enhance the temporal awareness of visual representation. Meanwhile, we introduce the TimePro, a comprehensive grounding-centric instruction tuning dataset composed of 9 tasks and 349k high-quality grounded annotations. Notably, we design a new instruction tuning task type, called Temporal Grounded Caption, to peform detailed video descriptions with the corresponding time stamps prediction. This explicit temporal location prediction will guide MLLM to correctly attend on the visual content when generating description, and thus reduce the hallucination risk caused by the LLMs. Experimental results demonstrate that our TimeSuite provides a successful solution to enhance the long video understanding capability of short-form MLLM, achieving improvement of 5.6% and 6.8% on the benchmarks of Egoschema and VideoMME, respectively. In addition, VideoChat-T exhibits robust zero-shot temporal grounding capabilities, significantly outperforming the existing state-of-the-art MLLMs. After fine-tuning, it performs on par with the traditional supervised expert models.",
+      "published": "2024-10-25",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "timesuite",
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2412.08905",
+      "title": "Phi-4 Technical Report",
+      "abstract": "We present phi-4, a 14-billion parameter language model developed with a training recipe that is centrally focused on data quality. Unlike most language models, where pre-training is based primarily on organic data sources such as web content or code, phi-4 strategically incorporates synthetic data throughout the training process. While previous models in the Phi family largely distill the capabilities of a teacher model (specifically GPT-4), phi-4 substantially surpasses its teacher model on STEM-focused QA capabilities, giving evidence that our data-generation and post-training techniques go beyond distillation. Despite minimal changes to the phi-3 architecture, phi-4 achieves strong performance relative to its size -- especially on reasoning-focused benchmarks -- due to improved data, training curriculum, and innovations in the post-training scheme.",
+      "published": "2024-12-12",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2408.10188",
+      "title": "LongVILA: Scaling Long-Context Visual Language Models for Long Videos",
+      "abstract": "Long-context capability is critical for multi-modal foundation models, especially for long video understanding. We introduce LongVILA, a full-stack solution for long-context visual-language models by co-designing the algorithm and system. For model training, we upgrade existing VLMs to support long video understanding by incorporating two additional stages, i.e., long context extension and long video supervised fine-tuning. However, training on long video is computationally and memory intensive. We introduce the long-context Multi-Modal Sequence Parallelism (MM-SP) system that efficiently parallelizes long video training and inference, enabling 2M context length training on 256 GPUs without any gradient checkpointing. LongVILA efficiently extends the number of video frames of VILA from 8 to 2048, achieving 99.8% accuracy in 6,000-frame (more than 1 million tokens) video needle-in-a-haystack. LongVILA-7B demonstrates strong accuracy on 9 popular video benchmarks, e.g. 65.1% VideoMME with subtitle. Besides, MM-SP is 2.1x - 5.7x faster than ring style sequence parallelism and 1.1x - 1.4x faster than Megatron with a hybrid context and tensor parallelism. Moreover, it seamlessly integrates with Hugging Face Transformers.",
+      "published": "2024-08-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2507.07966",
+      "title": "Scaling RL to Long Videos",
+      "abstract": "We introduce a full-stack framework that scales up reasoning in vision-language models (VLMs) to long videos, leveraging reinforcement learning. We address the unique challenges of long video reasoning by integrating three critical components: (1) a large-scale dataset, LongVideo-Reason, comprising 104K long video QA pairs with high-quality reasoning annotations across diverse domains such as sports, games, and vlogs; (2) a two-stage training pipeline that extends VLMs with chain-of-thought supervised fine-tuning (CoT-SFT) and reinforcement learning (RL); and (3) a training infrastructure for long video RL, named Multi-modal Reinforcement Sequence Parallelism (MR-SP), which incorporates sequence parallelism and a vLLM-based engine tailored for long video, using cached video embeddings for efficient rollout and prefilling. In our experiments, LongVILA-R1-7B achieves strong performance on video benchmarks, reaching 65.1% and 71.1% accuracy on VideoMME without and with subtitles, respectively, and consistently outperforming LongVILA-7B across multiple benchmarks. Moreover, LongVILA-R1-7B supports processing up to 8,192 video frames per video, and configurable FPS settings. Notably, our MR-SP system achieves up to 2.1x speedup on long video RL training. In addition, we release our training system for public availability that supports RL training on various modalities (video, text, and audio), various models (VILA and Qwen series), and even image and video generation models. On a single A100 node (8 GPUs), it supports RL training on hour-long videos (e.g., 3,600 frames).",
+      "published": "2025-07-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2503.21776",
+      "title": "Video-R1: Reinforcing Video Reasoning in MLLMs",
+      "abstract": "Inspired by DeepSeek-R1's success in eliciting reasoning abilities through rule-based reinforcement learning (RL), we introduce Video-R1 as the first attempt to systematically explore the R1 paradigm for incentivizing video reasoning within multimodal large language models (MLLMs). However, directly applying RL training with the GRPO algorithm to video reasoning presents two primary challenges: (i) a lack of temporal modeling for video reasoning, and (ii) the scarcity of high-quality video-reasoning data. To address these issues, we first propose the T-GRPO algorithm, which encourages models to utilize temporal information in videos for reasoning. Additionally, instead of relying solely on video data, we incorporate high-quality image-reasoning data into the training process. We have constructed two datasets: Video-R1-CoT-165k for SFT cold start and Video-R1-260k for RL training, both comprising image and video data. Experimental results demonstrate that Video-R1 achieves significant improvements on video reasoning benchmarks such as VideoMMMU and VSI-Bench, as well as on general video benchmarks including MVBench and TempCompass, etc. Notably, Video-R1-7B attains a 37.1% accuracy on video spatial reasoning benchmark VSI-bench, surpassing the commercial proprietary model GPT-4o. All code, models, and data are released in: https://github.com/tulerfeng/Video-R1.",
+      "published": "2025-03-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2501.12948",
+      "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+      "abstract": "General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI). Recent breakthroughs, exemplified by large language models (LLMs)1,2 and chain-of-thought (CoT) prompting3, have achieved considerable success on foundational reasoning tasks. However, this success is heavily contingent on extensive human-annotated demonstrations and the capabilities of models are still insufficient for more complex problems. Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories. The proposed RL framework facilitates the emergent development of advanced reasoning patterns, such as self-reflection, verification and dynamic strategy adaptation. Consequently, the trained model achieves superior performance on verifiable tasks such as mathematics, coding competitions and STEM fields, surpassing its counterparts trained through conventional supervised learning on human demonstrations. Moreover, the emergent reasoning patterns exhibited by these large-scale models can be systematically used to guide and enhance the reasoning capabilities of smaller models. A new artificial intelligence model, DeepSeek-R1, is introduced, demonstrating that the reasoning abilities of large language models can be incentivized through pure reinforcement learning, removing the need for human-annotated demonstrations.",
+      "published": "2025-01-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2412.16720",
+      "title": "OpenAI o1 System Card",
+      "abstract": "The o1 model series is trained with large-scale reinforcement learning to reason using chain of thought. These advanced reasoning capabilities provide new avenues for improving the safety and robustness of our models. In particular, our models can reason about our safety policies in context when responding to potentially unsafe prompts, through deliberative alignment. This leads to state-of-the-art performance on certain benchmarks for risks such as generating illicit advice, choosing stereotyped responses, and succumbing to known jailbreaks. Training models to incorporate a chain of thought before answering has the potential to unlock substantial benefits, while also increasing potential risks that stem from heightened intelligence. Our results underscore the need for building robust alignment methods, extensively stress-testing their efficacy, and maintaining meticulous risk management protocols. This report outlines the safety work carried out for the OpenAI o1 and OpenAI o1-mini models, including safety evaluations, external red teaming, and Preparedness Framework evaluations.",
+      "published": "2024-12-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2408.03326",
+      "title": "LLaVA-OneVision: Easy Visual Task Transfer",
+      "abstract": "We present LLaVA-OneVision, a family of open large multimodal models (LMMs) developed by consolidating our insights into data, models, and visual representations in the LLaVA-NeXT blog series. Our experimental results demonstrate that LLaVA-OneVision is the first single model that can simultaneously push the performance boundaries of open LMMs in three important computer vision scenarios: single-image, multi-image, and video scenarios. Importantly, the design of LLaVA-OneVision allows strong transfer learning across different modalities/scenarios, yielding new emerging capabilities. In particular, strong video understanding and cross-scenario capabilities are demonstrated through task transfer from images to videos.",
+      "published": "2024-08-06",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2503.01785",
+      "title": "Visual-RFT: Visual Reinforcement Fine-Tuning",
+      "abstract": "Reinforcement Fine-Tuning (RFT) in Large Reasoning Models like OpenAI ol learns from feedback on its answers, which is especially useful in applications when fine-tuning data is scarce. Recent open-source work like DeepSeekR1 demonstrates that reinforcement learning with verifiable reward is possibly one key direction in reproducing o1. While the R1-style model has demonstrated success in language models, its application in multi-modal domains remains under-explored. This work introduces Visual Reinforcement Fine-Tuning (Visual-RFT), which further extends the application areas of RFT on visual tasks. Specifically, Visual-RFT first uses Large Vision-Language Models (LVLMs) to generate multiple responses containing reasoning tokens and final answers for each input, and then uses our proposed visual perception verifiable reward functions to update the model via the policy optimization algorithm such as Group Relative Policy Optimization (GRPO). We design different verifiable reward functions for different perception tasks, such as the Intersection over Union (IoU) reward for object detection. Experimental results on fine-grained image classification, few-shot object detection, reasoning grounding, as well as open-vocabulary object detection benchmarks show the competitive performance and advanced generalization ability of Visual-RFT compared with Supervised Fine-tuning (SFT). For example, Visual-RFT improves accuracy by 24.3 % over the baseline in one-shot fine-grained image classification with around 100 samples. In few-shot object detection, Visual-RFT also exceeds the baseline by 21.0 on COCO's 4-shot setting and 15.4 on LVIS. Our Visual-RFT represents a paradigm shift in fine-tuning LVLMs, offering a data-efficient, rewarddriven approach that enhances reasoning and adaptability for domain-specific tasks.",
+      "published": "2025-03-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "1711.05101",
+      "title": "Fixing Weight Decay Regularization in Adam",
+      "abstract": "We note that common implementations of adaptive gradient algorithms, such as Adam, limit the potential benefit of weight decay regularization, because the weights do not decay multiplicatively (as would be expected for standard weight decay) but by an additive constant factor. We propose a simple way to resolve this issue by decoupling weight decay and the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam, and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). We also demonstrate that longer optimization runs require smaller weight decay values for optimal results and introduce a normalized variant of weight decay to reduce this dependence. Finally, we propose a version of Adam with warm restarts (AdamWR) that has strong anytime performance while achieving state-of-the-art results on CIFAR-10 and ImageNet32x32. Our source code will become available after the review process.",
+      "published": "2017-11-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2501.01428",
+      "title": "GPT4Scene: Understand 3D Scenes from Videos with Vision-Language Models",
+      "abstract": "In recent years, 2D Vision-Language Models (VLMs) have made significant strides in image-text understanding tasks. However, their performance in 3D spatial comprehension, which is critical for embodied intelligence, remains limited. Recent advances have leveraged 3D point clouds and multi-view images as inputs, yielding promising results. However, we propose exploring a purely vision-based solution inspired by human perception, which merely relies on visual cues for 3D spatial understanding. This paper empirically investigates the limitations of VLMs in 3D spatial knowledge, revealing that their primary shortcoming lies in the lack of global-local correspondence between the scene and individual frames. To address this, we introduce GPT4Scene, a novel visual prompting paradigm in VLM training and inference that helps build the global-local relationship, significantly improving the 3D spatial understanding of indoor scenes. Specifically, GPT4Scene constructs a Bird's Eye View (BEV) image from the video and marks consistent object IDs across both frames and the BEV image. The model then inputs the concatenated BEV image and video frames with markers. In zero-shot evaluations, GPT4Scene improves performance over closed-source VLMs like GPT-4o. Additionally, we prepare a processed video dataset consisting of 165K text annotation to fine-tune open-source VLMs, achieving state-of-the-art performance on all 3D understanding tasks. Surprisingly, after training with the GPT4Scene paradigm, VLMs consistently improve during inference, even without object marker prompting and BEV image as explicit correspondence. It demonstrates that the proposed paradigm helps VLMs develop an intrinsic ability to understand 3D scenes, which paves the way for a seamless approach to extending pre-trained VLMs for 3D scene understanding.",
+      "published": "2025-01-02",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2408.00714",
+      "title": "SAM 2: Segment Anything in Images and Videos",
+      "abstract": "We present Segment Anything Model 2 (SAM 2), a foundation model towards solving promptable visual segmentation in images and videos. We build a data engine, which improves model and data via user interaction, to collect the largest video segmentation dataset to date. Our model is a simple transformer architecture with streaming memory for real-time video processing. SAM 2 trained on our data provides strong performance across a wide range of tasks. In video segmentation, we observe better accuracy, using 3x fewer interactions than prior approaches. In image segmentation, our model is more accurate and 6x faster than the Segment Anything Model (SAM). We believe that our data, model, and insights will serve as a significant milestone for video segmentation and related perception tasks. We are releasing our main model, dataset, as well as code for model training and our demo.",
+      "published": "2024-08-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2402.03300",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "abstract": "Mathematical reasoning poses a significant challenge for language models due to its complex and structured nature. In this paper, we introduce DeepSeekMath 7B, which continues pre-training DeepSeek-Coder-Base-v1.5 7B with 120B math-related tokens sourced from Common Crawl, together with natural language and code data. DeepSeekMath 7B has achieved an impressive score of 51.7% on the competition-level MATH benchmark without relying on external toolkits and voting techniques, approaching the performance level of Gemini-Ultra and GPT-4. Self-consistency over 64 samples from DeepSeekMath 7B achieves 60.9% on MATH. The mathematical reasoning capability of DeepSeekMath is attributed to two key factors: First, we harness the significant potential of publicly available web data through a meticulously engineered data selection pipeline. Second, we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization (PPO), that enhances mathematical reasoning abilities while concurrently optimizing the memory usage of PPO.",
+      "published": "2024-02-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "2504.07615",
+      "title": "VLM-R1: A Stable and Generalizable R1-style Large Vision-Language Model",
+      "abstract": "Recently DeepSeek R1 has shown that reinforcement learning (RL) can substantially improve the reasoning capabilities of Large Language Models (LLMs) through a simple yet effective design. The core of R1 lies in its rule-based reward formulation, which leverages tasks with deterministic ground-truth answers to enable precise and stable reward computation. In the visual domain, we similarly observe that a wide range of visual understanding tasks are inherently equipped with well-defined ground-truth annotations. This property makes them naturally compatible with rule-based reward mechanisms. Motivated by this observation, we investigate the extension of R1-style reinforcement learning to Vision-Language Models (VLMs), aiming to enhance their visual reasoning capabilities. To this end, we develop VLM-R1, a dedicated framework designed to harness RL for improving VLMs' performance on general vision-language tasks. Using this framework, we further explore the feasibility of applying RL to visual domain. Experimental results indicate that the RL-based model not only delivers competitive performance on visual understanding tasks but also surpasses Supervised Fine-Tuning (SFT) in generalization ability. Furthermore, we conduct comprehensive ablation studies that uncover a series of noteworthy insights, including the presence of reward hacking in object detection, the emergence of the\"OD aha moment\", the impact of training data quality, and the scaling behavior of RL across different model sizes. Through these analyses, we aim to deepen the understanding of how reinforcement learning enhances the capabilities of vision-language models, and we hope our findings and open-source contributions will support continued progress in the vision-language RL community. Our code and model are available at https://github.com/om-ai-lab/VLM-R1",
+      "published": "2025-04-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2505.21333",
+      "title": "MME-VideoOCR: Evaluating OCR-Based Capabilities of Multimodal LLMs in Video Scenarios",
+      "abstract": "Multimodal Large Language Models (MLLMs) have achieved considerable accuracy in Optical Character Recognition (OCR) from static images. However, their efficacy in video OCR is significantly diminished due to factors such as motion blur, temporal variations, and visual effects inherent in video content. To provide clearer guidance for training practical MLLMs, we introduce the MME-VideoOCR benchmark, which encompasses a comprehensive range of video OCR application scenarios. MME-VideoOCR features 10 task categories comprising 25 individual tasks and spans 44 diverse scenarios. These tasks extend beyond text recognition to incorporate deeper comprehension and reasoning of textual content within videos. The benchmark consists of 1,464 videos with varying resolutions, aspect ratios, and durations, along with 2,000 meticulously curated, manually annotated question-answer pairs. We evaluate 18 state-of-the-art MLLMs on MME-VideoOCR, revealing that even the best-performing model (Gemini-2.5 Pro) achieves an accuracy of only 73.7%. Fine-grained analysis indicates that while existing MLLMs demonstrate strong performance on tasks where relevant texts are contained within a single or few frames, they exhibit limited capability in effectively handling tasks that demand holistic video comprehension. These limitations are especially evident in scenarios that require spatio-temporal reasoning, cross-frame information integration, or resistance to language prior bias. Our findings also highlight the importance of high-resolution visual input and sufficient temporal coverage for reliable OCR in dynamic video scenarios.",
+      "published": "2025-05-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2505.18812",
+      "title": "SAMA: Towards Multi-Turn Referential Grounded Video Chat with Large Language Models",
+      "abstract": "Achieving fine-grained spatio-temporal understanding in videos remains a major challenge for current Video Large Multimodal Models (Video LMMs). Addressing this challenge requires mastering two core capabilities: video referring understanding, which captures the semantics of video regions, and video grounding, which segments object regions based on natural language descriptions. However, most existing approaches tackle these tasks in isolation, limiting progress toward unified, referentially grounded video interaction. We identify a key bottleneck in the lack of high-quality, unified video instruction data and a comprehensive benchmark for evaluating referentially grounded video chat. To address these challenges, we contribute in three core aspects: dataset, model, and benchmark. First, we introduce SAMA-239K, a large-scale dataset comprising 15K videos specifically curated to enable joint learning of video referring understanding, grounding, and multi-turn video chat. Second, we propose the SAMA model, which incorporates a versatile spatio-temporal context aggregator and a Segment Anything Model to jointly enhance fine-grained video comprehension and precise grounding capabilities. Finally, we establish SAMA-Bench, a meticulously designed benchmark consisting of 5,067 questions from 522 videos, to comprehensively evaluate the integrated capabilities of Video LMMs in multi-turn, spatio-temporal referring understanding and grounded dialogue. Extensive experiments and benchmarking results show that SAMA not only achieves strong performance on SAMA-Bench but also sets a new state-of-the-art on general grounding benchmarks, while maintaining highly competitive performance on standard visual understanding benchmarks.",
+      "published": "2025-05-24",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    },
+    {
+      "arxiv_id": "2502.12524",
+      "title": "YOLOv12: Attention-Centric Real-Time Object Detectors",
+      "abstract": "Enhancing the network architecture of the YOLO framework has been crucial for a long time, but has focused on CNN-based improvements despite the proven superiority of attention mechanisms in modeling capabilities. This is because attention-based models cannot match the speed of CNN-based models. This paper proposes an attention-centric YOLO framework, namely YOLOv12, that matches the speed of previous CNN-based ones while harnessing the performance benefits of attention mechanisms. YOLOv12 surpasses all popular real-time object detectors in accuracy with competitive speed. For example, YOLOv12-N achieves 40.6% mAP with an inference latency of 1.64 ms on a T4 GPU, outperforming advanced YOLOv10-N / YOLOv11-N by 2.1%/1.2% mAP with a comparable speed. This advantage extends to other model scales. YOLOv12 also surpasses end-to-end real-time detectors that improve DETR, such as RT-DETR / RT-DETRv2: YOLOv12-S beats RT-DETR-R18 / RT-DETRv2-R18 while running 42% faster, using only 36% of the computation and 45% of the parameters. More comparisons are shown in Figure 1.",
+      "published": "2025-02-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P22"
+    },
+    {
+      "arxiv_id": "2503.13983",
+      "title": "SpaceVLLM: Endowing Multimodal Large Language Model with Spatio-Temporal Video Grounding Capability",
+      "abstract": "Multimodal Large Language Models (MLLMs) have shown remarkable progress in temporal or spatial localization tasks, but struggle with joint spatio-temporal video grounding (STVG). We identify two key bottlenecks hindering this capability: (1) the sheer number of visual tokens makes long-range and fine-grained visual modeling challenging; (2) generating a long sequence of bounding boxes in text makes it hard to accurately align each box with its specific video frame. Distinct from prior efforts that rely on attaching complex modules, we argue for a more elegant paradigm that unlocks the inherent potential of MLLMs and leverages their strengths. To this end, we propose \\textbf{\\textit{SpaceVLLM}}, a MLLM equipped with spatio-temporal video grounding capabilities. Specifically, we propose Spatio-Temporal Aware Queries, interleaved with video frames, to guide the MLLM in capturing both static appearance and dynamic motion features. We further present a lightweight Query-Guided Space Head that maps queries to precise spatial coordinates, bypassing the need for direct textual coordinate generation and enabling the MLLM to focus on video understanding. To further facilitate research in this area, we propose an automated data synthesis pipeline to construct \\textbf{V-STG} dataset, comprising 110K STVG instances. Extensive experiments show that \\textit{SpaceVLLM} achieves the state-of-the-art performance on STVG benchmarks and maintains strong performance on various video understanding tasks, validating our approach's effectiveness.",
+      "published": "2025-03-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P23"
+    },
+    {
+      "arxiv_id": "2409.12191",
+      "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+      "abstract": "We present the Qwen2-VL Series, an advanced upgrade of the previous Qwen-VL models that redefines the conventional predetermined-resolution approach in visual processing. Qwen2-VL introduces the Naive Dynamic Resolution mechanism, which enables the model to dynamically process images of varying resolutions into different numbers of visual tokens. This approach allows the model to generate more efficient and accurate visual representations, closely aligning with human perceptual processes. The model also integrates Multimodal Rotary Position Embedding (M-RoPE), facilitating the effective fusion of positional information across text, images, and videos. We employ a unified paradigm for processing both images and videos, enhancing the model's visual perception capabilities. To explore the potential of large multimodal models, Qwen2-VL investigates the scaling laws for large vision-language models (LVLMs). By scaling both the model size-with versions at 2B, 8B, and 72B parameters-and the amount of training data, the Qwen2-VL Series achieves highly competitive performance. Notably, the Qwen2-VL-72B model achieves results comparable to leading models such as GPT-4o and Claude3.5-Sonnet across various multimodal benchmarks, outperforming other generalist models. Code is available at https://github.com/QwenLM/Qwen2-VL .",
+      "published": "2024-09-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P24"
+    },
+    {
+      "arxiv_id": "2311.06242",
+      "title": "Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks",
+      "abstract": "We introduce Florence-2, a novel vision foundation model with a unified, prompt-based representation for various computer vision and vision-language tasks. While existing large vision models excel in transfer learning, they struggle to perform diverse tasks with simple instructions, a capability that implies handling the complexity of various spatial hierarchy and semantic granularity. Florence-2 was designed to take text-prompt as task instructions and generate desirable results in text forms, whether it be captioning, object detection, grounding or segmentation. This multi-task learning setup demands large-scale, high-quality annotated data. To this end, we co-developed FLD-5B that consists of 5.4 billion comprehensive visual annotations on 126 million images, using an iterative strategy of automated image annotation and model refinement. We adopted a sequence-to-sequence structure to train Florence-2 to perform versatile and comprehensive vision tasks. Extensive evaluations on numerous tasks demonstrated Florence-2 to be a strong vision foundation model contender with un-precedented zero-shot and fine-tuning capabilities.",
+      "published": "2023-11-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P25"
+    },
+    {
+      "arxiv_id": "2310.11441",
+      "title": "Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V",
+      "abstract": "We present Set-of-Mark (SoM), a new visual prompting method, to unleash the visual grounding abilities of large multimodal models (LMMs), such as GPT-4V. As illustrated in Fig. 1 (right), we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding. We perform a comprehensive empirical study to validate the effectiveness of SoM on a wide range of fine-grained vision and multimodal tasks. For example, our experiments show that GPT-4V with SoM in zero-shot setting outperforms the state-of-the-art fully-finetuned referring expression comprehension and segmentation model on RefCOCOg. Code for SoM prompting is made public at: https://github.com/microsoft/SoM.",
+      "published": "2023-10-17",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P26"
+    },
+    {
+      "arxiv_id": "2405.19335",
+      "title": "X-VILA: Cross-Modality Alignment for Large Language Model",
+      "abstract": "We introduce X-VILA, an omni-modality model designed to extend the capabilities of large language models (LLMs) by incorporating image, video, and audio modalities. By aligning modality-specific encoders with LLM inputs and diffusion decoders with LLM outputs, X-VILA achieves cross-modality understanding, reasoning, and generation. To facilitate this cross-modality alignment, we curate an effective interleaved any-to-any modality instruction-following dataset. Furthermore, we identify a significant problem with the current cross-modality alignment method, which results in visual information loss. To address the issue, we propose a visual alignment mechanism with a visual embedding highway module. We then introduce a resource-efficient recipe for training X-VILA, that exhibits proficiency in any-to-any modality conversation, surpassing previous approaches by large margins. X-VILA also showcases emergent properties across modalities even in the absence of similar training data. The project will be made open-source.",
+      "published": "2024-05-29",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P27"
+    },
+    {
+      "arxiv_id": "2501.04001",
+      "title": "Sa2VA: Marrying SAM2 with LLaVA for Dense Grounded Understanding of Images and Videos",
+      "abstract": "This work presents Sa2VA, the first comprehensive, unified model for dense grounded understanding of both images and videos. Unlike existing multi-modal large language models, which are often limited to specific modalities and tasks, Sa2VA supports a wide range of image and video tasks, including referring segmentation and conversation, with minimal one-shot instruction tuning. Sa2VA combines SAM-2, a foundation video segmentation model, with MLLM, the advanced vision-language model, and unifies text, image, and video into a shared LLM token space. Using the LLM, Sa2VA generates instruction tokens that guide SAM-2 in producing precise masks, enabling a grounded, multi-modal understanding of both static and dynamic visual content. Additionally, we introduce Ref-SAV, an auto-labeled dataset containing over 72k object expressions in complex video scenes, designed to boost model performance. We also manually validate 2k video objects in the Ref-SAV datasets to benchmark referring video object segmentation in complex environments. Experiments show that Sa2VA achieves strong performance across multiple tasks, particularly in referring video object segmentation, highlighting its potential for complex real-world applications. In addition, Sa2VA can be easily extended into various VLMs, including Qwen-VL and Intern-VL, which can be updated with rapid process in current open-sourced VLMs. Code and models have been provided to the community.",
+      "published": "2025-01-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P28"
+    },
+    {
+      "arxiv_id": "2503.12937",
+      "title": "R1-VL: Learning to Reason with Multimodal Large Language Models via Step-Wise Group Relative Policy Optimization",
+      "abstract": "Recent studies generally enhance MLLMs' reasoning capabilities via supervised fine-tuning on high-quality chain-of-thought reasoning data, which often leads models to merely imitate successful reasoning paths without understanding what the wrong reasoning paths are. In this work, we aim to enhance the MLLMs' reasoning ability beyond passively imitating positive reasoning paths. To this end, we design Step-wise Group Relative Policy Optimization (StepGRPO), a new online reinforcement learning framework that enables MLLMs to self-improve reasoning ability via simple, effective and dense step-wise rewarding. Specifically, StepGRPO introduces two novel rulebased reasoning rewards: Step-wise Reasoning Accuracy Reward (StepRAR) and Step-wise Reasoning Validity Reward (StepRVR). StepRAR rewards the reasoning paths that contain necessary intermediate reasoning steps via a soft key-step matching technique, while StepRAR rewards reasoning paths that follow a well-structured and logically consistent reasoning process through a reasoning completeness and logic evaluation strategy. With the proposed StepGRPO, we introduce R1-VL, a series of MLLMs with outstanding capabilities in step-by-step reasoning. Extensive experiments over 8 benchmarks demonstrate the superiority of our methods. Code is available at link.",
+      "published": "2025-03-17",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P29"
+    },
+    {
+      "arxiv_id": "2505.15436",
+      "title": "Adaptive Chain-of-Focus Reasoning via Dynamic Visual Search and Zooming for Efficient VLMs",
+      "abstract": "Vision language models (VLMs) have achieved impressive performance across a variety of computer vision tasks. However, the multimodal reasoning capability has not been fully explored in existing models. In this paper, we propose a Chain-of-Focus (CoF) method that allows VLMs to perform adaptive focusing and zooming in on key image regions based on obtained visual cues and the given questions, achieving efficient multimodal reasoning. To enable this CoF capability, we present a two-stage training pipeline, including supervised fine-tuning (SFT) and reinforcement learning (RL). In the SFT stage, we construct the MM-CoF dataset, comprising 3K samples derived from a visual agent designed to adaptively identify key regions to solve visual tasks with different image resolutions and questions. We use MM-CoF to fine-tune the Qwen2.5-VL model for cold start. In the RL stage, we leverage the outcome accuracies and formats as rewards to update the Qwen2.5-VL model, enabling further refining the search and reasoning strategy of models without human priors. Our model achieves significant improvements on multiple benchmarks. On the V* benchmark that requires strong visual reasoning capability, our model outperforms existing VLMs by 5% among 8 image resolutions ranging from 224 to 4K, demonstrating the effectiveness of the proposed CoF method and facilitating the more efficient deployment of VLMs in practical applications.",
+      "published": "2025-05-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P30"
+    },
+    {
+      "arxiv_id": "2410.02713",
+      "title": "LLaVA-Video: Video Instruction Tuning With Synthetic Data",
+      "abstract": "The development of video large multimodal models (LMMs) has been hindered by the difficulty of curating large amounts of high-quality raw data from the web. To address this, we propose an alternative approach by creating a high-quality synthetic dataset specifically for video instruction-following, namely LLaVA-Video-178K. This dataset includes key tasks such as detailed captioning, open-ended question-answering (QA), and multiple-choice QA. By training on this dataset, in combination with existing visual instruction tuning data, we introduce LLaVA-Video, a new video LMM. Our experiments demonstrate that LLaVA-Video achieves strong performance across various video benchmarks, highlighting the effectiveness of our dataset. We plan to release the dataset, its generation pipeline, and the model checkpoints.",
+      "published": "2024-10-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P31"
+    },
+    {
+      "arxiv_id": "2504.10479",
+      "title": "InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models",
+      "abstract": "We introduce InternVL3, a significant advancement in the InternVL series featuring a native multimodal pre-training paradigm. Rather than adapting a text-only large language model (LLM) into a multimodal large language model (MLLM) that supports visual inputs, InternVL3 jointly acquires multimodal and linguistic capabilities from both diverse multimodal data and pure-text corpora during a single pre-training stage. This unified training paradigm effectively addresses the complexities and alignment challenges commonly encountered in conventional post-hoc training pipelines for MLLMs. To further improve performance and scalability, InternVL3 incorporates variable visual position encoding (V2PE) to support extended multimodal contexts, employs advanced post-training techniques such as supervised fine-tuning (SFT) and mixed preference optimization (MPO), and adopts test-time scaling strategies alongside an optimized training infrastructure. Extensive empirical evaluations demonstrate that InternVL3 delivers superior performance across a wide range of multi-modal tasks. In particular, InternVL3-78B achieves a score of 72.2 on the MMMU benchmark, setting a new state-of-the-art among open-source MLLMs. Its capabilities remain highly competitive with leading proprietary models, including ChatGPT-4o, Claude 3.5 Sonnet, and Gemini 2.5 Pro, while also maintaining strong pure-language proficiency. In pursuit of open-science principles, we will publicly release both the training data and model weights to foster further research and development in next-generation MLLMs.",
+      "published": "2025-04-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P32"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "14",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "we propose a novel visual prompting paradigm that avoids the difficult problem of aligning coordinates across modalities. Specifically, we reformulate per-frame coordinate prediction as a compact instance-level identification problem by assigning each object a unique, temporally consistent ID.",
-        "claim": "A training-free, object-centric visual prompting paradigm that reformulates dense per-frame coordinate prediction into a compact instance-level ID identification task by assigning each object a unique, temporally consistent numeric ID overlaid as a visual prompt.",
+        "quote": "we propose a novel visual prompting paradigm that avoids the difficult problem of aligning coordinates across modalities. Specifically, we reformulate per-frame coordinate prediction as a compact instance-level identification problem by assigning each object a unique, temporally consistent ID. These IDs are embedded into the video as visual prompts, providing explicit and interpretable inputs to the VLMs.",
+        "source_hint": "Abstract",
+        "claim": "Per-frame bounding-box regression in STVG is reformulated as an object-ID identification task: each object gets a unique, temporally consistent numeric ID overlaid as a visual prompt on the video frames, turning dense coordinate prediction into selecting the correct ID.",
+        "core_mechanism": "Assigning each detected/tracked object a unique, temporally consistent numeric ID and overlaying it as a visual prompt at the object center across all frames, so the VLM predicts an ID rather than continuous coordinates.",
+        "claimed_gain": "Avoids cross-modal coordinate–text misalignment that causes hallucinations; reduces annotation cost and computational overhead by removing the need for trainable alignment modules or auxiliary decoders.",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Spatial-temporal video grounding (STVG); general VLMs (e.g., Qwen2.5-VL, InternVL3); zero-shot and fine-tuned settings; training-free visual prompt generation via off-the-shelf detector + SAM2 tracker.",
+        "strength": "simplification",
+        "setting": "Spatial-temporal video grounding (STVG); zero-shot and fine-tuned settings; any VLM (tested on InternVL3-8B, Qwen2.5-VL-7B/72B, Qwen3-VL-8B); videos resized to ~1.6M total pixels, sampled at 2 FPS.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
         "quote": "we introduce STVG-R1, the first reinforcement learning framework for STVG, which employs a task-driven reward to jointly optimize temporal accuracy, spatial consistency, and structural format regularization.",
-        "claim": "STVG-R1 is the first reinforcement learning framework for spatial-temporal video grounding (STVG), integrating GRPO with STVG-specific rewards that jointly optimize temporal accuracy, spatial consistency, and structural format correctness.",
+        "source_hint": "Abstract",
+        "claim": "STVG-R1 is the first RL-based framework for spatial-temporal video grounding, using GRPO with a composite reward that scores temporal IoU, spatial object-ID correctness, and output format compliance, instead of token-level supervised fine-tuning.",
+        "core_mechanism": "GRPO-based RL with a task-driven reward function that has three components: (1) temporal accuracy reward (IoU between predicted and ground-truth temporal intervals), (2) spatial consistency reward (predicted object ID matches ground truth and falls within the localized temporal segment), and (3) structural format regularization reward (correct output template).",
+        "claimed_gain": "Jointly optimizes temporal accuracy, spatial consistency, and structural correctness; improves reasoning consistency and generalization beyond what SFT achieves; establishes new SOTA on five STVG benchmarks.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Spatial-temporal video grounding (STVG); built on the Group Relative Policy Optimization (GRPO) algorithm; task-driven reward combining temporal IoU, spatial ID-alignment consistency, and structural format regularization; VLMs fine-tuned with RL.",
+        "setting": "Spatial-temporal video grounding (STVG); GRPO algorithm; Qwen2.5-VL-7B as policy model; object-centric visual-prompted videos as input.",
         "quote_verified": true
       }
+    ],
+    "excluded_performance_only": [
+      "Extensive experiments across six benchmarks demonstrate the effectiveness of our approach. STVG-R1 surpasses the baseline Qwen2.5-VL-7B by a remarkable margin of 20.9% on m_IoU on the HCSTVG-v2 benchmark, establishing a new state of the art (SOTA).",
+      "Surprisingly, STVG-R1 also exhibits strong zero-shot generalization to multi-object referring video object segmentation task, achieving a SOTA 47.3% J&F on MeViS.",
+      "the enhanced reasoning capability introduced by reinforcement learning establishes new SOTA on five benchmarks."
     ],
     "claims_nothing_new": false,
     "n_claims": 2,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "93fc202788b9bd7a"
+    "prompt_version": "claims_v2",
+    "input_hash": "abf661713dfde12f"
   },
   "verdicts": {
     "stem": "14",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The core idea is training-free visual prompting where objects are marked with IDs and a VLM identifies them by ID rather than predicting coordinates. P17 (Set-of-Mark Prompting) does exactly this for images: 'we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding.' The paradigm — reformulating coordinate prediction into ID identification via overlaid marks — is anticipated. C01's contribution is extending this to video with temporally consistent tracking (SAM2) across frames, which is the extra condition the claim depends on. No other candidate is closer; P16 (Sa2VA) marries SAM2 with LLaVA but does not use ID-overlay visual prompting.",
-        "setting_match": "adjacent",
-        "verdict": "narrowed",
-        "matched_ids": [
-          "P17"
+        "comparisons": [
+          {
+            "candidate_id": "P23",
+            "candidate_quote": "Multimodal Large Language Models (MLLMs) have shown remarkable progress in temporal or spatial localization tasks, but struggle with joint spatio-temporal video grounding (STVG). We identify two key bottlenecks hindering this capability: (1) the sheer number of visual tokens makes long-range and fine-grained visual modeling challenging; (2) generating a long sequence of bounding boxes in text makes it hard to accurately align each box with its specific video frame. Distinct from prior efforts that rely on attaching complex modules, we argue for a more elegant paradigm that unlocks the inherent potential of MLLMs and leverages their strengths.",
+            "does_what": "SpaceVLLM tackles STVG by unlocking inherent MLLM capabilities through a paradigm that addresses token count and box-to-frame alignment — but the abstract does not disclose whether the paradigm is object-ID visual prompting or something else (e.g., a different decoding scheme or attention design).",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "Existing Transformer-based STVG approaches often leverage a set of object queries, which are initialized simply using zeros and then gradually learn target position information via iterative interactions with multimodal features, for spatial and temporal localization. Despite simplicity, these zero object queries, due to lacking target-specific cues, are hard to learn discriminative target information from interactions with multimodal features in complicated scenarios (e.g., with distractors or occlusion), resulting in degradation. Addressing this, we introduce a novel Target-Aware …",
+            "does_what": "TA-STVG improves STVG by making object queries target-aware instead of zero-initialized — it refines the standard DETR-style query mechanism, not by overlaying numeric IDs as visual prompts and converting regression to selection.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P26",
+            "candidate_quote": "We present Set-of-Mark (SoM), a new visual prompting method, to unleash the visual grounding abilities of large multimodal models (LMMs), such as GPT-4V. … we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding.",
+            "does_what": "Set-of-Mark overlays alphanumeric marks on segmented image regions so that a VLM selects a mark instead of regressing coordinates — the identical core mechanism of converting dense localization into ID/mark selection via visual prompting. However, it operates on static images, not on video with temporally consistent tracks.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": true,
+            "gate_basis": "failed"
+          }
         ],
-        "evidence": "we employ off-the-shelf interactive segmentation models, such as SEEM/SAM, to partition an image into regions at different levels of granularity, and overlay these regions with a set of marks e.g., alphanumerics, masks, boxes. Using the marked image as input, GPT-4V can answer the questions that require visual grounding."
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P23 (SpaceVLLM) shares the STVG task and is the closest candidate on the task axis, but its abstract does not reveal the mechanism — it speaks of an 'elegant paradigm' without specifying ID-overlay prompting. I cannot confirm overlap. P02 (TA-STVG) also shares the task and explicitly uses object queries (a DETR-style mechanism), not ID-overlay visual prompting — confirmed no overlap. P26 (Set-of-Mark) anticipates the core mechanism of overlaying alphanumeric marks to turn localization into selection, but it operates on static images, not video STVG; it fails the task gate and is treated as background context. Within the directly comparable pool (STVG task), neither P23 nor P02 covers the ID-overlay mechanism. The claim that STVG bounding-box regression is reformulated as temporally consistent object-ID identification via visual prompts therefore stands against the comparable prior work examined.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P23",
+          "P02"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim is specifically about the first RL framework (using GRPO) for spatial-temporal video grounding (STVG). The closest candidate is P29 (Time-R1), which applies RL with verifiable reward to Temporal Video Grounding (TVG) — but TVG is temporal-only, lacking spatial grounding. P10 (SpaceVLLM) does STVG without RL. P05 (R1-VL), P06 (Video-R1), P11 (VLM-R1), and P12 (Visual-RFT) all apply RL/GRPO to visual or video reasoning but none targets STVG. P22 scales RL to long videos but again not STVG. No candidate combines RL with the full spatio-temporal grounding task. The claim of being the first RL framework for STVG is therefore novel within this pool.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P05",
+            "candidate_quote": "Temporal Video Grounding (TVG), the task of locating specific video segments based on language queries, is a core challenge in long-form video understanding. While recent Large Vision-Language Models (LVLMs) have shown early promise in tackling TVG through supervised fine-tuning (SFT), their abilities to generalize remain limited. To address this, we propose a novel post-training framework that enhances the generalization capabilities of LVLMs via reinforcement learning (RL).",
+            "does_what": "Time-R1 applies RL post-training to temporal video grounding (TVG) — it locates temporal segments only, without spatial bounding-box or mask outputs. The task is a proper subset of STVG and lacks the spatial dimension.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P23",
+            "candidate_quote": "Multimodal Large Language Models (MLLMs) have shown remarkable progress in temporal or spatial localization tasks, but struggle with joint spatio-temporal video grounding (STVG). … Distinct from prior efforts that rely on attaching complex modules, we argue for a more elegant paradigm that unlocks the inherent potential of MLLMs and leverages their strengths.",
+            "does_what": "SpaceVLLM tackles STVG but does so via supervised paradigm design, not reinforcement learning — it does not use GRPO or any RL-based training with a composite reward function.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P10",
+            "candidate_quote": "Inspired by DeepSeek-R1's success in eliciting reasoning abilities through rule-based reinforcement learning (RL), we introduce Video-R1 as the first attempt to systematically explore the R1 paradigm for incentivizing video reasoning within multimodal large language models (MLLMs).",
+            "does_what": "Video-R1 applies GRPO-based RL to general video reasoning (QA), not to spatial-temporal video grounding with a task-specific composite reward combining temporal IoU, spatial ID correctness, and format compliance.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P23 (SpaceVLLM) is directly comparable on task (STVG) but is a supervised method, not RL-based — confirmed no overlap on the RL mechanism. P05 (Time-R1) is the closest RL-for-grounding candidate but it addresses temporal-only video grounding (TVG), not spatio-temporal (STVG); it lacks the spatial reward component that is central to C02's composite reward. P10 (Video-R1) applies GRPO to general video reasoning, not to the STVG task with its specific three-component reward. Other RL candidates (P09 Scaling RL to Long Videos, P14 Visual-RFT, P19 VLM-R1, P29 R1-VL) similarly target different tasks and do not combine GRPO with a composite reward (temporal IoU + spatial object-ID + format) for STVG. No directly comparable candidate applies RL — let alone GRPO with this specific composite reward — to spatial-temporal video grounding.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P23"
+        ]
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P26",
+        "why_not_comparable": "Set-of-Mark operates on static images for visual grounding, not on videos for spatio-temporal video grounding (STVG). The task definition — image-level referring expression grounding vs. joint temporal-interval + spatial-bounding-box prediction across video frames — differs fundamentally. While the core mechanism (overlaying alphanumeric marks to convert localization into selection) is the same, it fails the task-match gate."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "Time-R1 addresses Temporal Video Grounding (TVG) only — predicting temporal intervals without spatial bounding boxes or masks. STVG requires both spatial and temporal outputs jointly; TVG is a proper subtask. The task definition differs, so it fails the task-match gate for C02."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Video-R1 targets general video reasoning/QA with GRPO-based RL, not the specific spatial-temporal video grounding task. The task definition differs."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Visual-RFT applies reinforcement fine-tuning to broad visual tasks; the abstract does not indicate it addresses STVG specifically. Task mismatch."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "VLM-R1 extends R1-style RL to visual understanding tasks generally, not to STVG with a task-specific composite reward. Task mismatch."
+      },
+      {
+        "candidate_id": "P29",
+        "why_not_comparable": "R1-VL uses StepGRPO for general MLLM reasoning, not for STVG. Task mismatch."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Scaling RL to Long Videos targets long-video reasoning QA, not the STVG task with its spatial-temporal grounding outputs. Task mismatch."
       }
     ],
     "pool_adequacy": "adequate",
@@ -64,27 +689,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
     "n_claims": 2,
     "counts": {
-      "novel": 1,
-      "narrowed": 1,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 2,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 0
     },
-    "n_judged": 2,
-    "novelty_support": 0.75,
-    "anticipated_rate": 0.0,
+    "n_decided": 2,
+    "n_unclear": 0,
+    "unclear_rate": 0.0,
+    "novelty_support": 1.0,
+    "overlap_rate": 0.0,
+    "assessable": true,
     "pool_adequacy": "adequate",
     "n_candidates": 32
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

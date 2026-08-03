@@ -1,31 +1,47 @@
 {
   "stem": "506",
+  "pool_version": "pool_v2",
   "candidates": [
+    {
+      "arxiv_id": "2312.11458",
+      "title": "GauFRe: Gaussian Deformation Fields for Real-Time Dynamic Novel View Synthesis",
+      "abstract": "We propose a method that achieves state-of-the-art rendering quality and efficiency on monocular dynamic scene reconstruction using deformable 3D Gaussians. Implicit deformable representations commonly model motion with a canonical space and time-dependent backward-warping deformation field. Our method, GauFRe, uses a forward-warping deformation to explicitly model non-rigid transformations of scene geometry. Specifically, we propose a template set of 3D Gaussians residing in a canonical space, and a time-dependent forward-warping deformation field to model dynamic objects. Additionally, we tailor a 3D Gaussian-specific static component supported by an inductive bias-aware initialization approach which allows the deformation field to focus on moving scene regions, improving the rendering of complex real-world motion. The differentiable pipeline is optimized end-to-end with a self-supervised rendering loss. Experiments show our method achieves competitive results and higher efficiency than both previous state-of-the-art NeRF and Gaussian-based methods. For real-world scenes, GauFRe can train in ≈20 mins and offer 96 FPS real-time rendering on an RTX 3090 GPU.",
+      "published": "2023-12-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
     {
       "arxiv_id": "2501.02158",
       "title": "Joint Optimization for 4D Human-Scene Reconstruction in the Wild",
       "abstract": "Reconstructing human motion and its surrounding environment is crucial for understanding human-scene interaction and predicting human movements in the scene. While much progress has been made in capturing human-scene interaction in constrained environments, those prior methods can hardly reconstruct the natural and diverse human motion and scene context from web videos. In this work, we propose JOSH, a novel optimization-based method for 4D human-scene reconstruction in the wild from monocular videos. JOSH uses techniques in both dense scene reconstruction and human mesh recovery as initialization, and then it leverages the human-scene contact constraints to jointly optimize the scene, the camera poses, and the human motion. Experiment results show JOSH achieves better results on both global human motion estimation and dense scene reconstruction by joint optimization of scene geometry and human motion. We further design a more efficient model, JOSH3R, and directly train it with pseudo-labels from web videos. JOSH3R outperforms other optimization-free methods by only training with labels predicted from JOSH, further demonstrating its accuracy and generalization ability.",
+      "published": "2025-01-04",
       "source": "cited",
-      "candidate_id": "P01"
-    },
-    {
-      "arxiv_id": "2312.11458",
-      "title": "GauFRe: Gaussian Deformation Fields for Real-time Dynamic Novel View Synthesis",
-      "abstract": "We propose a method that achieves state-of-the-art rendering quality and efficiency on monocular dynamic scene reconstruction using deformable 3D Gaussians. Implicit deformable representations commonly model motion with a canonical space and time-dependent backward-warping deformation field. Our method, GauFRe, uses a forward-warping deformation to explicitly model non-rigid transformations of scene geometry. Specifically, we propose a template set of 3D Gaussians residing in a canonical space, and a time-dependent forward-warping deformation field to model dynamic objects. Additionally, we tailor a 3D Gaussian-specific static component supported by an inductive bias-aware initialization approach which allows the deformation field to focus on moving scene regions, improving the rendering of complex real-world motion. The differentiable pipeline is optimized end-to-end with a self-supervised rendering loss. Experiments show our method achieves competitive results and higher efficiency than both previous state-of-the-art NeRF and Gaussian-based methods. For real-world scenes, GauFRe can train in ~20 mins and offer 96 FPS real-time rendering on an RTX 3090 GPU. Project website: https://lynl7130.github.io/gaufre/index.html",
-      "source": "cited",
+      "is_baseline": false,
       "candidate_id": "P02"
     },
     {
       "arxiv_id": "2406.09414",
       "title": "Depth Anything V2",
       "abstract": "This work presents Depth Anything V2. Without pursuing fancy techniques, we aim to reveal crucial findings to pave the way towards building a powerful monocular depth estimation model. Notably, compared with V1, this version produces much finer and more robust depth predictions through three key practices: 1) replacing all labeled real images with synthetic images, 2) scaling up the capacity of our teacher model, and 3) teaching student models via the bridge of large-scale pseudo-labeled real images. Compared with the latest models built on Stable Diffusion, our models are significantly more efficient (more than 10x faster) and more accurate. We offer models of different scales (ranging from 25M to 1.3B params) to support extensive scenarios. Benefiting from their strong generalization capability, we fine-tune them with metric depth labels to obtain our metric depth models. In addition to our models, considering the limited diversity and frequent noise in current test sets, we construct a versatile evaluation benchmark with precise annotations and diverse scenes to facilitate future research.",
+      "published": "2024-06-13",
       "source": "cited",
+      "is_baseline": false,
       "candidate_id": "P03"
     }
   ],
+  "excluded_later": [],
+  "cutoff": "2025-10-08",
+  "venue": "ICLR2026",
   "n_total": 3,
   "n_kept": 3,
+  "n_eligible": 3,
+  "n_excluded_later": 0,
   "n_cited": 3,
   "n_retrieved": 0,
+  "n_baselines": 0,
+  "n_baselines_found": 0,
+  "n_baselines_sought": 5,
+  "n_undated": 0,
   "truncated": false
 }

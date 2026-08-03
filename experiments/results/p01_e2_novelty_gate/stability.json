@@ -1,0 +1,343 @@
+{
+  "n_papers": 22,
+  "n_claims": 64,
+  "n_agree": 52,
+  "agreement": 0.8125,
+  "flips": [
+    {
+      "stem": "14",
+      "claim_id": "C01",
+      "first": "narrowed",
+      "second": "unclear"
+    },
+    {
+      "stem": "14",
+      "claim_id": "C02",
+      "first": "novel",
+      "second": "unclear"
+    },
+    {
+      "stem": "506",
+      "claim_id": "C02",
+      "first": "supported",
+      "second": "unclear"
+    },
+    {
+      "stem": "505",
+      "claim_id": "C01",
+      "first": "unclear",
+      "second": "supported"
+    },
+    {
+      "stem": "505",
+      "claim_id": "C02",
+      "first": "unclear",
+      "second": "supported"
+    },
+    {
+      "stem": "505",
+      "claim_id": "C03",
+      "first": "unclear",
+      "second": "supported"
+    },
+    {
+      "stem": "32",
+      "claim_id": "C01",
+      "first": "supported",
+      "second": "partially_overlapping"
+    },
+    {
+      "stem": "32",
+      "claim_id": "C02",
+      "first": "supported",
+      "second": "unclear"
+    },
+    {
+      "stem": "32",
+      "claim_id": "C03",
+      "first": "supported",
+      "second": "unclear"
+    },
+    {
+      "stem": "558",
+      "claim_id": "C02",
+      "first": "supported",
+      "second": "unclear"
+    },
+    {
+      "stem": "558",
+      "claim_id": "C03",
+      "first": "supported",
+      "second": "unclear"
+    },
+    {
+      "stem": "577",
+      "claim_id": "C03",
+      "first": "supported",
+      "second": "unclear"
+    }
+  ],
+  "per_paper": {
+    "14": {
+      "first": {
+        "C01": "narrowed",
+        "C02": "novel"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear"
+      }
+    },
+    "25": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear"
+      }
+    },
+    "26": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "23": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "16": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "30": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "506": {
+      "first": {
+        "C01": "unclear",
+        "C02": "supported",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "505": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "supported",
+        "C02": "supported",
+        "C03": "supported"
+      }
+    },
+    "31": {
+      "first": {
+        "C01": "unclear",
+        "C02": "supported",
+        "C03": "supported"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "supported",
+        "C03": "supported"
+      }
+    },
+    "32": {
+      "first": {
+        "C01": "supported",
+        "C02": "supported",
+        "C03": "supported"
+      },
+      "second": {
+        "C01": "partially_overlapping",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "546": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "557": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "566": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "532": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "575": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "572": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "539": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "558": {
+      "first": {
+        "C01": "unclear",
+        "C02": "supported",
+        "C03": "supported"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "577": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "supported"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "6": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "9": {
+      "first": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      },
+      "second": {
+        "C01": "unclear",
+        "C02": "unclear",
+        "C03": "unclear"
+      }
+    },
+    "585": {
+      "first": {
+        "C01": "supported",
+        "C02": "supported",
+        "C03": "supported"
+      },
+      "second": {
+        "C01": "supported",
+        "C02": "supported",
+        "C03": "supported"
+      }
+    }
+  },
+  "note": "Two independent adjudications of identical inputs. Disagreement is judge sampling noise, not a property of the papers."
+}

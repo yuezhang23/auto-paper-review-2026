@@ -93,8 +93,13 @@ def experiments_context(paper: PaperRecord) -> str:
     return text[:CONTEXT_CHARS]
 
 
-def extract_setting(paper: PaperRecord, vendor, *, max_tokens: int = 2500) -> dict:
-    """One call → ``{task, datasets, primary_metric, baselines, ...}``."""
+def extract_setting(paper: PaperRecord, vendor, *, max_tokens: int = 4500) -> dict:
+    """One call → ``{task, datasets, primary_metric, baselines, ...}``.
+
+    The budget is sized for a paper with a long comparison table: one corpus paper
+    truncated at 2500 tokens mid-baseline-list, and a truncated setting fails the
+    whole gate for that paper rather than degrading it.
+    """
     raw = call_tool_json(
         vendor, SETTING_TOOL, SYSTEM,
         USER_TEMPLATE.format(title=paper.title or f"paper {paper.stem}",

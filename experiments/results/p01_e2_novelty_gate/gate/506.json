@@ -1,93 +1,222 @@
 {
   "stem": "506",
   "title": "Prior-based 4D Human-Scene Reconstruction from Monocular Videos",
+  "setting": {
+    "task": "Given a monocular video of a human acting in a static scene, reconstruct both the dynamic 3D human avatar and the static 3D scene, enabling novel view synthesis of the combined human-scene interaction.",
+    "datasets": [
+      "Custom recorded dataset (6 static scenes, 6 acting videos, 3 with held-out evaluation views)"
+    ],
+    "primary_metric": "PSNR",
+    "other_metrics": [
+      "D-SSIM",
+      "LPIPS",
+      "Normal Mean Angle Error",
+      "Normal Median Angle Error",
+      "Mask IoU"
+    ],
+    "baselines": [
+      {
+        "name": "4D Gaussian",
+        "citation": "(Wu et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "HSR",
+        "citation": "(Xue et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Exavatar",
+        "citation": "(Moon et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Ours w/o L_normal",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Ours w/o L_contact",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "4D Gaussian",
+      "HSR",
+      "Exavatar"
+    ],
+    "evidence_quote": "We evaluate 4D Gaussians, HSR, and Exavatar on three datasets that provide additional evaluation videos, and report rendering results from novel viewpoints. … Our approach achieves consistently superior performance over all three baselines across standard metrics, including PSNR, SSIM, and LPIPS, as shown in Table 1.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 3,
     "n_kept": 3,
     "n_cited": 3,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 5,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2312.11458",
+      "title": "GauFRe: Gaussian Deformation Fields for Real-Time Dynamic Novel View Synthesis",
+      "abstract": "We propose a method that achieves state-of-the-art rendering quality and efficiency on monocular dynamic scene reconstruction using deformable 3D Gaussians. Implicit deformable representations commonly model motion with a canonical space and time-dependent backward-warping deformation field. Our method, GauFRe, uses a forward-warping deformation to explicitly model non-rigid transformations of scene geometry. Specifically, we propose a template set of 3D Gaussians residing in a canonical space, and a time-dependent forward-warping deformation field to model dynamic objects. Additionally, we tailor a 3D Gaussian-specific static component supported by an inductive bias-aware initialization approach which allows the deformation field to focus on moving scene regions, improving the rendering of complex real-world motion. The differentiable pipeline is optimized end-to-end with a self-supervised rendering loss. Experiments show our method achieves competitive results and higher efficiency than both previous state-of-the-art NeRF and Gaussian-based methods. For real-world scenes, GauFRe can train in ≈20 mins and offer 96 FPS real-time rendering on an RTX 3090 GPU.",
+      "published": "2023-12-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2501.02158",
+      "title": "Joint Optimization for 4D Human-Scene Reconstruction in the Wild",
+      "abstract": "Reconstructing human motion and its surrounding environment is crucial for understanding human-scene interaction and predicting human movements in the scene. While much progress has been made in capturing human-scene interaction in constrained environments, those prior methods can hardly reconstruct the natural and diverse human motion and scene context from web videos. In this work, we propose JOSH, a novel optimization-based method for 4D human-scene reconstruction in the wild from monocular videos. JOSH uses techniques in both dense scene reconstruction and human mesh recovery as initialization, and then it leverages the human-scene contact constraints to jointly optimize the scene, the camera poses, and the human motion. Experiment results show JOSH achieves better results on both global human motion estimation and dense scene reconstruction by joint optimization of scene geometry and human motion. We further design a more efficient model, JOSH3R, and directly train it with pseudo-labels from web videos. JOSH3R outperforms other optimization-free methods by only training with labels predicted from JOSH, further demonstrating its accuracy and generalization ability.",
+      "published": "2025-01-04",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2406.09414",
+      "title": "Depth Anything V2",
+      "abstract": "This work presents Depth Anything V2. Without pursuing fancy techniques, we aim to reveal crucial findings to pave the way towards building a powerful monocular depth estimation model. Notably, compared with V1, this version produces much finer and more robust depth predictions through three key practices: 1) replacing all labeled real images with synthetic images, 2) scaling up the capacity of our teacher model, and 3) teaching student models via the bridge of large-scale pseudo-labeled real images. Compared with the latest models built on Stable Diffusion, our models are significantly more efficient (more than 10x faster) and more accurate. We offer models of different scales (ranging from 25M to 1.3B params) to support extensive scenarios. Benefiting from their strong generalization capability, we fine-tune them with metric depth labels to obtain our metric depth models. In addition to our models, considering the limited diversity and frequent noise in current test sets, we construct a versatile evaluation benchmark with precise annotations and diverse scenes to facilitate future research.",
+      "published": "2024-06-13",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "506",
     "claims": [
       {
         "claim_id": "C01",
         "quote": "we propose a novel framework that reconstructs the complete 4D human-scene representation from monocular video. We formulate the task as an ill-posed inverse problem and introduce a robust regularization strategy that leverages two complementary priors: a static 3D Gaussian Splatting representation of the scene, and an animatable, SMPL-based 3D Gaussian avatar of the human.",
-        "claim": "A framework for complete 4D human-scene reconstruction from monocular video that uses static scene and animatable human priors (both as 3D Gaussians) as regularization to address the ill-posed nature of the problem.",
+        "source_hint": "Abstract",
+        "claim": "A monocular 4D human-scene reconstruction framework that casts the problem as ill-posed inverse and regularizes it with two pre-built complementary priors: a static 3DGS scene prior and an animatable SMPL-based 3DGS human avatar prior.",
+        "core_mechanism": "Pre-constructing a static 3DGS scene from a scene-scan video and an SMPL-based 3DGS avatar from a human-scan video, then using both as fixed-geometry priors that are jointly optimized with camera pose and human motion against a monocular acting video.",
+        "claimed_gain": "Enables faithful novel-view synthesis for both human and scene from monocular video, overcoming the ill-posedness that causes artifacts in prior monocular methods.",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Monocular RGB video (smartphone capture), joint reconstruction of human + static scene with novel-view synthesis, in-the-wild everyday scenarios.",
+        "strength": "first",
+        "setting": "Monocular RGB video of a human acting in a static scene; requires separate human-scan and scene-scan videos for prior construction; smartphone capture; novel-view rendering evaluation.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "Our method jointly optimizes the camera pose, human motion, and the parameters of both priors to faithfully reconstruct time-varying geometry, appearance, and physically plausible human-scene interactions.",
-        "claim": "Joint optimization of camera pose, human motion (SMPL), and parameters of both a static 3DGS scene prior and an animatable 3DGS human avatar prior from monocular video.",
+        "quote": "To address these issues, we design three targeted solutions. For the first challenge, we introduce an optimizable parameter σ to adjust avatar size, and a contact loss to enforce spatial contact between human and scene. For the second challenge, we augment the SMPL avatar with pose-dependent offsets and incorporate a normal loss to better capture clothing related deformations. For the third challenge, we optimize only the appearance features of the scene, together with the captured camera poses, preventing overfitting of geometry to training views and preserving geometric consistency.",
+        "source_hint": "Introduction (after listing three challenges)",
+        "claim": "Three mechanisms to make pre-built scene and avatar priors composable: (1) optimizable scale σ with contact loss to resolve avatar-scene scale mismatch, (2) pose-dependent offsets and normal loss for clothing deformations beyond the SMPL model, (3) optimizing only scene appearance (not geometry) from the acting video to avoid geometric overfitting from appearance discrepancies.",
+        "core_mechanism": "(1) A scalar scale parameter σ optimized jointly with a contact loss that penalizes non-contact between human and scene surfaces; (2) SMPL pose-dependent residual offsets supervised by a normal-consistency loss to capture clothing folds; (3) freezing scene geometry (Gaussian positions, covariances, opacities) and optimizing only SH appearance coefficients from the acting video.",
+        "claimed_gain": "Prevents floating/penetrating humans, captures clothing deformations, and maintains geometric consistency despite appearance mismatches between prior-scan videos and the acting video.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Monocular RGB video, reconstruction of geometry, appearance, and human-scene interactions over time.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C03",
-        "quote": "For the first challenge, we introduce an optimizable parameter σ to adjust avatar size, and a contact loss to enforce spatial contact between human and scene. For the second challenge, we augment the SMPL avatar with pose-dependent offsets and incorporate a normal loss to better capture clothing related deformations. For the third challenge, we optimize only the appearance features of the scene, together with the captured camera poses, preventing overfitting of geometry to training views and preserving geometric consistency.",
-        "claim": "Three targeted solutions for combining heterogeneous priors: (1) optimizable scale parameter with contact loss to resolve scale mismatch, (2) pose-dependent offsets with normal loss for clothing deformations, and (3) appearance-only optimization of the scene to preserve geometric consistency across views.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Monocular video reconstruction when a pre-built scene prior and a pre-built avatar prior have mismatched scales, deformable clothing, and appearance discrepancies from different capture conditions.",
+        "setting": "Same as above: monocular acting video with separate human-scan and scene-scan videos; smartphone capture.",
         "quote_verified": false
       },
       {
-        "claim_id": "C04",
-        "quote": "We collect a real-world dataset consisting of acting videos paired with additional human and scene scans.",
-        "claim": "A new real-world dataset with synchronized acting videos, human-scan videos, and scene-scan videos, including six static scenes, four human scan sequences, six acting videos, and three held-out evaluation sequences.",
+        "claim_id": "C03",
+        "quote": "We collect a real-world dataset consisting of acting videos paired with additional human and scene scans. The effectiveness of our method is evaluated by extensive ablation studies and comparisons.",
+        "source_hint": "Introduction (contributions bullet 3)",
+        "claim": "A new real-world dataset of acting videos with paired human-scan and scene-scan videos for benchmarking monocular 4D human-scene reconstruction.",
+        "core_mechanism": "Dataset comprising six static scenes, four human-scan sequences, and six acting videos (plus three eval-only sequences), all captured with smartphones, with synchronized human acting and separate scan videos of the same human and scene.",
+        "claimed_gain": "Enables evaluation of monocular 4D human-scene reconstruction methods on real-world data with ground-truth priors.",
         "claim_type": "resource",
         "strength": "first",
-        "setting": "Monocular 4D human-scene reconstruction; dataset pairs acting videos with separate human and scene scans for evaluation.",
+        "setting": "Real-world smartphone-captured videos; six static scenes, four human subjects, six acting sequences plus three held-out evaluation sequences.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Our results demonstrate state-of-the-art performance, achieving average 23 dB PSNR on challenging novel views and surpassing existing monocular baselines.",
+      "On novel viewpoint rendering, our approach attains an average PSNR of 23.5dB, outperforming the baseline by 3dB."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 4,
-    "quote_verified_rate": 0.75,
-    "prompt_version": "claims_v1",
-    "input_hash": "998e55c6a601f880"
+    "n_claims": 3,
+    "quote_verified_rate": 0.6666666666666666,
+    "prompt_version": "claims_v2",
+    "input_hash": "d23a3196bedb4d89"
   },
   "verdicts": {
     "stem": "506",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P01 (JOSH) addresses the same task — 4D human-scene reconstruction from monocular video in the wild — using joint optimization with contact constraints. However, P01 uses dense scene reconstruction and human mesh recovery as initialization, not pre-built static scene and animatable human priors parameterized as 3D Gaussians. The claim is specifically about using both priors as 3DGS regularization, which is a different technical approach. P02 (GauFRe) uses 3D Gaussians for dynamic scene reconstruction but does not target human-scene separation with explicit priors. P03 is unrelated. No candidate anticipates the specific method of using dual 3DGS priors for regularization.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "In this work, we propose JOSH, a novel optimization-based method for 4D human-scene reconstruction in the wild from monocular videos. JOSH uses techniques in both dense scene reconstruction and human mesh recovery as initialization, and then it leverages the human-scene contact constraints to jointly optimize the scene, the …",
+            "does_what": "Jointly optimizes a 3D scene and a human mesh from a single monocular web video, using dense reconstruction and human mesh recovery for initialization plus contact constraints, without requiring separate pre-built priors from dedicated scan videos.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "Only P02 is comparable by task (4D human-scene reconstruction from monocular video). P01 (GauFRe) targets general dynamic scene reconstruction without human-scene decomposition — a different task definition — so it fails the gate. P03 is a depth estimator, completely off-task. P02 (JOSH) shares the same high-level problem but uses a fundamentally different mechanism: it jointly optimizes everything from a single in-the-wild video with dense-reconstruction and HMR initialization plus contact constraints. C01's core mechanism is pre-building two fixed-geometry 3DGS priors from separate dedicated scan videos (scene-scan + human-scan) and then using them to regularize optimization against an acting video. JOSH neither requires nor uses such separately pre-built priors. The problem domain overlaps, but the architectural approach — requiring separate scan videos as a precondition — is a distinct axis. This is therefore partially_overlapping, not substantially_overlapped.",
+        "verdict": "unclear",
+        "residual_novelty": "The prior-based decomposition strategy: pre-building a static 3DGS scene from a dedicated scene-scan video and an SMPL-based 3DGS avatar from a dedicated human-scan video, then treating both as fixed-geometry priors during optimization against the acting video. JOSH works from a single video without separate pre-constructed priors.",
+        "confidence": "medium",
+        "required_repositioning": "The authors should not claim to be the first monocular 4D human-scene reconstruction method overall — JOSH already does that via joint single-video optimization. Instead, they should narrow the claim to: 'The first monocular 4D human-scene reconstruction framework that decomposes the problem using separately pre-built, fixed-geometry 3DGS priors (scene + avatar) from dedicated scan videos, enabling a modular prior-based pipeline distinct from single-video joint-optimization approaches like JOSH.' They should also explicitly discuss JOSH as the closest prior work and articulate the prior-based vs. joint-optimization distinction.",
+        "evidence_ids": [
+          "P02"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "P01 jointly optimizes scene and human but its abstract mentions initialization from dense reconstruction and mesh recovery, not joint optimization of camera pose, SMPL parameters, and parameters of two separate 3DGS priors (static scene + animatable avatar). P02 optimizes deformable 3D Gaussians but does not do human-scene decomposition with explicit avatar and scene priors. The specific combination — camera pose, SMPL motion, static 3DGS scene prior, and animatable 3DGS avatar prior all in one joint optimization — is not anticipated by any candidate.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "In this work, we propose JOSH, a novel optimization-based method for 4D human-scene reconstruction in the wild from monocular videos. JOSH uses techniques in both dense scene reconstruction and human mesh recovery as initialization, and then it leverages the human-scene contact constraints to jointly optimize the scene, the …",
+            "does_what": "Jointly optimizes a 3D scene and a human mesh from a single monocular web video, using dense reconstruction and human mesh recovery for initialization plus contact constraints.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P02 (JOSH) is the only gate-passing candidate for the human-scene reconstruction task. Its abstract mentions contact constraints for joint optimization, but none of C02's three specific composability mechanisms appear: (1) an optimizable scalar scale σ to resolve avatar-scene scale mismatch is not mentioned; (2) SMPL pose-dependent residual offsets supervised by a normal-consistency loss for clothing folds is not mentioned; (3) freezing scene geometry and optimizing only SH appearance coefficients to avoid geometric overfitting is not mentioned. JOSH's contact-constraint optimization is a generic concept; C02's three mechanisms are specific engineering contributions that go well beyond what JOSH's abstract discloses. P01 and P03 fail the task gate. No candidate covers these three mechanisms, and the evidence gate is met via P02 (task matches, dataset/metric unknown but not positive mismatches).",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P02"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "None of the candidates addresses the problem of combining heterogeneous pre-built priors. P01 uses contact constraints but in the context of joint optimization from scratch, not for resolving scale mismatch between separately captured priors. P02 and P03 are unrelated. The three specific solutions — optimizable scale with contact loss, pose-dependent offsets with normal loss, and appearance-only scene optimization — have no counterpart in any candidate.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "None of the three candidates (P01, P02, P03) are dataset papers or introduce any benchmark for monocular 4D human-scene reconstruction. P01 is a dynamic-scene rendering method, P02 is a human-scene reconstruction method using web videos, and P03 is a depth estimation model. The candidate pool contains zero dataset-contribution papers, so there is no evidence to confront C03 against. Per the rules, an empty comparable pool forces 'unclear,' not 'supported' — the absence of dataset papers in this pool does not license a positive novelty finding. The pool is thin for a dataset claim.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Task mismatch: GauFRe targets general dynamic scene reconstruction with deformable 3D Gaussians — it does not perform the human-scene decomposition (dynamic avatar + static scene) that defines the target task. It models a single canonical space with a deformation field, not separate human and scene representations."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "No candidate introduces a dataset. P01, P02, and P03 are all method papers without dataset contributions. The described dataset — synchronized acting videos with paired human-scan and scene-scan videos across six static scenes — is not present in any listed work.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P03",
+        "why_not_comparable": "Task mismatch: Depth Anything V2 is a monocular depth estimation model. It predicts per-pixel depth from single images; it does not perform 4D human-scene reconstruction, novel view synthesis, or any form of human-scene decomposition."
       }
     ],
     "pool_adequacy": "thin",
@@ -96,27 +225,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 1,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 4,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 1,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 2
     },
-    "n_judged": 4,
+    "n_decided": 1,
+    "n_unclear": 2,
+    "unclear_rate": 0.6666666666666666,
     "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "overlap_rate": 0.0,
+    "assessable": true,
     "pool_adequacy": "thin",
     "n_candidates": 3
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

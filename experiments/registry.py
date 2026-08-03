@@ -151,9 +151,12 @@ PRIOR_WORK: tuple[PriorWork, ...] = (
                 "coverage judge. This is how every arm in the project is scored.",
                 package="p01_e1_issue_coverage"),
             Use(Slot.SCORE_CHECK, Status.SHIPPED,
-                "The matched-setting novelty gate, rebuilt as a check on the originality "
-                "dimension: each novelty claim is tested against the paper's own cited work "
-                "and Module 3's retrieved neighbours before the score is believed.",
+                "The matched-setting novelty gate as a check on the originality dimension: "
+                "each novelty claim is weighed against the paper's own baselines and cited "
+                "work under a task/dataset/metric comparability gate, and tagged supported / "
+                "partially overlapping / substantially overlapped / unclear — with unclear "
+                "mandatory when the evidence is thin, so a shallow pool cannot read as a "
+                "novel paper.",
                 package="p01_e2_novelty_gate"),
         ),
     ),

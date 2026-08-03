@@ -1,93 +1,604 @@
 {
   "stem": "558",
   "title": "SFdiff : Diffusion Model with Self-Generation for Probabilistic Forecasting",
+  "setting": {
+    "task": "Given a multivariate time-series history window, produce a probabilistic forecast (predictive distribution) over a fixed prediction horizon, evaluated via sample-based CRPS.",
+    "datasets": [
+      "Exchange",
+      "Solar",
+      "Electricity",
+      "Taxi",
+      "Wiki"
+    ],
+    "primary_metric": "CRPS_sum",
+    "other_metrics": [
+      "MSE",
+      "MAE",
+      "RMSE"
+    ],
+    "baselines": [
+      {
+        "name": "VES",
+        "citation": "(Hyndman et al., 2008)",
+        "role": "compared_against"
+      },
+      {
+        "name": "VAR",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "VAR-Lasso",
+        "citation": "(Lütkepohl, 2005)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GARCH",
+        "citation": "(van der Weide, 2002)",
+        "role": "compared_against"
+      },
+      {
+        "name": "KVAE",
+        "citation": "(Fraccaro et al., 2017)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Vec-LSTM ind-scaling",
+        "citation": "(Salinas et al., 2019)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Vec-LSTM low-copula",
+        "citation": "(Salinas et al., 2019)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GP scaling",
+        "citation": "(Salinas et al., 2019)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GP copula",
+        "citation": "(Salinas et al., 2019)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Transformer MAF",
+        "citation": "(Rasul et al., 2020)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MG-TSD",
+        "citation": "(Fan et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "TimeGrad",
+        "citation": "(Rasul et al., 2021)",
+        "role": "compared_against"
+      },
+      {
+        "name": "CSDI",
+        "citation": "(Tashiro et al., 2021)",
+        "role": "compared_against"
+      },
+      {
+        "name": "SFdiff-CFG",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "DLinear",
+        "citation": "(Zeng et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "FEDformer",
+        "citation": "(Zhou et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PatchTST",
+        "citation": "(Nie et al., 2023)",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "VES",
+      "VAR",
+      "VAR-Lasso",
+      "GARCH",
+      "KVAE",
+      "Vec-LSTM ind-scaling",
+      "Vec-LSTM low-copula",
+      "GP scaling",
+      "GP copula",
+      "Transformer MAF",
+      "MG-TSD",
+      "TimeGrad",
+      "CSDI",
+      "DLinear",
+      "FEDformer",
+      "PatchTST"
+    ],
+    "evidence_quote": "\"For real dataset experiments, we use our model on 5 widely-used time-series forecasting datasets: Exchange (Lai et al., 2017), Solar (Lai et al., 2017), Electricity, Taxi, Wikipedia. ... We present the CRPS_sum performance of SFdiff and other baseline models in Table 2.\"",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 22,
     "n_kept": 22,
     "n_cited": 22,
     "n_retrieved": 0,
+    "n_baselines": 5,
+    "n_baselines_found": 5,
+    "n_baselines_sought": 28,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2403.05751",
+      "title": "MG-TSD: Multi-Granularity Time Series Diffusion Models with Guided Learning Process",
+      "abstract": "Recently, diffusion probabilistic models have attracted attention in generative time series forecasting due to their remarkable capacity to generate high-fidelity samples. However, the effective utilization of their strong modeling ability in the probabilistic time series forecasting task remains an open question, partially due to the challenge of instability arising from their stochastic nature. To address this challenge, we introduce a novel Multi-Granularity Time Series Diffusion (MG-TSD) model, which achieves state-of-the-art predictive performance by leveraging the inherent granularity levels within the data as given targets at intermediate diffusion steps to guide the learning process of diffusion models. The way to construct the targets is motivated by the observation that the forward process of the diffusion model, which sequentially corrupts the data distribution to a standard normal distribution, intuitively aligns with the process of smoothing fine-grained data into a coarse-grained representation, both of which result in a gradual loss of fine distribution features. In the study, we derive a novel multi-granularity guidance diffusion loss function and propose a concise implementation method to effectively utilize coarse-grained data across various granularity levels. More importantly, our approach does not rely on additional external data, making it versatile and applicable across various domains. Extensive experiments conducted on real-world datasets demonstrate that our MG-TSD model outperforms existing time series prediction methods.",
+      "published": "2024-03-09",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "mg-tsd",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2211.14730",
+      "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers",
+      "abstract": "We propose an efficient design of Transformer-based models for multivariate time series forecasting and self-supervised representation learning. It is based on two key components: (i) segmentation of time series into subseries-level patches which are served as input tokens to Transformer; (ii) channel-independence where each channel contains a single univariate time series that shares the same embedding and Transformer weights across all the series. Patching design naturally has three-fold benefit: local semantic information is retained in the embedding; computation and memory usage of the attention maps are quadratically reduced given the same look-back window; and the model can attend longer history. Our channel-independent patch time series Transformer (PatchTST) can improve the long-term forecasting accuracy significantly when compared with that of SOTA Transformer-based models. We also apply our model to self-supervised pre-training tasks and attain excellent fine-tuning performance, which outperforms supervised training on large datasets. Transferring of masked pre-trained representation on one dataset to others also produces SOTA forecasting accuracy. Code is available at: https://github.com/yuqinie98/PatchTST.",
+      "published": "2022-11-27",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "patchtst",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2101.12072",
+      "title": "Autoregressive Denoising Diffusion Models for Multivariate Probabilistic Time Series Forecasting",
+      "abstract": "In this work, we propose \\texttt{TimeGrad}, an autoregressive model for multivariate probabilistic time series forecasting which samples from the data distribution at each time step by estimating its gradient. To this end, we use diffusion probabilistic models, a class of latent variable models closely connected to score matching and energy-based methods. Our model learns gradients by optimizing a variational bound on the data likelihood and at inference time converts white noise into a sample of the distribution of interest through a Markov chain using Langevin sampling. We demonstrate experimentally that the proposed autoregressive denoising diffusion model is the new state-of-the-art multivariate probabilistic forecasting method on real-world data sets with thousands of correlated dimensions. We hope that this method is a useful tool for practitioners and lays the foundation for future research in this area.",
+      "published": "2021-01-28",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "timegrad",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2107.03502",
+      "title": "CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation",
+      "abstract": "The imputation of missing values in time series has many applications in healthcare and finance. While autoregressive models are natural candidates for time series imputation, score-based diffusion models have recently outperformed existing counterparts including autoregressive models in many tasks such as image generation and audio synthesis, and would be promising for time series imputation. In this paper, we propose Conditional Score-based Diffusion models for Imputation (CSDI), a novel time series imputation method that utilizes score-based diffusion models conditioned on observed data. Unlike existing score-based approaches, the conditional diffusion model is explicitly trained for imputation and can exploit correlations between observed values. On healthcare and environmental data, CSDI improves by 40-65% over existing probabilistic imputation methods on popular performance metrics. In addition, deterministic imputation by CSDI reduces the error by 5-20% compared to the state-of-the-art deterministic imputation methods. Furthermore, CSDI can also be applied to time series interpolation and probabilistic forecasting, and is competitive with existing baselines. The code is available at https://github.com/ermongroup/CSDI.",
+      "published": "2021-07-07",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "csdi",
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2201.12740",
+      "title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+      "abstract": "Although Transformer-based methods have significantly improved state-of-the-art results for long-term series forecasting, they are not only computationally expensive but more importantly, are unable to capture the global view of time series (e.g. overall trend). To address these problems, we propose to combine Transformer with the seasonal-trend decomposition method, in which the decomposition method captures the global profile of time series while Transformers capture more detailed structures. To further enhance the performance of Transformer for long-term prediction, we exploit the fact that most time series tend to have a sparse representation in well-known basis such as Fourier transform, and develop a frequency enhanced Transformer. Besides being more effective, the proposed method, termed as Frequency Enhanced Decomposed Transformer ({\\bf FEDformer}), is more efficient than standard Transformer with a linear complexity to the sequence length. Our empirical studies with six benchmark datasets show that compared with state-of-the-art methods, FEDformer can reduce prediction error by $14.8\\%$ and $22.6\\%$ for multivariate and univariate time series, respectively. Code is publicly available at https://github.com/MAZiqing/FEDformer.",
+      "published": "2022-01-30",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "fedformer",
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2105.05233",
+      "title": "Diffusion Models Beat GANs on Image Synthesis",
+      "abstract": "We show that diffusion models can achieve image sample quality superior to the current state-of-the-art generative models. We achieve this on unconditional image synthesis by finding a better architecture through a series of ablations. For conditional image synthesis, we further improve sample quality with classifier guidance: a simple, compute-efficient method for trading off diversity for fidelity using gradients from a classifier. We achieve an FID of 2.97 on ImageNet 128$\\times$128, 4.59 on ImageNet 256$\\times$256, and 7.72 on ImageNet 512$\\times$512, and we match BigGAN-deep even with as few as 25 forward passes per sample, all while maintaining better coverage of the distribution. Finally, we find that classifier guidance combines well with upsampling diffusion models, further improving FID to 3.94 on ImageNet 256$\\times$256 and 3.85 on ImageNet 512$\\times$512. We release our code at https://github.com/openai/guided-diffusion",
+      "published": "2021-05-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "1710.05741",
+      "title": "A Disentangled Recognition and Nonlinear Dynamics Model for Unsupervised Learning",
+      "abstract": "This paper takes a step towards temporal reasoning in a dynamically changing video, not in the pixel space that constitutes its frames, but in a latent space that describes the non-linear dynamics of the objects in its world. We introduce the Kalman variational auto-encoder, a framework for unsupervised learning of sequential data that disentangles two latent representations: an object's representation, coming from a recognition model, and a latent state describing its dynamics. As a result, the evolution of the world can be imagined and missing data imputed, both without the need to generate high dimensional frames at each time step. The model is trained end-to-end on videos of a variety of simulated physical systems, and outperforms competing methods in generative and missing data imputation tasks.",
+      "published": "2017-10-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2207.12598",
+      "title": "Classifier-Free Diffusion Guidance",
+      "abstract": "Classifier guidance is a recently introduced method to trade off mode coverage and sample fidelity in conditional diffusion models post training, in the same spirit as low temperature sampling or truncation in other types of generative models. Classifier guidance combines the score estimate of a diffusion model with the gradient of an image classifier and thereby requires training an image classifier separate from the diffusion model. It also raises the question of whether guidance can be performed without a classifier. We show that guidance can be indeed performed by a pure generative model without such a classifier: in what we call classifier-free guidance, we jointly train a conditional and an unconditional diffusion model, and we combine the resulting conditional and unconditional score estimates to attain a trade-off between sample quality and diversity similar to that obtained using classifier guidance.",
+      "published": "2022-07-26",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2006.11239",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "abstract": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our implementation is available at this https URL",
+      "published": "2020-06-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2204.03458",
+      "title": "Video Diffusion Models",
+      "abstract": "Generating temporally coherent high fidelity video is an important milestone in generative modeling research. We make progress towards this milestone by proposing a diffusion model for video generation that shows very promising initial results. Our model is a natural extension of the standard image diffusion architecture, and it enables jointly training from image and video data, which we find to reduce the variance of minibatch gradients and speed up optimization. To generate long and higher resolution videos we introduce a new conditional sampling technique for spatial and temporal video extension that performs better than previously proposed methods. We present the first results on a large text-conditioned video generation task, as well as state-of-the-art results on established benchmarks for video prediction and unconditional video generation. Supplementary material is available at https://video-diffusion.github.io/",
+      "published": "2022-04-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2307.11494",
+      "title": "Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting",
+      "abstract": "Diffusion models have achieved state-of-the-art performance in generative modeling tasks across various domains. Prior works on time series diffusion models have primarily focused on developing conditional models tailored to specific forecasting or imputation tasks. In this work, we explore the potential of task-agnostic, unconditional diffusion models for several time series applications. We propose TSDiff, an unconditionally-trained diffusion model for time series. Our proposed self-guidance mechanism enables conditioning TSDiff for downstream tasks during inference, without requiring auxiliary networks or altering the training procedure. We demonstrate the effectiveness of our method on three different time series tasks: forecasting, refinement, and synthetic data generation. First, we show that TSDiff is competitive with several task-specific conditional forecasting methods (predict). Second, we leverage the learned implicit probability density of TSDiff to iteratively refine the predictions of base forecasters with reduced computational overhead over reverse diffusion (refine). Notably, the generative performance of the model remains intact -- downstream forecasters trained on synthetic samples from TSDiff outperform forecasters that are trained on samples from other state-of-the-art generative time series models, occasionally even outperforming models trained on real data (synthesize).",
+      "published": "2023-07-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2009.09761",
+      "title": "DiffWave: A Versatile Diffusion Model for Audio Synthesis",
+      "abstract": "In this work, we propose DiffWave, a versatile Diffusion probabilistic model for conditional and unconditional Waveform generation. The model is non-autoregressive, and converts the white noise signal into structured waveform through a Markov chain with a constant number of steps at synthesis. It is efficiently trained by optimizing a variant of variational bound on the data likelihood. DiffWave produces high-fidelity audios in Different Waveform generation tasks, including neural vocoding conditioned on mel spectrogram, class-conditional generation, and unconditional generation. We demonstrate that DiffWave matches a strong WaveNet vocoder in terms of speech quality~(MOS: 4.44 versus 4.43), while synthesizing orders of magnitude faster. In particular, it significantly outperforms autoregressive and GAN-based waveform models in the challenging unconditional generation task in terms of audio quality and sample diversity from various automatic and human evaluations.",
+      "published": "2020-09-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "1703.07015",
+      "title": "Modeling Long- and Short-Term Temporal Patterns with Deep Neural Networks",
+      "abstract": "Multivariate time series forecasting is an important machine learning problem across many domains, including predictions of solar plant energy output, electricity consumption, and traffic jam situation. Temporal data arise in these real-world applications often involves a mixture of long-term and short-term patterns, for which traditional approaches such as Autoregressive models and Gaussian Process may fail. In this paper, we proposed a novel deep learning framework, namely Long- and Short-term Time-series network (LSTNet), to address this open challenge. LSTNet uses the Convolution Neural Network (CNN) and the Recurrent Neural Network (RNN) to extract short-term local dependency patterns among variables and to discover long-term patterns for time series trends. Furthermore, we leverage traditional autoregressive model to tackle the scale insensitive problem of the neural network model. In our evaluation on real-world data with complex mixtures of repetitive patterns, LSTNet achieved significant performance improvements over that of several state-of-the-art baseline methods. All the data and experiment codes are available online.",
+      "published": "2017-03-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2301.08518",
+      "title": "Regular Time-series Generation using SGM",
+      "abstract": "Score-based generative models (SGMs) are generative models that are in the spotlight these days. Time-series frequently occurs in our daily life, e.g., stock data, climate data, and so on. Especially, time-series forecasting and classification are popular research topics in the field of machine learning. SGMs are also known for outperforming other generative models. As a result, we apply SGMs to synthesize time-series data by learning conditional score functions. We propose a conditional score network for the time-series generation domain. Furthermore, we also derive the loss function between the score matching and the denoising score matching in the time-series generation domain. Finally, we achieve state-of-the-art results on real-world datasets in terms of sampling diversity and quality.",
+      "published": "2023-01-20",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2401.13912",
+      "title": "A Survey of Deep Learning and Foundation Models for Time Series Forecasting",
+      "abstract": "Deep Learning has been successfully applied to many application domains, yet its advantages have been slow to emerge for time series forecasting. For example, in the well-known Makridakis (M) Competitions, hybrids of traditional statistical or machine learning techniques have only recently become the top performers. With the recent architectural advances in deep learning being applied to time series forecasting (e.g., encoder-decoders with attention, transformers, and graph neural networks), deep learning has begun to show significant advantages. Still, in the area of pandemic prediction, there remain challenges for deep learning models: the time series is not long enough for effective training, unawareness of accumulated scientific knowledge, and interpretability of the model. To this end, the development of foundation models (large deep learning models with extensive pre-training) allows models to understand patterns and acquire knowledge that can be applied to new related problems before extensive training data becomes available. Furthermore, there is a vast amount of knowledge available that deep learning models can tap into, including Knowledge Graphs and Large Language Models fine-tuned with scientific domain knowledge. There is ongoing research examining how to utilize or inject such knowledge into deep learning models. In this survey, several state-of-the-art modeling techniques are reviewed, and suggestions for further work are provided.",
+      "published": "2024-01-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2402.17517",
+      "title": "Label-Noise Robust Diffusion Models",
+      "abstract": "Conditional diffusion models have shown remarkable performance in various generative tasks, but training them requires large-scale datasets that often contain noise in conditional inputs, a.k.a. noisy labels. This noise leads to condition mismatch and quality degradation of generated data. This paper proposes Transition-aware weighted Denoising Score Matching (TDSM) for training conditional diffusion models with noisy labels, which is the first study in the line of diffusion models. The TDSM objective contains a weighted sum of score networks, incorporating instance-wise and time-dependent label transition probabilities. We introduce a transition-aware weight estimator, which leverages a time-dependent noisy-label classifier distinctively customized to the diffusion process. Through experiments across various datasets and noisy label settings, TDSM improves the quality of generated samples aligned with given conditions. Furthermore, our method improves generation performance even on prevalent benchmark datasets, which implies the potential noisy labels and their risk of generative model learning. Finally, we show the improved performance of TDSM on top of conventional noisy label corrections, which empirically proving its contribution as a part of label-noise robust generative models. Our code is available at: https://github.com/byeonghu-na/tdsm.",
+      "published": "2024-02-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2002.06103",
+      "title": "Multi-variate Probabilistic Time Series Forecasting via Conditioned Normalizing Flows",
+      "abstract": "Time series forecasting is often fundamental to scientific and engineering problems and enables decision making. With ever increasing data set sizes, a trivial solution to scale up predictions is to assume independence between interacting time series. However, modeling statistical dependencies can improve accuracy and enable analysis of interaction effects. Deep learning methods are well suited for this problem, but multi-variate models often assume a simple parametric distribution and do not scale to high dimensions. In this work we model the multi-variate temporal dynamics of time series via an autoregressive deep learning model, where the data distribution is represented by a conditioned normalizing flow. This combination retains the power of autoregressive models, such as good performance in extrapolation into the future, with the flexibility of flows as a general purpose high-dimensional distribution model, while remaining computationally tractable. We show that it improves over the state-of-the-art for standard metrics on many real-world data sets with several thousand interacting time-series.",
+      "published": "2020-02-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "1910.03002",
+      "title": "High-Dimensional Multivariate Forecasting with Low-Rank Gaussian Copula Processes",
+      "abstract": "Predicting the dependencies between observations from multiple time series is critical for applications such as anomaly detection, financial risk management, causal analysis, or demand forecasting. However, the computational and numerical difficulties of estimating time-varying and high-dimensional covariance matrices often limits existing methods to handling at most a few hundred dimensions or requires making strong assumptions on the dependence between series. We propose to combine an RNN-based time series model with a Gaussian copula process output model with a low-rank covariance structure to reduce the computational complexity and handle non-Gaussian marginal distributions. This permits to drastically reduce the number of parameters and consequently allows the modeling of time-varying correlations of thousands of time series. We show on several real-world datasets that our method provides significant accuracy improvements over state-of-the-art baselines and perform an ablation study analyzing the contributions of the different components of our model.",
+      "published": "2019-10-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "2011.13456",
+      "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+      "abstract": "Creating noise from data is easy; creating data from noise is generative modeling. We present a stochastic differential equation (SDE) that smoothly transforms a complex data distribution to a known prior distribution by slowly injecting noise, and a corresponding reverse-time SDE that transforms the prior distribution back into the data distribution by slowly removing the noise. Crucially, the reverse-time SDE depends only on the time-dependent gradient field (\\aka, score) of the perturbed data distribution. By leveraging advances in score-based generative modeling, we can accurately estimate these scores with neural networks, and use numerical SDE solvers to generate samples. We show that this framework encapsulates previous approaches in score-based generative modeling and diffusion probabilistic modeling, allowing for new sampling procedures and new modeling capabilities. In particular, we introduce a predictor-corrector framework to correct errors in the evolution of the discretized reverse-time SDE. We also derive an equivalent neural ODE that samples from the same distribution as the SDE, but additionally enables exact likelihood computation, and improved sampling efficiency. In addition, we provide a new way to solve inverse problems with score-based models, as demonstrated with experiments on class-conditional generation, image inpainting, and colorization. Combined with multiple architectural improvements, we achieve record-breaking performance for unconditional image generation on CIFAR-10 with an Inception score of 9.89 and FID of 2.20, a competitive likelihood of 2.99 bits/dim, and demonstrate high fidelity generation of 1024 x 1024 images for the first time from a score-based generative model.",
+      "published": "2020-11-26",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2101.09258",
+      "title": "Maximum Likelihood Training of Score-Based Diffusion Models",
+      "abstract": "Score-based diffusion models synthesize samples by reversing a stochastic process that diffuses data to noise, and are trained by minimizing a weighted combination of score matching losses. The log-likelihood of score-based diffusion models can be tractably computed through a connection to continuous normalizing flows, but log-likelihood is not directly optimized by the weighted combination of score matching losses. We show that for a specific weighting scheme, the objective upper bounds the negative log-likelihood, thus enabling approximate maximum likelihood training of score-based diffusion models. We empirically observe that maximum likelihood training consistently improves the likelihood of score-based diffusion models across multiple datasets, stochastic processes, and model architectures. Our best models achieve negative log-likelihoods of 2.83 and 3.76 bits/dim on CIFAR-10 and ImageNet 32x32 without any data augmentation, on a par with state-of-the-art autoregressive models on these tasks.",
+      "published": "2021-01-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2106.10121",
+      "title": "ScoreGrad: Multivariate Probabilistic Time Series Forecasting with Continuous Energy-based Generative Models",
+      "abstract": "Multivariate time series prediction has attracted a lot of attention because of its wide applications such as intelligence transportation, AIOps. Generative models have achieved impressive results in time series modeling because they can model data distribution and take noise into consideration. However, many existing works can not be widely used because of the constraints of functional form of generative models or the sensitivity to hyperparameters. In this paper, we propose ScoreGrad, a multivariate probabilistic time series forecasting framework based on continuous energy-based generative models. ScoreGrad is composed of time series feature extraction module and conditional stochastic differential equation based score matching module. The prediction can be achieved by iteratively solving reverse-time SDE. To the best of our knowledge, ScoreGrad is the first continuous energy based generative model used for time series forecasting. Furthermore, ScoreGrad achieves state-of-the-art results on six real-world datasets. The impact of hyperparameters and sampler types on the performance are also explored. Code is available at https://github.com/yantijin/ScoreGradPred.",
+      "published": "2021-06-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    },
+    {
+      "arxiv_id": "2205.13504",
+      "title": "Are Transformers Effective for Time Series Forecasting?",
+      "abstract": "Recently, there has been a surge of Transformer-based solutions for the long-term time series forecasting (LTSF) task. Despite the growing performance over the past few years, we question the validity of this line of research in this work. Specifically, Transformers is arguably the most successful solution to extract the semantic correlations among the elements in a long sequence. However, in time series modeling, we are to extract the temporal relations in an ordered set of continuous points. While employing positional encoding and using tokens to embed sub-series in Transformers facilitate preserving some ordering information, the nature of the permutation-invariant self-attention mechanism inevitably results in temporal information loss.  To validate our claim, we introduce a set of embarrassingly simple one-layer linear models named LTSF-Linear for comparison. Experimental results on nine real-life datasets show that LTSF-Linear surprisingly outperforms existing sophisticated Transformer-based LTSF models in all cases, and often by a large margin. Moreover, we conduct comprehensive empirical studies to explore the impacts of various design elements of LTSF models on their temporal relation extraction capability. We hope this surprising finding opens up new research directions for the LTSF task. We also advocate revisiting the validity of Transformer-based solutions for other time series analysis tasks (e.g., anomaly detection) in the future.",
+      "published": "2022-05-26",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P22"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "558",
     "claims": [
       {
         "claim_id": "C01",
         "quote": "We propose Self-Generation as a novel approach for score-based conditional generation in time-series forecasting. Self-Generation reduces noise in conditional historical observations by synthesizing both future and historical observations through a denoising process, thereby enhancing forecasting performance.",
-        "claim": "Self-Generation is a novel method that extends score-based conditional generation to synthesize both future and historical observations — not just the future — through the denoising process, reducing noise in the conditional inputs.",
+        "source_hint": "Introduction, final paragraph (contribution 1)",
+        "claim": "Self-Generation extends the diffusion denoising process to synthesize the entire time-series (both historical and future) jointly, rather than only generating future observations conditioned on (possibly noisy) historical data.",
+        "core_mechanism": "The training objective models ∇p(x_total | x_hist) where x_total = x_pred ∪ x_hist, instead of the standard ∇p(x_pred | x_hist). During reverse diffusion, predictions and conditions are interdependently generated: the model purifies historical observations informed by generated predictions, and predictions are guided by denoised conditions.",
+        "claimed_gain": "Reduces noise and anomalies in conditional historical observations, improving forecasting accuracy.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Score-based conditional generation for time-series probabilistic forecasting; diffusion models operating on the total sequence (past + future) rather than only the prediction window.",
+        "setting": "Time-series probabilistic forecasting; diffusion model with VP SDE; 2 toy + 5 real datasets (Exchange, Solar, Electricity, Traffic, Wikipedia); competing methods include VAE-, diffusion-, and GP-based forecasters.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
         "quote": "We theoretically show how generating the entire time-series (rather than only the future part) within the diffusion process enables a noise-purification mechanism, and formally derive a corresponding total-sequence score-matching objective. In Section 3, we present Theorems 1-2 to justify this extended generation strategy and detail the resulting loss function, which emphasizes accurate predictions informed by denoised historical conditions.",
-        "claim": "A theoretical analysis proving that generating the entire time-series in the diffusion process yields a noise-purification mechanism, with a formally derived total-sequence score-matching objective and training loss.",
+        "source_hint": "Introduction, final paragraph (contribution 2)",
+        "claim": "The paper provides a formal theoretical justification (Theorems 1–2) that joint diffusion over the total sequence yields a noise-purification effect, and derives a total-sequence score-matching loss with an imbalanced weighting scheme that prioritizes prediction accuracy while benefiting from denoised conditions.",
+        "core_mechanism": "Theorems 1–2 formalize how forward-diffusing the concatenated total sequence and then jointly denoising it purifies anomalies in the historical portion; the derived loss applies disproportionate weight to the future-portion reconstruction error relative to the historical-portion reconstruction error.",
+        "claimed_gain": "Theoretical grounding for the Self-Generation noise-purification claim, and a principled loss function that balances historical denoising with predictive accuracy.",
         "claim_type": "theory",
         "strength": "first",
-        "setting": "Diffusion-based time-series probabilistic forecasting; analysis of forward/reverse SDEs when the noising/denoising process is applied to the concatenated historical and prediction sequence jointly.",
+        "setting": "Same time-series diffusion forecasting setting as above; the theorems apply to the VP SDE / DDPM framework and are claimed to hold under standard assumptions about anomaly structure in time-series data.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
         "quote": "To further enhance the forecasting performance of Self-Generation, we adapt the classifier-free generation approach to suit time-series forecasting scenarios.",
-        "claim": "Classifier-free generation (originally from Ho & Salimans 2022) is adapted and integrated into score-based conditional generation specifically for time-series forecasting.",
+        "source_hint": "Introduction, final paragraph (contribution 3)",
+        "claim": "Classifier-free guidance (originally from Ho & Salimans 2022 for image generation) is adapted into the score-based conditional diffusion framework for time-series forecasting, and combined with Self-Generation.",
+        "core_mechanism": "Interpolating between a conditional score estimate s_θ(t, x_t | x_hist) and an unconditional score estimate s_θ(t, x_t) during sampling, with a guidance weight to sharpen the conditional distribution — applied specifically to time-series total-sequence generation.",
+        "claimed_gain": "Further boosts forecasting accuracy when layered on top of Self-Generation; shown to reduce errors on most datasets.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Score-based conditional diffusion models for time-series probabilistic forecasting; classifier-free guidance applied to the joint historical+prediction sequence generation.",
+        "setting": "Time-series probabilistic forecasting with diffusion models; same datasets as above; guidance is applied during the sampling phase of the Self-Generation denoising process.",
         "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "To further leverage the noise-reduction capabilities of Self-Generation and focus on prediction generation, we introduce an imbalanced weighting scheme in the loss function between the past and future components, demonstrating the importance of our careful training design.",
-        "claim": "An imbalanced weighting scheme in the training loss that differentially weights past (historical) and future (prediction) components of the total sequence, focusing the model on prediction accuracy while still benefiting from joint generation.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Training of diffusion models for time-series forecasting using a total-sequence score-matching loss; unequal weighting of the historical and prediction sub-sequences.",
-        "quote_verified": false
       }
     ],
+    "excluded_performance_only": [
+      "Contribution 4 from the Introduction: 'Out of 2 toy examples and 5 real datasets, our score-based conditional generative method with Self-Generation achieves state-of-the-art performance in all cases, compared to 12 baselines, including methods based on variational autoencoder (VAE), diffusion, and gaussian process (GP).' This asserts only a result with no conceptual intervention."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 4,
-    "quote_verified_rate": 0.75,
-    "prompt_version": "claims_v1",
-    "input_hash": "a2dc956e48ac6618"
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v2",
+    "input_hash": "e6bf23f07ce42d0d"
   },
   "verdicts": {
     "stem": "558",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The claim is that Self-Generation extends score-based conditional generation to jointly denoise both historical and future observations (not just the prediction window), reducing noise in the conditional inputs. P02 (CSDI) is the closest: it uses conditional score-based diffusion for time series imputation, conditioning on observed values — but it only fills in missing entries and never regenerates/denoises the observed (historical) data. P04 (TSDiff) generates the full time series but is unconditional during training; its self-guidance for conditioning at inference is a different mechanism from conditional generation with joint past+future denoising. P05 learns conditional score functions for time-series generation but does not describe joint past+future synthesis in a forecasting context. No listed work does conditional score-based generation where both the conditioning (historical) and target (future) portions are jointly synthesized through denoising.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P11",
+            "candidate_quote": "We propose TSDiff, an unconditionally-trained diffusion model for time series. Our proposed self-guidance mechanism enables conditioning TSDiff for downstream tasks during inference, without requiring auxiliary networks or altering the training procedure.",
+            "does_what": "Trains an unconditional diffusion model on full time-series sequences, then uses a self-guidance mechanism at inference time to condition on observed history while jointly synthesizing the entire sequence (history + future).",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "In this work, we propose TimeGrad, an autoregressive model for multivariate probabilistic time series forecasting which samples from the data distribution at each time step by estimating its gradient.",
+            "does_what": "Uses autoregressive diffusion that samples future values step-by-step conditioned on history; does not jointly synthesize history and future in a single denoising process.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "we introduce a novel Multi-Granularity Time Series Diffusion (MG-TSD) model, which achieves state-of-the-art predictive performance by leveraging the inherent granularity levels within the data as given targets at intermediate diffusion steps to guide the learning process",
+            "does_what": "Uses multi-granularity targets at intermediate diffusion steps to guide learning; generates future conditioned on history, not joint history-future synthesis.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 3,
+        "gate_basis": "partial",
+        "reasoning": "P11 (TSDiff) is the closest prior work: it also uses a diffusion model to synthesize the entire time-series (history + future) jointly for probabilistic forecasting. However, the core mechanism differs materially. TSDiff trains unconditionally on full sequences and applies a self-guidance mechanism at inference to condition on observed history. In contrast, C01's Self-Generation trains conditionally — the objective models ∇p(x_total | x_hist) — and during reverse diffusion, history and future are interdependently purified and generated together in a single conditional denoising process. The joint-synthesis idea is anticipated by TSDiff, but the specific conditional-training paradigm with interdependent purification is not. P03 (TimeGrad) is autoregressive step-by-step and does not jointly synthesize the full sequence. P01 (MG-TSD) conditions on history and generates future only. Therefore the claim is partially overlapping, with the conditional-total-sequence training and joint-purification mechanism as the residual novelty axis.",
+        "verdict": "unclear",
+        "residual_novelty": "The conditional-training paradigm: training the diffusion model to learn ∇p(x_total | x_hist) — the score of the total sequence given history — rather than unconditionally on full sequences (TSDiff) or conditionally on future-only (TimeGrad, MG-TSD). This yields an interdependent purification effect during reverse diffusion where history is denoised informed by predictions and vice versa, which TSDiff's unconditional-training + inference-guidance approach does not provide.",
+        "confidence": "medium",
+        "required_repositioning": "Scope bound: the joint-synthesis concept is not entirely new — TSDiff already generates full sequences jointly. The authors should narrow the claim to the specific conditional-training mechanism. Suggested revised wording: 'Unlike TSDiff, which trains unconditionally and applies self-guidance at inference, SFdiff trains a conditional diffusion model on the total sequence ∇p(x_total | x_hist), enabling interdependent purification of history and future within a single conditional denoising process.' Differentiate explicitly from TSDiff's unconditional + guidance paradigm rather than claiming first joint synthesis.",
+        "evidence_ids": [
+          "P11",
+          "P03",
+          "P01"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim is a theoretical analysis proving that generating the entire time series (past + future) in the diffusion process yields a noise-purification mechanism, with a formally derived total-sequence score-matching objective. P10 provides the general SDE framework for score-based generative modeling but does not analyze noise-purification benefits of total-sequence generation for time series. P05 derives a loss function relating score matching and denoising score matching in the time-series domain, but does not provide a formal noise-purification proof for joint past+future generation. P03 analyzes weighting schemes and likelihood bounds for score-based models generally, not time-series-specific total-sequence noise purification. No candidate provides this specific theoretical analysis.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P16",
+            "candidate_quote": "This paper proposes Transition-aware weighted Denoising Score Matching (TDSM) for training conditional diffusion models with noisy labels, which is the first study in the line of diffusion models. The TDSM objective contains a weighted sum of score networks, incorporating instance-wise and time-dependent label transition probabilities.",
+            "does_what": "Proposes a weighted denoising score matching objective for handling noisy labels in conditional diffusion models (image domain), with instance-wise and time-dependent weighting.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P14",
+            "candidate_quote": "We propose a conditional score network for the time-series generation domain. Furthermore, we also derive the loss function between the score matching and the denoising score matching in the time-series generation domain.",
+            "does_what": "Derives the relationship between score matching and denoising score matching losses for time-series generation; does not provide theorems about noise purification via joint diffusion or imbalanced weighting for forecasting.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P11",
+            "candidate_quote": "We propose TSDiff, an unconditionally-trained diffusion model for time series. Our proposed self-guidance mechanism enables conditioning TSDiff for downstream tasks during inference, without requiring auxiliary networks or altering the training procedure.",
+            "does_what": "Unconditional diffusion on full time series with inference-time self-guidance; provides no formal theoretical analysis of noise purification or imbalanced weighting schemes.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "None of the candidates provide the formal theoretical justification claimed in C02. P16 deals with weighted score matching but in the unrelated domain of label-noise robustness for image diffusion models — not time-series anomaly purification through joint diffusion. P14 derives score-matching loss relationships for time series generation but does not prove noise-purification theorems or propose imbalanced weighting for forecasting. P11, the closest architectural comparator, provides no theoretical analysis. The specific Theorems 1-2 (noise purification via joint forward-diffusion of the total sequence, and the derived imbalanced weighting scheme prioritizing prediction-portion reconstruction) appear genuinely absent from the candidate pool.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P11"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "The claim is that classifier-free guidance (CFG, from Ho & Salimans 2022) is adapted and integrated into score-based conditional generation specifically for time-series forecasting. P12 is the original CFG paper but applies to general image generation, not time series. P04 (TSDiff) uses a 'self-guidance' mechanism that is conceptually distinct from CFG (self-guidance operates on an unconditional model at inference without joint conditional/unconditional training). P13 (MG-TSD) uses granularity-level targets as guidance but is not CFG. No listed work applies classifier-free guidance to score-based diffusion models for time-series forecasting.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P08",
+            "candidate_quote": "We show that guidance can be indeed performed by a pure generative model without such a classifier: in what we call classifier-free guidance, we jointly train a conditional and an unconditional diffusion model, and we combine the resulting conditional and unconditional score estimates to attain a trade-off between sample quality and diversity similar to that obtained using classifier guidance.",
+            "does_what": "Introduces classifier-free guidance (CFG) for image diffusion models: jointly trains conditional and unconditional models and interpolates their score estimates at sampling time.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P11",
+            "candidate_quote": "Our proposed self-guidance mechanism enables conditioning TSDiff for downstream tasks during inference, without requiring auxiliary networks or altering the training procedure.",
+            "does_what": "Uses a self-guidance mechanism (not CFG) to condition an unconditional diffusion model at inference; does not interpolate conditional and unconditional score estimates in the CFG style.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "Multi-Granularity Time Series Diffusion (MG-TSD) model, which achieves state-of-the-art predictive performance by leveraging the inherent granularity levels within the data as given targets at intermediate diffusion steps to guide the learning process",
+            "does_what": "Uses granularity-level targets as guidance during diffusion steps; not classifier-free guidance — it is a different guidance paradigm entirely.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P08 is the original CFG paper but operates in the image domain — it does not adapt CFG to time-series diffusion forecasting. P11 (TSDiff) uses a self-guidance mechanism that is architecturally distinct from CFG: TSDiff guides an unconditional model at inference without the conditional/unconditional score interpolation that defines CFG. P01 uses granularity-based guidance during training, again distinct from CFG. No candidate in the pool applies classifier-free guidance (interpolating conditional and unconditional score estimates) to score-based diffusion models for time-series forecasting, nor combines it with a joint total-sequence generation mechanism. The adaptation of CFG to this specific setting and its combination with Self-Generation appears novel among the listed prior work.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P11",
+          "P01"
+        ]
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P02",
+        "why_not_comparable": "Transformer-based forecasting model (PatchTST), not a diffusion model; does not address probabilistic forecasting via diffusion."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "The claim is an imbalanced weighting scheme that differentially weights the past (historical) and future (prediction) sub-sequences in a total-sequence score-matching training loss, focusing on prediction accuracy while retaining joint-generation benefits. P03 discusses weighting schemes for score-matching losses (e.g., maximum likelihood weighting) but is entirely general and not specific to time series or to past-vs-future sub-sequence imbalance. P07 proposes Transition-aware weighted Denoising Score Matching (TDSM) with instance-wise weighting, but for label-noise robustness in conditional diffusion generally — not for time-series forecasting or past/future differential weighting. P08 discusses a weighted variational bound but again not in a time-series context. No candidate proposes differential weighting of historical vs. prediction components in a total-sequence diffusion loss for forecasting.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P04",
+        "why_not_comparable": "CSDI is for time-series imputation, not forecasting — different task definition (filling missing values vs. predicting future horizon)."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "FEDformer is a Transformer-based deterministic forecasting model, not a diffusion or probabilistic generative model."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Image synthesis diffusion model (ImageNet); not time-series forecasting — different task and modality entirely."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "Kalman VAE for unsupervised video learning; not time-series forecasting with diffusion models."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Foundational DDPM paper for image synthesis; not time-series forecasting."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Video diffusion models for video generation; not probabilistic time-series forecasting."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "DiffWave for audio waveform generation; not time-series forecasting."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "LSTNet is a traditional CNN+RNN forecasting model; not diffusion-based, not probabilistic in the generative sense."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "Survey paper; does not contribute a new mechanism."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "Normalizing flows for time series forecasting; not a diffusion model, different generative paradigm."
+      },
+      {
+        "candidate_id": "P18",
+        "why_not_comparable": "Gaussian copula processes with RNN; not a diffusion model."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "Foundational score-based SDE paper; not specific to time-series forecasting and proposes no forecasting mechanism."
+      },
+      {
+        "candidate_id": "P20",
+        "why_not_comparable": "Maximum likelihood training for score-based diffusion; foundational method paper, not a time-series forecasting mechanism."
+      },
+      {
+        "candidate_id": "P21",
+        "why_not_comparable": "ScoreGrad uses continuous energy-based models (not diffusion/DDPM/score-SDE sampling); different generative framework for forecasting."
+      },
+      {
+        "candidate_id": "P22",
+        "why_not_comparable": "Analysis paper questioning Transformers for time-series forecasting; not a diffusion model, proposes no generative mechanism."
       }
     ],
     "pool_adequacy": "adequate",
@@ -96,27 +607,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 1,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 4,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 2,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 1
     },
-    "n_judged": 4,
+    "n_decided": 2,
+    "n_unclear": 1,
+    "unclear_rate": 0.3333333333333333,
     "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "overlap_rate": 0.0,
+    "assessable": true,
     "pool_adequacy": "adequate",
     "n_candidates": 22
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

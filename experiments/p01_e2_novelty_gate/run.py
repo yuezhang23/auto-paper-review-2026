@@ -192,16 +192,31 @@ def measure_stability(corpus: Corpus, gate: dict[str, dict], vendor, *,
     }
 
 
-def load_gate(corpus: Corpus) -> dict[str, dict]:
-    out = {}
+def load_gate(corpus: Corpus, *, strict: bool = True) -> dict[str, dict]:
+    """Cached gate records for this corpus, skipping any written by an older prompt version.
+
+    The staleness check is not cosmetic. When a re-gate fails for one paper the previous
+    record stays on disk, and without this it is loaded back and silently mixed into the
+    aggregates — which is how a record from the three-tag era ended up in a four-tag run and
+    broke the summary. A skipped paper is reported rather than absorbed.
+    """
+    out, stale = {}, []
     for paper in corpus:
         path = gate_path(paper.stem)
         if not path.exists():
             continue
         try:
-            out[paper.stem] = json.loads(path.read_text(encoding="utf-8"))
+            payload = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
+            stale.append(paper.stem)
             continue
+        if strict and (payload.get("prompt_versions") or {}) != PROMPT_VERSIONS:
+            stale.append(paper.stem)
+            continue
+        out[paper.stem] = payload
+    if stale:
+        print(f"  skipping {len(stale)} paper(s) gated by an older prompt version: "
+              f"{', '.join(sorted(stale))} — re-run with --force to refresh")
     return out
 
 
@@ -425,25 +440,31 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
 
     mean_support = (sum(supports) / len(supports)) if supports else None
     n_unchallenged = sum(1 for v in supports if v >= 1.0)
-    # A check that assigns nearly every paper the same value cannot rank anything, however
+    # A check whose evidence is mostly `unclear` cannot support a corpus-level rate, however
     # sound each individual verdict is. Stated up front rather than left for a reader to
     # infer from a correlation near zero.
+    unclear_share = (n_unclear / n_claims) if n_claims else 0.0
     discrimination = (
-        f"> **The check does not discriminate on this corpus — read the per-paper verdicts, "
-        f"not the rates.**\n>\n"
-        f"> {n_unchallenged} of {len(supports)} papers scored the maximum support: not one "
-        f"of their novelty claims was anticipated by anything in their pool. With almost no "
-        f"variance in the evidence, there is nothing for an originality score to track, and "
-        f"every correlation below is near zero for *that* reason rather than because the "
-        f"scores are unrelated to novelty.\n>\n"
-        f"> The cause is the candidate pool. It drew **{retrieved} retrieved candidates** "
-        f"across the whole corpus against {n_cited} cited ones, because these reviews were "
-        f"generated with Module 3 retrieval switched off — so the pool is built entirely "
-        f"from each paper's own citations, and a paper's citations are the prior work its "
-        f"authors already positioned against. Re-running the corpus with retrieval enabled "
-        f"is the fix and needs no code change: `evidence.py` merges cached `ranked_papers` "
-        f"automatically."
-    ) if supports and n_unchallenged / len(supports) > 0.5 else ""
+        f"> **The evidence does not support a corpus-level rate. Read the per-paper "
+        f"verdicts.**\n>\n"
+        f"> **{unclear_share:.0%} of claims came back `unclear`**, and only "
+        f"{len(supports)} of {len(gate)} papers had any claim that could be decided at all. "
+        f"Of the {decided} decided, **{full_basis} rest on a fully confirmed comparability "
+        f"gate** — the rest matched on task alone, with dataset and metric unknown from the "
+        f"candidate's abstract. The assessable papers then all landed at the same value, so "
+        f"there is no variance for an originality score to track and every correlation below "
+        f"is near zero for *that* reason.\n>\n"
+        f"> This is the conservative rule working as specified, not a failure: `unclear` is "
+        f"mandatory when the evidence is insufficient, and on this pool it usually is. The "
+        f"cause is the pool. It drew **{retrieved} retrieved candidates** corpus-wide "
+        f"against {n_cited} cited ones, because these reviews were generated with Module 3 "
+        f"retrieval switched off — so it is built from each paper's own citations, which are "
+        f"the prior work its authors already positioned against, and abstracts rarely state "
+        f"the benchmark the gate needs. Two fixes, neither needing a code change here: "
+        f"re-run the corpus with retrieval enabled (`evidence.py` merges cached "
+        f"`ranked_papers` automatically), and give the judge candidate full text rather than "
+        f"abstracts."
+    ) if n_claims and (unclear_share > 0.4 or len(supports) < len(gate) / 2) else ""
 
     # Arms lose a paper when their dimension scores do; say which and why rather than
     # leaving a reader to wonder at an n of 21 in a 22-paper run.
@@ -549,10 +570,11 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         f"actually run against were located and promoted to the front of their pool.\n"
         f"- **{n_later} candidates excluded as published after the target's submission** — "
         f"they could not have anticipated it.\n"
-        f"- **Judge repairs: {repairs}.** Protocol health, not a result. Counts verdicts "
-        f"naming a candidate that does not exist, missing verdicts, and duplicates — all "
-        f"repaired in the paper's favour, so a hallucinating judge cannot manufacture an "
-        f"`anticipated`.\n"
+        f"- **Judge repairs: {repairs}.** Protocol health, not a result. Verdicts naming a "
+        f"candidate that does not exist, missing or duplicate verdicts, an overlap claim "
+        f"with nothing comparable to point at, and `supported` without examined comparable "
+        f"work. Every repair moves **away from `supported`**, never toward it — so neither a "
+        f"hallucinating judge nor an empty pool can manufacture a novelty finding.\n"
         f"- **Claim quotes found verbatim in the paper: "
         f"{'n/a' if verified_rate is None else f'{verified_rate:.0%}'}.** Also protocol "
         f"health. A falling rate means the extractor is paraphrasing the authors rather than "

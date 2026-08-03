@@ -4,7 +4,7 @@
     "experiment": "p01_e2_novelty_gate",
     "arm": "coreviewer2+coreviewer4+debias_prompt+deepreviewer14b_standard+human_committee+v0",
     "timestamp": "2026-08-02T19:35:35Z",
-    "git_sha": "e618c97",
+    "git_sha": "6103c42",
     "git_dirty": true,
     "corpus": {
       "name": "samples",
@@ -52,8 +52,9 @@
         "v0"
       ],
       "prompt_versions": {
-        "claims": "claims_v1",
-        "adjudicate": "adjudicate_v1"
+        "setting": "setting_v1",
+        "claims": "claims_v2",
+        "adjudicate": "adjudicate_v2"
       },
       "overcredit": [
         8,
@@ -83,53 +84,73 @@
         "bert_score": null
       }
     },
-    "resumed_at": "2026-08-02T23:07:03Z",
-    "finished_at": "2026-08-02T23:07:03Z"
+    "resumed_at": "2026-08-03T02:33:35Z",
+    "finished_at": "2026-08-03T02:33:35Z"
   },
   "papers": {
     "6": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 5,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 5,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
-        "n_candidates": 24
+        "n_candidates": 23
       },
       "pool": {
         "n_total": 24,
-        "n_kept": 24,
-        "n_cited": 24,
+        "n_kept": 23,
+        "n_cited": 23,
         "n_retrieved": 0,
+        "n_baselines": 3,
+        "n_baselines_found": 4,
+        "n_baselines_sought": 17,
+        "n_excluded_later": 1,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "9": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 3,
         "counts": {
-          "novel": 6,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 6,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
-        "n_candidates": 15
+        "n_candidates": 14
       },
       "pool": {
         "n_total": 15,
-        "n_kept": 15,
-        "n_cited": 15,
+        "n_kept": 14,
+        "n_cited": 14,
         "n_retrieved": 0,
+        "n_baselines": 5,
+        "n_baselines_found": 5,
+        "n_baselines_sought": 18,
+        "n_excluded_later": 1,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
@@ -137,14 +158,17 @@
       "support": {
         "n_claims": 2,
         "counts": {
-          "novel": 1,
-          "narrowed": 1,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 2,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 0
         },
-        "n_judged": 2,
-        "novelty_support": 0.75,
-        "anticipated_rate": 0.0,
+        "n_decided": 2,
+        "n_unclear": 0,
+        "unclear_rate": 0.0,
+        "novelty_support": 1.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "adequate",
         "n_candidates": 32
       },
@@ -153,6 +177,13 @@
         "n_kept": 32,
         "n_cited": 32,
         "n_retrieved": 0,
+        "n_baselines": 6,
+        "n_baselines_found": 6,
+        "n_baselines_sought": 37,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
@@ -160,14 +191,17 @@
       "support": {
         "n_claims": 3,
         "counts": {
-          "novel": 3,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 3,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 10
       },
@@ -176,21 +210,31 @@
         "n_kept": 10,
         "n_cited": 10,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 4,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "23": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 3,
         "counts": {
-          "novel": 6,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 6,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 18
       },
@@ -199,44 +243,64 @@
         "n_kept": 18,
         "n_cited": 18,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 1,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "25": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 2,
         "counts": {
-          "novel": 4,
-          "narrowed": 1,
-          "anticipated": 1,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 2
         },
-        "n_judged": 6,
-        "novelty_support": 0.75,
-        "anticipated_rate": 0.16666666666666666,
-        "pool_adequacy": "adequate",
-        "n_candidates": 40
+        "n_decided": 0,
+        "n_unclear": 2,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "unusable",
+        "n_candidates": 0
       },
       "pool": {
-        "n_total": 54,
-        "n_kept": 40,
-        "n_cited": 40,
+        "n_total": 0,
+        "n_kept": 0,
+        "n_cited": 0,
         "n_retrieved": 0,
-        "truncated": true
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 8,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
+        "truncated": false
       }
     },
     "26": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 5,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 5,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 3
       },
@@ -245,44 +309,64 @@
         "n_kept": 3,
         "n_cited": 3,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 3,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "30": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 2,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 6,
-        "novelty_support": 0.8333333333333334,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "adequate",
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "thin",
         "n_candidates": 40
       },
       "pool": {
-        "n_total": 51,
+        "n_total": 50,
         "n_kept": 40,
         "n_cited": 40,
         "n_retrieved": 0,
+        "n_baselines": 8,
+        "n_baselines_found": 8,
+        "n_baselines_sought": 17,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": true
       }
     },
     "31": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 3,
         "counts": {
-          "novel": 3,
-          "narrowed": 0,
-          "anticipated": 3,
-          "unjudged": 0
+          "supported": 2,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 1
         },
-        "n_judged": 6,
-        "novelty_support": 0.5,
-        "anticipated_rate": 0.5,
+        "n_decided": 2,
+        "n_unclear": 1,
+        "unclear_rate": 0.3333333333333333,
+        "novelty_support": 1.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "adequate",
         "n_candidates": 15
       },
@@ -291,21 +375,31 @@
         "n_kept": 15,
         "n_cited": 15,
         "n_retrieved": 0,
+        "n_baselines": 2,
+        "n_baselines_found": 2,
+        "n_baselines_sought": 4,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "32": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 1,
-          "unjudged": 0
+          "supported": 3,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 0
         },
-        "n_judged": 5,
-        "novelty_support": 0.8,
-        "anticipated_rate": 0.2,
+        "n_decided": 3,
+        "n_unclear": 0,
+        "unclear_rate": 0.0,
+        "novelty_support": 1.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "adequate",
         "n_candidates": 40
       },
@@ -314,44 +408,64 @@
         "n_kept": 40,
         "n_cited": 40,
         "n_retrieved": 0,
+        "n_baselines": 6,
+        "n_baselines_found": 6,
+        "n_baselines_sought": 12,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": true
       }
     },
     "505": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 5,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 5,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "thin",
-        "n_candidates": 24
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "adequate",
+        "n_candidates": 23
       },
       "pool": {
-        "n_total": 24,
-        "n_kept": 24,
-        "n_cited": 24,
+        "n_total": 23,
+        "n_kept": 23,
+        "n_cited": 23,
         "n_retrieved": 0,
+        "n_baselines": 3,
+        "n_baselines_found": 3,
+        "n_baselines_sought": 37,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "506": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 1,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 2
         },
-        "n_judged": 4,
+        "n_decided": 1,
+        "n_unclear": 2,
+        "unclear_rate": 0.6666666666666666,
         "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "thin",
         "n_candidates": 3
       },
@@ -360,21 +474,31 @@
         "n_kept": 3,
         "n_cited": 3,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 5,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "532": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 5,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 5,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 21
       },
@@ -383,6 +507,13 @@
         "n_kept": 21,
         "n_cited": 21,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 5,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
@@ -390,15 +521,18 @@
       "support": {
         "n_claims": 3,
         "counts": {
-          "novel": 3,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 3,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "adequate",
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "thin",
         "n_candidates": 24
       },
       "pool": {
@@ -406,44 +540,64 @@
         "n_kept": 24,
         "n_cited": 24,
         "n_retrieved": 0,
+        "n_baselines": 3,
+        "n_baselines_found": 3,
+        "n_baselines_sought": 19,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "546": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 4,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "adequate",
-        "n_candidates": 21
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "unusable",
+        "n_candidates": 0
       },
       "pool": {
-        "n_total": 21,
-        "n_kept": 21,
-        "n_cited": 21,
+        "n_total": 0,
+        "n_kept": 0,
+        "n_cited": 0,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 14,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "557": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 4,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 2
       },
@@ -452,21 +606,31 @@
         "n_kept": 2,
         "n_cited": 2,
         "n_retrieved": 0,
+        "n_baselines": 1,
+        "n_baselines_found": 1,
+        "n_baselines_sought": 15,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "558": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 2,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 1
         },
-        "n_judged": 4,
+        "n_decided": 2,
+        "n_unclear": 1,
+        "unclear_rate": 0.3333333333333333,
         "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "adequate",
         "n_candidates": 22
       },
@@ -475,44 +639,64 @@
         "n_kept": 22,
         "n_cited": 22,
         "n_retrieved": 0,
+        "n_baselines": 5,
+        "n_baselines_found": 5,
+        "n_baselines_sought": 28,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "566": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 2,
-          "narrowed": 2,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 4,
-        "novelty_support": 0.75,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "adequate",
-        "n_candidates": 17
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "unusable",
+        "n_candidates": 0
       },
       "pool": {
-        "n_total": 17,
-        "n_kept": 17,
-        "n_cited": 17,
+        "n_total": 0,
+        "n_kept": 0,
+        "n_cited": 0,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 0,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "572": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 4,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
         "pool_adequacy": "thin",
         "n_candidates": 5
       },
@@ -521,22 +705,32 @@
         "n_kept": 5,
         "n_cited": 5,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 5,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "575": {
       "support": {
-        "n_claims": 4,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 0,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 3
         },
-        "n_judged": 4,
-        "novelty_support": 1.0,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "thin",
+        "n_decided": 0,
+        "n_unclear": 3,
+        "unclear_rate": 1.0,
+        "novelty_support": null,
+        "overlap_rate": null,
+        "assessable": false,
+        "pool_adequacy": "unusable",
         "n_candidates": 2
       },
       "pool": {
@@ -544,44 +738,64 @@
         "n_kept": 2,
         "n_cited": 2,
         "n_retrieved": 0,
+        "n_baselines": 0,
+        "n_baselines_found": 0,
+        "n_baselines_sought": 29,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "577": {
       "support": {
-        "n_claims": 6,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 2,
-          "anticipated": 0,
-          "unjudged": 0
+          "supported": 1,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 2
         },
-        "n_judged": 6,
-        "novelty_support": 0.8333333333333334,
-        "anticipated_rate": 0.0,
-        "pool_adequacy": "adequate",
-        "n_candidates": 6
+        "n_decided": 1,
+        "n_unclear": 2,
+        "unclear_rate": 0.6666666666666666,
+        "novelty_support": 1.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
+        "pool_adequacy": "thin",
+        "n_candidates": 5
       },
       "pool": {
         "n_total": 6,
-        "n_kept": 6,
-        "n_cited": 6,
+        "n_kept": 5,
+        "n_cited": 5,
         "n_retrieved": 0,
+        "n_baselines": 1,
+        "n_baselines_found": 1,
+        "n_baselines_sought": 12,
+        "n_excluded_later": 1,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     },
     "585": {
       "support": {
-        "n_claims": 5,
+        "n_claims": 3,
         "counts": {
-          "novel": 4,
-          "narrowed": 0,
-          "anticipated": 1,
-          "unjudged": 0
+          "supported": 3,
+          "partially_overlapping": 0,
+          "substantially_overlapped": 0,
+          "unclear": 0
         },
-        "n_judged": 5,
-        "novelty_support": 0.8,
-        "anticipated_rate": 0.2,
+        "n_decided": 3,
+        "n_unclear": 0,
+        "unclear_rate": 0.0,
+        "novelty_support": 1.0,
+        "overlap_rate": 0.0,
+        "assessable": true,
         "pool_adequacy": "adequate",
         "n_candidates": 16
       },
@@ -590,6 +804,13 @@
         "n_kept": 16,
         "n_cited": 16,
         "n_retrieved": 0,
+        "n_baselines": 1,
+        "n_baselines_found": 1,
+        "n_baselines_sought": 4,
+        "n_excluded_later": 0,
+        "n_undated": 0,
+        "cutoff": "2025-10-08",
+        "venue": "ICLR2026",
         "truncated": false
       }
     }
@@ -601,126 +822,53 @@
     "checks": {
       "v0": {
         "arm": "v0",
-        "n": 22,
+        "n": 7,
+        "n_unassessable": 15,
         "correlation": {
-          "value": -0.21560896988915,
-          "ci_low": -0.5841194607245433,
-          "ci_high": 0.22659779753016815,
-          "n": 22,
-          "method": "pearson-fisherz",
-          "p": 0.3352147638170784,
-          "underpowered": true
-        },
-        "rank_correlation": {
-          "value": -0.1976065856114467,
-          "ci_low": -0.5715940433553004,
-          "ci_high": 0.2443601413522283,
-          "n": 22,
-          "method": "spearman-fisherz",
-          "p": 0.37805122555160364,
-          "underpowered": true
-        },
-        "mean_originality": {
-          "value": 6.590909090909091,
-          "ci_low": 6.0,
-          "ci_high": 7.136363636363637,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_rate": {
-          "value": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_papers": [],
-        "undercredit_rate": {
-          "value": 0.09090909090909091,
-          "ci_low": 0.0,
-          "ci_high": 0.22727272727272727,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "undercredit_papers": [
-          "23",
-          "575"
-        ],
-        "originality_low_support": {
           "value": null,
           "ci_low": null,
           "ci_high": null,
-          "n": 0,
-          "method": "bootstrap-mean",
-          "p": null,
-          "underpowered": true
-        },
-        "originality_high_support": {
-          "value": 6.5,
-          "ci_low": 5.777777777777778,
-          "ci_high": 7.222222222222222,
-          "n": 18,
-          "method": "bootstrap-mean-1000",
+          "n": 7,
+          "method": "pearson",
           "p": null,
           "underpowered": false
-        },
-        "n_low_support": 0,
-        "n_high_support": 18
-      },
-      "coreviewer2": {
-        "arm": "coreviewer2",
-        "n": 22,
-        "correlation": {
-          "value": 0.09855144597751138,
-          "ci_low": -0.33706196675866246,
-          "ci_high": 0.49940937245670647,
-          "n": 22,
-          "method": "pearson-fisherz",
-          "p": 0.6625974484777525,
-          "underpowered": true
         },
         "rank_correlation": {
-          "value": 0.02176568593984824,
-          "ci_low": -0.40354593940525824,
-          "ci_high": 0.4393424640532144,
-          "n": 22,
-          "method": "spearman-fisherz",
-          "p": 0.9234078923630759,
-          "underpowered": true
-        },
-        "mean_originality": {
-          "value": 6.409090909090909,
-          "ci_low": 6.0,
-          "ci_high": 6.863636363636363,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 7,
+          "method": "spearman",
           "p": null,
           "underpowered": false
+        },
+        "mean_originality": {
+          "value": 6.142857142857143,
+          "ci_low": 5.428571428571429,
+          "ci_high": 7.0,
+          "n": 7,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
         },
         "overcredit_rate": {
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 22,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "overcredit_papers": [],
         "undercredit_rate": {
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 22,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "undercredit_papers": [],
         "originality_low_support": {
@@ -733,65 +881,138 @@
           "underpowered": true
         },
         "originality_high_support": {
-          "value": 6.444444444444445,
-          "ci_low": 6.0,
-          "ci_high": 6.888888888888889,
-          "n": 18,
+          "value": 6.142857142857143,
+          "ci_low": 5.428571428571429,
+          "ci_high": 7.0,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "n_low_support": 0,
-        "n_high_support": 18
+        "n_high_support": 7
       },
-      "coreviewer4": {
-        "arm": "coreviewer4",
-        "n": 21,
+      "coreviewer2": {
+        "arm": "coreviewer2",
+        "n": 7,
+        "n_unassessable": 15,
         "correlation": {
-          "value": 0.2770742211837715,
-          "ci_low": -0.17561811418775936,
-          "ci_high": 0.6330431646650585,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.2240047887087384,
-          "underpowered": true
-        },
-        "rank_correlation": {
-          "value": 0.25068711743853106,
-          "ci_low": -0.20296409420845996,
-          "ci_high": 0.6157395957733949,
-          "n": 21,
-          "method": "spearman-fisherz",
-          "p": 0.27304885710351856,
-          "underpowered": true
-        },
-        "mean_originality": {
-          "value": 6.333333333333333,
-          "ci_low": 5.809523809523809,
-          "ci_high": 6.9523809523809526,
-          "n": 21,
-          "method": "bootstrap-mean-1000",
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 7,
+          "method": "pearson",
           "p": null,
           "underpowered": false
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 7,
+          "method": "spearman",
+          "p": null,
+          "underpowered": false
+        },
+        "mean_originality": {
+          "value": 6.571428571428571,
+          "ci_low": 5.857142857142857,
+          "ci_high": 7.285714285714286,
+          "n": 7,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
         },
         "overcredit_rate": {
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 21,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "overcredit_papers": [],
         "undercredit_rate": {
-          "value": 0.047619047619047616,
+          "value": 0.0,
           "ci_low": 0.0,
-          "ci_high": 0.14285714285714285,
-          "n": 21,
+          "ci_high": 0.0,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 6.571428571428571,
+          "ci_low": 5.857142857142857,
+          "ci_high": 7.285714285714286,
+          "n": 7,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 7
+      },
+      "coreviewer4": {
+        "arm": "coreviewer4",
+        "n": 6,
+        "n_unassessable": 15,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 6,
+          "method": "pearson",
+          "p": null,
           "underpowered": false
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 6,
+          "method": "spearman",
+          "p": null,
+          "underpowered": false
+        },
+        "mean_originality": {
+          "value": 6.0,
+          "ci_low": 5.0,
+          "ci_high": 6.833333333333333,
+          "n": 6,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 6,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.16666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 0.5,
+          "n": 6,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
         },
         "undercredit_papers": [
           "506"
@@ -806,116 +1027,44 @@
           "underpowered": true
         },
         "originality_high_support": {
-          "value": 6.555555555555555,
-          "ci_low": 6.0,
-          "ci_high": 7.166666666666667,
-          "n": 18,
+          "value": 6.0,
+          "ci_low": 5.0,
+          "ci_high": 6.833333333333333,
+          "n": 6,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "n_low_support": 0,
-        "n_high_support": 18
+        "n_high_support": 6
       },
       "debias_prompt": {
         "arm": "debias_prompt",
-        "n": 22,
-        "correlation": {
-          "value": -0.2654171018803042,
-          "ci_low": -0.617883133446786,
-          "ci_high": 0.17587176323700754,
-          "n": 22,
-          "method": "pearson-fisherz",
-          "p": 0.23255317343697068,
-          "underpowered": true
-        },
-        "rank_correlation": {
-          "value": -0.26799045056657567,
-          "ci_low": -0.6195929279639414,
-          "ci_high": 0.17318574003133813,
-          "n": 22,
-          "method": "spearman-fisherz",
-          "p": 0.22788530703990523,
-          "underpowered": true
-        },
-        "mean_originality": {
-          "value": 6.954545454545454,
-          "ci_low": 6.318181818181818,
-          "ci_high": 7.5,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_rate": {
-          "value": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "overcredit_papers": [],
-        "undercredit_rate": {
-          "value": 0.045454545454545456,
-          "ci_low": 0.0,
-          "ci_high": 0.13636363636363635,
-          "n": 22,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "undercredit_papers": [
-          "575"
-        ],
-        "originality_low_support": {
-          "value": null,
-          "ci_low": null,
-          "ci_high": null,
-          "n": 0,
-          "method": "bootstrap-mean",
-          "p": null,
-          "underpowered": true
-        },
-        "originality_high_support": {
-          "value": 6.888888888888889,
-          "ci_low": 6.222222222222222,
-          "ci_high": 7.501388888888887,
-          "n": 18,
-          "method": "bootstrap-mean-1000",
-          "p": null,
-          "underpowered": false
-        },
-        "n_low_support": 0,
-        "n_high_support": 18
-      },
-      "deepreviewer14b_standard": {
-        "arm": "deepreviewer14b_standard",
-        "n": 2,
+        "n": 7,
+        "n_unassessable": 15,
         "correlation": {
           "value": null,
           "ci_low": null,
           "ci_high": null,
-          "n": 2,
+          "n": 7,
           "method": "pearson",
           "p": null,
-          "underpowered": true
+          "underpowered": false
         },
         "rank_correlation": {
           "value": null,
           "ci_low": null,
           "ci_high": null,
-          "n": 2,
+          "n": 7,
           "method": "spearman",
           "p": null,
-          "underpowered": true
+          "underpowered": false
         },
         "mean_originality": {
-          "value": 5.5,
-          "ci_low": 5.0,
-          "ci_high": 6.0,
-          "n": 2,
+          "value": 7.285714285714286,
+          "ci_low": 6.714285714285714,
+          "ci_high": 7.857142857142857,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
           "underpowered": true
@@ -924,7 +1073,7 @@
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 2,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
           "underpowered": true
@@ -934,7 +1083,7 @@
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 2,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
           "underpowered": true
@@ -950,72 +1099,142 @@
           "underpowered": true
         },
         "originality_high_support": {
-          "value": 5.5,
-          "ci_low": 5.0,
-          "ci_high": 6.0,
-          "n": 2,
+          "value": 7.285714285714286,
+          "ci_low": 6.714285714285714,
+          "ci_high": 7.857142857142857,
+          "n": 7,
           "method": "bootstrap-mean-1000",
           "p": null,
           "underpowered": true
         },
         "n_low_support": 0,
-        "n_high_support": 2
+        "n_high_support": 7
       },
-      "human_committee": {
-        "arm": "human_committee",
-        "n": 21,
+      "deepreviewer14b_standard": {
+        "arm": "deepreviewer14b_standard",
+        "n": 1,
+        "n_unassessable": 1,
         "correlation": {
-          "value": 0.04566727177256844,
-          "ci_low": -0.3937825195650558,
-          "ci_high": 0.4681254461232618,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.8441709546261832,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "pearson",
+          "p": null,
           "underpowered": true
         },
         "rank_correlation": {
-          "value": 0.05960186638074836,
-          "ci_low": -0.3819112362990324,
-          "ci_high": 0.4789651887595794,
-          "n": 21,
-          "method": "spearman-fisherz",
-          "p": 0.7974619186496816,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "spearman",
+          "p": null,
           "underpowered": true
         },
         "mean_originality": {
-          "value": 4.571428571428571,
-          "ci_low": 4.142857142857143,
-          "ci_high": 5.0,
-          "n": 21,
-          "method": "bootstrap-mean-1000",
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "overcredit_papers": [],
+        "undercredit_rate": {
+          "value": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "undercredit_papers": [],
+        "originality_low_support": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "originality_high_support": {
+          "value": 5.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 1,
+          "method": "bootstrap-mean",
+          "p": null,
+          "underpowered": true
+        },
+        "n_low_support": 0,
+        "n_high_support": 1
+      },
+      "human_committee": {
+        "arm": "human_committee",
+        "n": 6,
+        "n_unassessable": 15,
+        "correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 6,
+          "method": "pearson",
           "p": null,
           "underpowered": false
+        },
+        "rank_correlation": {
+          "value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 6,
+          "method": "spearman",
+          "p": null,
+          "underpowered": false
+        },
+        "mean_originality": {
+          "value": 4.166666666666667,
+          "ci_low": 3.3333333333333335,
+          "ci_high": 5.0,
+          "n": 6,
+          "method": "bootstrap-mean-1000",
+          "p": null,
+          "underpowered": true
         },
         "overcredit_rate": {
           "value": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0,
-          "n": 21,
+          "n": 6,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "overcredit_papers": [],
         "undercredit_rate": {
-          "value": 0.3333333333333333,
-          "ci_low": 0.14285714285714285,
-          "ci_high": 0.5238095238095238,
-          "n": 21,
+          "value": 0.6666666666666666,
+          "ci_low": 0.3333333333333333,
+          "ci_high": 1.0,
+          "n": 6,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "undercredit_papers": [
+          "31",
           "506",
-          "532",
-          "539",
-          "557",
-          "575",
           "577",
           "585"
         ],
@@ -1029,171 +1248,23 @@
           "underpowered": true
         },
         "originality_high_support": {
-          "value": 4.529411764705882,
-          "ci_low": 4.0,
-          "ci_high": 5.0588235294117645,
-          "n": 17,
+          "value": 4.166666666666667,
+          "ci_low": 3.3333333333333335,
+          "ci_high": 5.0,
+          "n": 6,
           "method": "bootstrap-mean-1000",
           "p": null,
-          "underpowered": false
+          "underpowered": true
         },
         "n_low_support": 0,
-        "n_high_support": 17
+        "n_high_support": 6
       }
     },
     "gaps": {
-      "v0": {
-        "n": 21,
-        "r_ai_evidence": {
-          "value": -0.236459220622416,
-          "ci_low": -0.6062610985579038,
-          "ci_high": 0.21742110503717935,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.302086910764909,
-          "underpowered": true
-        },
-        "r_human_evidence": {
-          "value": 0.04566727177256844,
-          "ci_low": -0.3937825195650558,
-          "ci_high": 0.4681254461232618,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.8441709546261832,
-          "underpowered": true
-        },
-        "r_ai_human": {
-          "value": 0.32775463546251915,
-          "ci_low": -0.1210607009533508,
-          "ci_high": 0.6653086603016659,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.146943945825268,
-          "underpowered": true
-        },
-        "delta_r": -0.28212649239498444,
-        "steiger": {
-          "delta": -0.28212649239498444,
-          "t": -1.0695527480318299,
-          "p": 0.29895427533784874,
-          "n": 21,
-          "method": "steiger-dependent"
-        }
-      },
-      "coreviewer2": {
-        "n": 21,
-        "r_ai_evidence": {
-          "value": 0.08532069088475455,
-          "ci_low": -0.3596112223579447,
-          "ci_high": 0.4986415957331359,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.713082978885724,
-          "underpowered": true
-        },
-        "r_human_evidence": {
-          "value": 0.04566727177256844,
-          "ci_low": -0.3937825195650558,
-          "ci_high": 0.4681254461232618,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.8441709546261832,
-          "underpowered": true
-        },
-        "r_ai_human": {
-          "value": 0.5744574857359502,
-          "ci_low": 0.18985105285840517,
-          "ci_high": 0.8062145773281334,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.006456621968016264,
-          "underpowered": true
-        },
-        "delta_r": 0.03965341911218611,
-        "steiger": {
-          "delta": 0.03965341911218611,
-          "t": 0.18300695562093594,
-          "p": 0.8568381023548743,
-          "n": 21,
-          "method": "steiger-dependent"
-        }
-      },
-      "coreviewer4": {
-        "n": 20,
-        "r_ai_evidence": {
-          "value": 0.2719854657415411,
-          "ci_low": -0.19386927082936942,
-          "ci_high": 0.637747460349142,
-          "n": 20,
-          "method": "pearson-fisherz",
-          "p": 0.24602070447791247,
-          "underpowered": true
-        },
-        "r_human_evidence": {
-          "value": 0.14079252106145387,
-          "ci_low": -0.3217760742310695,
-          "ci_high": 0.5491022473520237,
-          "n": 20,
-          "method": "pearson-fisherz",
-          "p": 0.5538087065814503,
-          "underpowered": true
-        },
-        "r_ai_human": {
-          "value": 0.1933040044713204,
-          "ci_low": -0.27252920948605064,
-          "ci_high": 0.5857215560096515,
-          "n": 20,
-          "method": "pearson-fisherz",
-          "p": 0.41417830561720514,
-          "underpowered": true
-        },
-        "delta_r": 0.13119294468008721,
-        "steiger": {
-          "delta": 0.13119294468008721,
-          "t": 0.4417412485182112,
-          "p": 0.6642440946091757,
-          "n": 20,
-          "method": "steiger-dependent"
-        }
-      },
-      "debias_prompt": {
-        "n": 21,
-        "r_ai_evidence": {
-          "value": -0.2684281330424155,
-          "ci_low": -0.6274123314289656,
-          "ci_high": 0.18465600782044125,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.23938829727681404,
-          "underpowered": true
-        },
-        "r_human_evidence": {
-          "value": 0.04566727177256844,
-          "ci_low": -0.3937825195650558,
-          "ci_high": 0.4681254461232618,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.8441709546261832,
-          "underpowered": true
-        },
-        "r_ai_human": {
-          "value": 0.41870595766260665,
-          "ci_low": -0.015844759325859048,
-          "ci_high": 0.7202141538600739,
-          "n": 21,
-          "method": "pearson-fisherz",
-          "p": 0.05887545368125215,
-          "underpowered": true
-        },
-        "delta_r": -0.31409540481498394,
-        "steiger": {
-          "delta": -0.31409540481498394,
-          "t": -1.3015827461883573,
-          "p": 0.20947196737256282,
-          "n": 21,
-          "method": "steiger-dependent"
-        }
-      },
+      "v0": null,
+      "coreviewer2": null,
+      "coreviewer4": null,
+      "debias_prompt": null,
       "deepreviewer14b_standard": null
     }
   }

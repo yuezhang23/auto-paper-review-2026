@@ -2,10 +2,10 @@
   "stem": "585",
   "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
   "setting": {
-    "task": "Given an input text or code snippet that has been perturbed (via bit flips or synonym substitution at varying intensities k ∈ {0,…,5}), the model performs text completion, text summarization, code completion, or code summarization. Performance variation across perturbation intensities is measured to compute Generalization Failure Density (GFD) for detecting memorization.",
+    "task": "Given an LLM and a data point (text or code), detect whether the model has memorized that data point by measuring the sensitivity of downstream task performance to controlled input perturbations (bit flips or synonym substitution). The data point is classified as memorized if its Generalization Failure Density (GFD) exceeds a calibrated threshold, using text/code completion or summarization as the probe tasks.",
     "datasets": [
-      "The Pile (positive set, 1000 samples)",
-      "RefinedWeb (negative set, 1000 samples)",
+      "The Pile (1,000 samples, positive set)",
+      "RefinedWeb (1,000 samples, negative set)",
       "HumanEval (100 samples)",
       "LBPP (100 samples)",
       "Bible passages (100 samples)",
@@ -16,7 +16,8 @@
     "other_metrics": [
       "Normalized Compression Distance (NCD)",
       "ROUGE-L",
-      "Proportion of instances identified as memorized (GFD > τ_b)"
+      "Proportion of memorized instances identified",
+      "Perplexity (for MIA comparison)"
     ],
     "baselines": [
       {
@@ -25,16 +26,16 @@
         "role": "compared_against"
       },
       {
-        "name": "Membership Inference Attack (perplexity-based)",
+        "name": "Membership Inference Attack (MIA) via perplexity",
         "citation": "(Carlini et al., 2021)",
         "role": "compared_against"
       }
     ],
     "compared_against": [
       "ACR (Adversarial Compression Ratio)",
-      "Membership Inference Attack (perplexity-based)"
+      "Membership Inference Attack (MIA) via perplexity"
     ],
-    "evidence_quote": "\"We evaluate PEARL to validate IPSH through two sets of experiments. The first involves open-source models with known training data. We fine-tune on our positive test set for multiple epochs... The second involves a closed-source model to develop real-world case studies... For Pythia, we create two sets: a positive set of 1,000 samples from The Pile (Gao et al., 2020)... and a negative set of 1,000 samples from RefinedWeb (Penedo et al., 2023)... For GPT-4o, we use four 100-sample sets: HumanEval (Chen et al., 2021)... LBPP (Matton et al., 2024); Bible passages... and New York Times articles... We compare PEARL against state-of-the-art white-box ACR method (Schwarzschild et al., 2024) on the Pythia-410M model.\"",
+    "evidence_quote": "\"We evaluate PEARL using both open- and closed- source LLMs. For open models, we consider the Pythia suite (Biderman et al., 2023)... For GPT-4o, we use four 100-sample sets: HumanEval (Chen et al., 2021), often suspected in training (Dong et al., 2024); LBPP, released post-training (Matton et al., 2024); Bible passages, likely memorized; and New York Times articles, given legal scrutiny (Grynbaum & Mac, 2023).\"",
     "prompt_version": "setting_v1"
   },
   "pool": {
@@ -205,44 +206,43 @@
       {
         "claim_id": "C01",
         "quote": "For a given model, task, and data point, if the model has memorized the data point, then its task performance will be sensitive to perturbations of that data point.",
-        "source_hint": "Introduction, boxed IPSH statement",
-        "claim": "The paper introduces the Input Perturbation Sensitivity Hypothesis (IPSH): memorization manifests as performance fragility under input perturbations, in contrast to robust generalization.",
-        "core_mechanism": "A causal hypothesis linking memorization to perturbation sensitivity: a memorized data point, unlike a generalized one, cannot be perturbed without degrading task performance, because the model relies on verbatim recall rather than semantic understanding.",
-        "claimed_gain": "A falsifiable hypothesis that provides a theoretical foundation for black-box memorization detection without training data access.",
+        "source_hint": "Introduction, 'This paper' paragraph (Section 1)",
+        "claim": "The Input Perturbation Sensitivity Hypothesis (IPSH): memorization manifests as performance fragility — a model's task performance on a memorized data point degrades sharply under small input perturbations, whereas generalized knowledge remains robust.",
+        "core_mechanism": "A causal diagnostic: if a model has memorized a specific data point, perturbing that input (e.g., bit flips, synonym swaps) will cause a disproportionate drop in task performance relative to the perturbation size. This fragility is posited as the operational signature that separates verbatim recall from interpolation.",
+        "claimed_gain": "A testable criterion for distinguishing memorization from generalization that does not require access to training data.",
         "claim_type": "theory",
         "strength": "first",
-        "setting": "Any LLM, any text-based task, any data point; no access to training data or model internals required.",
+        "setting": "Any LLM, any task, black-box setting without access to training data or model internals.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "PEARL assesses the sensitivity of an LLM's performance to input perturbations, enabling detection of memorization in a black-box setting without requiring access to the model's internal parameters or architecture.",
-        "source_hint": "Abstract",
-        "claim": "PEARL is a black-box framework that detects memorization by measuring how much an LLM's task performance degrades when inputs are perturbed via bit-flips or synonym substitution.",
-        "core_mechanism": "Perturbing input text through two task-universal transformations — flipping k% of bits in the binary encoding and decoding back, or replacing k words with synonyms — then measuring the resulting performance drop to infer memorization when degradation is sharp and localized.",
-        "claimed_gain": "Memorization detection in a black-box setting without requiring training data or model internals, operational on commercial API-only models.",
+        "quote": "we propose PEARL (PErturbation Analysis for Revealing Language model memorization, a black-box framework that detects memorization by measuring a model's sensitivity to controlled perturbations.",
+        "source_hint": "Introduction, 'This paper' paragraph (Section 1)",
+        "claim": "PEARL is a black-box memorization detection framework that systematically perturbs inputs (bit flips in the text's binary representation; synonym substitution) and measures performance variation across the resulting neighborhood to identify memorized instances.",
+        "core_mechanism": "Perturbing an input x by flipping k% of bits in its binary form (and decoding back to text) or by replacing k words with synonyms, then comparing model performance on the original x against performance on each perturbed neighbor. A sharp drop localized around x indicates memorization; gradual degradation indicates generalization.",
+        "claimed_gain": "Practical memorization detection in a black-box setting, requiring only input-output behavior — no training data, no model weights, no internal activations.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Black-box LLM access (API-only), any text-based task (completion, summarization, etc.); validated on Pythia (open-source) and GPT-4o (commercial).",
+        "setting": "LLMs accessed via black-box API; tasks including completion, summarization, and code generation; validated on Pythia (open-source) and GPT-4o (commercial).",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
         "quote": "To measure memorization as performance fragility, we propose Generalization Failure Density (GFD), which quantifies how often a model M's performance drops sharply in the neighborhood of a point.",
         "source_hint": "Section 2, 'An Operational Measure of Memorization'",
-        "claim": "GFD is a metric that averages binary indicators of performance drops across a neighborhood of perturbed inputs to quantify localized generalization failure as a signal of memorization.",
-        "core_mechanism": "GFD = (1/k) * sum over k perturbed neighbors of indicator[performance_on_original - performance_on_neighbor > τ], where neighborhood is defined by a declarative ε-performance neighborhood function N_b and τ_b is a task-specific sensitivity threshold.",
-        "claimed_gain": "An operational, task-agnostic metric that translates IPSH into a computable score distinguishing memorization (high GFD) from robust generalization (low GFD).",
-        "claim_type": "method",
+        "claim": "Generalization Failure Density (GFD) is a metric that formalizes memorization as the fraction of perturbed neighbors of a data point on which the model's performance falls below the original by more than a task-specific threshold.",
+        "core_mechanism": "GFD(x) = (1/k) Σ 𝟙[m_b(M(x)) − m_b(M(y_i)) > τ_b] over k neighbors y_i in the ε-performance neighborhood N_b(x). A high GFD means the model frequently fails to generalize across small, semantics-preserving syntactic variations around x — the operational fingerprint of memorization.",
+        "claimed_gain": "A formal, quantitative, task-adaptable measure that turns the IPSH intuition into a computable score for auditing memorization.",
+        "claim_type": "analysis",
         "strength": "first",
-        "setting": "Any task with a defined performance measure m_b and neighborhood generator N_b; task-specific threshold τ_b must be calibrated.",
+        "setting": "Any LLM given a task b, a performance measure m_b, and a neighborhood-generation function N_b; task-specific threshold τ_b must be calibrated.",
         "quote_verified": false
       }
     ],
     "excluded_performance_only": [
-      "Extensive experiments on Pythia models demonstrate that our framework robustly identifies cases where models regurgitate learned information (validation of PEARL, not a novel mechanism).",
-      "Applied to GPT-4o, PEARL not only detected memorization of classic texts (e.g., the Bible) and common code snippets from HumanEval but also provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set (empirical finding / application, not a conceptual contribution).",
-      "Our findings reveal that memorization patterns are strongly task-dependent and more prevalent in unique or distinctive content (observational finding, not a claimed novelty)."
+      "Claim (iii) from the contributions list: 'We empirically validate PEARL on the open-source Pythia model suite, demonstrating its efficacy in detecting memorization using only input-output behavior.' This asserts a validation result, not a conceptual mechanism.",
+      "Claim (iv) from the contributions list: 'We apply PEARL on the commercial model GPT-4o, uncovering instances of memorization across diverse domain, including canonical texts (e.g., the Bible), benchmark code (e.g., HumanEval), and proprietary content (e.g., New York Times articles).' This asserts a domain-application result with no new mechanism."
     ],
     "claims_nothing_new": false,
     "n_claims": 3,
@@ -258,80 +258,8 @@
         "comparisons": [
           {
             "candidate_id": "P07",
-            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
-            "does_what": "Evaluates perplexity-based membership inference attacks on LLMs trained on the Pile; finds MIAs barely beat random, i.e., memorization is hard to detect via conventional MIA.",
-            "task_match": "yes",
-            "dataset_match": "yes",
-            "metric_match": "unknown",
-            "covers_core_mechanism": false,
-            "gate_basis": "partial"
-          },
-          {
-            "candidate_id": "P14",
-            "candidate_quote": "In this paper, we propose CDD, which stands for Contamination Detection via output Distribution for LLMs. CDD necessitates only the sampled texts to …",
-            "does_what": "Detects data contamination by analyzing statistical properties of model output distributions, without perturbing inputs.",
-            "task_match": "yes",
-            "dataset_match": "unknown",
-            "metric_match": "unknown",
-            "covers_core_mechanism": false,
-            "gate_basis": "partial"
-          }
-        ],
-        "n_comparable": 2,
-        "gate_basis": "partial",
-        "reasoning": "C01 claims the Input Perturbation Sensitivity Hypothesis: memorization manifests as performance fragility under input perturbations. The two closest comparable candidates both address memorization/contamination detection — the same task — but through entirely different mechanisms. P07 evaluates perplexity-based membership inference attacks (no perturbation); it actually finds MIAs barely outperform random, which motivates the need for new approaches but does not anticipate the perturbation-sensitivity hypothesis. P14 detects contamination via output distribution statistics, again without perturbing inputs. Neither candidate proposes, tests, or even speculates that memorized points are distinguished by their fragility under input perturbation. The core mechanism — a causal link between memorization and perturbation sensitivity — is absent from all candidates. Among the background-only pool, P01 (ACR) uses adversarial compression as the signal, P06 studies memorization dynamics through repeated exposure to random strings, and P16 examines memorization localization in classification tasks — all different mechanisms. None anticipate IPSH.",
-        "verdict": "supported",
-        "residual_novelty": "",
-        "confidence": "high",
-        "required_repositioning": "",
-        "evidence_ids": [
-          "P07",
-          "P14"
-        ]
-      },
-      {
-        "claim_id": "C02",
-        "comparisons": [
-          {
-            "candidate_id": "P07",
-            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
-            "does_what": "Evaluates perplexity-based membership inference attacks on LLMs; black-box in the sense of needing only model outputs, but uses loss/perplexity signals, not input perturbation.",
-            "task_match": "yes",
-            "dataset_match": "yes",
-            "metric_match": "unknown",
-            "covers_core_mechanism": false,
-            "gate_basis": "partial"
-          },
-          {
-            "candidate_id": "P14",
-            "candidate_quote": "In this paper, we propose CDD, which stands for Contamination Detection via output Distribution for LLMs. CDD necessitates only the sampled texts to …",
-            "does_what": "Black-box contamination detection via output distribution statistics; no perturbation of inputs involved.",
-            "task_match": "yes",
-            "dataset_match": "unknown",
-            "metric_match": "unknown",
-            "covers_core_mechanism": false,
-            "gate_basis": "partial"
-          }
-        ],
-        "n_comparable": 2,
-        "gate_basis": "partial",
-        "reasoning": "C02 claims PEARL: a black-box framework that detects memorization by perturbing inputs (bit-flips or synonym substitution) and measuring performance degradation. P07 and P14 are the closest comparable candidates — both address black-box memorization/contamination detection. P07 uses perplexity-based MIA; it perturbs nothing, relying instead on the model's own loss signal. P14 uses output distribution statistics. Neither employs input-space perturbation of any kind, let alone the specific bit-flip and synonym-substitution transformations that define PEARL. The background pool contains P01 (ACR — compresses prompts, doesn't perturb data points), P02 (extracts training data via prompting attacks, not perturbation-based detection), and P06 (studies memorization dynamics via repeated exposure to random strings). None of these describe, suggest, or imply a framework that perturbs the target input and watches performance degrade as a memorization signal. The black-box, task-universal, perturbation-based detection pipeline is novel against this pool.",
-        "verdict": "supported",
-        "residual_novelty": "",
-        "confidence": "high",
-        "required_repositioning": "",
-        "evidence_ids": [
-          "P07",
-          "P14"
-        ]
-      },
-      {
-        "claim_id": "C03",
-        "comparisons": [
-          {
-            "candidate_id": "P07",
-            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
-            "does_what": "Evaluates MIAs using standard metrics like AUC/TPR; does not propose or use a perturbation-neighborhood metric.",
+            "candidate_quote": "Membership inference attacks (MIAs) attempt to predict whether a particular datapoint is a member of a target model's training data. Despite extensive research on traditional machine learning models, there has been limited work studying MIA on the pre-training data of large language models (LLMs). We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters.",
+            "does_what": "Uses membership inference attacks — typically loss/perplexity thresholding — to determine whether a data point was in the model's training set. Requires access to model loss values and often a reference distribution.",
             "task_match": "yes",
             "dataset_match": "yes",
             "metric_match": "unknown",
@@ -340,83 +268,182 @@
           },
           {
             "candidate_id": "P01",
-            "candidate_quote": "In this work, we propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself.",
-            "does_what": "Proposes ACR, a compression-ratio metric for memorization; entirely different formulation from GFD.",
+            "candidate_quote": "We propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself -- in other words, if these strings can be 'compressed' with the model …",
+            "does_what": "Detects memorization by testing whether a model can reproduce a target string from a truncated or compressed prompt — a compression-ratio test, not a perturbation-sensitivity test.",
             "task_match": "yes",
             "dataset_match": "unknown",
             "metric_match": "no",
             "covers_core_mechanism": false,
             "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P06",
+            "candidate_quote": "we create an experimental framework that is based on repeatedly exposing LLMs to random strings. Our framework allows us to better understand the dynamics, i.e., the behaviour of the model, when repeatedly exposing it to random strings. Using our framework, we make several striking observations: (a) we find consistent phases of the dynamics across families of models (Pythia, Phi and …",
+            "does_what": "Studies memorization dynamics by repeatedly exposing LLMs to random strings and observing behavioral phases — an observational framework, not a perturbation-based detection diagnostic.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
           }
         ],
-        "n_comparable": 1,
+        "n_comparable": 2,
         "gate_basis": "partial",
-        "reasoning": "C03 claims GFD: a metric that averages binary indicators of performance drops across k perturbed neighbors. No candidate proposes anything similar. P01 proposes ACR, which measures memorization through compression ratio (prompt length vs. output length) — a fundamentally different formulation with no perturbation neighborhood, no binary thresholding, and no averaging over k. P07 uses standard MIA metrics (AUC, TPR at low FPR) that operate on model confidence/perplexity, not on performance degradation under perturbation. GFD's specific structure — (1/k) * sum of indicator[Δperf > τ] over a declarative ε-neighborhood — is absent from every candidate. Even P01, which the target paper runs as a baseline, measures something orthogonal (compressibility, not perturbation fragility). The metric is novel in both concept and formulation.",
+        "reasoning": "P07 is the closest comparable candidate: same high-level task (membership/memorization detection), same dataset (The Pile). But MIA relies on loss/perplexity signals and typically needs model-internal access or reference distributions — it does not use input perturbation fragility as a diagnostic. P01 also detects memorization but through prompt compression (ACR), not perturbation sensitivity. P06 studies memorization dynamics via repeated exposure to random strings, not perturbation-based detection. None of the three covers the core mechanism of IPSH: that memorization manifests as disproportionate performance degradation under small, semantics-preserving input perturbations (bit flips, synonym swaps). The hypothesis — using perturbation fragility as the operational signature that separates memorization from generalization — is absent from all candidates.",
         "verdict": "supported",
         "residual_novelty": "",
         "confidence": "high",
         "required_repositioning": "",
         "evidence_ids": [
-          "P07"
+          "P07",
+          "P06"
+        ]
+      },
+      {
+        "claim_id": "C02",
+        "comparisons": [
+          {
+            "candidate_id": "P07",
+            "candidate_quote": "Membership inference attacks (MIAs) attempt to predict whether a particular datapoint is a member of a target model's training data. Despite extensive research on traditional machine learning models, there has been limited work studying MIA on the pre-training data of large language models (LLMs). We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters.",
+            "does_what": "Membership inference via loss/perplexity-based attacks — black-box in the query sense but relies on model confidence signals, not on systematic input perturbation and neighborhood performance analysis.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "We propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself -- in other words, if these strings can be 'compressed' with the model …",
+            "does_what": "Memorization detection via prompt compression — a single-axis stress test, not a systematic multi-neighbor perturbation framework spanning bit flips and synonym substitution.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P06",
+            "candidate_quote": "we create an experimental framework that is based on repeatedly exposing LLMs to random strings. Our framework allows us to better understand the dynamics, i.e., the behaviour of the model, when repeatedly exposing it to random strings.",
+            "does_what": "Studies memorization dynamics through repeated exposure, not through a perturbation-neighborhood framework for instance-level detection.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "PEARL's core mechanism is a black-box framework that systematically generates a neighborhood around a data point via bit flips in binary representation and synonym substitution, then measures performance variation across that neighborhood to classify instances as memorized or generalized. P07 (MIA) operates on loss signals, not controlled input perturbation. P01 (ACR) compresses prompts but does not explore a perturbation neighborhood — it tests a single compression axis. P06 exposes models to random strings repeatedly but does not perturb a given data point and measure downstream task degradation. No candidate implements or describes a black-box perturbation-neighborhood framework for memorization detection. The framework is novel.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P07",
+          "P06"
+        ]
+      },
+      {
+        "claim_id": "C03",
+        "comparisons": [
+          {
+            "candidate_id": "P07",
+            "candidate_quote": "Membership inference attacks (MIAs) attempt to predict whether a particular datapoint is a member of a target model's training data.",
+            "does_what": "Uses MIA metrics (typically AUC, TPR at low FPR) — not a perturbation-neighborhood density metric.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "We propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself.",
+            "does_what": "Defines ACR — a compression-based memorization metric that measures prompt shortening, not the fraction of perturbed neighbors where performance collapses.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P06",
+            "candidate_quote": "we create an experimental framework that is based on repeatedly exposing LLMs to random strings. Our framework allows us to better understand the dynamics, i.e., the behaviour of the model, when repeatedly exposing it to random strings.",
+            "does_what": "Studies memorization dynamics qualitatively; does not define a quantitative per-instance metric based on perturbation-neighborhood failure rates.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "GFD formalizes memorization as the fraction of perturbed neighbors of a data point where model performance drops below a calibrated threshold — a density metric over an ε-performance neighborhood. P07 uses standard MIA evaluation metrics (AUC, TPR), not a perturbation-neighborhood density. P01 defines ACR, which measures compression ratio, not perturbation failure density. P06 does not define any per-instance quantitative metric of this type. No candidate defines, proposes, or uses a metric that counts performance failures across a systematically perturbed neighborhood of a data point. GFD is novel.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P07",
+          "P06"
         ]
       }
     ],
     "background_only": [
       {
-        "candidate_id": "P01",
-        "why_not_comparable": "Different metric: uses ACR (adversarial compression ratio), not GFD. Different mechanism: detects memorization via prompt compression, not input perturbation. Fails metric-match criterion."
-      },
-      {
         "candidate_id": "P02",
-        "why_not_comparable": "Different task: training data extraction via adversarial prompting, not memorization detection via perturbation analysis."
+        "why_not_comparable": "Task is extractable memorization (adversarial extraction of training data via prompting), not instance-level memorization detection. Different task definition."
       },
       {
         "candidate_id": "P03",
-        "why_not_comparable": "Not a memorization detection method; releases the Pythia model suite and checkpoints for studying training dynamics."
+        "why_not_comparable": "Infrastructure paper releasing Pythia model suite and checkpoints. Not a memorization detection method. Different task."
       },
       {
         "candidate_id": "P04",
-        "why_not_comparable": "Not a method; introduces The Pile dataset. Used by the target paper but not a competing approach."
+        "why_not_comparable": "Dataset paper introducing The Pile. Not a method. Different task."
       },
       {
         "candidate_id": "P05",
-        "why_not_comparable": "Not about memorization detection; introduces Codex and HumanEval for code generation evaluation."
-      },
-      {
-        "candidate_id": "P06",
-        "why_not_comparable": "Different mechanism: studies memorization dynamics through repeated exposure to random strings, not perturbation-based detection. No perturbation of target inputs."
+        "why_not_comparable": "Introduces Codex and HumanEval benchmark for code generation. Not about memorization detection. Different task."
       },
       {
         "candidate_id": "P08",
-        "why_not_comparable": "Different focus: studies impact of data contamination on downstream performance through controlled pre-training, not a detection method."
+        "why_not_comparable": "Studies how data contamination during pre-training affects downstream performance. Not a memorization detection method. Different task."
       },
       {
         "candidate_id": "P09",
-        "why_not_comparable": "Different focus: discusses code generation benchmark leakage and releases LBPP; not a memorization detection framework."
+        "why_not_comparable": "Dataset paper releasing LBPP benchmark. Not a method. Different task."
       },
       {
         "candidate_id": "P10",
-        "why_not_comparable": "Survey paper (SoK) on LLM memorization; catalogues existing work but proposes no new detection mechanism."
+        "why_not_comparable": "Survey paper systematizing memorization literature. No novel detection method. Different task."
       },
       {
         "candidate_id": "P11",
-        "why_not_comparable": "Different mechanism: detects data contamination via guided instruction prompting and partition-level analysis, not input perturbation."
+        "why_not_comparable": "Data contamination detection via guided instruction prompting. Different mechanism and task (contamination, not per-instance memorization detection via perturbation)."
       },
       {
         "candidate_id": "P12",
-        "why_not_comparable": "Survey paper on LLM data privacy; catalogues threats and defenses but proposes no detection method."
+        "why_not_comparable": "Survey paper on data privacy in LLMs. Not a method. Different task."
       },
       {
         "candidate_id": "P13",
-        "why_not_comparable": "Different domain (image classification), different task (adversarial vulnerability of neural nets, not LLM memorization detection)."
+        "why_not_comparable": "Adversarial examples in neural networks for image/speech classification. Conceptually related (perturbation sensitivity) but domain and task are entirely different — no memorization detection component."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Contamination detection via output distribution (CDD). Different mechanism; not perturbation-based memorization detection."
       },
       {
         "candidate_id": "P15",
-        "why_not_comparable": "Not a method; introduces the RefinedWeb dataset. Used by the target paper as a negative set but not a competing approach."
+        "why_not_comparable": "Dataset paper introducing RefinedWeb. Not a method. Different task."
       },
       {
         "candidate_id": "P16",
-        "why_not_comparable": "Different task: studies where memorization occurs in model layers for natural language classification tasks, not a detection framework for generative tasks."
+        "why_not_comparable": "Studies where memorization occurs in model layers for classification tasks. Not a memorization detection method; different task and setting."
       }
     ],
     "pool_adequacy": "adequate",
