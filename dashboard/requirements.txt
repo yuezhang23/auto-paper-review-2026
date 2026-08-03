@@ -1,0 +1,6 @@
+# Dashboard only — the pipeline and experiments have their own requirements files.
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9   # multipart/form-data uploads
+pypdf>=5.0                # PDF text layer for the parse window
+markdown>=3.6             # renders the experiment reports server-side

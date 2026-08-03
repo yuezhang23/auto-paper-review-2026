@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper analytics</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="rail-toggle" id="rail-toggle" title="Show or hide the upload panels (⌘\)">
+    <span class="rail-toggle-icon" aria-hidden="true"></span>
+    <span id="rail-toggle-label">Hide inputs</span>
+  </button>
+  <div class="topbar-title">
+    <h1>Paper analytics</h1>
+    <p class="sub">Parse a submission, register the prior work it is measured against, read what the arms produced.</p>
+  </div>
+  <div class="topbar-right">
+    <button class="ghost" id="reload-btn" title="Re-read experiments/results/ from disk">Refresh</button>
+    <span class="fresh hidden" id="fresh-pill">new results on disk — refresh</span>
+    <div class="topbar-note" id="topbar-note"></div>
+  </div>
+</header>
+
+<main class="grid">
+
+  <aside class="rail" id="rail">
+
+    <!-- ── window 1 ─────────────────────────────────────────────── -->
+    <section class="panel" id="panel-paper">
+      <div class="panel-head">
+        <h2><span class="num">1</span> Paper</h2>
+        <span class="hint">.md · .mmd · .pdf</span>
+      </div>
+
+      <label class="drop" id="drop-paper">
+        <input type="file" id="file-paper" accept=".md,.mmd,.markdown,.txt,.pdf" hidden>
+        <strong>Drop a paper here</strong>
+        <span>or click to choose — parsed with Module 2's splitter, no API calls</span>
+      </label>
+
+      <div class="status" id="status-paper"></div>
+
+      <div class="result hidden" id="paper-result">
+        <div class="meta" id="paper-meta"></div>
+        <div class="notes" id="paper-notes"></div>
+        <ol class="sections" id="paper-sections"></ol>
+        <div class="viewer hidden" id="section-viewer">
+          <div class="viewer-head">
+            <strong id="viewer-title"></strong>
+            <button class="link" id="viewer-close">close</button>
+          </div>
+          <pre id="viewer-body"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── window 2 ─────────────────────────────────────────────── -->
+    <section class="panel" id="panel-prior">
+      <div class="panel-head">
+        <h2><span class="num">2</span> Prior work</h2>
+        <span class="hint">prior_work/</span>
+      </div>
+
+      <label class="drop small" id="drop-prior">
+        <input type="file" id="file-prior" accept=".pdf" hidden>
+        <strong>Add a prior-work PDF</strong>
+        <span>named <code>pNN_&lt;shortname&gt;.pdf</code></span>
+      </label>
+
+      <div class="status" id="status-prior"></div>
+      <div id="prior-list" class="prior-list"></div>
+    </section>
+
+  </aside>
+
+  <!-- ── window 3 ─────────────────────────────────────────────── -->
+  <section class="panel wide" id="panel-results">
+    <div class="panel-head">
+      <h2><span class="num">3</span> Baselines &amp; ablations</h2>
+      <span class="hint">experiments/results/</span>
+    </div>
+
+    <nav class="tabs" id="tabs"></nav>
+    <div class="tab-sub" id="tab-sub"></div>
+    <div class="tab-body" id="tab-body">
+      <p class="muted">Loading…</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
