@@ -9,10 +9,6 @@
 <body>
 
 <header class="topbar">
-  <button class="rail-toggle" id="rail-toggle" title="Show or hide the upload panels (⌘\)">
-    <span class="rail-toggle-icon" aria-hidden="true"></span>
-    <span id="rail-toggle-label">Hide inputs</span>
-  </button>
   <div class="topbar-title">
     <h1>Paper analytics</h1>
     <p class="sub">Parse a submission, register the prior work it is measured against, read what the arms produced.</p>
@@ -78,7 +74,16 @@
   <!-- ── window 3 ─────────────────────────────────────────────── -->
   <section class="panel wide" id="panel-results">
     <div class="panel-head">
-      <h2><span class="num">3</span> Baselines &amp; ablations</h2>
+      <div class="head-left">
+        <!-- The collapse handle sits on the edge the rail collapses into. -->
+        <button class="rail-toggle" id="rail-toggle" aria-expanded="true">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+            <path d="M10.25 3.25 5.5 8l4.75 4.75" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2><span class="num">3</span> Baselines &amp; ablations</h2>
+      </div>
       <span class="hint">experiments/results/</span>
     </div>
 

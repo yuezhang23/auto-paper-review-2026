@@ -74,8 +74,11 @@ function mark(patch) {
 function applyRail() {
   const hidden = route().rail === "0";
   document.body.classList.toggle("rail-hidden", hidden);
-  $("rail-toggle-label").textContent = hidden ? "Show inputs" : "Hide inputs";
-  $("rail-toggle").setAttribute("aria-expanded", String(!hidden));
+  const button = $("rail-toggle");
+  const label = `${hidden ? "Show" : "Hide"} the paper and prior-work panels (⌘\\)`;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-expanded", String(!hidden));
 }
 
 $("rail-toggle").addEventListener("click", () => nav({ rail: route().rail === "0" ? null : "0" }));

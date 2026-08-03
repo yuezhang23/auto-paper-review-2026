@@ -28,9 +28,9 @@ what fills them, straight from `experiments/registry.py`. Uploading a PDF drops 
 declare its slots in the registry. Registry inconsistencies (`registry.check()`) and
 declared-but-missing PDFs are surfaced here too. Clicking a filled slot jumps to its tab.
 
-Windows 1 and 2 are the input rail, and it **collapses** — the button at the top left, or
-`⌘\` / `Ctrl+\`, gives the results the full width. The state is part of the URL, so a
-collapsed rail survives a reload.
+Windows 1 and 2 are the input rail, and it **collapses** — the chevron on the leading edge of
+window 3, or `⌘\` / `Ctrl+\`, gives the results the full width. The chevron points the way
+the rail will go. The state is part of the URL, so a collapsed rail survives a reload.
 
 **3 · Baselines & ablations** — tabs over `experiments/results/`:
 
