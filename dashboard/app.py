@@ -418,6 +418,23 @@ def matrix() -> dict:
     return results.compare_matrix()
 
 
+@app.get("/api/vendors/{package}")
+def vendors(package: str) -> dict:
+    """The same arm run on different LLM vendors, joined paper by paper."""
+    if "/" in package or ".." in package:
+        raise HTTPException(400, "Bad package name.")
+    return results.vendor_index(package)
+
+
+@app.get("/api/review")
+def review(path: str) -> dict:
+    """One review file, rendered — for reading two vendors' reviews side by side."""
+    target = (RESULTS_ROOT / path).resolve()
+    if not target.is_relative_to(RESULTS_ROOT.resolve()) or not target.is_file():
+        raise HTTPException(404, f"No review at experiments/results/{path}.")
+    return {"path": path, "html": results.render_markdown(target.read_text(errors="replace"))}
+
+
 @app.get("/api/version")
 def version() -> dict:
     """A fingerprint of experiments/results/, so an open page can notice a new run."""

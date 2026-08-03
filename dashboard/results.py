@@ -296,6 +296,7 @@ def load_run(run_dir: Path) -> dict:
         "run_id": config.get("run_id", run_dir.name),
         "dir": rel,
         "arm": config.get("arm"),
+        "vendor": _run_vendor(config),
         "timestamp": config.get("timestamp") or config.get("finished_at"),
         "git_sha": config.get("git_sha"),
         "git_dirty": config.get("git_dirty"),
@@ -310,6 +311,106 @@ def load_run(run_dir: Path) -> dict:
         ],
         "summary": payload.get("summary"),
     }
+
+
+# ── the same arm on different vendors ─────────────────────────────────────────────
+
+#: What a run records when it predates ``--vendor``. Those runs were all DeepSeek.
+BASE_VENDOR = "deepseek"
+
+
+def _run_vendor(config: dict) -> str:
+    """Which LLM vendor produced a run, from its ``arm.describe()`` params."""
+    params = ((config.get("params") or {}).get("params")) or {}
+    return params.get("vendor") or BASE_VENDOR
+
+
+def _review_facts(path: Path) -> dict:
+    """Rating, confidence and size for one review file.
+
+    Parsed with the experiments layer's own parser rather than a second regex here, so the
+    dashboard cannot disagree with the metrics about what a review says. A file that does not
+    parse is reported as unparsed rather than as a zero — a truncated review and a review
+    that scored 0 are different findings.
+    """
+    from experiments.common.review_md import parse_review_markdown
+
+    text = path.read_text(errors="replace")
+    parsed = parse_review_markdown(text)
+    facts = {
+        "path": str(path.relative_to(RESULTS_ROOT)),
+        "chars": len(text),
+        "words": len(text.split()),
+        "parsed": parsed is not None,
+    }
+    if parsed:
+        facts |= {
+            "rating": parsed.get("rating") or None,
+            "confidence": parsed.get("confidence") or None,
+            "n_strengths": len(parsed.get("strengths") or []),
+            "n_weaknesses": len(parsed.get("weaknesses") or []),
+            "n_questions": len(parsed.get("questions") or []),
+        }
+    return facts
+
+
+def vendor_index(package: str) -> dict:
+    """Every vendor this package's arm has been run on, joined paper by paper.
+
+    One column per vendor, one row per paper — the shape the question "does the model change
+    the review?" actually has. Runs are matched on paper stem, so a vendor that covers fewer
+    papers leaves gaps rather than shifting the rows out of line.
+    """
+    runs = []
+    for run_dir in run_dirs(RESULTS_ROOT / package):
+        reviews = run_dir / "reviews"
+        if not reviews.is_dir():
+            continue
+        run = load_run(run_dir)
+        files = sorted((p for p in reviews.glob("*.md")), key=lambda p: _stem_key(p.stem))
+        if not files:
+            continue
+        runs.append({"run": run, "reviews": {p.stem: p for p in files}})
+
+    if not runs:
+        return {"package": package, "vendors": [], "papers": [], "base": BASE_VENDOR}
+
+    # One run per vendor — the richest, since a smoke run and a full run can both be on disk.
+    by_vendor: dict[str, dict] = {}
+    for entry in runs:
+        vendor = entry["run"]["vendor"]
+        if len(entry["reviews"]) > len(by_vendor.get(vendor, {}).get("reviews", {})):
+            by_vendor[vendor] = entry
+
+    stems = sorted({s for e in by_vendor.values() for s in e["reviews"]}, key=_stem_key)
+    facts: dict[str, dict[str, dict]] = {
+        vendor: {stem: _review_facts(path) for stem, path in entry["reviews"].items()}
+        for vendor, entry in by_vendor.items()
+    }
+
+    vendors = []
+    for vendor, entry in sorted(by_vendor.items(), key=lambda kv: kv[0] != BASE_VENDOR):
+        rows = list(facts[vendor].values())
+        rated = [r["rating"] for r in rows if r.get("rating")]
+        vendors.append(
+            {
+                "vendor": vendor,
+                "run_id": entry["run"]["run_id"],
+                "dir": entry["run"]["dir"],
+                "model": (entry["run"].get("vendors") or {}).get("review")
+                         or (entry["run"].get("vendors") or {}).get("default"),
+                "n": len(rows),
+                "n_unparsed": sum(1 for r in rows if not r["parsed"]),
+                "mean_rating": round(sum(rated) / len(rated), 2) if rated else None,
+                "mean_words": round(sum(r["words"] for r in rows) / len(rows)) if rows else None,
+            }
+        )
+
+    papers = [
+        {"stem": stem, "cells": {v: facts[v][stem] for v in facts if stem in facts[v]}}
+        for stem in stems
+    ]
+    return {"package": package, "base": BASE_VENDOR, "vendors": vendors, "papers": papers}
 
 
 # ── the document index for one package ────────────────────────────────────────────

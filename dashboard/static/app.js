@@ -580,6 +580,10 @@ async function renderExperiment(body, tab) {
   }
 
   if (run && run.charts.length) body.append(chartGrid(run.charts));
+
+  const vendors = await vendorCompare(tab.package);
+  if (vendors) body.append(vendors);
+
   if (tab.arms && tab.arms.length) body.append(reviewBrowser(tab.arms));
   if (run && run.summary) {
     const d = el("details", "raw");
@@ -746,6 +750,163 @@ function revealSection(id) {
   if (!id) return;
   const box = $("sec-" + id);
   if (box) { box.open = true; box.scrollIntoView({ block: "start" }); }
+}
+
+/* ── the same arm on different vendors ────────────────────────────── */
+
+/* One row per paper, one column per vendor — the shape the question "does the model change
+ * the review?" actually has. The paired Δ against the base vendor is the number that means
+ * something: the two columns are the same paper under the same prompt, so the difference is
+ * the model and nothing else. */
+async function vendorCompare(pkg) {
+  if (!pkg) return null;
+  let data;
+  try {
+    data = await api(`/api/vendors/${pkg}`);
+  } catch {
+    return null;              // a package with no reviews at all
+  }
+  if (!data.vendors.length || !data.papers.length) return null;
+
+  const box = el("section", "vendors");
+  box.append(el("h3", "reviews-h", "The same arm, on different vendors"));
+
+  const strip = el("div", "vendor-strip");
+  for (const v of data.vendors) {
+    const card = el("div", "vendor-card" + (v.vendor === data.base ? " base" : ""));
+    const head = el("div", "vendor-name");
+    head.append(v.vendor);
+    if (v.vendor === data.base) head.append(el("span", "chip ref", "reference"));
+    card.append(head);
+    card.append(el("code", null, v.model || "—"));
+    const stats = el("div", "vendor-stats");
+    stats.append(
+      stat(v.n, "reviews"),
+      stat(v.mean_rating ?? "—", "mean rating"),
+      stat(num(v.mean_words), "mean words"),
+    );
+    if (v.n_unparsed) stats.append(el("span", "chip miss", `${v.n_unparsed} unparsed`));
+    card.append(stats, el("code", "path", `experiments/results/${v.dir}/`));
+    strip.append(card);
+  }
+  box.append(strip);
+
+  if (data.vendors.length < 2) {
+    box.append(el("p", "muted",
+      "Only one vendor has been run for this arm — run another with " +
+      "`python -m experiments.v0_pipeline.run --vendor <name>` to fill the table."));
+    return box;
+  }
+
+  const base = data.vendors.find((v) => v.vendor === data.base) || data.vendors[0];
+  const others = data.vendors.filter((v) => v !== base);
+
+  const table = el("table", "vendor-table");
+  const hr = el("tr");
+  hr.append(el("th", null, "paper"));
+  for (const v of data.vendors) hr.append(el("th", v.vendor === base.vendor ? "ref" : null, v.vendor));
+  for (const v of others) hr.append(el("th", null, `Δ rating vs ${base.vendor}`));
+  hr.append(el("th", null, "read"));
+  const thead = el("thead");
+  thead.append(hr);
+  table.append(thead);
+
+  const tbody = el("tbody");
+  for (const paper of data.papers) {
+    const tr = el("tr");
+    tr.append(el("th", "mx-metric", paper.stem));
+    for (const v of data.vendors) tr.append(vendorCell(paper.cells[v.vendor], v.vendor === base.vendor));
+    for (const v of others) {
+      const a = paper.cells[base.vendor], b = paper.cells[v.vendor];
+      const td = el("td", "n");
+      if (a && b && a.rating && b.rating) {
+        const d = b.rating - a.rating;
+        td.append(el("span", "mx-delta" + (d ? " moved" : ""), d > 0 ? `+${d}` : String(d)));
+      } else {
+        td.append(el("span", "muted", "—"));
+      }
+      tr.append(td);
+    }
+    const open = el("td");
+    const button = el("button", "link", "side by side →");
+    button.addEventListener("click", () => showSideBySide(box, paper, data.vendors));
+    open.append(button);
+    tr.append(open);
+    tbody.append(tr);
+  }
+  table.append(tbody);
+
+  const wrap = el("div", "mx-wrap");
+  wrap.append(table);
+  box.append(wrap);
+
+  const reader = el("div", "vendor-reader");
+  box.append(reader);
+  const wanted = route().vp;
+  const preselect = data.papers.find((p) => p.stem === wanted);
+  if (preselect) setTimeout(() => showSideBySide(box, preselect, data.vendors), 0);
+
+  return box;
+}
+
+function stat(value, label) {
+  const s = el("span", "stat");
+  s.append(el("b", null, String(value)), " " + label);
+  return s;
+}
+
+function vendorCell(cell, isRef) {
+  const td = el("td", isRef ? "ref" : null);
+  if (!cell) {
+    td.append(el("span", "muted", "—"));
+    return td;
+  }
+  if (!cell.parsed) {
+    td.append(el("span", "chip miss", "unparsed"));
+    td.title = "The review did not match the Stage-9a format — often a truncated response.";
+    return td;
+  }
+  td.append(el("span", "mx-val", cell.rating ? String(cell.rating) : "—"));
+  if (cell.confidence) td.append(el("span", "mx-ci", `conf ${cell.confidence}`));
+  td.append(el("span", "mx-ci", `${num(cell.words)} w · ${cell.n_strengths}S/${cell.n_weaknesses}W`));
+  return td;
+}
+
+async function showSideBySide(box, paper, vendors) {
+  mark({ vp: paper.stem });
+  const reader = box.querySelector(".vendor-reader");
+  reader.replaceChildren(el("p", "muted", `Loading paper ${paper.stem}…`));
+
+  const present = vendors.filter((v) => paper.cells[v.vendor]);
+  const loaded = await Promise.all(present.map(async (v) => {
+    try {
+      return [v, await api(`/api/review?path=${enc(paper.cells[v.vendor].path)}`)];
+    } catch (err) {
+      return [v, { html: `<p class="muted">${err.message}</p>` }];
+    }
+  }));
+
+  reader.replaceChildren();
+  const head = el("div", "vendor-reader-head");
+  head.append(el("strong", null, `Paper ${paper.stem}`));
+  const close = el("button", "link", "close");
+  close.addEventListener("click", () => { reader.replaceChildren(); mark({ vp: null }); });
+  head.append(close);
+  reader.append(head);
+
+  const cols = el("div", "vendor-cols");
+  cols.style.gridTemplateColumns = `repeat(${loaded.length}, minmax(0, 1fr))`;
+  for (const [v, doc] of loaded) {
+    const col = el("div", "vendor-col");
+    const label = el("div", "vendor-col-head");
+    label.append(el("b", null, v.vendor), el("code", null, paper.cells[v.vendor].path.split("/")[1]));
+    const md = el("div", "md");
+    md.innerHTML = doc.html;
+    col.append(label, md);
+    cols.append(col);
+  }
+  reader.append(cols);
+  reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /* ── reviews, charts, arms ────────────────────────────────────────── */
