@@ -215,6 +215,16 @@ relationship. Mapping it onto 1-10 would make the mapping, not the evidence, do 
 **Rendered markdown is deterministic** — no timestamps, fixed ordering, no re-wrapping — so
 re-rendering unchanged inputs produces no diff.
 
+**When a prior work ships code, the code is the contract.** A paper describes a method; the
+released implementation is what produced its reported numbers, and the two routinely differ
+in ways that change results. p01's paper gives four novelty tags and a comparability rule;
+its repo (`ResearAI/DeepReviewer-v2`) adds the constraints that actually make them work — at
+most three claims, performance-only claims excluded, and the rule that an unmet evidence gate
+must downgrade to `unclear` rather than default to "novel". We had reimplemented from the
+paper alone and got that last one backwards, which flattened the whole measure. So: **check
+for a repo before implementing, quote its contract into a `REFERENCE.md` beside the code, and
+record where you deviate and why.** `p01_e2_novelty_gate/REFERENCE.md` is the worked example.
+
 **Where a prior work is under-specified, we say so.** Co-Reviewer names "conviction" and
 "score–critique consistency" without defining them; our operationalization is recorded in
 the results JSON under `operationalization` rather than presented as theirs.

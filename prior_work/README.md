@@ -21,7 +21,8 @@ measured against.
 ## p01 — DeepReviewer 2.0
 
 `p01_deepreviewer2.pdf` · Weng et al., *DeepReviewer 2.0: A Traceable Agentic System for
-Auditable Scientific Peer Review*, [arXiv:2604.09590](https://arxiv.org/abs/2604.09590)
+Auditable Scientific Peer Review*, [arXiv:2604.09590](https://arxiv.org/abs/2604.09590) ·
+code: [`ResearAI/DeepReviewer-v2`](https://github.com/ResearAI/DeepReviewer-v2)
 
 | slot | status | what we take | package |
 |---|---|---|---|
@@ -59,6 +60,11 @@ paper currently has on disk.
 
 ## Adding the next paper
 
+0. **Look for released code first.** A paper describes a method; the repo is what produced
+   its numbers, and where they disagree the repo wins. Quote the relevant contract into a
+   `REFERENCE.md` next to your implementation and record every deviation. Skipping this on
+   p01 cost us a silently inverted decision rule — see
+   `experiments/p01_e2_novelty_gate/REFERENCE.md`.
 1. Save it as `prior_work/p04_<short-name>.pdf` and add a section above.
 2. **Walk all four slots**, and declare every one of them in `experiments/registry.py` —
    including the empty ones, with a reason. The reason is the point: it lets a later reader

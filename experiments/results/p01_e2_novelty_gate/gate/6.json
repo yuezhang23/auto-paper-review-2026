@@ -1,110 +1,614 @@
 {
   "stem": "6",
   "title": "Teaching VLMs to Admit Uncertainty in OCR from Lossy Visual Inputs",
+  "setting": {
+    "task": "Given a degraded document image with synthetic corruptions (noise, blur, stains, scratches, patches, etc.), transcribe the text and mark uncertain spans with UNC tags — i.e., OCR with explicit uncertainty localisation on lossy visual inputs.",
+    "datasets": [
+      "Blur-OCR"
+    ],
+    "primary_metric": "word-level F1 (UNC tagging)",
+    "other_metrics": [
+      "word-level accuracy",
+      "character-level F1",
+      "character-level accuracy",
+      "word-level precision",
+      "word-level recall",
+      "character-level precision",
+      "character-level recall",
+      "Gap"
+    ],
+    "baselines": [
+      {
+        "name": "Qwen2.5-VL-7B (base, untuned)",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "M1: w/o UNC, SFT",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "M2: w/o UNC, SFT→GRPO",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "M3: w/ UNC, SFT",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "M4: w/ UNC, SFT→GRPO",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "GPT-4o-2024-11-20",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Qwen-2.5-VL-72B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Gemini-2.5-Pro",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Claude-opus-4-20250514",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "InternVL-3.5-241B-A28B",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "MinerU2.5",
+        "citation": "(Niu et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "PaddleOCR 3.2.0",
+        "citation": "(Cui et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Dolphin",
+        "citation": "(Feng et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "GOT",
+        "citation": "Wei et al. (2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Entropy baseline (token-level Shannon entropy)",
+        "citation": "(Manakul et al., 2023)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Ensembles (multi-model voting)",
+        "citation": "",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "Qwen2.5-VL-7B (base, untuned)",
+      "GPT-4o-2024-11-20",
+      "Qwen-2.5-VL-72B",
+      "Gemini-2.5-Pro",
+      "Claude-opus-4-20250514",
+      "InternVL-3.5-241B-A28B",
+      "MinerU2.5",
+      "PaddleOCR 3.2.0",
+      "Dolphin",
+      "GOT",
+      "Entropy baseline (token-level Shannon entropy)",
+      "Ensembles (multi-model voting)"
+    ],
+    "evidence_quote": "We create an evaluation benchmark of 2,048 images with paired GT transcripts, referred to as Blur-OCR. … We compare general VLMs and OCR-specialized models on the Blur-OCR dataset.",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 24,
-    "n_kept": 24,
-    "n_cited": 24,
+    "n_kept": 23,
+    "n_cited": 23,
     "n_retrieved": 0,
+    "n_baselines": 3,
+    "n_baselines_found": 4,
+    "n_baselines_sought": 17,
+    "n_excluded_later": 1,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2505.14059",
+      "title": "Dolphin: Document Image Parsing via Heterogeneous Anchor Prompting",
+      "abstract": "Document image parsing is challenging due to its complexly intertwined elements such as text paragraphs, figures, formulas, and tables. Current approaches either assemble specialized expert models or directly generate page-level content autoregressively, facing integration overhead, efficiency bottlenecks, and layout structure degradation despite their decent performance. To address these limitations, we present \\textit{Dolphin} (\\textit{\\textbf{Do}cument Image \\textbf{P}arsing via \\textbf{H}eterogeneous Anchor Prompt\\textbf{in}g}), a novel multimodal document image parsing model following an analyze-then-parse paradigm. In the first stage, Dolphin generates a sequence of layout elements in reading order. These heterogeneous elements, serving as anchors and coupled with task-specific prompts, are fed back to Dolphin for parallel content parsing in the second stage. To train Dolphin, we construct a large-scale dataset of over 30 million samples, covering multi-granularity parsing tasks. Through comprehensive evaluations on both prevalent benchmarks and self-constructed ones, Dolphin achieves state-of-the-art performance across diverse page-level and element-level settings, while ensuring superior efficiency through its lightweight architecture and parallel parsing mechanism. The code and pre-trained models are publicly available at https://github.com/ByteDance/Dolphin",
+      "published": "2025-05-20",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "dolphin",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2509.22186",
+      "title": "MinerU2.5: A Decoupled Vision-Language Model for Efficient High-Resolution Document Parsing",
+      "abstract": "We introduce MinerU2.5, a 1.2B-parameter document parsing vision-language model that achieves state-of-the-art recognition accuracy while maintaining exceptional computational efficiency. Our approach employs a coarse-to-fine, two-stage parsing strategy that decouples global layout analysis from local content recognition. In the first stage, the model performs efficient layout analysis on downsampled images to identify structural elements, circumventing the computational overhead of processing high-resolution inputs. In the second stage, guided by the global layout, it performs targeted content recognition on native-resolution crops extracted from the original image, preserving fine-grained details in dense text, complex formulas, and tables. To support this strategy, we developed a comprehensive data engine that generates diverse, large-scale training corpora for both pretraining and fine-tuning. Ultimately, MinerU2.5 demonstrates strong document parsing ability, achieving state-of-the-art performance on multiple benchmarks, surpassing both general-purpose and domain-specific models across various recognition tasks, while maintaining significantly lower computational overhead.",
+      "published": "2025-09-26",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "mineru2.5",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2409.01704",
+      "title": "General OCR Theory: Towards OCR-2.0 via a Unified End-to-end Model",
+      "abstract": "Traditional OCR systems (OCR-1.0) are increasingly unable to meet people's usage due to the growing demand for intelligent processing of man-made optical characters. In this paper, we collectively refer to all artificial optical signals (e.g., plain texts, math/molecular formulas, tables, charts, sheet music, and even geometric shapes) as\"characters\"and propose the General OCR Theory along with an excellent model, namely GOT, to promote the arrival of OCR-2.0. The GOT, with 580M parameters, is a unified, elegant, and end-to-end model, consisting of a high-compression encoder and a long-contexts decoder. As an OCR-2.0 model, GOT can handle all the above\"characters\"under various OCR tasks. On the input side, the model supports commonly used scene- and document-style images in slice and whole-page styles. On the output side, GOT can generate plain or formatted results (markdown/tikz/smiles/kern) via an easy prompt. Besides, the model enjoys interactive OCR features, i.e., region-level recognition guided by coordinates or colors. Furthermore, we also adapt dynamic resolution and multi-page OCR technologies to GOT for better practicality. In experiments, we provide sufficient results to prove the superiority of our model.",
+      "published": "2024-09-03",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "got",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2507.02009",
+      "title": "Uncertainty-Aware Complex Scientific Table Data Extraction",
+      "abstract": "Table structure recognition (TSR) and optical character recognition (OCR) play crucial roles in extracting structured data from tables in scientific documents. However, existing extraction frameworks built on top of TSR and OCR methods often fail to quantify the uncertainties of extracted results. To obtain highly accurate data for scientific domains, all extracted data must be manually verified, which can be time-consuming and labor-intensive. We propose a framework that performs uncertainty-aware data extraction for complex scientific tables, built on conformal prediction, a model-agnostic method for uncertainty quantification (UQ). We explored various uncertainty scoring methods to aggregate the uncertainties introduced by TSR and OCR. We rigorously evaluated the framework using a standard benchmark and an in-house dataset consisting of complex scientific tables in six scientific domains. The results demonstrate the effectiveness of using UQ for extraction error detection, and by manually verifying only 47% of extraction results, the data quality can be improved by 30%. Our work quantitatively demonstrates the role of UQ with the potential of improving the efficiency in the human-machine cooperation process to obtain scientifically usable data from complex tables in scientific documents. All code and data are available on GitHub at https://github.com/lamps-lab/TSR-OCR-UQ/tree/main.",
+      "published": "2025-07-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2407.04675",
+      "title": "Seed-ASR: Understanding Diverse Speech and Contexts with LLM-based Speech Recognition",
+      "abstract": "Modern automatic speech recognition (ASR) model is required to accurately transcribe diverse speech signals (from different domains, languages, accents, etc) given the specific contextual information in various application scenarios. Classic end-to-end models fused with extra language models perform well, but mainly in data matching scenarios and are gradually approaching a bottleneck. In this work, we introduce Seed-ASR, a large language model (LLM) based speech recognition model. Seed-ASR is developed based on the framework of audio conditioned LLM (AcLLM), leveraging the capabilities of LLMs by inputting continuous speech representations together with contextual information into the LLM. Through stage-wise large-scale training and the elicitation of context-aware capabilities in LLM, Seed-ASR demonstrates significant improvement over end-to-end models on comprehensive evaluation sets, including multiple domains, accents/dialects and languages. Additionally, Seed-ASR can be further deployed to support specific needs in various scenarios without requiring extra language models. Compared to recently released large ASR models, Seed-ASR achieves 10%-40% reduction in word (or character, for Chinese) error rates on Chinese and English public test sets, further demonstrating its powerful performance.",
+      "published": "2024-07-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2308.13418",
+      "title": "Nougat: Neural Optical Understanding for Academic Documents",
+      "abstract": "Scientific knowledge is predominantly stored in books and scientific journals, often in the form of PDFs. However, the PDF format leads to a loss of semantic information, particularly for mathematical expressions. We propose Nougat (Neural Optical Understanding for Academic Documents), a Visual Transformer model that performs an Optical Character Recognition (OCR) task for processing scientific documents into a markup language, and demonstrate the effectiveness of our model on a new dataset of scientific documents. The proposed approach offers a promising solution to enhance the accessibility of scientific knowledge in the digital age, by bridging the gap between human-readable documents and machine-readable text. We release the models and code to accelerate future work on scientific text recognition.",
+      "published": "2023-08-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2209.06794",
+      "title": "PaLI: A Jointly-Scaled Multilingual Language-Image Model",
+      "abstract": "Effective scaling and a flexible task interface enable large language models to excel at many tasks. We present PaLI (Pathways Language and Image model), a model that extends this approach to the joint modeling of language and vision. PaLI generates text based on visual and textual inputs, and with this interface performs many vision, language, and multimodal tasks, in many languages. To train PaLI, we make use of large pre-trained encoder-decoder language models and Vision Transformers (ViTs). This allows us to capitalize on their existing capabilities and leverage the substantial cost of training them. We find that joint scaling of the vision and language components is important. Since existing Transformers for language are much larger than their vision counterparts, we train a large, 4-billion parameter ViT (ViT-e) to quantify the benefits from even larger-capacity vision models. To train PaLI, we create a large multilingual mix of pretraining tasks, based on a new image-text training set containing 10B images and texts in over 100 languages. PaLI achieves state-of-the-art in multiple vision and language tasks (such as captioning, visual question-answering, scene-text understanding), while retaining a simple, modular, and scalable design.",
+      "published": "2022-09-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2507.05595",
+      "title": "PaddleOCR 3.0 Technical Report",
+      "abstract": "This technical report introduces PaddleOCR 3.0, an Apache-licensed open-source toolkit for OCR and document parsing. To address the growing demand for document understanding in the era of large language models, PaddleOCR 3.0 presents three major solutions: (1) PP-OCRv5 for multilingual text recognition, (2) PP-StructureV3 for hierarchical document parsing, and (3) PP-ChatOCRv4 for key information extraction. Compared to mainstream vision-language models (VLMs), these models with fewer than 100 million parameters achieve competitive accuracy and efficiency, rivaling billion-parameter VLMs. In addition to offering a high-quality OCR model library, PaddleOCR 3.0 provides efficient tools for training, inference, and deployment, supports heterogeneous hardware acceleration, and enables developers to easily build intelligent document applications.",
+      "published": "2025-07-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2501.00321",
+      "title": "OCRBench v2: An Improved Benchmark for Evaluating Large Multimodal Models on Visual Text Localization and Reasoning",
+      "abstract": "Scoring the Optical Character Recognition (OCR) capabilities of Large Multimodal Models (LMMs) has witnessed growing interest. Existing benchmarks have highlighted the impressive performance of LMMs in text recognition; however, their abilities in certain challenging tasks, such as text localization, handwritten content extraction, and logical reasoning, remain underexplored. To bridge this gap, we introduce OCRBench v2, a large-scale bilingual text-centric benchmark with currently the most comprehensive set of tasks (4x more tasks than the previous multi-scene benchmark OCRBench), the widest coverage of scenarios (31 diverse scenarios), and thorough evaluation metrics, with 10,000 human-verified question-answering pairs and a high proportion of difficult samples. Moreover, we construct a private test set with 1,500 manually annotated images. The consistent evaluation trends observed across both public and private test sets validate the OCRBench v2's reliability. After carefully benchmarking state-of-the-art LMMs, we find that most LMMs score below 50 (100 in total) and suffer from five-type limitations, including less frequently encountered text recognition, fine-grained perception, layout perception, complex element parsing, and logical reasoning. The project website is at: https://99franklin.github.io/ocrbench_v2/",
+      "published": "2024-12-31",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2506.20168",
+      "title": "Seeing is Believing? Mitigating OCR Hallucinations in Multimodal Large Language Models",
+      "abstract": "Recent advancements in multimodal large language models have enhanced document understanding by integrating textual and visual information. However, existing models exhibit incompleteness within their paradigm in real-world scenarios, particularly under visual degradation. In such conditions, the current response paradigm often fails to adequately perceive visual degradation and ambiguity, leading to overreliance on linguistic priors or misaligned visual-textual reasoning. This difficulty in recognizing uncertainty frequently results in the generation of hallucinatory content, especially when a precise answer is not feasible. To better demonstrate and analyze this phenomenon and problem, we propose KIE-HVQA, the first benchmark dedicated to evaluating OCR hallucination in degraded document understanding. This dataset includes test samples spanning identity cards and invoices, with simulated real-world degradations for OCR reliability. This setup allows for evaluating models'capacity, under degraded input, to distinguish reliable visual information and answer accordingly, thereby highlighting the challenge of avoiding hallucination on uncertain data. To achieve vision-faithful reasoning and thereby avoid the aforementioned issues, we further introduce a GRPO-based framework featuring a novel reward mechanism. By incorporating a self-awareness of visual uncertainty and an analysis method that initiates refusal to answer to increase task difficulty within our supervised fine-tuning and reinforcement learning framework, we successfully mitigated hallucinations in ambiguous regions. Experiments on Qwen2.5-VL demonstrate that our 7B-parameter model achieves a 22\\% absolute improvement in hallucination-free accuracy over GPT-4o on KIE-HVQA and there is no significant performance drop in standard tasks, highlighting both effectiveness and robustness.",
+      "published": "2025-06-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2410.21276",
+      "title": "GPT-4o System Card",
+      "abstract": "GPT-4o is an autoregressive omni model that accepts as input any combination of text, audio, image, and video, and generates any combination of text, audio, and image outputs. It's trained end-to-end across text, vision, and audio, meaning all inputs and outputs are processed by the same neural network. GPT-4o can respond to audio inputs in as little as 232 milliseconds, with an average of 320 milliseconds, which is similar to human response time in conversation. It matches GPT-4 Turbo performance on text in English and code, with significant improvement on text in non-English languages, while also being much faster and 50\\% cheaper in the API. GPT-4o is especially better at vision and audio understanding compared to existing models. In line with our commitment to building AI safely and consistent with our voluntary commitments to the White House, we are sharing the GPT-4o System Card, which includes our Preparedness Framework evaluations. In this System Card, we provide a detailed look at GPT-4o's capabilities, limitations, and safety evaluations across multiple categories, focusing on speech-to-speech while also evaluating text and image capabilities, and measures we've implemented to ensure the model is safe and aligned. We also include third-party assessments on dangerous capabilities, as well as discussion of potential societal impacts of GPT-4o's text and vision capabilities.",
+      "published": "2024-10-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2402.14418",
+      "title": "Uncertainty-Aware Evaluation for Vision-Language Models",
+      "abstract": "Vision-Language Models like GPT-4, LLaVA, and CogVLM have surged in popularity recently due to their impressive performance in several vision-language tasks. Current evaluation methods, however, overlook an essential component: uncertainty, which is crucial for a comprehensive assessment of VLMs. Addressing this oversight, we present a benchmark incorporating uncertainty quantification into evaluating VLMs. Our analysis spans 20+ VLMs, focusing on the multiple-choice Visual Question Answering (VQA) task. We examine models on 5 datasets that evaluate various vision-language capabilities. Using conformal prediction as an uncertainty estimation approach, we demonstrate that the models' uncertainty is not aligned with their accuracy. Specifically, we show that models with the highest accuracy may also have the highest uncertainty, which confirms the importance of measuring it for VLMs. Our empirical findings also reveal a correlation between model uncertainty and its language model part.",
+      "published": "2024-02-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2411.15124",
+      "title": "TÜLU 3: Pushing Frontiers in Open Language Model Post-Training",
+      "abstract": "Language model post-training is applied to refine behaviors and unlock new skills across a wide range of recent language models, but open recipes for applying these techniques lag behind proprietary ones. The underlying training data and recipes for post-training are simultaneously the most important pieces of the puzzle and the portion with the least transparency. To bridge this gap, we introduce Tulu 3, a family of fully-open state-of-the-art post-trained models, alongside its data, code, and training recipes, serving as a comprehensive guide for modern post-training techniques. Tulu 3, which builds on Llama 3.1 base models, achieves results surpassing the instruct versions of Llama 3.1, Qwen 2.5, Mistral, and even closed models such as GPT-4o-mini and Claude 3.5-Haiku. The training algorithms for our models include supervised finetuning (SFT), Direct Preference Optimization (DPO), and a novel method we call Reinforcement Learning with Verifiable Rewards (RLVR). With Tulu 3, we introduce a multi-task evaluation scheme for post-training recipes with development and unseen evaluations, standard benchmark implementations, and substantial decontamination of existing open datasets on said benchmarks. We conclude with analysis and discussion of training methods that did not reliably improve performance. In addition to the Tulu 3 model weights and demo, we release the complete recipe -- including datasets for diverse core skills, a robust toolkit for data curation and evaluation, the training code and infrastructure, and, most importantly, a detailed report for reproducing and further adapting the Tulu 3 approach to more domains.",
+      "published": "2024-11-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2509.17153",
+      "title": "Flow-Induced Diagonal Gaussian Processes",
+      "abstract": "We present Flow-Induced Diagonal Gaussian Processes (FiD-GP), a compression framework that incorporates a compact inducing weight matrix to project a neural network’s weight uncertainty into a lower-dimensional subspace. Critically, FiD-GP relies on normalising flow variational posterior and spectral regularisations to augment its expressiveness and align the inducing subspace with feature-gradient geometry through a numerically stable projection mechanism objective. Furthermore, we demonstrate how the prediction framework in FiD-GP can help to design a single pass projection for Out-of-Distribution (OoD) detection. Our analysis shows that FiD-GP improves uncertainty estimation ability on various tasks compared with SVGP-based baselines, satisfies tight spectral residual bounds with theoretically guaranteed OoD detection, and significantly compresses the neural network’s storage requirements at the cost of increased inference computation dependent on the number of inducing weights employed. Specifically, in a comprehensive empirical study spanning regression, image classification, semantic segmentation, and Out-of-Distribution detection benchmarks, it significantly cuts Bayesian training cost, compresses parameters by roughly 51%, reduces model size by about 75%, and matches state-of-the-art accuracy and uncertainty estimation.",
+      "published": "2025-09-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2303.08896",
+      "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+      "abstract": "Generative Large Language Models (LLMs) such as GPT-3 are capable of generating highly fluent responses to a wide variety of user prompts. However, LLMs are known to hallucinate facts and make non-factual statements which can undermine trust in their output. Existing fact-checking approaches either require access to the output probability distribution (which may not be available for systems such as ChatGPT) or external databases that are interfaced via separate, often complex, modules. In this work, we propose\"SelfCheckGPT\", a simple sampling-based approach that can be used to fact-check the responses of black-box models in a zero-resource fashion, i.e. without an external database. SelfCheckGPT leverages the simple idea that if an LLM has knowledge of a given concept, sampled responses are likely to be similar and contain consistent facts. However, for hallucinated facts, stochastically sampled responses are likely to diverge and contradict one another. We investigate this approach by using GPT-3 to generate passages about individuals from the WikiBio dataset, and manually annotate the factuality of the generated passages. We demonstrate that SelfCheckGPT can: i) detect non-factual and factual sentences; and ii) rank passages in terms of factuality. We compare our approach to several baselines and show that our approach has considerably higher AUC-PR scores in sentence-level hallucination detection and higher correlation scores in passage-level factuality assessment compared to grey-box methods.",
+      "published": "2023-03-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "1707.06347",
+      "title": "Proximal Policy Optimization Algorithms",
+      "abstract": "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a \"surrogate\" objective function using stochastic gradient ascent. Whereas standard policy gradient methods perform one gradient update per data sample, we propose a novel objective function that enables multiple epochs of minibatch updates. The new methods, which we call proximal policy optimization (PPO), have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement, more general, and have better sample complexity (empirically). Our experiments test PPO on a collection of benchmark tasks, including simulated robotic locomotion and Atari game playing, and we show that PPO outperforms other online policy gradient methods, and overall strikes a favorable balance between sample complexity, simplicity, and wall-time.",
+      "published": "2017-07-20",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2402.03300",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "abstract": "Mathematical reasoning poses a significant challenge for language models due to its complex and structured nature. In this paper, we introduce DeepSeekMath 7B, which continues pre-training DeepSeek-Coder-Base-v1.5 7B with 120B math-related tokens sourced from Common Crawl, together with natural language and code data. DeepSeekMath 7B has achieved an impressive score of 51.7% on the competition-level MATH benchmark without relying on external toolkits and voting techniques, approaching the performance level of Gemini-Ultra and GPT-4. Self-consistency over 64 samples from DeepSeekMath 7B achieves 60.9% on MATH. The mathematical reasoning capability of DeepSeekMath is attributed to two key factors: First, we harness the significant potential of publicly available web data through a meticulously engineered data selection pipeline. Second, we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization (PPO), that enhances mathematical reasoning abilities while concurrently optimizing the memory usage of PPO.",
+      "published": "2024-02-05",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2409.19256",
+      "title": "HybridFlow: A Flexible and Efficient RLHF Framework",
+      "abstract": "Reinforcement Learning from Human Feedback (RLHF) is widely used in Large Language Model (LLM) alignment. Traditional RL can be modeled as a dataflow, where each node represents computation of a neural network (NN) and each edge denotes data dependencies between the NNs. RLHF complicates the dataflow by expanding each node into a distributed LLM training or generation program, and each edge into a many-to-many multicast. Traditional RL frameworks execute the dataflow using a single controller to instruct both intra-node computation and inter-node communication, which can be inefficient in RLHF due to large control dispatch overhead for distributed intra-node computation. Existing RLHF systems adopt a multi-controller paradigm, which can be inflexible due to nesting distributed computation and data communication. We propose HybridFlow, which combines single-controller and multi-controller paradigms in a hybrid manner to enable flexible representation and efficient execution of the RLHF data flow. We carefully design a set of hierarchical APIs that decouple and encapsulate computation and data dependencies in the complex RLHF dataflow, allowing efficient operation orchestration to implement RLHF algorithms and flexible mapping of the computation onto various devices. We further design a 3D-HybridEngine for efficient actor model resharding between training and generation phases, with zero memory redundancy and significantly reduced communication overhead. Our experimental results demonstrate 1.53x~20.57× throughput improvement when running various RLHF algorithms using HybridFlow, as compared with state-of-the-art baselines. HybridFlow source code is available at https://github.com/volcengine/verl",
+      "published": "2024-09-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    },
+    {
+      "arxiv_id": "2403.05530",
+      "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+      "abstract": "In this report, we introduce the Gemini 1.5 family of models, representing the next generation of highly compute-efficient multimodal models capable of recalling and reasoning over fine-grained information from millions of tokens of context, including multiple long documents and hours of video and audio. The family includes two new models: (1) an updated Gemini 1.5 Pro, which exceeds the February version on the great majority of capabilities and benchmarks; (2) Gemini 1.5 Flash, a more lightweight variant designed for efficiency with minimal regression in quality. Gemini 1.5 models achieve near-perfect recall on long-context retrieval tasks across modalities, improve the state-of-the-art in long-document QA, long-video QA and long-context ASR, and match or surpass Gemini 1.0 Ultra's state-of-the-art performance across a broad set of benchmarks. Studying the limits of Gemini 1.5's long-context ability, we find continued improvement in next-token prediction and near-perfect retrieval (>99%) up to at least 10M tokens, a generational leap over existing models such as Claude 3.0 (200k) and GPT-4 Turbo (128k). Finally, we highlight real-world use cases, such as Gemini 1.5 collaborating with professionals on completing their tasks achieving 26 to 75% time savings across 10 different job categories, as well as surprising new capabilities of large language models at the frontier; when given a grammar manual for Kalamang, a language with fewer than 200 speakers worldwide, the model learns to translate English to Kalamang at a similar level to a person who learned from the same content.",
+      "published": "2024-03-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P19"
+    },
+    {
+      "arxiv_id": "2412.02210",
+      "title": "CC-OCR: A Comprehensive and Challenging OCR Benchmark for Evaluating Large Multimodal Models in Literacy",
+      "abstract": "Large Multimodal Models (LMMs) have demonstrated impressive performance in recognizing document images with natural language instructions. However, it remains unclear to what extent capabilities in literacy with rich structure and fine-grained visual challenges. The current landscape lacks a comprehensive benchmark to effectively measure the literate capabilities of LMMs. Existing benchmarks are often limited by narrow scenarios and specified tasks. To this end, we introduce CC-OCR, a comprehensive benchmark that possesses a diverse range of scenarios, tasks, and challenges. $\\boldsymbol{C} \\boldsymbol{C} \\boldsymbol{-} \\boldsymbol{O C} \\boldsymbol{R}$ comprises four OCR-centric tracks: multi-scene text reading, multilingual text reading, document parsing, and key information extraction. It includes 39 subsets with 7,058 full annotated images, of which 41% are sourced from real applications, and released for the first time. We evaluate fourteen prominent LMMs and two well-known specialists to reveal both the strengths and weaknesses of these models, particularly in text grounding, multi-orientation, and hallucination of repetition. CC-OCR aims to comprehensively evaluate the capabilities of LMMs on OCR-centered tasks, facilitating continued progress in this crucial area. The benchmark can be accessed at the following link: GitHub.",
+      "published": "2024-12-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P20"
+    },
+    {
+      "arxiv_id": "2509.09731",
+      "title": "Benchmarking Vision-Language Models on Chinese Ancient Documents: From OCR to Knowledge Reasoning",
+      "abstract": "Chinese ancient documents, invaluable carriers of millennia of Chinese history and culture, hold rich knowledge across diverse fields but face challenges in digitization and understanding, i.e., traditional methods only scan images, while current Vision-Language Models (VLMs) struggle with their visual and linguistic complexity. Existing document benchmarks focus on English printed texts or simplified Chinese, leaving a gap for evaluating VLMs on ancient Chinese documents. To address this, we present AncientDoc, the first benchmark for Chinese ancient documents, designed to assess VLMs from OCR to knowledge reasoning. AncientDoc includes five tasks (page-level OCR, vernacular translation, reasoning-based QA, knowledge-based QA, linguistic variant QA) and covers 14 document types, over 100 books, and about 3,000 pages. Based on AncientDoc, we evaluate mainstream VLMs using multiple metrics, supplemented by a human-aligned large language model for scoring.",
+      "published": "2025-09-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P21"
+    },
+    {
+      "arxiv_id": "2412.02592",
+      "title": "OCR Hinders RAG: Evaluating the Cascading Impact of OCR on Retrieval-Augmented Generation",
+      "abstract": "Retrieval-augmented Generation ($R A G$) enhances Large Language Models (LLMs) by integrating external knowledge to reduce hallucinations and incorporate up-to-date information without retraining. As an essential part of RAG, external knowledge bases are commonly built by extracting structured data from unstructured PDF documents using Optical Character Recognition (OCR). However, given the imperfect prediction of OCR and the inherent non-uniform representation of structured data, knowledge bases inevitably contain various OCR noises. In this paper, we introduce OHRBench, the first benchmark for understanding the cascading impact of OCR on RAG systems. OHRBench includes 8,561 carefully selected unstructured document images from seven real-world RAG application domains, along with 8,498 $Q \\& A$ pairs derived from multimodal elements in documents, challenging existing OCR solutions used for RAG. To better understand $O C R$ 's impact on $R A G$ systems, we identify two primary types of OCR noise: Semantic Noise and Formatting Noise and apply perturbation to generate a set of structured data with varying degrees of each OCR noise. Using OHRBench, we first conduct a comprehensive evaluation of current OCR solutions and reveal that none is competent for constructing high-quality knowledge bases for $R A G$ systems. We then systematically evaluate the impact of these two noise types and demonstrate the trend relationship between the degree of OCR noise and RAG performance. Our OHRBench, including PDF documents, Q&As, and the ground truth structured data are released at: https://github.com/opendatalab/OHR-Bench",
+      "published": "2024-12-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P22"
+    },
+    {
+      "arxiv_id": "2504.11101",
+      "title": "Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR",
+      "abstract": "Optical Character Recognition (OCR) is fundamental to Vision-Language Models (VLMs) and high-quality data generation for LLM training. Yet, despite progress in average OCR accuracy, state-of-the-art VLMs still struggle with detecting sample-level errors and lack effective unsupervised quality control. We introduce Consensus Entropy (CE), a training-free, model-agnostic metric that estimates output reliability by measuring inter-model agreement entropy. The core insight is that correct predictions converge in output space, while errors diverge. Based on CE, we develop CE-OCR, a lightweight multi-model framework that verifies outputs by ensemble agreement, selects the best outputs, and further improves efficiency through adaptive routing. Experiments demonstrate that CE is robust for quality verification, improving F1 scores by 42.1% over VLM-as-Judge. CE-OCR achieves consistent OCR gains, outperforming self-consistency and single-model baselines at the same cost. Notably, CE requires no training or supervision, enabling plug-and-play integration. Code: https://github.com/Aslan-yulong/consensus-entropy.",
+      "published": "2025-04-15",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P23"
+    }
+  ],
+  "excluded_later": [
+    {
+      "arxiv_id": "2510.18234",
+      "title": "DeepSeek-OCR: Contexts Optical Compression",
+      "published": "2025-10-21",
+      "source": "cited"
+    }
+  ],
   "claims": {
     "stem": "6",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "In this paper, we present an uncertainty-aware OCR paradigm in which the model transcribes text while also enclosing spans it deems uncertain or potentially erroneous within paired delimiters: < C > ... < / C > uncertainty (UNC) tags. This approach does not suppress guesses but instead makes them transparent by marking self-identified uncertainty.",
-        "claim": "A new uncertainty-aware OCR paradigm where VLMs mark uncertain spans with explicit UNC tags rather than guessing silently.",
+        "quote": "we propose uncertainty-aware OCR. Rather than suppressing guesses, our model transcribes while explicitly bracketing spans it deems unreliable with uncertainty tags.",
+        "source_hint": "Abstract",
+        "claim": "A new OCR paradigm where the VLM transcribes text and simultaneously marks self-identified uncertain spans with explicit paired delimiters (<C>…</C>), making guesswork transparent instead of hiding it.",
+        "core_mechanism": "Inline emission of paired uncertainty delimiters (<C>…</C>) bracketing spans the model itself judges unreliable during OCR transcription, rather than relying on post-hoc confidence scores or simply suppressing low-confidence output.",
+        "claimed_gain": "Transparency: hallucinations become localizable and auditable because the model flags its own uncertain regions, unlike standard VLM OCR which produces fluent-but-wrong text with no signal.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "OCR on degraded/lossy document images using vision-language models; the model emits paired UNC tags around spans it deems unreliable.",
-        "quote_verified": false
+        "setting": "OCR on visually degraded document images (blur, low resolution, compression artifacts, occlusion); 7B VLM; Blur-OCR benchmark with 107,520 train / 2,048 eval images.",
+        "quote_verified": true
       },
       {
         "claim_id": "C02",
         "quote": "To train our model, we use Group Relative Policy Optimization (GRPO). We define usage rules for uncertainty tags and an evaluation protocol, introducing a pseudo-labeled cold start and a multi-objective reward that balances transcription accuracy and uncertainty coverage while preventing reward hacking.",
-        "claim": "A training recipe combining (i) a pseudo-labeled cold start and (ii) GRPO with a multi-objective reward that jointly optimizes transcription accuracy and uncertainty coverage while preventing reward hacking.",
+        "source_hint": "Abstract",
+        "claim": "A training recipe combining a pseudo-labeled cold start with GRPO and a multi-objective reward that jointly optimizes transcription accuracy and uncertainty-tag coverage while including terms that prevent reward hacking (e.g., the model tagging everything or nothing as uncertain).",
+        "core_mechanism": "Two-stage procedure: (1) pseudo-labeled cold start seeds UNC-tag behavior from ground-truth alignment, then (2) GRPO with a composite reward = transcription accuracy term + uncertainty coverage term + anti-hacking constraints that penalize degenerate strategies like marking all or no tokens as uncertain.",
+        "claimed_gain": "Enables RL-based optimization of the non-differentiable uncertainty-tagging objective without reward hacking, preserving transcription quality while the model learns calibrated uncertainty expression.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Training VLMs for uncertainty-aware OCR on degraded document images; the reward uses verifiable ground-truth transcripts to compute both accuracy and coverage terms.",
+        "setting": "Same as above: degraded-document OCR with a 7B VLM; training uses GRPO with group-relative advantages computed from ground-truth transcripts.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "We formalize tag semantics and membership rules at both character and word granularities, together with an evaluation protocol reporting precision/recall/F1 for uncertainty tagging alongside transcription standard accuracy metrics.",
-        "claim": "A formalized evaluation protocol for uncertainty tagging in OCR, with membership rules at character and word granularities and dedicated precision/recall/F1 metrics.",
+        "quote": "we introduce Blur-OCR, a challenging benchmark for uncertainty-aware OCR on degraded document images under lossy visual conditions.",
+        "source_hint": "Abstract",
+        "claim": "A new benchmark, Blur-OCR, designed specifically to evaluate uncertainty-aware OCR under highly diverse synthetic visual degradations, comprising 107,520 training and 2,048 evaluation images.",
+        "core_mechanism": "A dataset of document images with diverse synthetic degradations (blur, low resolution, compression, occlusion) paired with ground-truth transcripts, purpose-built for evaluating both transcription accuracy and uncertainty-tag quality.",
+        "claimed_gain": "Provides a standardized, challenging testbed for the previously unevaluated task of uncertainty-aware OCR on degraded documents, enabling fair comparison of methods that mark their own uncertainty.",
         "claim_type": "resource",
         "strength": "first",
-        "setting": "Evaluating uncertainty-aware OCR; the protocol defines what counts as inside vs. outside UNC tags at both character and word levels, including rules for implicit attribution of missing segments.",
-        "quote_verified": false
-      },
-      {
-        "claim_id": "C04",
-        "quote": "Furthermore, we introduce Blur-OCR, a challenging benchmark for uncertainty-aware OCR on degraded document images under lossy visual conditions. ... which includes 107,520 training images and 2,048 evaluation images, and is designed to test our uncertainty-aware OCR on degraded documents.",
-        "claim": "A new benchmark dataset, Blur-OCR, specifically designed for uncertainty-aware OCR on degraded document images with diverse synthetic degradations.",
-        "claim_type": "resource",
-        "strength": "first",
-        "setting": "Uncertainty-aware OCR on degraded document images; 107,520 training and 2,048 evaluation images with diverse synthetic visual degradations (blur, low resolution, compression artifacts, etc.).",
-        "quote_verified": false
-      },
-      {
-        "claim_id": "C05",
-        "quote": "We study tag granularity at both character and word levels, uncovering a counterintuitive yet effective configuration: a character-level cold start paired with a word-level reward yields the best calibration.",
-        "claim": "The finding that a character-level cold start combined with a word-level reward produces the best uncertainty calibration, which is counterintuitive and not obvious a priori.",
-        "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Uncertainty-aware OCR training with GRPO; comparing character-level vs. word-level granularity for cold-start pseudo-labeling and reward computation.",
+        "setting": "Degraded document OCR; synthetic degradations applied to document images; designed for uncertainty-aware evaluation (transcription + UNC tag precision/recall/F1).",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "our model maintains transcription accuracy while achieving an uncertainty tag F1 score of 0.685 — performance-only result",
+      "achieving uncertainty-tag precision of 0.839 and recall of 0.620, substantially outperforming all baselines — performance-only result",
+      "uncovering a counterintuitive yet effective configuration: a character-level cold start paired with a word-level reward yields the best calibration — empirical ablation finding, not a standalone conceptual contribution"
+    ],
     "claims_nothing_new": false,
-    "n_claims": 5,
-    "quote_verified_rate": 0.4,
-    "prompt_version": "claims_v1",
-    "input_hash": "58e400f8e39aec42"
+    "n_claims": 3,
+    "quote_verified_rate": 1.0,
+    "prompt_version": "claims_v2",
+    "input_hash": "a608130985984f62"
   },
   "verdicts": {
     "stem": "6",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P07 (Consensus Entropy) addresses uncertainty estimation in OCR but via inter-model agreement entropy and ensemble selection — it does not emit explicit UNC tags around uncertain spans. P09 addresses OCR hallucinations under visual degradation, discussing failure to perceive ambiguity, but its abstract does not describe an explicit UNC-tagging mechanism either. Both are in the same problem space (uncertainty-aware OCR under degradation) but use fundamentally different mechanisms. No candidate proposes marking uncertain spans with paired UNC tags.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P10",
+            "candidate_quote": "In such conditions, the current response paradigm often fails to adequately perceive visual degradation and ambiguity, leading to overreliance on linguistic priors or misaligned visual-textual reasoning. This difficulty in recognizing uncertainty frequently results in the generation of hallucinatory content, especially when a precise answer is not feasible.",
+            "does_what": "Identifies and analyzes the problem of MLLMs failing to recognize uncertainty under visual degradation during OCR, leading to hallucination. The abstract focuses on problem demonstration/analysis; the proposed mitigation mechanism (if any) is not described in the visible portion.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P23",
+            "candidate_quote": "We introduce Consensus Entropy (CE), a training-free, model-agnostic metric that estimates output reliability by measuring inter-model agreement entropy. The core insight is that correct predictions converge in output space, while errors diverge.",
+            "does_what": "Uses multi-model ensemble agreement entropy as a post-hoc uncertainty signal for OCR output verification and selection — an external, multi-model reliability score, not inline delimiter emission by a single model during transcription.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P04",
+            "candidate_quote": "We propose a framework that performs uncertainty-aware data extraction for complex scientific tables, built on conformal prediction, a model-agnostic method for uncertainty quantification (UQ).",
+            "does_what": "Applies conformal prediction for uncertainty quantification in table data extraction — a post-hoc UQ wrapper, not inline paired delimiters emitted during free-form OCR transcription.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "P10 is the closest candidate: it addresses the exact same problem setting (OCR hallucinations under visual degradation due to failure to recognize uncertainty). However, its abstract describes problem analysis, not the specific mechanism of inline paired <C>…</C> delimiters emitted during transcription. P23 targets OCR uncertainty via inter-model agreement entropy — a post-hoc ensemble metric, not inline delimiter emission. P04 is a different task (table data extraction with conformal prediction). None of the three covers the core mechanism of a single VLM emitting paired uncertainty delimiters inline during transcription. However, P10's close topical alignment and the truncated abstract mean we cannot conclusively rule out overlap; the candidate pool is thin for this specific mechanism. This forces 'unclear' rather than 'supported'.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P10",
+          "P23"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "P11 (DeepSeekMath) introduces GRPO but applies it to mathematical reasoning, not OCR. P03 (Tulu 3) covers RLHF post-training recipes generally. P08 (HybridFlow) and P10 (PPO) are RL/RLHF infrastructure or algorithms. None combine (i) pseudo-labeled cold start with (ii) GRPO for uncertainty-aware OCR with multi-objective rewards balancing transcription accuracy and uncertainty coverage. The setting (training VLMs for uncertainty-aware OCR on degraded images) is not matched by any candidate.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P10",
+            "candidate_quote": "In such conditions, the current response paradigm often fails to adequately perceive visual degradation and ambiguity, leading to overreliance on linguistic priors or misaligned visual-textual reasoning.",
+            "does_what": "Problem analysis of OCR hallucinations under degradation. No training recipe involving pseudo-labeled cold start + GRPO with composite anti-hacking reward is described.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P16",
+            "candidate_quote": "We propose a new family of policy gradient methods for reinforcement learning, which alternate between sampling data through interaction with the environment, and optimizing a 'surrogate' objective function using stochastic gradient ascent.",
+            "does_what": "Introduces PPO, the policy-gradient family that GRPO extends. This is an algorithmic component, not the specific two-stage recipe (cold start + GRPO + composite reward with anti-hacking terms).",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "No candidate describes the specific two-stage training recipe: (1) pseudo-labeled cold start seeding UNC-tag behavior, then (2) GRPO with a composite reward combining transcription accuracy, uncertainty coverage, and anti-hacking constraints. P10 is topically adjacent but shows no evidence of this training methodology. P16 is the foundational PPO/GRPO algorithm paper — a building block, not the recipe itself. The pool contains no directly comparable training-recipe paper. This is 'unclear' because the evidence gate is effectively unmet: no candidate matches the task+dataset+metric setting while covering this specific training approach.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P10"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "P05 (OCRBench v2) is a large-scale OCR benchmark but focuses on text localization, handwriting, and logical reasoning — not uncertainty-tagging evaluation. P13 evaluates VLMs with uncertainty quantification via conformal prediction on VQA, not OCR uncertainty tagging. P24 (CC-OCR) covers diverse OCR scenarios but not uncertainty-tagging metrics. No candidate defines character- and word-level membership rules or precision/recall/F1 for UNC tags.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P10",
+            "candidate_quote": "To better demonstrate and analyze this phenomenon and problem, we ...",
+            "does_what": "Likely introduces some evaluation setting for OCR under degradation, but the abstract does not name Blur-OCR or describe a 107K-image benchmark with UNC-tag annotations. The visible abstract focuses on problem demonstration, not benchmark release.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "We introduce OCRBench v2, a large-scale bilingual text-centric benchmark with currently the most comprehensive set of tasks (4x more tasks than the previous multi-scene benchmark OCRBench), the widest coverage of scenarios (31 diverse scenarios), and thorough evaluation metrics, with 10,000 ...",
+            "does_what": "A general OCR-capability benchmark for LMMs across diverse scenarios and tasks. Not specifically designed for uncertainty-aware OCR under synthetic visual degradations with UNC-tag evaluation.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "Blur-OCR is presented as a new benchmark with 107,520 train / 2,048 eval images purpose-built for uncertainty-aware OCR under diverse synthetic degradations. No candidate describes or releases this benchmark. P10 may contain a related evaluation setup but the abstract does not name Blur-OCR or describe its scale and annotation schema. P09 (OCRBench v2) is a general OCR benchmark with different design goals. Since no candidate matches the benchmark identity and the pool lacks any directly comparable benchmark paper, the evidence gate is unmet, forcing 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P10"
+        ]
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Document image parsing via anchor prompting; not about uncertainty marking or UNC-tag emission during OCR."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "P09 may introduce a related dataset for OCR hallucination under visual degradation, but its abstract does not name or describe Blur-OCR with 107,520 training and 2,048 evaluation images. P19 (OHRBench) evaluates OCR noise impact on RAG, not uncertainty-aware OCR. P05 and P24 are OCR benchmarks without the specific degradation-focused, uncertainty-aware design described. No candidate matches this dataset.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Decoupled VLM for document parsing; coarse-to-fine layout analysis, no uncertainty-localization mechanism."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "This is a specific empirical finding about the interaction of granularity choices in cold-start pseudo-labeling vs. reward computation under GRPO for uncertainty-aware OCR. Since no candidate addresses the underlying training paradigm (C02), no candidate could have produced or anticipated this counterintuitive finding. No candidate is close.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P03",
+        "why_not_comparable": "General OCR Theory / GOT: unified end-to-end OCR model; no inline uncertainty delimiter mechanism."
+      },
+      {
+        "candidate_id": "P04",
+        "why_not_comparable": "Different task: table data extraction with conformal prediction, not general OCR transcription with inline UNC delimiters."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "Different modality: speech recognition (ASR), not visual document OCR."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Nougat: OCR for scientific documents to markup; no uncertainty marking mechanism."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "General vision-language model (PaLI); not about uncertainty-aware OCR."
+      },
+      {
+        "candidate_id": "P08",
+        "why_not_comparable": "PaddleOCR toolkit for standard OCR and document parsing; no UNC-tag uncertainty mechanism."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "General OCR benchmark (OCRBench v2) for LMM capabilities; not designed for uncertainty-aware evaluation with UNC tags."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "GPT-4o system card; capability report, not a method for uncertainty-aware OCR."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "Different task: VQA uncertainty evaluation with conformal prediction, not OCR transcription with inline delimiters."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "TÜLU 3: general language model post-training; unrelated to OCR or uncertainty marking."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Gaussian process compression for OOD detection; unrelated to OCR or inline uncertainty delimiters."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "SelfCheckGPT: LLM hallucination detection via sampling; unrelated to OCR or visual degradation."
+      },
+      {
+        "candidate_id": "P16",
+        "why_not_comparable": "PPO algorithm paper; foundational RL method, not an OCR uncertainty-marking system."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "DeepSeekMath: math reasoning; unrelated to OCR or uncertainty marking."
+      },
+      {
+        "candidate_id": "P18",
+        "why_not_comparable": "HybridFlow: RLHF infrastructure framework; unrelated to OCR uncertainty."
+      },
+      {
+        "candidate_id": "P19",
+        "why_not_comparable": "Gemini 1.5: general multimodal model report; no specific UNC-tag OCR mechanism."
+      },
+      {
+        "candidate_id": "P20",
+        "why_not_comparable": "CC-OCR: general OCR benchmark for LMM literacy; not uncertainty-aware with UNC-tag evaluation."
+      },
+      {
+        "candidate_id": "P21",
+        "why_not_comparable": "AncientDoc: benchmark for Chinese ancient documents; different domain and no UNC-tag mechanism."
+      },
+      {
+        "candidate_id": "P22",
+        "why_not_comparable": "OHRBench: benchmark for OCR noise impact on RAG; not about inline uncertainty marking during OCR."
+      },
+      {
+        "candidate_id": "P23",
+        "why_not_comparable": "Consensus Entropy: post-hoc multi-model ensemble agreement for OCR verification; different mechanism from single-model inline delimiter emission."
       }
     ],
     "pool_adequacy": "thin",
@@ -113,27 +617,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 5,
+    "n_claims": 3,
     "counts": {
-      "novel": 5,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 5,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
-    "n_candidates": 24
+    "n_candidates": 23
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

@@ -1,127 +1,433 @@
 {
   "stem": "23",
   "title": "Take Note: Your Molecular Dataset Is Probably Aligned",
+  "setting": {
+    "task": "Regression of molecular properties (εLUMO, ZPVE, cV for QM9; U_RT, V_ee for QMugs; E_tot for OMoL25) from the normalized principal components of atomic positions alone — the model sees only three orthogonal direction vectors per molecule, with no atom types or interatomic distances.",
+    "datasets": [
+      "QM9",
+      "QMugs",
+      "OMoL25"
+    ],
+    "primary_metric": "MSE (test)",
+    "other_metrics": [],
+    "baselines": [
+      {
+        "name": "MSE of mean (test)",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "MLP on randomly oriented inputs",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "MSE of mean (test)"
+    ],
+    "evidence_quote": "Table 1: Molecular property prediction from a molecule's orientation alone. A simple MLP trained on the canonical datasets to regress molecular properties using only the normalized principal components of atomic positions as input significantly outperforms the test performance achievable with uninformative input features (mean ± std over 5 runs).",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 18,
     "n_kept": 18,
     "n_cited": 18,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 1,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2410.23179",
+      "title": "Does equivariance matter at scale?",
+      "abstract": "Given large datasets and sufficient compute, is it beneficial to design neural architectures for the structure and symmetries of each problem? Or is it more efficient to learn them from data? We study empirically how equivariant and non-equivariant networks scale with compute and training samples. Focusing on a benchmark problem of rigid-body interactions and on general-purpose transformer architectures, we perform a series of experiments, varying the model size, training steps, and dataset size. We find evidence for three conclusions. First, equivariance improves data efficiency, but training non-equivariant models with data augmentation can close this gap given sufficient epochs. Second, scaling with compute follows a power law, with equivariant models outperforming non-equivariant ones at each tested compute budget. Finally, the optimal allocation of a compute budget onto model size and training duration differs between equivariant and non-equivariant models.",
+      "published": "2024-10-30",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2307.15834",
+      "title": "Non-parametric Hypothesis Tests for Distributional Group Symmetry",
+      "abstract": "Symmetry plays a central role in the sciences, machine learning, and statistics. For situations in which data are known to obey a symmetry, a multitude of methods that exploit symmetry have been developed. Statistical tests for the presence or absence of general group symmetry, however, are largely non-existent. This work formulates non-parametric hypothesis tests, based on a single independent and identically distributed sample, for distributional symmetry under a specified group. We provide a general formulation of tests for symmetry that apply to two broad settings. The first setting tests for the invariance of a marginal or joint distribution under the action of a compact group. Here, an asymptotically unbiased test only requires a computable metric on the space of probability distributions and the ability to sample uniformly random group elements. Building on this, we propose an easy-to-implement conditional Monte Carlo test and prove that it achieves exact $p$-values with finitely many observations and Monte Carlo samples. The second setting tests for the invariance or equivariance of a conditional distribution under the action of a locally compact group. We show that the test for conditional invariance or equivariance can be formulated as particular tests of conditional independence. We implement these tests from both settings using kernel methods and study them empirically on synthetic data. Finally, we apply them to testing for symmetry in geomagnetic satellite data and in two problems from high-energy particle physics.",
+      "published": "2023-07-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2503.01431",
+      "title": "How simple can you go? An off-the-shelf transformer approach to molecular dynamics",
+      "abstract": "Most current neural networks for molecular dynamics (MD) include physical inductive biases, resulting in specialized and complex architectures. This is in contrast to most other machine learning domains, where specialist approaches are increasingly replaced by general-purpose architectures trained on vast datasets. In line with this trend, several recent studies have questioned the necessity of architectural features commonly found in MD models, such as built-in rotational equivariance or energy conservation. In this study, we contribute to the ongoing discussion by evaluating the performance of an MD model with as few specialized architectural features as possible. We present a recipe for MD using an edge transformer (ET), an \"off-the-shelf\" transformer architecture that has been minimally modified for the MD domain, termed MD-ET. Our model implements neither built-in equivariance nor energy conservation. We use a simple supervised pretraining scheme on ∼30 × 106 molecular structures from the QCML database. Using this \"off-the-shelf\" approach, we show state-of-the-art results on several benchmarks after fine-tuning for a small number of steps. Using MD-ET as a simple and expressive testbed, we examine the effects of being only approximately equivariant and energy conserving for MD simulations and thereby try to evaluate the practical usefulness of unconstrained MD models. While our model exhibits runaway energy increases on larger structures, we show approximately energy-conserving NVE simulations for a range of small structures.",
+      "published": "2025-03-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2410.17878",
+      "title": "Relaxed Equivariance via Multitask Learning",
+      "abstract": "Incorporating equivariance as an inductive bias into deep learning architectures to take advantage of the data symmetry has been successful in multiple applications, such as chemistry and dynamical systems. In particular, roto-translations are crucial for effectively modeling geometric graphs and molecules, where understanding the 3D structures enhances generalization. However, strictly equivariant models often pose challenges due to their higher computational complexity. In this paper, we introduce REMUL, a training procedure that learns \\emph{approximate} equivariance for unconstrained networks via multitask learning. By formulating equivariance as a tunable objective alongside the primary task loss, REMUL offers a principled way to control the degree of approximate symmetry, relaxing the rigid constraints of traditional equivariant architectures. We show that unconstrained models (which do not build equivariance into the architecture) can learn approximate symmetries by minimizing an additional simple equivariance loss. This enables quantitative control over the trade-off between enforcing equivariance constraints and optimizing for task-specific performance. Our method achieves competitive performance compared to equivariant baselines while being significantly faster (up to 10$\\times$ at inference and 2.5$\\times$ at training), offering a practical and adaptable approach to leveraging symmetry in unconstrained architectures.",
+      "published": "2024-10-23",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2510.00027",
+      "title": "Learning Inter-Atomic Potentials without Explicit Equivariance",
+      "abstract": "Accurate and scalable machine-learned inter-atomic potentials (MLIPs) are essential for molecular simulations ranging from drug discovery to new material design. Current state-of-the-art models enforce roto-translational symmetries through equivariant neural network architectures, a hard-wired inductive bias that can often lead to reduced flexibility, computational efficiency, and scalability. In this work, we introduce TransIP: Transformer-based Inter-Atomic Potentials, a novel training paradigm for interatomic potentials achieving symmetry compliance without explicit architectural constraints. Our approach guides a generic non-equivariant Transformer-based model to learn SO(3)-equivariance by optimizing its representations in the embedding space. Trained on the recent Open Molecules (OMol25) collection, a large and diverse molecular dataset built specifically for MLIPs and covering different types of molecules (including small organics, biomolecular fragments, and electrolyte-like species), TransIP attains comparable performance in machine-learning force fields versus state-of-the-art equivariant baselines. Further, compared to a data augmentation baseline, TransIP achieves 40% to 60% improvement in performance across varying OMol25 dataset sizes. More broadly, our work shows that learned equivariance can be a powerful and efficient alternative to equivariant or augmentation-based MLIP models. Our code is available at: https://github.com/Ahmed-A-A-Elhag/TransIP.",
+      "published": "2025-09-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2508.14898",
+      "title": "Lorentz-Equivariance without Limitations",
+      "abstract": "Lorentz Local Canonicalization (LLoCa) ensures exact Lorentz-equivariance for arbitrary neural networks with minimal computational overhead. For the LHC, it equivariantly predicts local reference frames for each particle and propagates any-order tensorial information between them. We apply it to graph networks and transformers. We showcase its cutting-edge performance on amplitude regression, end-to-end event generation, and jet tagging. For jet tagging, we introduce a large top tagging dataset to benchmark LLoCa versions of a range of established benchmark architectures and highlight the importance of symmetry breaking.",
+      "published": "2025-08-20",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2207.09453",
+      "title": "e3nn: Euclidean Neural Networks",
+      "abstract": "We present e3nn, a generalized framework for creating E(3) equivariant trainable functions, also known as Euclidean neural networks. e3nn naturally operates on geometry and geometric tensors that describe systems in 3D and transform predictably under a change of coordinate system. The core of e3nn are equivariant operations such as the TensorProduct class or the spherical harmonics functions that can be composed to create more complex modules such as convolutions and attention mechanisms. These core operations of e3nn can be used to efficiently articulate Tensor Field Networks, 3D Steerable CNNs, Clebsch-Gordan Networks, SE(3) Transformers and other E(3) equivariant networks.",
+      "published": "2022-07-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2312.09016",
+      "title": "Symmetry Breaking and Equivariant Neural Networks",
+      "abstract": "Using symmetry as an inductive bias in deep learning has been proven to be a principled approach for sample-efficient model design. However, the relationship between symmetry and the imperative for equivariance in neural networks is not always obvious. Here, we analyze a key limitation that arises in equivariant functions: their incapacity to break symmetry at the level of individual data samples. In response, we introduce a novel notion of 'relaxed equivariance' that circumvents this limitation. We further demonstrate how to incorporate this relaxation into equivariant multilayer perceptrons (E-MLPs), offering an alternative to the noise-injection method. The relevance of symmetry breaking is then discussed in various application domains: physics, graph representation learning, combinatorial optimization and equivariant decoding.",
+      "published": "2023-12-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2406.17747",
+      "title": "Probing the effects of broken symmetries in machine learning",
+      "abstract": "Symmetry is one of the most central concepts in physics, and it is no surprise that it has also been widely adopted as an inductive bias for machine-learning models applied to the physical sciences. This is especially true for models targeting the properties of matter at the atomic scale. Both established and state-of-the-art approaches, with almost no exceptions, are built to be exactly equivariant to translations, permutations, and rotations of the atoms. Incorporating symmetries—rotations in particular—constrains the model design space and implies more complicated architectures that are often also computationally demanding. There are indications that unconstrained models can easily learn symmetries from data, and that doing so can even be beneficial for the accuracy of the model. We demonstrate that an unconstrained architecture can be trained to achieve a high degree of rotational invariance, testing the impacts of the small symmetry breaking in realistic scenarios involving simulations of gas-phase, liquid, and solid water. We focus specifically on physical observables that are likely to be affected—directly or indirectly—by non-invariant behavior under rotations, finding negligible consequences when the model is used in an interpolative, bulk, regime. Even for extrapolative gas-phase predictions, the model remains very stable, even though symmetry artifacts are noticeable. We also discuss strategies that can be used to systematically reduce the magnitude of symmetry breaking when it occurs, and assess their impact on the convergence of observables.",
+      "published": "2024-06-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2503.21985",
+      "title": "Improving Equivariant Networks with Probabilistic Symmetry Breaking",
+      "abstract": "Equivariance encodes known symmetries into neural networks, often enhancing generalization. However, equivariant networks cannot break symmetries: the output of an equivariant network must, by definition, have at least the same self-symmetries as the input. This poses an important problem, both (1) for prediction tasks on domains where self-symmetries are common, and (2) for generative models, which must break symmetries in order to reconstruct from highly symmetric latent spaces. This fundamental limitation can be addressed by considering equivariant conditional distributions, instead of equivariant functions. We present novel theoretical results that establish necessary and sufficient conditions for representing such distributions. Concretely, this representation provides a practical framework for breaking symmetries in any equivariant network via randomized canonicalization. Our method, SymPE (Symmetry-breaking Positional Encodings), admits a simple interpretation in terms of positional encodings. This approach expands the representational power of equivariant networks while retaining the inductive bias of symmetry, which we justify through generalization bounds. Experimental results demonstrate that SymPE significantly improves performance of group-equivariant and graph neural networks across diffusion models for graphs, graph autoencoders, and lattice spin system modeling.",
+      "published": "2025-03-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2505.08762",
+      "title": "The Open Molecules 2025 (OMol25) Dataset, Evaluations, and Models",
+      "abstract": "Machine learning (ML) models hold the promise of transforming atomic simulations by delivering quantum chemical accuracy at a fraction of the computational cost. Realization of this potential would enable high-throughout, high-accuracy molecular screening campaigns to explore vast regions of chemical space and facilitate ab initio simulations at sizes and time scales that were previously inaccessible. However, a fundamental challenge to creating ML models that perform well across molecular chemistry is the lack of comprehensive data for training. Despite substantial efforts in data generation, no large-scale molecular dataset exists that combines broad chemical diversity with a high level of accuracy. To address this gap, Meta FAIR introduces Open Molecules 2025 (OMol25), a large-scale dataset composed of more than 100 million density functional theory (DFT) calculations at the $\\omega$B97M-V/def2-TZVPD level of theory, representing billions of CPU core-hours of compute. OMol25 uniquely blends elemental, chemical, and structural diversity including: 83 elements, a wide-range of intra- and intermolecular interactions, explicit solvation, variable charge/spin, conformers, and reactive structures. There are ~83M unique molecular systems in OMol25 covering small molecules, biomolecules, metal complexes, and electrolytes, including structures obtained from existing datasets. OMol25 also greatly expands on the size of systems typically included in DFT datasets, with systems of up to 350 atoms. In addition to the public release of the data, we provide baseline models and a comprehensive set of model evaluations to encourage community engagement in developing the next-generation ML models for molecular chemistry.",
+      "published": "2025-05-13",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2110.03336",
+      "title": "Frame Averaging for Invariant and Equivariant Network Design",
+      "abstract": "Many machine learning tasks involve learning functions that are known to be invariant or equivariant to certain symmetries of the input data. However, it is often challenging to design neural network architectures that respect these symmetries while being expressive and computationally efficient. For example, Euclidean motion invariant/equivariant graph or point cloud neural networks. We introduce Frame Averaging (FA), a general purpose and systematic framework for adapting known (backbone) architectures to become invariant or equivariant to new symmetry types. Our framework builds on the well known group averaging operator that guarantees invariance or equivariance but is intractable. In contrast, we observe that for many important classes of symmetries, this operator can be replaced with an averaging operator over a small subset of the group elements, called a frame. We show that averaging over a frame guarantees exact invariance or equivariance while often being much simpler to compute than averaging over the entire group. Furthermore, we prove that FA-based models have maximal expressive power in a broad setting and in general preserve the expressive power of their backbone architectures. Using frame averaging, we propose a new class of universal Graph Neural Networks (GNNs), universal Euclidean motion invariant point cloud networks, and Euclidean motion invariant Message Passing (MP) GNNs. We demonstrate the practical effectiveness of FA on several applications including point cloud normal estimation, beyond $2$-WL graph separation, and $n$-body dynamics prediction, achieving state-of-the-art results in all of these benchmarks.",
+      "published": "2021-10-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "1603.08578",
+      "title": "Analysis of k-Nearest Neighbor Distances with Application to Entropy Estimation",
+      "abstract": "Estimating entropy and mutual information consistently is important for many machine learning applications. The Kozachenko-Leonenko (KL) estimator (Kozachenko & Leonenko, 1987) is a widely used nonparametric estimator for the entropy of multivariate continuous random variables, as well as the basis of the mutual information estimator of Kraskov et al. (2004), perhaps the most widely used estimator of mutual information in this setting. Despite the practical importance of these estimators, major theoretical questions regarding their finite-sample behavior remain open. This paper proves finite-sample bounds on the bias and variance of the KL estimator, showing that it achieves the minimax convergence rate for certain classes of smooth functions. In proving these bounds, we analyze finite-sample behavior of k-nearest neighbors (k-NN) distance statistics (on which the KL estimator is based). We derive concentration inequalities for k-NN distances and a general expectation bound for statistics of k-NN distances, which may be useful for other analyses of k-NN methods.",
+      "published": "2016-03-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2505.20280",
+      "title": "Lorentz Local Canonicalization: How to Make Any Network Lorentz-Equivariant",
+      "abstract": "Lorentz-equivariant neural networks are becoming the leading architectures for high-energy physics. Current implementations rely on specialized layers, limiting architectural choices. We introduce Lorentz Local Canonicalization (LLoCa), a general framework that renders any backbone network exactly Lorentz-equivariant. Using equivariantly predicted local reference frames, we construct LLoCa-transformers and graph networks. We adapt a recent approach for geometric message passing to the non-compact Lorentz group, allowing propagation of space-time tensorial features. Data augmentation emerges from LLoCa as a special choice of reference frame. Our models achieve competitive and state-of-the-art accuracy on relevant particle physics tasks, while being $4\\times$ faster and using $10\\times$ fewer FLOPs.",
+      "published": "2025-05-26",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "1802.08219",
+      "title": "Tensor Field Networks: Rotation- and Translation-Equivariant Neural Networks for 3D Point Clouds",
+      "abstract": "We introduce tensor field neural networks, which are locally equivariant to 3D rotations, translations, and permutations of points at every layer. 3D rotation equivariance removes the need for data augmentation to identify features in arbitrary orientations. Our network uses filters built from spherical harmonics; due to the mathematical consequences of this filter choice, each layer accepts as input (and guarantees as output) scalars, vectors, and higher-order tensors, in the geometric sense of these terms. We demonstrate the capabilities of tensor field networks with tasks in geometry, physics, and chemistry.",
+      "published": "2018-02-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2310.02299",
+      "title": "Discovering Symmetry Breaking in Physical Systems with Relaxed Group Convolution",
+      "abstract": "Modeling symmetry breaking is essential for understanding the fundamental changes in the behaviors and properties of physical systems, from microscopic particle interactions to macroscopic phenomena like fluid dynamics and cosmic structures. Thus, identifying sources of asymmetry is an important tool for understanding physical systems. In this paper, we focus on learning asymmetries of data using relaxed group convolutions. We provide both theoretical and empirical evidence that this flexible convolution technique allows the model to maintain the highest level of equivariance that is consistent with data and discover the subtle symmetry-breaking factors in various physical systems. We employ various relaxed group convolution architectures to uncover various symmetry-breaking factors that are interpretable and physically meaningful in different physical systems, including the phase transition of crystal structure, the isotropy and homogeneity breaking in turbulent flow, and the time-reversal symmetry breaking in pendulum systems.",
+      "published": "2023-10-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    },
+    {
+      "arxiv_id": "2311.17932",
+      "title": "Swallowing the Bitter Pill: Simplified Scalable Conformer Generation",
+      "abstract": "We present a novel way to predict molecular conformers through a simple formulation that sidesteps many of the heuristics of prior works and achieves state of the art results by using the advantages of scale. By training a diffusion generative model directly on 3D atomic positions without making assumptions about the explicit structure of molecules (e.g. modeling torsional angles) we are able to radically simplify structure learning, and make it trivial to scale up the model sizes. This model, called Molecular Conformer Fields (MCF), works by parameterizing conformer structures as functions that map elements from a molecular graph directly to their 3D location in space. This formulation allows us to boil down the essence of structure prediction to learning a distribution over functions. Experimental results show that scaling up the model capacity leads to large gains in generalization performance without enforcing inductive biases like rotational equivariance. MCF represents an advance in extending diffusion models to handle complex scientific problems in a conceptually simple, scalable and effective manner.",
+      "published": "2023-11-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P17"
+    },
+    {
+      "arxiv_id": "2509.18480",
+      "title": "SimpleFold: Folding Proteins is Simpler than You Think",
+      "abstract": "Protein folding models have achieved groundbreaking results typically via a combination of integrating domain knowledge into the architectural blocks and training pipelines. Nonetheless, given the success of generative models across different but related problems, it is natural to question whether these architectural designs are a necessary condition to build performant models. In this paper, we introduce SimpleFold, the first flow-matching based protein folding model that solely uses general purpose transformer blocks. Protein folding models typically employ computationally expensive modules involving triangular updates, explicit pair representations or multiple training objectives curated for this specific domain. Instead, SimpleFold employs standard transformer blocks with adaptive layers and is trained via a generative flow-matching objective with an additional structural term. We scale SimpleFold to 3B parameters and train it on approximately 9M distilled protein structures together with experimental PDB data. On standard folding benchmarks, SimpleFold-3B achieves competitive performance compared to state-of-the-art baselines, in addition SimpleFold demonstrates strong performance in ensemble prediction which is typically difficult for models trained via deterministic reconstruction objectives. Due to its general-purpose architecture, SimpleFold shows efficiency in deployment and inference on consumer-level hardware. SimpleFold challenges the reliance on complex domain-specific architectures designs in protein folding, opening up an alternative design space for future progress.",
+      "published": "2025-09-23",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P18"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "23",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "Building on and extending the recent work by Lawrence et al. (2025a), we show that molecules in some of the most popular molecular datasets, including QM9, QMugs and OMoI25, are by default not presented in random orientations, and we discuss implications for machine learning practitioners.",
-        "claim": "Extends prior orientation-bias detection work (Lawrence et al. 2025a) to the additional large-scale datasets QMugs and OMoI25, beyond QM9.",
-        "claim_type": "analysis",
+        "quote": "we demonstrate, using QM9, QMugs, and OMoI25 as prominent examples, that molecules in many popular ML datasets are not randomly oriented by training a simple classifier that distinguishes between rotated and unrotated samples with very high accuracy. We show that the accuracy remains high even when the default atom positions are perturbed with substantial noise and random rotations of up to 90°.",
+        "source_hint": "Introduction",
+        "claim": "A simple classifier can detect orientation bias in molecular datasets by distinguishing original poses from randomly rotated ones with high accuracy, even under substantial noise and partial rotations.",
+        "core_mechanism": "Training a classifier to discriminate original molecular poses from randomly rotated versions; high classification accuracy serves as a quantitative signal that the dataset's default orientations are not uniformly random.",
+        "claimed_gain": "A practical, quantitative method for detecting orientation bias in molecular datasets, going beyond visual inspection.",
+        "claim_type": "method",
         "strength": "improvement",
-        "setting": "Molecular machine learning datasets (QM9, QMugs, OMoI25); orientation bias detection.",
+        "setting": "QM9, QMugs, and OMoI25 molecular datasets; classifier evaluated under noise perturbations and random rotations up to 90°.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "we demonstrate, using QM9, QMugs, and OMoI25 as prominent examples, that molecules in many popular ML datasets are not randomly oriented by training a simple classifier that distinguishes between rotated and unrotated samples with very high accuracy. We show that the accuracy remains high even when the default atom positions are perturbed with substantial noise and random rotations of up to 90°.",
-        "claim": "A simple classifier can detect orientation bias by separating original from randomly rotated molecular geometries with high accuracy, robust even under substantial noise and partial random rotations (up to 90°).",
-        "claim_type": "method",
+        "quote": "we demonstrate that neural networks can leverage the canonical orientation to achieve artificially high accuracy in an extreme scenario: using only the normalized principal components of atom positions as input, we regress molecular properties and observe performance on the three standard datasets that exceeds the best possible accuracy expected for randomly oriented data.",
+        "source_hint": "Introduction",
+        "claim": "Neural networks can exploit dataset-level orientation bias for chemical property prediction, achieving above-random performance using orientation alone as input—with no molecular structure information.",
+        "core_mechanism": "Using only the normalized principal components of atom positions (which encode molecular orientation while discarding structural information) as input features to a neural network regressor; performance above the random-orientation baseline demonstrates that the model is exploiting orientation confounds present in the dataset.",
+        "claimed_gain": "Empirical proof that orientation bias is not merely detectable but actually exploitable by machine learning models, inflating apparent predictive performance.",
+        "claim_type": "analysis",
         "strength": "improvement",
-        "setting": "Orientation bias detection in molecular datasets; classifier trained to distinguish original vs. rotated poses, tested under noise and partial rotation perturbations.",
+        "setting": "QM9, QMugs, and OMoI25 datasets; chemical property regression tasks using orientation-only input; comparison against best-possible accuracy under random orientation.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "we demonstrate that neural networks can leverage the canonical orientation to achieve artificially high accuracy in an extreme scenario: using only the normalized principal components of atom positions as input, we regress molecular properties and observe performance on the three standard datasets that exceeds the best possible accuracy expected for randomly oriented data.",
-        "claim": "Neural networks can exploit orientation bias to predict molecular properties from orientation alone (normalized principal components of atom positions), exceeding the accuracy expected for randomly oriented data.",
-        "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Molecular property prediction on QM9, QMugs, OMoI25; using only normalized PCA components of atom positions as input; non-equivariant neural network.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "Lastly, we visualize the orientations of all molecules in these datasets and show that chemically similar molecules tend to be oriented similarly (see Fig. 1).",
-        "claim": "Visualization of molecular orientations reveals that chemically similar molecules share similar canonical poses in these datasets.",
-        "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Full-dataset orientation visualization via PCA-based 2D projection; QM9, QMugs, OMoI25.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "We make our code publicly available as a toolbox to visualize and quantify orientation bias in molecular datasets at https://github.com/sciai-lab/are-my-molecules-aligned.",
-        "claim": "A public toolbox for visualizing and quantifying orientation bias in molecular datasets.",
-        "claim_type": "resource",
-        "strength": "first",
-        "setting": "General-purpose orientation bias detection and visualization for arbitrary molecular datasets.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C06",
-        "quote": "While the focus of their analysis lies on the detection of orientation bias, we here introduce a set of alternative and complementary methods to systematically study the distribution of molecular orientations.",
-        "claim": "Introduces alternative and complementary methods (classifier-based detection, PCA visualization, property-prediction-from-orientation test) for systematically studying molecular orientation distributions, going beyond prior work's focus on detection alone.",
+        "quote": "We introduce an interpretable visualization method to jointly plot all molecular orientations. We summarize the distribution of orientations by pairwise distances to identify the most common poses and quantify the degree of orientation bias.",
+        "source_hint": "Conclusion",
+        "claim": "A new interpretable visualization method jointly plots all molecular orientations in a dataset, revealing that chemically similar molecules share similar canonical poses—a structural bias in how datasets are generated.",
+        "core_mechanism": "Projecting molecular orientations into a 2D area-preserving (Mollweide) projection of the space of normalized principal components, coupled with pairwise distance summarization of the orientation distribution to identify common poses and quantify bias.",
+        "claimed_gain": "An interpretable global view of orientation distributions across a dataset, enabling practitioners to see and quantify orientation bias and the relationship between chemical similarity and pose similarity.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Systematic study of molecular orientation distributions in ML datasets; complementary to Lawrence et al. (2025a).",
+        "setting": "Molecular datasets QM9, QMugs, OMoI25; orientation space defined by principal components of atom positions; no specific model family constraint.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [],
     "claims_nothing_new": false,
-    "n_claims": 6,
+    "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "adfd600823841d60"
+    "prompt_version": "claims_v2",
+    "input_hash": "bb0730d85f4ad109"
   },
   "verdicts": {
     "stem": "23",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "No candidate work performs orientation-bias detection on molecular datasets at all. P15 (Non-parametric Hypothesis Tests for Distributional Group Symmetry) is the closest in concept — it tests whether data is symmetric under a group action — but it is a general statistical framework with no application to molecular datasets, no mention of QM9/QMugs/OMoI25, and no focus on orientation bias specifically. P14 (Probing the effects of broken symmetries) addresses symmetry breaking in ML models, not detecting bias in datasets. P16 introduces OMoI25 but does no bias detection. The claim is genuinely novel with respect to this pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "This work formulates non-parametric hypothesis tests, based on a single independent and identically distributed sample, for distributional symmetry under a specified group.",
+            "does_what": "Provides a general non-parametric hypothesis testing framework for detecting whether a distribution is symmetric under a specified group action.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "Probing the effects of broken symmetries in machine learning. … There are indications that unconstrained models can easily learn …",
+            "does_what": "Investigates whether unconstrained (non-equivariant) models can learn rotational symmetries from data when those symmetries are present or broken in the training distribution.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P16",
+            "candidate_quote": "we focus on learning asymmetries of data using relaxed group convolutions. We provide both theoretical and empirical evidence that this flexible convolution technique allows the model to maintain the highest level of equivariance that is consistent with data and discover the subtle symmetry-breaking factors in various physical systems.",
+            "does_what": "Uses relaxed group convolutions to learn asymmetry patterns in physical systems, allowing a model to discover symmetry-breaking factors from data.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C01 claims a classifier that detects orientation bias by distinguishing original from randomly rotated molecular poses. P02 is about hypothesis testing for group symmetry — a different mechanism (formal statistical test, not a trained classifier) and not applied to molecular orientation. P09 probes whether unconstrained models learn symmetries from data but does not train a pose-origin classifier on QM9/QMugs/OMoL25. P16 learns asymmetries via relaxed group convolutions, a completely different mechanism from the binary pose classifier. None of these candidates match the task (binary classification of original vs. rotated poses), and none are shown to use the same datasets. The gate is not met by any candidate. Since no directly comparable prior work is present in the pool, and the pool is thin for this specific claim, the verdict is 'unclear' — not 'supported,' because an absence of evidence from a thin pool does not license a positive novelty finding.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "No candidate uses a classifier to separate original from rotated molecular geometries. P15 (Non-parametric Hypothesis Tests for Distributional Group Symmetry) could in principle detect rotational asymmetry, but uses non-parametric hypothesis testing, not a simple classifier. The methodology is entirely different, and P15 does not test under noise/partial-rotation perturbations on molecular datasets. P14 probes symmetry-breaking effects but does not propose a classifier-based bias detector. No match.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "Probing the effects of broken symmetries in machine learning. … Both established and state-of-the-art approaches, with almost no exceptions, are built to be exactly equivariant to translations, permutations, and rotations of the atoms. … There are indications that unconstrained models can easily learn …",
+            "does_what": "Studies whether models without built-in rotational equivariance can nonetheless learn to handle rotated inputs when symmetry is present or broken in training data.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "We study empirically how equivariant and non-equivariant networks scale with compute and training samples. Focusing on a benchmark problem of rigid-body interactions and on general-purpose transformer architectures, we perform a series of experiments, varying the model size, training steps, and dataset size.",
+            "does_what": "Scaling study comparing equivariant vs. non-equivariant architectures on rigid-body interaction tasks, measuring how the performance gap changes with data and compute.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P05",
+            "candidate_quote": "In this work, we introduce TransIP: Transformer-based Inter-Atomic Potentials, a novel training paradigm for interatomic potentials achieving symmetry compliance without explicit architectural constraints.",
+            "does_what": "Trains non-equivariant transformers to predict interatomic potentials (energy and forces) while achieving rotational symmetry through a training paradigm rather than architecture.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C02 claims that neural networks can exploit orientation bias for chemical property prediction using only normalized principal components of atom positions — i.e., pure orientation input with no structural information — and that above-random performance reveals dataset-level orientation confounds. P09 probes broken symmetries in ML but does not strip away all structural information to isolate orientation as the sole predictive signal, nor does it run property regression from orientation-only inputs on QM9/QMugs/OMoL25. P01 compares equivariant and non-equivariant architectures on rigid-body interactions — a different task, different dataset, and it does not use orientation-only inputs. P05 targets interatomic potentials (energy/forces), not molecular property regression, and does not strip input to orientation-only features. The task definition, dataset, and mechanism all fail the gate for every candidate. The pool contains no work that isolates molecular orientation as the sole input feature for property prediction. Verdict is 'unclear' — the absence of directly comparable candidates in a thin pool does not establish novelty.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "No candidate predicts molecular properties from orientation alone (normalized PCA components of atom positions) to demonstrate that orientation carries exploitable signal. This is a specific diagnostic technique. P06 and P10 train non-equivariant models on molecular data but do so to demonstrate that explicit equivariance may not be needed — they do not isolate orientation as the sole input feature to prove dataset bias. P18 studies equivariance at scale but does not perform orientation-only prediction. No match.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C03 claims a specific visualization method: projecting molecular orientations into a 2D Mollweide (area-preserving) projection of normalized principal component space, coupled with pairwise distance summarization to reveal that chemically similar molecules cluster in orientation space. No candidate in the pool describes anything resembling this visualization technique. P02 (hypothesis tests for symmetry) could in principle detect non-uniform orientation distributions but does not propose or use any 2D projection method for visualizing them. No other candidate addresses molecular orientation visualization. With zero candidates that are even topically adjacent to the specific mechanism claimed, and a pool that is thin for this claim, the verdict is 'unclear.' The gate cannot be applied because there is no candidate to evaluate.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Studies scaling of equivariant vs. non-equivariant networks on rigid-body interactions; does not detect orientation bias, use orientation-only inputs for property prediction, or visualize orientation distributions."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "No candidate visualizes full-dataset molecular orientations via PCA-based 2D projection to reveal that chemically similar molecules share canonical poses. This is a specific visualization analysis. No candidate does anything similar — none even studies orientation distributions in molecular datasets.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Provides general hypothesis-testing framework for distributional group symmetry; not applied to molecular orientation bias detection, does not use the target datasets, and does not employ a classifier-based mechanism."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "No candidate provides a public toolbox for visualizing and quantifying orientation bias in molecular datasets. This is a resource contribution with no analogue in the pool. P15 provides hypothesis tests for symmetry but no packaged toolbox for molecular orientation bias.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P03",
+        "why_not_comparable": "Evaluates off-the-shelf transformers for molecular dynamics (MD), a different task from molecular property regression; does not address orientation bias detection or visualization."
       },
       {
-        "claim_id": "C06",
-        "reasoning": "Lawrence et al. (2025a) — the prior work being extended — is not in the candidate pool. No other candidate introduces methods (classifier-based detection, PCA visualization, property-prediction-from-orientation) for systematically studying molecular orientation distributions. P15 tests for distributional symmetry but does not offer a suite of complementary methods for studying orientation distributions. The claim is novel relative to this pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P04",
+        "why_not_comparable": "Introduces REMUL for learning approximate equivariance via multitask learning; does not detect dataset orientation bias, use orientation-only inputs, or visualize orientation space."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "Trains non-equivariant transformers for interatomic potentials (energy/forces); different task from molecular property regression and does not isolate orientation as a predictive signal."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Lorentz-equivariance for high-energy physics (LHC jet tagging, amplitude regression); completely different domain, task, and datasets."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "Framework for building E(3) equivariant neural networks; foundational equivariance work but does not detect, exploit, or visualize orientation bias in molecular datasets."
+      },
+      {
+        "candidate_id": "P08",
+        "why_not_comparable": "Introduces relaxed equivariance for symmetry breaking at the sample level in equivariant MLPs; does not address dataset-level orientation bias detection or orientation-only property prediction."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Probes whether unconstrained models learn rotational symmetries from data; thematically adjacent but does not use a classifier on poses, orientation-only regression, or Mollweide visualization."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Addresses symmetry breaking in equivariant networks via probabilistic conditioning for generative models; unrelated to orientation bias detection in molecular datasets."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Introduces the OMoL25 dataset used by the target paper; provides the benchmark but makes none of the three claims (no bias detection, no orientation-only regression, no visualization method)."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "Frame Averaging framework for building invariant/equivariant architectures; does not address orientation bias detection or exploitation."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "Theoretical analysis of k-NN distance estimators for entropy estimation; unrelated to molecular orientation or any of the three claims."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "Lorentz-equivariance framework (LLoCa) for HEP; entirely different domain and task."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "Tensor Field Networks for rotation-translation equivariant 3D point clouds; foundational equivariant architecture work, not about detecting or exploiting orientation bias."
+      },
+      {
+        "candidate_id": "P16",
+        "why_not_comparable": "Learns asymmetries via relaxed group convolutions in physical systems; different mechanism and not applied to molecular orientation bias detection or visualization."
+      },
+      {
+        "candidate_id": "P17",
+        "why_not_comparable": "Diffusion-based molecular conformer generation; different task (conformer prediction, not property regression or bias detection)."
+      },
+      {
+        "candidate_id": "P18",
+        "why_not_comparable": "Protein folding with general-purpose transformers; different domain (proteins vs. small molecules), different task (structure prediction vs. property regression)."
       }
     ],
     "pool_adequacy": "thin",
@@ -130,27 +436,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 6,
+    "n_claims": 3,
     "counts": {
-      "novel": 6,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 6,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
     "n_candidates": 18
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

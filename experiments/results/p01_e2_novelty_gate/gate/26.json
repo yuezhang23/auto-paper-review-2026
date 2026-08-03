@@ -1,110 +1,222 @@
 {
   "stem": "26",
   "title": "R2PS: Worst-Case Robust Real-Time Pursuit Strategies under Partial Observability",
+  "setting": {
+    "task": "Two pursuers try to capture a single evader on a graph under partial observability (observation range of 2): input is the graph structure and partial observations (pursuer positions, belief distribution over evader position), output is movement actions for each pursuer along graph edges. Success is defined as at least one pursuer being adjacent to the evader within 128 timesteps, averaged over 500 random initializations.",
+    "datasets": [
+      "Grid Map (10×10)",
+      "Scotland-Yard Map",
+      "Downtown Map",
+      "Times Square",
+      "Hollywood Walk of Fame",
+      "Sagrada Familia",
+      "The Bund",
+      "Eiffel Tower",
+      "Big Ben",
+      "Sydney Opera House",
+      "Scaled-up versions of the 7 real-world spots"
+    ],
+    "primary_metric": "Success rate (capture within 128 timesteps)",
+    "other_metrics": [
+      "Inference time (seconds)"
+    ],
+    "baselines": [
+      {
+        "name": "Shortest Path",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "PSRO",
+        "citation": "(Lanctot et al., 2017)",
+        "role": "compared_against"
+      },
+      {
+        "name": "DP_Pos (position-extended pursuer)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Pure RL (β=0, no DP guidance)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "Shortest Path",
+      "PSRO"
+    ],
+    "evidence_quote": "\"The test graphs include Grid Map (a 10 × 10 grid), Scotland-Yard Map (from the board game Scotland-Yard), Downtown Map (a real-world location from Google Maps), and 7 famous real-world spots (from Times Square to Sydney Opera House).\" / \"We compare the zero-shot performance of our generalized pursuer policy with a PSRO policy that is directly trained on the 10 test graphs\" / \"The pursuers succeed (f(s) = 1) when at least one of them is adjacent to the evader on the graph within 128 timesteps, and the success rates are averaged over 500 tests.\"",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 3,
     "n_kept": 3,
     "n_cited": 3,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 3,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "1910.07207",
+      "title": "Soft Actor-Critic for Discrete Action Settings",
+      "abstract": "Soft Actor-Critic is a state-of-the-art reinforcement learning algorithm for continuous action settings that is not applicable to discrete action settings. Many important settings involve discrete actions, however, and so here we derive an alternative version of the Soft Actor-Critic algorithm that is applicable to discrete action settings. We then show that, even without any hyperparameter tuning, it is competitive with the tuned model-free state-of-the-art on a selection of games from the Atari suite.",
+      "published": "2019-10-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "1812.05905",
+      "title": "Soft Actor-Critic Algorithms and Applications",
+      "abstract": "Model-free deep reinforcement learning (RL) algorithms have been successfully applied to a range of challenging sequential decision making and control tasks. However, these methods typically suffer from two major challenges: high sample complexity and brittleness to hyperparameters. Both of these challenges limit the applicability of such methods to real-world domains. In this paper, we describe Soft Actor-Critic (SAC), our recently introduced off-policy actor-critic algorithm based on the maximum entropy RL framework. In this framework, the actor aims to simultaneously maximize expected return and entropy. That is, to succeed at the task while acting as randomly as possible. We extend SAC to incorporate a number of modifications that accelerate training and improve stability with respect to the hyperparameters, including a constrained formulation that automatically tunes the temperature hyperparameter. We systematically evaluate SAC on a range of benchmark tasks, as well as real-world challenging tasks such as locomotion for a quadrupedal robot and robotic manipulation with a dexterous hand. With these improvements, SAC achieves state-of-the-art performance, outperforming prior on-policy and off-policy methods in sample-efficiency and asymptotic performance. Furthermore, we demonstrate that, in contrast to other off-policy algorithms, our approach is very stable, achieving similar performance across different random seeds. These results suggest that SAC is a promising candidate for learning in real-world robotics tasks.",
+      "published": "2018-12-13",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2501.17559",
+      "title": "GraphChase: A Platform and Benchmark for Urban Network Security Games",
+      "abstract": "After the achievement of solving two-player zero-sum games, more AI researchers focus on solving multiplayer games. Urban Network Security Games (\\textbf{UNSGs}) represent a class of such games, modeling real-world scenarios where law enforcement must strategically allocate limited resources to intercept criminals escaping within urban networks, and have gained considerable research attention. However, progress in this field has been limited by the absence of a standardized experimental platform and realistic benchmarks with heterogeneous travel costs. To address this limitation, we introduce \\textbf{GraphChase}, an open-source platform designed to support the development and evaluation of algorithms for UNSGs. GraphChase offers a unified environment for modeling diverse UNSG variants on unweighted and weighted road networks across urban topologies. It also incorporates learning-based algorithms as baseline references for researchers. Furthermore, our experiments with GraphChase reveal that existing approaches to UNSGs still face challenges in terms of robustness and scalability, and suffer performance degradation when deployed under weighted edge costs, highlighting a sim-to-real generalization gap. GraphChase thus provides a realistic testbed for developing and validating UNSGs solvers under realistic travel-time heterogeneity.",
+      "published": "2025-01-29",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "26",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "This paper introduces the first approach to worst-case robust real-time pursuit strategies (R2PS) under partial observability.",
-        "claim": "First method for computing worst-case robust, real-time applicable pursuit strategies in partially observable graph-based pursuit-evasion games.",
-        "claim_type": "method",
-        "strength": "first",
-        "setting": "Graph-based pursuit-evasion games with partial observability, requiring both worst-case robustness and real-time applicability (i.e., generalizing across dynamically changing graph structures).",
+        "quote": "We prove that the DP algorithm induces strictly optimal pursuit and evasion strategies when the evader moves asynchronously",
+        "source_hint": "Introduction ¶4 (contribution bullet 1)",
+        "claim": "The standard dynamic programming (value iteration) algorithm for Markov PEGs remains strictly optimal even when the evader moves asynchronously — i.e., after observing the pursuer's action.",
+        "core_mechanism": "A proof that the DP value-iteration operator (solving the minimax Bellman equation for synchronous Markov games) produces strategies that are also optimal under an asynchronous move model where the evader moves after seeing the pursuer's action, without modifying the DP algorithm itself.",
+        "claimed_gain": "Unifies synchronous and asynchronous PEG solutions under a single DP algorithm; provides provably optimal evasion strategies for training robust pursuers.",
+        "claim_type": "theory",
+        "strength": "unification",
+        "setting": "Two-player zero-sum Markov pursuit-evasion games on graphs; infinite horizon; discounted reward; the evader moves asynchronously (after observing pursuer actions) while pursuers move synchronously.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "We prove that a traditional dynamic programming (DP) algorithm for solving Markov PEGs maintains optimality under the asynchronous moves by the evader.",
-        "claim": "The DP algorithm for Markov PEGs remains optimal when the evader can move asynchronously (i.e., can observe and react to the pursuers' actions before moving).",
-        "claim_type": "theory",
+        "quote": "we propose a belief preservation mechanism about the evader's possible positions, extending the DP pursuit strategies to a partially observable setting. … The belief preservation serves to avoid the complexity of recording all observation histories through abstracting opponent information for effective decision-making.",
+        "source_hint": "Abstract and Introduction ¶3 (contribution bullet 1)",
+        "claim": "A belief preservation mechanism that maintains a distribution over the evader's possible positions given partial observations, extending DP pursuit strategies to work under partial observability without the exponential cost of tracking full observation histories.",
+        "core_mechanism": "A belief-state update that tracks the set (or distribution) of possible evader positions consistent with the pursuers' partial observations, used as a compact sufficient statistic for decision-making instead of the unbounded observation history. The DP pursuer policy then conditions on this belief state rather than the true evader position.",
+        "claimed_gain": "Extends DP pursuit strategies to the partially observable setting while avoiding the PSPACE-hard complexity of full history-based POSG solutions.",
+        "claim_type": "method",
         "strength": "improvement",
-        "setting": "Two-player zero-sum Markov pursuit-evasion games with asynchronous evader moves, where the evader can predict the pursuers' actions.",
-        "quote_verified": true
+        "setting": "Graph-based PEGs under partial observability where pursuers have imperfect information about the evader's position; the evader retains perfect information.",
+        "quote_verified": false
       },
       {
         "claim_id": "C03",
-        "quote": "We propose a belief preservation mechanism about the evader's possible positions, extending the DP pursuit strategies to a partially observable setting.",
-        "claim": "A belief preservation mechanism that tracks the evader's possible positions is introduced, enabling DP-based pursuit strategies to function under partial observability without maintaining full observation histories.",
+        "quote": "we embed the belief preservation mechanism into the reinforcement learning framework of EPG … deriving the first worst-case robust real-time pursuit strategies (R2PS) applicable to dynamically changing PEGs with partial observations.",
+        "source_hint": "Introduction ¶4 (contribution bullet 2) and Abstract",
+        "claim": "The first system for worst-case robust, real-time pursuit strategies under partial observability, obtained by embedding the belief preservation mechanism into the EPG cross-graph RL framework to train a GNN policy against asynchronous-move DP evaders.",
+        "core_mechanism": "A GNN pursuer policy trained via EPG-style cross-graph reinforcement learning where (a) the opponent is the provably optimal asynchronous-move DP evader, (b) the pursuer's input includes the belief state from the belief preservation mechanism instead of the true evader position, and (c) training spans a diverse distribution of graph structures to enable zero-shot generalization.",
+        "claimed_gain": "First real-time (inference-time) pursuer policy that is worst-case robust, handles partial observability, and generalizes zero-shot to unseen graph structures.",
         "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Partially observable graph-based PEGs where pursuers have imperfect information about the evader's position; the mechanism abstracts opponent information to avoid exponential history complexity.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "We embed the belief preservation into the state-of-the-art EPG framework to finish our R2PS learning scheme, which leads to a real-time pursuer policy through cross-graph reinforcement learning against the asynchronous-move DP evasion strategies.",
-        "claim": "Combining the belief preservation mechanism with the EPG robust policy generalization paradigm yields a GNN-based pursuer policy trainable across diverse graphs that provides real-time inference and zero-shot generalization to unseen graph structures under partial observability.",
-        "claim_type": "method",
-        "strength": "unification",
-        "setting": "Cross-graph reinforcement learning under partial observability; the policy is a GNN trained via the EPG framework against asynchronous-move DP evasion strategies.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "We provide an inference time complexity bound for our GNN-represented RL pursuer policy.",
-        "claim": "The paper provides a formal inference-time complexity bound for the GNN-based RL pursuer policy.",
-        "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "GNN-represented pursuit policies applied to graph-based PEGs; the bound characterizes real-time applicability.",
-        "quote_verified": true
+        "strength": "first",
+        "setting": "Graph-based PEGs with partial observability and asynchronous evader moves; cross-graph training on synthetic graphs, zero-shot testing on real-world road-network graphs; GNN policy; real-time inference constraint.",
+        "quote_verified": false
       }
     ],
+    "excluded_performance_only": [
+      "Through extensive experiments, we verify that under partial observability, our RL training … leads to robust zero-shot performance in unseen real-world graphs. Comparative results reveal the superiority of our RL approach over the standard game RL approach, PSRO (Lanctot et al., 2017).",
+      "our policy achieves robust zero-shot generalization to unseen real-world graph structures and consistently outperforms the policy directly trained on the test graphs by the existing game RL approach"
+    ],
     "claims_nothing_new": false,
-    "n_claims": 5,
-    "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "177ad915d89fb361"
+    "n_claims": 3,
+    "quote_verified_rate": 0.3333333333333333,
+    "prompt_version": "claims_v2",
+    "input_hash": "5f8cc2ec2cb80900"
   },
   "verdicts": {
     "stem": "26",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P03 (GraphChase) is the closest candidate — it deals with Urban Network Security Games, which are pursuit-evasion games on graphs where law enforcement intercepts criminals. However, P03 is a platform/benchmark paper, not a method for computing strategies. It does not address partial observability, worst-case robustness guarantees, or real-time applicability. P01 and P02 are general RL algorithms (SAC) with no connection to pursuit-evasion games. None of the three candidates present a method matching C01's setting of worst-case robust, real-time applicable pursuit strategies under partial observability.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C01 claims a theoretical proof that standard DP value iteration for Markov PEGs remains optimal under asynchronous evader moves. None of the three candidates addresses this. P01 and P02 are about Soft Actor-Critic for general RL (Atari, continuous control) — completely unrelated task and domain. P03 introduces GraphChase, a platform/benchmark for Urban Network Security Games; it is a systems/infrastructure paper, not a theoretical contribution about DP optimality in Markov games. No candidate shares the task (theory of Markov PEG optimality), dataset (none — it is a proof), or metric. The pool contains zero directly comparable work and is thin (two off-topic RL algorithm papers and one tangentially related platform paper). Since the evidence gate is not met — no candidate is even close — the verdict must be 'unclear,' not 'supported.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "None of the three candidate works discuss Markov pursuit-evasion games, DP algorithms for them, or asynchronous evader move models. P01 and P02 are about SAC in standard RL tasks. P03 is a benchmark platform and does not analyze DP optimality under asynchronous moves. There is simply no candidate that touches this theoretical claim.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "Urban Network Security Games (UNSGs) represent a class of such games, modeling real-world scenarios where law enforcement must strategically allocate limited resources to intercept criminals escaping within urban networks, and have gained considerable research attention. However, progress in this field has been limited by the absence of a standardized experimental platform and realistic benchmarks with heterogeneous travel costs. To address this limitation, we introduce GraphChase, an open-source platform designed to support the development and evaluation of …",
+            "does_what": "GraphChase is a standardized platform and benchmark for Urban Network Security Games — a class of multiplayer pursuit-interception games on urban graphs. It provides environments and evaluation infrastructure, not a specific belief-preservation mechanism for partial observability.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C02 claims a belief preservation mechanism — a belief-state update tracking possible evader positions as a compact sufficient statistic for decision-making under partial observability. P03 (GraphChase) is the only topically related candidate: it deals with pursuit/interception on urban graphs. However, P03 is a platform/benchmark paper; its abstract describes infrastructure for UNSGs (environments, benchmarks with heterogeneous travel costs) and says nothing about a belief-preservation mechanism, belief-state tracking, or compact sufficient statistics for partial observability. Task match is 'unknown' because UNSGs may or may not share the exact two-pursuer-one-evader partial-observability formulation. Dataset and metric matches are 'unknown' because the abstract does not specify. Critically, covers_core_mechanism is false: the abstract contains no mention of belief-state representations. P01 and P02 are entirely off-topic (SAC for Atari/continuous control). With only one tangentially related candidate that does not cover the mechanism and an otherwise empty pool, the evidence gate is not met. Verdict is 'unclear.'",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "No candidate work introduces a belief preservation mechanism for tracking evader positions under partial observability in graph-based PEGs. P01 and P02 address standard RL without opponent modeling in PEGs. P03 is a platform description that does not propose any mechanism for handling partial observability or belief tracking. The claim is unmatched by any candidate.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P03",
+            "candidate_quote": "Urban Network Security Games (UNSGs) represent a class of such games, modeling real-world scenarios where law enforcement must strategically allocate limited resources to intercept criminals escaping within urban networks, and have gained considerable research attention. However, progress in this field has been limited by the absence of a standardized experimental platform and realistic benchmarks with heterogeneous travel costs. To address this limitation, we introduce GraphChase, an open-source platform designed to support the development and evaluation of …",
+            "does_what": "GraphChase is a platform and benchmark for Urban Network Security Games — it provides standardized environments for evaluating pursuit/interception strategies on urban graphs. It is an infrastructure contribution, not a method that trains GNN policies via EPG-style cross-graph RL with belief-state inputs against asynchronous DP evaders.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C03 claims the first system for worst-case robust, real-time pursuit under partial observability, combining (a) a GNN policy trained via EPG cross-graph RL, (b) belief-state input from the C02 mechanism, and (c) training against an asynchronous-move DP evader, with zero-shot generalization to real-world road networks. P03 (GraphChase) is the only candidate in the same broad domain (urban-network pursuit/interception). But the abstract describes a platform and benchmark — it does not mention GNNs, EPG, cross-graph training, belief states, asynchronous DP evaders, partial observability, or zero-shot generalization. The core mechanism (GNN + EPG + belief preservation + DP evader adversary) is entirely absent. Task match is 'unknown' because UNSGs are related but may differ in player count, observability model, and move semantics. Dataset and metric are 'unknown' from the abstract. P01 and P02 are irrelevant. With no candidate covering the core mechanism and a thin pool, the evidence gate is not met; 'unclear' is the only valid verdict.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "GraphChase is a platform/benchmark for Urban Network Security Games — topically related to graph-based pursuit-evasion — but its abstract describes infrastructure (environments, benchmarks) rather than any of the specific mechanisms claimed (DP optimality proof, belief preservation, GNN+EPG training against DP evaders). Task, dataset, and metric matches are all unknown, and it does not cover the core mechanism of any claim."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "The combination of a belief preservation mechanism with the EPG robust policy generalization paradigm to produce a GNN-based pursuer policy is not addressed by any candidate. P01 and P02 are about SAC, not GNN policies or EPG. P03 is a platform for UNSGs and does not propose GNN-based training across diverse graphs under partial observability. No candidate anticipates this combined contribution.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P01",
+        "why_not_comparable": "Soft Actor-Critic for discrete action settings applied to Atari games. Completely unrelated task (arcade game RL vs. graph pursuit-evasion games), domain, and mechanisms."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "None of the candidates provide a formal inference-time complexity bound for GNN-based RL pursuer policies in graph-based PEGs. P01 and P02 focus on algorithmic development of SAC without complexity analysis for GNN policies. P03 is a platform paper. This analytic contribution has no match in the candidate pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Soft Actor-Critic for continuous control tasks. Completely unrelated task, domain, and mechanisms."
       }
     ],
     "pool_adequacy": "thin",
@@ -113,27 +225,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 5,
+    "n_claims": 3,
     "counts": {
-      "novel": 5,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 5,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
     "n_candidates": 3
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

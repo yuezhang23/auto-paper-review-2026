@@ -1,127 +1,456 @@
 {
   "stem": "9",
   "title": "Segment Any Events with Language",
+  "setting": {
+    "task": "Open-vocabulary event instance segmentation (OV-EIS): given asynchronous event streams and free-form language text prompts, segment and classify objects and parts at multiple semantic granularities (instance-level and part-level) without being restricted to a predefined set of classes.",
+    "datasets": [
+      "DDD17-Ins",
+      "DSEC11-Ins",
+      "DSEC19-Ins",
+      "DSEC-Part"
+    ],
+    "primary_metric": "mAP (mean Average Precision)",
+    "other_metrics": [],
+    "baselines": [
+      {
+        "name": "OVSAM",
+        "citation": "(Yuan et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "CLIP",
+        "citation": "(Radford et al., 2021)",
+        "role": "compared_against"
+      },
+      {
+        "name": "OVSeg",
+        "citation": "(Jia et al., 2021)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MaskCLIP",
+        "citation": "(Zhou et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "OpenSeg",
+        "citation": "(Ghiasi et al., 2022)",
+        "role": "compared_against"
+      },
+      {
+        "name": "MaskCLIP++",
+        "citation": "(Zeng et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Mask-Adapter",
+        "citation": "(Li et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "frame2recon",
+        "citation": "(He et al., 2016)",
+        "role": "compared_against"
+      },
+      {
+        "name": "frame2voxel",
+        "citation": "(Rebeq et al., 2019)",
+        "role": "compared_against"
+      },
+      {
+        "name": "frame2spike",
+        "citation": "(Kim et al., 2022b)",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "OVSAM",
+      "CLIP",
+      "OVSeg",
+      "MaskCLIP",
+      "OpenSeg",
+      "MaskCLIP++",
+      "Mask-Adapter",
+      "frame2recon",
+      "frame2voxel",
+      "frame2spike"
+    ],
+    "evidence_quote": "\"In this study, we use two popular event-segmentation datasets: DSEC-Semantic (Sun et al., 2022) and DDD17-Seg (Alonso & Murillo, 2019) to construct four EIS benchmarks that simulate diverse evaluation settings for open-vocabulary scene understanding.\"",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 15,
-    "n_kept": 15,
-    "n_cited": 15,
+    "n_kept": 14,
+    "n_cited": 14,
     "n_retrieved": 0,
+    "n_baselines": 5,
+    "n_baselines_found": 5,
+    "n_baselines_sought": 18,
+    "n_excluded_later": 1,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2501.13707",
+      "title": "EventVL: Understand Event Streams via Multimodal Large Language Model",
+      "abstract": "The event-based Vision-Language Model (VLM) recently has made good progress for practical vision tasks. However, most of these works just utilize CLIP for focusing on traditional perception tasks, which obstruct model understanding explicitly the sufficient semantics and context from event streams. To address the deficiency, we propose EventVL, the first generative event-based MLLM (Multimodal Large Language Model) framework for explicit semantic understanding. Specifically, to bridge the data gap for connecting different modalities semantics, we first annotate a large event-image/video-text dataset, containing almost 1.4 million high-quality pairs of data, which enables effective learning across various scenes, e.g., drive scene or human motion. After that, we design Event Spatiotemporal Representation to fully explore the comprehensive information by diversely aggregating and segmenting the event stream. To further promote a compact semantic space, Dynamic Semantic Alignment is introduced to improve and complete sparse semantic spaces of events. Extensive experiments show that our EventVL can significantly surpass existing MLLM baselines in event captioning and scene description generation tasks. We hope our research could contribute to the development of the event vision community.",
+      "published": "2025-01-23",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "clip",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2412.04533",
+      "title": "Mask-Adapter: The Devil is in the Masks for Open-Vocabulary Segmentation",
+      "abstract": "Recent open-vocabulary segmentation methods adopt mask generators to predict segmentation masks and leverage pretrained vision-language models, e.g., CLIP, to classify these masks via mask pooling. Although these approaches show promising results, it is counterintuitive that accurate masks often fail to yield accurate classification results through pooling CLIP image embeddings within the mask regions. In this paper, we reveal the performance limitations of mask pooling and introduce Mask-Adapter, a simple yet effective method to address these challenges in open-vocabulary segmentation. Compared to directly using proposal masks, our proposed Mask-Adapter extracts semantic activation maps from proposal masks, providing richer contextual information and ensuring alignment between masks and CLIP. Additionally, we propose a mask consistency loss that encourages proposal masks with similar IoUs to obtain similar CLIP embeddings to enhance models’ robustness to varying predicted masks. Mask-Adapter integrates seamlessly into open-vocabulary segmentation methods based on mask pooling in a plug-and-play manner, delivering more accurate classification results. Extensive experiments across several zero-shot benchmarks demonstrate significant performance gains for the proposed Mask-Adapter on several well-established methods. Notably, Mask-Adapter also extends effectively to SAM and achieves impressive results on several open-vocabulary segmentation datasets. Code and models are available at https://github.com/hustvl/MaskAdapter.",
+      "published": "2024-12-05",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "clip",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2505.11383",
+      "title": "Dynam3D: Dynamic Layered 3D Tokens Empower VLM for Vision-and-Language Navigation",
+      "abstract": "Vision-and-Language Navigation (VLN) is a core task where embodied agents leverage their spatial mobility to navigate in 3D environments toward designated destinations based on natural language instructions. Recently, video-language large models (Video-VLMs) with strong generalization capabilities and rich commonsense knowledge have shown remarkable performance when applied to VLN tasks. However, these models still encounter the following challenges when applied to real-world 3D navigation: 1) Insufficient understanding of 3D geometry and spatial semantics; 2) Limited capacity for large-scale exploration and long-term environmental memory; 3) Poor adaptability to dynamic and changing environments.To address these limitations, we propose Dynam3D, a dynamic layered 3D representation model that leverages language-aligned, generalizable, and hierarchical 3D representations as visual input to train 3D-VLM in navigation action prediction. Given posed RGB-D images, our Dynam3D projects 2D CLIP features into 3D space and constructs multi-level 3D patch-instance-zone representations for 3D geometric and semantic understanding with a dynamic and layer-wise update strategy. Our Dynam3D is capable of online encoding and localization of 3D instances, and dynamically updates them in changing environments to provide large-scale exploration and long-term memory capabilities for navigation. By leveraging large-scale 3D-language pretraining and task-specific adaptation, our Dynam3D sets new state-of-the-art performance on VLN benchmarks including R2R-CE, REVERIE-CE and NavRAG-CE under monocular settings. Furthermore, experiments for pre-exploration, lifelong memory, and real-world robot validate the effectiveness of practical deployment.",
+      "published": "2025-05-16",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "clip",
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2306.06354",
+      "title": "EventCLIP: Adapting CLIP for Event-based Object Recognition",
+      "abstract": "Recent advances in zero-shot and few-shot classification heavily rely on the success of pre-trained vision-language models (VLMs) such as CLIP. Due to a shortage of large-scale datasets, training such models for event camera data remains infeasible. Thus, adapting existing VLMs across modalities to event vision is an important research challenge. In this work, we introduce EventCLIP, a novel approach that utilizes CLIP for zero-shot and few-shot event-based object recognition. We first generalize CLIP's image encoder to event data by converting raw events to 2D grid-based representations. To further enhance performance, we propose a feature adapter to aggregate temporal information over event frames and refine text embeddings to better align with the visual inputs. We evaluate EventCLIP on N-Caltech, N-Cars, and N-ImageNet datasets, achieving state-of-the-art few-shot performance. When fine-tuned on the entire dataset, our method outperforms all existing event classifiers. Moreover, we explore practical applications of EventCLIP including robust event classification and label-free event recognition, where our approach surpasses previous baselines designed specifically for these tasks.",
+      "published": "2023-06-10",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "clip",
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2412.11464",
+      "title": "High-Quality Mask Tuning Matters for Open-Vocabulary Segmentation",
+      "abstract": "Open-vocabulary image segmentation has been advanced through the synergy between mask generators and vision-language models like Contrastive Language-Image Pre-training (CLIP). Previous approaches focus on generating masks while aligning mask features with text embeddings during training. In this paper, we observe that relying on generated low-quality masks can weaken the alignment of vision and language in regional representations. This motivates us to present a new fine-tuning framework, named MaskCLIP++, which uses ground-truth masks instead of generated masks to enhance the mask classification capability of CLIP. Due to the limited diversity of image segmentation datasets with mask annotations, we propose incorporating a consistency alignment principle during fine-tuning, which alleviates categorical bias toward the fine-tuning dataset. After low-cost fine-tuning, MaskCLIP++ significantly improves the mask classification performance on multi-domain datasets. Combining with the mask generator in previous state-of-the-art mask-based open vocabulary segmentation methods, we achieve performance improvements of +1.7, +2.3, +2.1, +3.1, and +0.3 mIoU on the A-847, PC-459, A-150, PC-59, and PAS-20 datasets, respectively. Code is avaliable at https://github.com/HVision-NKU/MaskCLIPpp .",
+      "published": "2024-12-16",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "clip",
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "1711.01458",
+      "title": "DDD17: End-To-End DAVIS Driving Dataset",
+      "abstract": "Event cameras, such as dynamic vision sensors (DVS), and dynamic and active-pixel vision sensors (DAVIS) can supplement other autonomous driving sensors by providing a concurrent stream of standard active pixel sensor (APS) images and DVS temporal contrast events. The APS stream is a sequence of standard grayscale global-shutter image sensor frames. The DVS events represent brightness changes occurring at a particular moment, with a jitter of about a millisecond under most lighting conditions. They have a dynamic range of >120 dB and effective frame rates >1 kHz at data rates comparable to 30 fps (frames/second) image sensors. To overcome some of the limitations of current image acquisition technology, we investigate in this work the use of the combined DVS and APS streams in end-to-end driving applications. The dataset DDD17 accompanying this paper is the first open dataset of annotated DAVIS driving recordings. DDD17 has over 12 h of a 346x260 pixel DAVIS sensor recording highway and city driving in daytime, evening, night, dry and wet weather conditions, along with vehicle speed, GPS position, driver steering, throttle, and brake captured from the car's on-board diagnostics interface. As an example application, we performed a preliminary end-to-end learning study of using a convolutional neural network that is trained to predict the instantaneous steering angle from DVS and APS visual data.",
+      "published": "2017-06-06",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2010.11929",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "abstract": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place. We show that this reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks. When pre-trained on large amounts of data and transferred to multiple mid-sized or small image recognition benchmarks (ImageNet, CIFAR-100, VTAB, etc.), Vision Transformer (ViT) attains excellent results compared to state-of-the-art convolutional networks while requiring substantially fewer computational resources to train.",
+      "published": "2020-10-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2508.12813",
+      "title": "SIS-Challenge: Event-Based Spatio-Temporal Instance Segmentation Challenge at the CVPR 2025 Event-Based Vision Workshop",
+      "abstract": "We present an overview of the Spatio-temporal Instance Segmentation (SIS) challenge held in conjunction with the CVPR 2025 Event-based Vision Workshop. The task is to predict accurate pixel-level segmentation masks of defined object classes from spatio-temporally aligned event camera and grayscale camera data. We provide an overview of the task, dataset, challenge details and results. Furthermore, we describe the methods used by the top-5 ranking teams in the challenge. More resources and code of the participants' methods are available here: https://github.com/tubrip/MouseSIS/blob/main/docs/challengeesults.md",
+      "published": "2025-08-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "1412.6980",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "abstract": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters. The method is also appropriate for non-stationary objectives and problems with very noisy and/or sparse gradients. The hyper-parameters have intuitive interpretations and typically require little tuning. Some connections to related algorithms, on which Adam was inspired, are discussed. We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework. Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods. Finally, we discuss AdaMax, a variant of Adam based on the infinity norm.",
+      "published": "2014-12-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2404.02157",
+      "title": "Segment Any 3D Object with Language",
+      "abstract": "In this paper, we investigate Open-Vocabulary 3D Instance Segmentation (OV-3DIS) with free-form language instructions. Earlier works that rely on only annotated base categories for training suffer from limited generalization to unseen novel categories. Recent works mitigate poor generalizability to novel categories by generating class-agnostic masks or projecting generalized masks from 2D to 3D, but disregard semantic or geometry information, leading to sub-optimal performance. Instead, generating generalizable but semantic-related masks directly from 3D point clouds would result in superior outcomes. In this paper, we introduce Segment any 3D Object with LanguagE (SOLE), which is a semantic and geometric-aware visual-language learning framework with strong generalizability by generating semantic-related masks directly from 3D point clouds. Specifically, we propose a multimodal fusion network to incorporate multimodal semantics in both backbone and decoder. In addition, to align the 3D segmentation model with various language instructions and enhance the mask quality, we introduce three types of multimodal associations as supervision. Our SOLE outperforms previous methods by a large margin on ScanNetv2, ScanNet200, and Replica benchmarks, and the results are even close to the fully-supervised counterpart despite the absence of class annotations in the training. Furthermore, extensive qualitative results demonstrate the versatility of our SOLE to language instructions.",
+      "published": "2024-04-02",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2307.04767",
+      "title": "Semantic-SAM: Segment and Recognize Anything at Any Granularity",
+      "abstract": "In this paper, we introduce Semantic-SAM, a universal image segmentation model to enable segment and recognize anything at any desired granularity. Our model offers two key advantages: semantic-awareness and granularity-abundance. To achieve semantic-awareness, we consolidate multiple datasets across three granularities and introduce decoupled classification for objects and parts. This allows our model to capture rich semantic information. For the multi-granularity capability, we propose a multi-choice learning scheme during training, enabling each click to generate masks at multiple levels that correspond to multiple ground-truth masks. Notably, this work represents the first attempt to jointly train a model on SA-1B, generic, and part segmentation datasets. Experimental results and visualizations demonstrate that our model successfully achieves semantic-awareness and granularity-abundance. Furthermore, combining SA-1B training with other segmentation tasks, such as panoptic and part segmentation, leads to performance improvements. We will provide code and a demo for further exploration and evaluation.",
+      "published": "2023-07-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "1802.03426",
+      "title": "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+      "abstract": "UMAP (Uniform Manifold Approximation and Projection) is a novel manifold learning technique for dimension reduction. UMAP is constructed from a theoretical framework based in Riemannian geometry and algebraic topology. The result is a practical scalable algorithm that applies to real world data. The UMAP algorithm is competitive with t-SNE for visualization quality, and arguably preserves more of the global structure with superior run time performance. Furthermore, UMAP has no computational restrictions on embedding dimension, making it viable as a general purpose dimension reduction technique for machine learning.",
+      "published": "2018-02-09",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2211.11010",
+      "title": "Revisiting Color-Event based Tracking: A Unified Network, Dataset, and Metric",
+      "abstract": "Combining the Color and Event cameras (also called Dynamic Vision Sensors, DVS) for robust object tracking is a newly emerging research topic in recent years. Existing color-event tracking framework usually contains multiple scattered modules which may lead to low efficiency and high computational complexity, including feature extraction, fusion, matching, interactive learning, etc. In this paper, we propose a single-stage backbone network for Color-Event Unified Tracking (CEUTrack), which achieves the above functions simultaneously. Given the event points and RGB frames, we first transform the points into voxels and crop the template and search regions for both modalities, respectively. Then, these regions are projected into tokens and parallelly fed into the unified Transformer backbone network. The output features will be fed into a tracking head for target object localization. Our proposed CEUTrack is simple, effective, and efficient, which achieves over 75 FPS and new SOTA performance. To better validate the effectiveness of our model and address the data deficiency of this task, we also propose a generic and large-scale benchmark dataset for color-event tracking, termed COESOT, which contains 90 categories and 1354 video sequences. Additionally, a new evaluation metric named BOC is proposed in our evaluation toolkit to evaluate the prominence with respect to the baseline methods. We hope the newly proposed method, dataset, and evaluation metric provide a better platform for color-event-based tracking. The dataset, toolkit, and source code will be released on: \\url{https://github.com/Event-AHU/COESOT}.",
+      "published": "2022-11-20",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2302.13971",
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "abstract": "We introduce LLaMA, a collection of foundation language models ranging from 7B to 65B parameters. We train our models on trillions of tokens, and show that it is possible to train state-of-the-art models using publicly available datasets exclusively, without resorting to proprietary and inaccessible datasets. In particular, LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. We release all our models to the research community.",
+      "published": "2023-02-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    }
+  ],
+  "excluded_later": [
+    {
+      "arxiv_id": "2512.12622",
+      "title": "D3D-VLP: Dynamic 3D Vision-Language-Planning Model for Embodied Grounding and Navigation",
+      "published": "2025-12-14",
+      "source": "cited"
+    }
+  ],
   "claims": {
     "stem": "9",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "We introduce SEAL, the first Semantic-aware Segment Any Events framework that addresses Open-Vocabulary Event Instance Segmentation (OV-EIS).",
-        "claim": "SEAL is the first framework to address the Open-Vocabulary Event Instance Segmentation (OV-EIS) task.",
+        "quote": "We introduce SEAL, the first Semantic-aware Segment Any Events framework that addresses Open-Vocabulary Event Instance Segmentation (OV-EIS). Given the visual prompt, our model presents a unified framework to support both event segmentation and open-vocabulary mask classification at multiple levels of granularity, including instance-level and part-level.",
+        "source_hint": "Abstract",
+        "claim": "SEAL is the first framework to address Open-Vocabulary Event Instance Segmentation (OV-EIS), performing both event instance segmentation and open-vocabulary mask classification at multiple semantic granularities (instance-level and part-level) within a single unified model.",
+        "core_mechanism": "A unified architecture that jointly performs event-based instance mask generation (adapted from SAM) and open-vocabulary mask classification — enabling a single model to segment and name event instances at both object and part granularities, rather than treating semantic segmentation and instance segmentation as separate tasks or being limited to a single granularity level.",
+        "claimed_gain": "First-of-its-kind capability: open-vocabulary instance segmentation on event data across multiple levels of semantic granularity, supporting free-form language queries.",
         "claim_type": "task",
         "strength": "first",
-        "setting": "Open-vocabulary instance segmentation on event camera data; any prior work claiming OV-EIS would refute this.",
+        "setting": "Open-Vocabulary Event Instance Segmentation (OV-EIS) on event camera streams; annotation-free training regime; supports noun-level and sentence-level language queries; instance-level and part-level mask granularities.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "To the best of our knowledge, this work represents the first attempt to address OV-EIS that supports free-form of language queries including noun-level and sentence-level expressions.",
-        "claim": "First to support free-form language queries (both noun-level and sentence-level) for event instance segmentation.",
-        "claim_type": "task",
+        "quote": "We propose a novel multimodal learning framework named as MHSG, and a light-weight multimodal fusion network to effectively learn open-vocabulary capabilities.",
+        "source_hint": "Introduction (contributions bullet list)",
+        "claim": "MHSG (Multimodal Hierarchical Semantic Guidance) is a novel multimodal learning framework that, together with a lightweight Multimodal Fusion Network, enables an event-based model to acquire open-vocabulary recognition capabilities.",
+        "core_mechanism": "MHSG learns semantic-rich event representations across multiple granularities by exploiting vision-language model (CLIP) knowledge, implemented via a three-component Multimodal Fusion Network: (1) a Backbone Feature Enhancer that injects language-derived semantic priors into event-domain features, (2) a Spatial Encoding module that incorporates spatial priors from a foundation image segmentation model (SAM), and (3) a Mask Feature Enhancer that refines both semantic and spatial priors in the learned event features for open-vocabulary classification.",
+        "claimed_gain": "Enables open-vocabulary semantic recognition on event instance masks with a parameter-efficient architecture and fast inference.",
+        "claim_type": "method",
         "strength": "first",
-        "setting": "Event instance segmentation with free-form language queries at both noun and sentence granularity; closed-vocabulary or semantic-only methods do not refute.",
+        "setting": "OV-EIS on event streams; annotation-free training using paired event-image data and pretrained CLIP/SAM; parameter-efficient design targeting low-power event-camera deployment.",
         "quote_verified": true
       },
       {
         "claim_id": "C03",
-        "quote": "our model presents a unified framework to support both event segmentation and open-vocabulary mask classification at multiple levels of granularity, including instance-level and part-level.",
-        "claim": "A unified framework that jointly performs event segmentation and open-vocabulary mask classification at both instance-level and part-level granularity.",
-        "claim_type": "method",
-        "strength": "unification",
-        "setting": "Event-based segmentation; prior works handle either class-agnostic segmentation or semantic segmentation but not both instance-level and part-level open-vocabulary classification in one model.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "We propose a novel multimodal learning framework named as MHSG, and a light-weight multimodal fusion network to effectively learn open-vocabulary capabilities.",
-        "claim": "The Multimodal Hierarchical Semantic Guidance (MHSG) framework and its accompanying light-weight multimodal fusion network are novel architectures for learning open-vocabulary event representations.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Open-vocabulary learning for event data; the MHSG exploits vision-language foundation model knowledge across multiple granularity levels with a parameter-efficient fusion network.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
         "quote": "To enable thorough evaluation on OV-EIS, we curate four benchmarks that cover label granularity from coarse to fine class configurations and semantic granularity from instance-level to part-level understanding.",
-        "claim": "Four new curated benchmarks for OV-EIS evaluation, spanning coarse-to-fine label granularity and instance-level to part-level semantic granularity.",
+        "source_hint": "Abstract",
+        "claim": "Four curated benchmarks are introduced for OV-EIS, spanning coarse-to-fine label granularity and instance-level to part-level semantic granularity, filling the absence of multi-semantic EIS evaluation datasets.",
+        "core_mechanism": "A benchmark suite that systematically varies two axes — label granularity (coarse vs. fine-grained class sets) and semantic granularity (instance-level vs. part-level segmentation targets) — to test open-vocabulary event instance segmentation across a spectrum of difficulty, unlike prior event segmentation benchmarks that use a single class or only semantic-level labels.",
+        "claimed_gain": "Enables thorough and standardized evaluation of OV-EIS models under diverse settings, exposing robustness across label and semantic granularities.",
         "claim_type": "resource",
         "strength": "first",
-        "setting": "Benchmarks for open-vocabulary event instance segmentation; prior event segmentation benchmarks are either closed-set, single-class, or semantic-only.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C06",
-        "quote": "In the Appendix, we further present a simple variant of our SEAL achieving generic spatiotemporal OV-EIS that does not require any visual prompts from users in the inference.",
-        "claim": "A variant of SEAL that performs generic spatiotemporal OV-EIS without requiring user-provided visual prompts at inference time.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Open-vocabulary event instance segmentation; the variant removes the visual prompt requirement, enabling fully automatic spatiotemporal segmentation.",
+        "setting": "OV-EIS evaluation; event camera data; benchmarks span coarse-to-fine class vocabularies and instance-to-part segmentation targets.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Extensive experiments show that our SEAL largely outperforms proposed baselines in terms of performance and inference speed with a parameter-efficient architecture. (Abstract)",
+      "Quantitative results show that our SEAL significantly outperforms the proposed baselines across all evaluation settings and exhibits the highest efficiency in terms of inference time with efficient parameter size (cf. Fig. 1c). (Introduction)",
+      "our SEAL achieves the best results in terms of effectiveness and efficiency. (Introduction contributions)"
+    ],
     "claims_nothing_new": false,
-    "n_claims": 6,
+    "n_claims": 3,
     "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "98adbe7374e7d179"
+    "prompt_version": "claims_v2",
+    "input_hash": "1da335ff3f107530"
   },
   "verdicts": {
     "stem": "9",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The claim asserts SEAL is the first to address Open-Vocabulary Event Instance Segmentation (OV-EIS). I examined all 15 candidates. P06 (SIS-Challenge) covers event-based spatio-temporal instance segmentation but with 'defined object classes' — i.e., closed-vocabulary. P10 (EventVL) is an event-based MLLM for semantic understanding but not instance segmentation. P11 (EventCLIP) does zero-shot event-based object recognition, not segmentation. P07 (SOLE) does OV-3DIS on point clouds, not event data. No candidate proposes or addresses the OV-EIS task; the pool lacks any work at the intersection of open-vocabulary segmentation and event cameras.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P04",
+            "candidate_quote": "We introduce EventCLIP, a novel approach that utilizes CLIP for zero-shot and few-shot event-based object recognition. We first generalize CLIP's image encoder to event data by converting raw events to 2D grid-based representations.",
+            "does_what": "Adapts CLIP for zero-shot/few-shot event-based object recognition (classification), not segmentation.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P08",
+            "candidate_quote": "The task is to predict accurate pixel-level segmentation masks of defined object classes from spatio-temporally aligned event camera and grayscale camera data.",
+            "does_what": "Event-based spatio-temporal instance segmentation on a predefined closed set of classes; not open-vocabulary and not multi-granularity (no part-level).",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P11",
+            "candidate_quote": "Semantic-SAM, a universal image segmentation model to enable segment and recognize anything at any desired granularity. Our model offers two key advantages: semantic-awareness and granularity-abundance. ... we consolidate multiple datasets across three granularities and introduce decoupled classification for objects and parts.",
+            "does_what": "Universal image (RGB) segmentation at multiple granularities with open-vocabulary recognition; conceptually similar multi-granularity unified design but operates on standard images, not event streams.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate in the pool performs Open-Vocabulary Event Instance Segmentation (OV-EIS). P04 does event-based open-vocabulary classification but not segmentation. P08 does event-based instance segmentation but closed-vocabulary and single-granularity. P11 does multi-granularity open-vocabulary segmentation but on RGB images, not event streams. No single candidate combines event modality + instance segmentation + open-vocabulary + multi-granularity. The evidence gate cannot be met because no candidate shares the same task definition (OV-EIS). Per the rules, an empty gate situation forces 'unclear' rather than 'supported' — the pool simply lacks directly comparable prior work, so we cannot positively confirm novelty.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim is about supporting free-form language queries (noun-level and sentence-level) specifically for event instance segmentation. P10 (EventVL) is the closest candidate — a generative event-based MLLM that could in principle accept language queries — but its abstract describes semantic understanding, not instance segmentation. P11 (EventCLIP) uses CLIP for zero-shot event recognition but is classification-only. P07 (SOLE) does free-form language for 3D instance segmentation but on point clouds, not event data. No candidate combines free-form language queries with event instance segmentation.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P04",
+            "candidate_quote": "We introduce EventCLIP, a novel approach that utilizes CLIP for zero-shot and few-shot event-based object recognition. ... we propose a feature adapter to aggregate temporal information over event frames.",
+            "does_what": "Uses CLIP for event-based zero-shot recognition via a feature adapter; does not incorporate SAM, does not use a three-component multimodal fusion architecture, and targets classification rather than segmentation.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "EventVL, the first generative event-based MLLM (Multimodal Large Language Model) framework for explicit semantic understanding. ... we first annotate a large event-image/video-text dataset, containing almost 1.4 million high-quality pairs of data.",
+            "does_what": "A generative multimodal LLM for event understanding; uses a generative paradigm rather than the CLIP+SAM distillation approach of MHSG and does not target instance segmentation.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "Mask-Adapter extracts semantic activation maps ... to address these challenges in open-vocabulary segmentation.",
+            "does_what": "Improves mask-pooling for open-vocabulary segmentation on images; not event-based and does not address event-specific representation learning or the CLIP+SAM fusion design.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "MHSG's core mechanism is a three-component Multimodal Fusion Network that jointly distills CLIP and SAM knowledge into event-domain features for open-vocabulary segmentation. P04 uses CLIP for event data but only for classification, with no SAM component and no three-part fusion design. P01 is a generative MLLM for events, architecturally unrelated. P02 is image-based. No candidate matches the OV-EIS task definition, so the comparability gate is not met. The pool contains no directly comparable work, making positive confirmation of novelty impossible — hence 'unclear'.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "This claim is about a unified framework for event segmentation with open-vocabulary mask classification at both instance-level and part-level. P12 (Semantic-SAM) does multi-granularity segmentation and recognition on RGB images, but not on event data — the modality mismatch is fundamental. P06 addresses event instance segmentation but is closed-vocabulary and doesn't include part-level granularity. No candidate jointly does instance-level and part-level open-vocabulary classification on event data in a single model.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P06",
+            "candidate_quote": "Event cameras, such as dynamic vision sensors (DVS), and dynamic and active-pixel vision sensors (DAVIS) can supplement other autonomous driving sensors by providing a concurrent stream of standard active pixel sensor (APS) images and DVS temporal contrast events.",
+            "does_what": "Introduces the DDD17 dataset — raw event+image driving data with no instance segmentation or part-level annotations, and certainly no open-vocabulary benchmark structure.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P08",
+            "candidate_quote": "The task is to predict accurate pixel-level segmentation masks of defined object classes from spatio-temporally aligned event camera and grayscale camera data. We provide an overview of the task, dataset, challenge details and results.",
+            "does_what": "Presents a challenge benchmark for event-based spatio-temporal instance segmentation on a fixed, predefined class set — single granularity (instance-level only), closed vocabulary.",
+            "task_match": "no",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C03 claims four new benchmarks that systematically vary label granularity (coarse vs. fine) and semantic granularity (instance vs. part) for OV-EIS. P06 is the raw DDD17 recording — not a segmentation benchmark at all. P08 is a closed-set event instance segmentation challenge, lacking both open-vocabulary scope and part-level granularity. Neither candidate provides a multi-granularity OV-EIS benchmark. However, the pool contains only two dataset-adjacent candidates and is thin for evaluating dataset novelty claims. No candidate shares the OV-EIS task definition, so the gate is not met; positive confirmation of novelty cannot be made from this pool.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "EventVL is an event-based multimodal LLM for general semantic understanding, not an OV-EIS framework; different task (generative VLM vs. instance segmentation)."
       },
       {
-        "claim_id": "C04",
-        "reasoning": "This is a specific architectural claim about MHSG and its lightweight multimodal fusion network for open-vocabulary event representations. The closest candidates are P11 (EventCLIP) and P10 (EventVL). EventCLIP adapts CLIP to event data via a feature adapter for object recognition — it shares the general idea of leveraging VLMs for events, but targets classification, not segmentation, and uses a single-level adaptation rather than hierarchical multi-granularity guidance. EventVL is a generative MLLM for events but does not describe hierarchical semantic guidance or a parameter-efficient fusion network. Neither anticipates the specific MHSG architecture in a matched segmentation setting.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P02",
+        "why_not_comparable": "Mask-Adapter addresses open-vocabulary segmentation on RGB images, not event streams; different modality and task setting."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "The claim is about four new curated benchmarks for OV-EIS evaluation. P06 (SIS-Challenge) provides an event-based instance segmentation benchmark, but it is closed-vocabulary ('defined object classes'). P02 (DDD17) is an autonomous driving dataset with DAVIS sensor data, not an OV-EIS benchmark. No candidate offers open-vocabulary event instance segmentation benchmarks spanning coarse-to-fine and instance-to-part granularity.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P05",
+        "why_not_comparable": "MaskCLIP++ is an image-based open-vocabulary segmentation fine-tuning framework; different modality, not event-based."
       },
       {
-        "claim_id": "C06",
-        "reasoning": "The claim describes a SEAL variant for fully automatic spatiotemporal OV-EIS without user-provided visual prompts. Since no candidate in the pool addresses OV-EIS at all (see C01), there is naturally no candidate that explores prompt-free variants of OV-EIS. P06's challenge may involve spatiotemporal instance segmentation but is closed-vocabulary and prompt-based methods aren't discussed in the abstract. No match.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P10",
+        "why_not_comparable": "SOLE targets Open-Vocabulary 3D Instance Segmentation on point clouds; different modality (3D vs. event streams)."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Semantic-SAM does multi-granularity open-vocabulary segmentation on RGB images; different modality, though the multi-granularity unified-model concept is topically related."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "CEUTrack addresses color-event object tracking, not segmentation; different task entirely."
+      },
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "Dynam3D targets Vision-and-Language Navigation with 3D tokens; unrelated task and modality."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "ViT is a general image recognition architecture; not event-based, not segmentation, not open-vocabulary."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Adam is a general-purpose optimizer; not a method for event understanding or segmentation."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "UMAP is a dimensionality reduction technique; unrelated to event segmentation."
+      },
+      {
+        "candidate_id": "P14",
+        "why_not_comparable": "LLaMA is a foundation language model; unrelated to event vision or segmentation."
       }
     ],
     "pool_adequacy": "thin",
@@ -130,27 +459,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 6,
+    "n_claims": 3,
     "counts": {
-      "novel": 6,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 6,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
-    "n_candidates": 15
+    "n_candidates": 14
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

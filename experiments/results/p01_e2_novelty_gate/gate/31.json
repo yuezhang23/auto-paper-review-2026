@@ -1,133 +1,396 @@
 {
   "stem": "31",
   "title": "Captain Cinema: Towards Short Movie Generation",
+  "setting": {
+    "task": "Given a text storyline or narrative, generate a coherent short movie consisting of multiple shots with consistent characters, scenes, and motion dynamics. The system takes interleaved text-keyframe pairs as conditioning and produces long-form video output.",
+    "datasets": [
+      "VBench-2.0",
+      "Custom long-context stress test (8–48 interleaved pairs)"
+    ],
+    "primary_metric": "Aesthetic Quality",
+    "other_metrics": [
+      "Visual Quality",
+      "Temporal Consistency",
+      "Dynamic",
+      "Semantic Text Alignment",
+      "User Study Quality Score",
+      "User Study Semantic Score",
+      "Character Consistency (Gemini-rated)",
+      "Scene Consistency (Gemini-rated)",
+      "Visual Quality (Gemini-rated)",
+      "Aesthetic (Gemini-rated)",
+      "Diversity (Gemini-rated)",
+      "Narrative Coherence (Gemini-rated)",
+      "Identity Consistency (VBench-2.0)"
+    ],
+    "baselines": [
+      {
+        "name": "IC-LoRA",
+        "citation": "(Huang et al., 2024a)",
+        "role": "compared_against"
+      },
+      {
+        "name": "LCT",
+        "citation": "(Guo et al., 2025)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Ours (w/o MF-FT)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Ours (w/ G.Mem)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "IC-LoRA",
+      "LCT"
+    ],
+    "evidence_quote": "We follow VBench-2.0 (Zheng et al., 2025) to evaluate visual and temporal aspects, and follow the LCT (Guo et al., 2025) protocol for assessing text-semantic alignment. A user study is conducted using a 4-point scale—Very Good, Good, Poor, and Very Poor—focusing on semantic alignment and overall visual quality. As few works target long-video generation, we primarily compare against two closely related baselines: LCT and IC-LoRA (Huang et al., 2024a) combined with I2V (Seaweed et al., 2025).",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 15,
     "n_kept": 15,
     "n_cited": 15,
     "n_retrieved": 0,
+    "n_baselines": 2,
+    "n_baselines_found": 2,
+    "n_baselines_sought": 4,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2503.10589",
+      "title": "Long Context Tuning for Video Generation",
+      "abstract": "Recent advances in video generation can produce realistic, minute-long single-shot videos with scalable diffusion transformers. However, real-world narrative videos require multi-shot scenes with visual and dynamic consistency across shots. In this work, we introduce Long Context Tuning (LCT), a training paradigm that expands the context window of pre-trained single-shot video diffusion models to learn scene-level consistency directly from data. Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation without additional parameters. Models with bidirectional attention after LCT can further be fine-tuned with context-causal attention, facilitating auto-regressive generation with efficient KV-cache. Experiments demonstrate single-shot models after LCT can produce coherent multi-shot scenes and exhibit emerging capabilities, including compositional generation and interactive shot extension, paving the way for more practical visual content creation. See https://guoyww.github.io/projects/long-context-video/ for more details.",
+      "published": "2025-03-13",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "lct",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2410.23775",
+      "title": "In-Context LoRA for Diffusion Transformers",
+      "abstract": "Recent research arXiv:2410.15027 has explored the use of diffusion transformers (DiTs) for task-agnostic image generation by simply concatenating attention tokens across images. However, despite substantial computational resources, the fidelity of the generated images remains suboptimal. In this study, we reevaluate and streamline this framework by hypothesizing that text-to-image DiTs inherently possess in-context generation capabilities, requiring only minimal tuning to activate them. Through diverse task experiments, we qualitatively demonstrate that existing text-to-image DiTs can effectively perform in-context generation without any tuning. Building on this insight, we propose a remarkably simple pipeline to leverage the in-context abilities of DiTs: (1) concatenate images instead of tokens, (2) perform joint captioning of multiple images, and (3) apply task-specific LoRA tuning using small datasets (e.g., 20~100 samples) instead of full-parameter tuning with large datasets. We name our models In-Context LoRA (IC-LoRA). This approach requires no modifications to the original DiT models, only changes to the training data. Remarkably, our pipeline generates high-fidelity image sets that better adhere to prompts. While task-specific in terms of tuning data, our framework remains task-agnostic in architecture and pipeline, offering a powerful tool for the community and providing valuable insights for further research on product-level task-agnostic generation systems. We release our code, data, and models at https://github.com/ali-vilab/In-Context-LoRA",
+      "published": "2024-10-31",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "ic-lora",
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2406.04277",
+      "title": "VideoTetris: Towards Compositional Text-to-Video Generation",
+      "abstract": "Diffusion models have demonstrated great success in text-to-video (T2V) generation. However, existing methods may face challenges when handling complex (long) video generation scenarios that involve multiple objects or dynamic changes in object numbers. To address these limitations, we propose VideoTetris, a novel framework that enables compositional T2V generation. Specifically, we propose spatio-temporal compositional diffusion to precisely follow complex textual semantics by manipulating and composing the attention maps of denoising networks spatially and temporally. Moreover, we propose an enhanced video data preprocessing to enhance the training data regarding motion dynamics and prompt understanding, equipped with a new reference frame attention mechanism to improve the consistency of auto-regressive video generation. Extensive experiments demonstrate that our VideoTetris achieves impressive qualitative and quantitative results in compositional T2V generation. Code is available at: https://github.com/YangLing0818/VideoTetris",
+      "published": "2024-06-06",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2503.11513",
+      "title": "HiTVideo: Hierarchical Tokenizers for Enhancing Text-to-Video Generation with Autoregressive Large Language Models",
+      "abstract": "Text-to-video generation poses significant challenges due to the inherent complexity of video data, which spans both temporal and spatial dimensions. It introduces additional redundancy, abrupt variations, and a domain gap between language and vision tokens while generation. Addressing these challenges requires an effective video tokenizer that can efficiently encode video data while preserving essential semantic and spatiotemporal information, serving as a critical bridge between text and vision. Inspired by the observation in VQ-VAE-2 and workflows of traditional animation, we propose HiTVideo for text-to-video generation with hierarchical tokenizers. It utilizes a 3D causal VAE with a multi-layer discrete token framework, encoding video content into hierarchically structured codebooks. Higher layers capture semantic information with higher compression, while lower layers focus on fine-grained spatiotemporal details, striking a balance between compression efficiency and reconstruction quality. Our approach efficiently encodes longer video sequences (e.g., 8 seconds, 64 frames), reducing bits per pixel (bpp) by approximately 70\\% compared to baseline tokenizers, while maintaining competitive reconstruction quality. We explore the trade-offs between compression and reconstruction, while emphasizing the advantages of high-compressed semantic tokens in text-to-video tasks. HiTVideo aims to address the potential limitations of existing video tokenizers in text-to-video generation tasks, striving for higher compression ratios and simplify LLMs modeling under language guidance, offering a scalable and promising framework for advancing text to video generation. Demo page: https://ziqinzhou66.github.io/project/HiTVideo.",
+      "published": "2025-03-14",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2501.06173",
+      "title": "VideoAuteur: Towards Long Narrative Video Generation",
+      "abstract": "Recent video generation models have shown promising results in producing high-quality video clips lasting several seconds. However, these models face challenges in generating long sequences that convey clear and informative events, limiting their ability to support coherent narrations. In this paper, we present a large-scale cooking video dataset designed to advance long-form narrative generation in the cooking domain. We validate the quality of our proposed dataset in terms of visual fidelity and textual caption accuracy using state-of-the-art Vision-Language Models (VLMs) and video generation models, respectively. We further introduce a Long Narrative Video Director to enhance both visual and semantic coherence in generated videos and emphasize the role of aligning visual embeddings to achieve improved overall video quality. Our method demonstrates substantial improvements in generating visually detailed and semantically aligned keyframes, supported by finetuning techniques that integrate text and image embeddings within the video generation process. Project page: https://videoauteur.github.io/",
+      "published": "2025-01-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2312.11805",
+      "title": "Gemini: A Family of Highly Capable Multimodal Models",
+      "abstract": "This report introduces a new family of multimodal models, Gemini, that exhibit remarkable capabilities across image, audio, video, and text understanding. The Gemini family consists of Ultra, Pro, and Nano sizes, suitable for applications ranging from complex reasoning tasks to on-device memory-constrained use-cases. Evaluation on a broad range of benchmarks shows that our most-capable Gemini Ultra model advances the state of the art in 30 of 32 of these benchmarks - notably being the first model to achieve human-expert performance on the well-studied exam benchmark MMLU, and improving the state of the art in every one of the 20 multimodal benchmarks we examined. We believe that the new capabilities of the Gemini family in cross-modal reasoning and language understanding will enable a wide variety of use cases. We discuss our approach toward post-training and deploying Gemini models responsibly to users through services including Gemini, Gemini Advanced, Google AI Studio, and Cloud Vertex AI.",
+      "published": "2023-12-19",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2407.08683",
+      "title": "SEED-Story: Multimodal Long Story Generation with Large Language Model",
+      "abstract": "With the remarkable advancements in image generation and open-form text generation, the creation of interleaved image-text content has become an increasingly intriguing field. Multimodal story generation, characterized by producing narrative texts and vivid images in an interleaved manner, has emerged as a valuable and practical task with broad applications. However, this task poses significant challenges, as it necessitates the comprehension of the complex interplay between texts and images, and the ability to generate long sequences of coherent, contextually relevant texts and visuals. In this work, we propose SEED-Story, a novel method that leverages a Multimodal Large Language Model (MLLM) to generate extended multimodal stories. Our model, built upon the powerful comprehension capability of MLLM, predicts text tokens as well as visual tokens, which are subsequently processed with an adapted visual de-tokenizer to produce images with consistent characters and styles. We further propose multimodal attention sink mechanism to enable the generation of stories with up to 25 sequences (only 10 for training) in a highly efficient autoregressive manner. Additionally, we present a large-scale and high-resolution dataset named StoryStream for training our model and quantitatively evaluating the task of multimodal story generation in various aspects.",
+      "published": "2024-07-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2504.08685",
+      "title": "Seaweed-7B: Cost-Effective Training of Video Generation Foundation Model",
+      "abstract": "This technical report presents a cost-efficient strategy for training a video generation foundation model. We present a mid-sized research model with approximately 7 billion parameters (7B) called Seaweed-7B trained from scratch using 665,000 H100 GPU hours. Despite being trained with moderate computational resources, Seaweed-7B demonstrates highly competitive performance compared to contemporary video generation models of much larger size. Design choices are especially crucial in a resource-constrained setting. This technical report highlights the key design decisions that enhance the performance of the medium-sized diffusion model. Empirically, we make two observations: (1) Seaweed-7B achieves performance comparable to, or even surpasses, larger models trained on substantially greater GPU resources, and (2) our model, which exhibits strong generalization ability, can be effectively adapted across a wide range of downstream applications either by lightweight fine-tuning or continue training. See the project page at https://seaweed.video/",
+      "published": "2025-04-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2307.06940",
+      "title": "Animate-A-Story: Storytelling with Retrieval-Augmented Video Generation",
+      "abstract": "Generating videos for visual storytelling can be a tedious and complex process that typically requires either live-action filming or graphics animation rendering. To bypass these challenges, our key idea is to utilize the abundance of existing video clips and synthesize a coherent storytelling video by customizing their appearances. We achieve this by developing a framework comprised of two functional modules: (i) Motion Structure Retrieval, which provides video candidates with desired scene or motion context described by query texts, and (ii) Structure-Guided Text-to-Video Synthesis, which generates plot-aligned videos under the guidance of motion structure and text prompts. For the first module, we leverage an off-the-shelf video retrieval system and extract video depths as motion structure. For the second module, we propose a controllable video generation model that offers flexible controls over structure and characters. The videos are synthesized by following the structural guidance and appearance instruction. To ensure visual consistency across clips, we propose an effective concept personalization approach, which allows the specification of the desired character identities through text prompts. Extensive experiments demonstrate that our approach exhibits significant advantages over various existing baselines.",
+      "published": "2023-07-13",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2503.21755",
+      "title": "VBench-2.0: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness",
+      "abstract": "Video generation has advanced significantly, evolving from producing unrealistic outputs to generating videos that appear visually convincing and temporally coherent. To evaluate these video generative models, benchmarks such as VBench have been developed to assess their faithfulness, measuring factors like per-frame aesthetics, temporal consistency, and basic prompt adherence. However, these aspects mainly represent superficial faithfulness, which focus on whether the video appears visually convincing rather than whether it adheres to real-world principles. While recent models perform increasingly well on these metrics, they still struggle to generate videos that are not just visually plausible but fundamentally realistic. To achieve real \"world models\" through video generation, the next frontier lies in intrinsic faithfulness to ensure that generated videos adhere to physical laws, commonsense reasoning, anatomical correctness, and compositional integrity. Achieving this level of realism is essential for applications such as AI-assisted filmmaking and simulated world modeling. To bridge this gap, we introduce VBench-2.0, a next-generation benchmark designed to automatically evaluate video generative models for their intrinsic faithfulness. VBench-2.0 assesses five key dimensions: Human Fidelity, Controllability, Creativity, Physics, and Commonsense, each further broken down into fine-grained capabilities. Tailored to individual dimensions, our evaluation framework integrates generalists such as SOTA VLMs and LLMs, and specialists, including anomaly detection methods proposed for video generation. We conduct extensive human annotations to ensure evaluation alignment with human judgment. By pushing beyond superficial faithfulness toward intrinsic faithfulness, VBench-2.0 aims to set a new standard for the next generation of video generative models in pursuit of intrinsic faithfulness.",
+      "published": "2025-03-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2302.13971",
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "abstract": "We introduce LLaMA, a collection of foundation language models ranging from 7B to 65B parameters. We train our models on trillions of tokens, and show that it is possible to train state-of-the-art models using publicly available datasets exclusively, without resorting to proprietary and inaccessible datasets. In particular, LLaMA-13B outperforms GPT-3 (175B) on most benchmarks, and LLaMA-65B is competitive with the best models, Chinchilla-70B and PaLM-540B. We release all our models to the research community.",
+      "published": "2023-02-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2501.00103",
+      "title": "LTX-Video: Realtime Video Latent Diffusion",
+      "abstract": "We introduce LTX-Video, a transformer-based latent diffusion model that adopts a holistic approach to video generation by seamlessly integrating the responsibilities of the Video-VAE and the denoising transformer. Unlike existing methods, which treat these components as independent, LTX-Video aims to optimize their interaction for improved efficiency and quality. At its core is a carefully designed Video-VAE that achieves a high compression ratio of 1:192, with spatiotemporal downscaling of 32 x 32 x 8 pixels per token, enabled by relocating the patchifying operation from the transformer's input to the VAE's input. Operating in this highly compressed latent space enables the transformer to efficiently perform full spatiotemporal self-attention, which is essential for generating high-resolution videos with temporal consistency. However, the high compression inherently limits the representation of fine details. To address this, our VAE decoder is tasked with both latent-to-pixel conversion and the final denoising step, producing the clean result directly in pixel space. This approach preserves the ability to generate fine details without incurring the runtime cost of a separate upsampling module. Our model supports diverse use cases, including text-to-video and image-to-video generation, with both capabilities trained simultaneously. It achieves faster-than-real-time generation, producing 5 seconds of 24 fps video at 768x512 resolution in just 2 seconds on an Nvidia H100 GPU, outperforming all existing models of similar scale. The source code and pre-trained models are publicly available, setting a new benchmark for accessible and scalable video generation.",
+      "published": "2024-12-30",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "2405.01434",
+      "title": "StoryDiffusion: Consistent Self-Attention for Long-Range Image and Video Generation",
+      "abstract": "For recent diffusion-based generative models, maintaining consistent content across a series of generated images, especially those containing subjects and complex details, presents a significant challenge. In this paper, we propose a new way of self-attention calculation, termed Consistent Self-Attention, that significantly boosts the consistency between the generated images and augments prevalent pretrained diffusion-based text-to-image models in a zero-shot manner. To extend our method to long-range video generation, we further introduce a novel semantic space temporal motion prediction module, named Semantic Motion Predictor. It is trained to estimate the motion conditions between two provided images in the semantic spaces. This module converts the generated sequence of images into videos with smooth transitions and consistent subjects that are significantly more stable than the modules based on latent spaces only, especially in the context of long video generation. By merging these two novel components, our framework, referred to as StoryDiffusion, can describe a text-based story with consistent images or videos encompassing a rich variety of contents. The proposed StoryDiffusion encompasses pioneering explorations in visual story generation with the presentation of images and videos, which we hope could inspire more research from the aspect of architectural modifications. Our code is made publicly available at https://github.com/HVision-NKU/StoryDiffusion.",
+      "published": "2024-05-02",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2407.16655",
+      "title": "MovieDreamer: Hierarchical Generation for Coherent Long Visual Sequence",
+      "abstract": "Recent advancements in video generation have primarily leveraged diffusion models for short-duration content. However, these approaches often fall short in modeling complex narratives and maintaining character consistency over extended periods, which is essential for long-form video production like movies. We propose MovieDreamer, a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity. Our approach utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into high-quality video frames through diffusion rendering. This method is akin to traditional movie production processes, where complex stories are factorized down into manageable scene capturing. Further, we employ a multimodal script that enriches scene descriptions with detailed character information and visual style, enhancing continuity and character identity across scenes. We present extensive experiments across various movie genres, demonstrating that our approach not only achieves superior visual and narrative quality but also effectively extends the duration of generated content significantly beyond current capabilities. Homepage: https://aim-uofa.github.io/MovieDreamer/.",
+      "published": "2024-07-23",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2503.19325",
+      "title": "Long-Context Autoregressive Video Modeling with Next-Frame Prediction",
+      "abstract": "Long-context video modeling is essential for enabling generative models to function as world simulators, as they must maintain temporal coherence over extended time spans. However, most existing models are trained on short clips, limiting their ability to capture long-range dependencies, even with test-time extrapolation. While training directly on long videos is a natural solution, the rapid growth of vision tokens makes it computationally prohibitive. To support exploring efficient long-context video modeling, we first establish a strong autoregressive baseline called Frame AutoRegressive (FAR). FAR models temporal dependencies between continuous frames, converges faster than video diffusion transformers, and outperforms token-level autoregressive models. Based on this baseline, we observe context redundancy in video autoregression. Nearby frames are critical for maintaining temporal consistency, whereas distant frames primarily serve as context memory. To eliminate this redundancy, we propose the long short-term context modeling using asymmetric patchify kernels, which apply large kernels to distant frames to reduce redundant tokens, and standard kernels to local frames to preserve fine-grained detail. This significantly reduces the training cost of long videos. Our method achieves state-of-the-art results on both short and long video generation, providing an effective baseline for long-context autoregressive video modeling.",
+      "published": "2025-03-25",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "31",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "We present Captain Cinema, a generation framework for short movie generation. Given a detailed textual description of a movie storyline, our approach firstly generates a sequence of keyframes that outline the entire narrative, which ensures long-range coherence in both the storyline and visual appearance (e.g., scenes and characters). We refer to this step as top-down keyframe planning. These keyframes then serve as conditioning signals for a video synthesis model, which supports long context learning, to produce the spatio-temporal dynamics between them. This step is referred to as bottom-up video synthesis.",
-        "claim": "A two-stage framework for short movie generation that first produces a sequence of narrative keyframes (top-down planning) and then interpolates full video conditioned on those keyframes (bottom-up synthesis).",
+        "quote": "Given a detailed textual description of a movie storyline, our approach firstly generates a sequence of keyframes that outline the entire narrative, which ensures long-range coherence in both the storyline and visual appearance (e.g., scenes and characters). We refer to this step as top-down keyframe planning. These keyframes then serve as conditioning signals for a video synthesis model, which supports long context learning, to produce the spatio-temporal dynamics between them. This step is referred to as bottom-up video synthesis.",
+        "source_hint": "Abstract",
+        "claim": "A two-stage framework for short movie generation: (1) top-down interleaved keyframe planning produces a coherent storyboard of keyframes from a textual storyline, then (2) bottom-up video synthesis uses those keyframes as conditioning signals to generate the spatio-temporal dynamics connecting them.",
+        "core_mechanism": "Disentangling long-form movie generation into two stages — first synthesizing a sequence of narrative-outlining keyframes via an interleaved text-to-image model, then conditioning a long-context video diffusion model on those keyframes to generate the video segments between them — so that global narrative and visual coherence are enforced before local motion is filled in.",
+        "claimed_gain": "Long-range coherence in both storyline and visual appearance (scenes, characters) across multi-scene cinematic works exceeding the duration of prior methods.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Short movie generation from textual storyline descriptions, requiring multi-scene narrative coherence and visual consistency across long durations.",
+        "setting": "Short movie generation from detailed textual storyline descriptions; multi-scene, long-form narrative video; MM-DiT (Flux-based) architecture.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "Central to this design is GoldenMem, a memory mechanism that selectively retains and compresses contextual information from past keyframes. By summarizing long histories without exceeding memory budgets, GoldenMem preserves character and scene consistency across multiple scenes with super-long context, enabling scalable generation of multi-scene videos.",
-        "claim": "GoldenMem: a memory mechanism that selectively retains and compresses contextual information from past keyframes to preserve character and scene consistency across multiple scenes under super-long context without exceeding memory budgets.",
+        "quote": "Central to this design is GoldenMem, a memory mechanism that selectively retains and compresses contextual information from past keyframes. […] Inspired by the golden ratio squares with an upper bound area, we propose GoldenMem to compress long context visual frames through golden ratio downsampling with semantic-oriented context selection. […] We store only the current frame at full resolution and encode earlier frames at progressively coarser scales. Let the golden ratio be φ = (1 + √5) / 2 ≈ 1.618 and denote the short side of the newest latent by s₀ (e.g., s₀ = 25). We downsample the i-th previous frame by s_i = ⌊s_{i−1} / φ⌋, i = 1, …, k.",
+        "source_hint": "Introduction ¶3 and §3.2 GoldenMem",
+        "claim": "GoldenMem: a long-context visual memory that compresses past keyframes by progressively downsampling them according to the golden ratio, keeping only the newest frame at full resolution while older frames occupy geometrically shrinking token budgets.",
+        "core_mechanism": "Recursive golden-ratio downsampling of the i-th previous keyframe latent: s_i = ⌊s_{i−1} / φ⌋ with φ ≈ 1.618, so that the token budget stays bounded while earlier frames are retained at coarser scales. Combined with semantic-oriented selection of which frames to retain.",
+        "claimed_gain": "Preserves character and scene consistency across multiple scenes with super-long context without exceeding memory budgets, enabling scalable multi-scene generation.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Long-context video generation for multi-scene cinematic works, where memory mechanisms must handle super-long keyframe histories while preserving character identity and scene appearance.",
-        "quote_verified": true
+        "setting": "Interleaved keyframe generation for movie-length visual contexts; MM-DiT (Flux 1.Dev) backbone.",
+        "quote_verified": false
       },
       {
         "claim_id": "C03",
-        "quote": "To support stable and efficient generation of multi-scene long narrative cinematic works, we introduce an interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT), specifically adapted for long-context video data.",
-        "claim": "An interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) adapted to long-context video data for multi-scene cinematic generation.",
+        "quote": "To support stable and efficient generation of multi-scene long narrative cinematic works, we introduce an interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT), specifically adapted for long-context video data. […] Hybrid Attention Masking with MM-DiT. […] Local (double-stream) blocks. Each of the first D blocks uses a block-diagonal mask M_local = diag(M₁, …, M_P); such that z_i attends only to itself. Global (single-stream) blocks. Their outputs are concatenated Z = [z₁‖ … ‖ z_P] and passed to the next S blocks. A full mask M_global ≡ 0 enables bi-directional inter-pair attention during training; swapping it for an upper-triangular mask yields causal, auto-regressive generation.",
+        "source_hint": "Abstract and §3.2 Hybrid Attention Masking",
+        "claim": "An interleaved training strategy for MM-DiT that uses hybrid attention masking: block-diagonal (local) masks in early double-stream blocks so each image–text pair attends only to itself, followed by full bidirectional (global) masks in later single-stream blocks to aggregate cross-pair context.",
+        "core_mechanism": "Splitting MM-DiT blocks into D double-stream blocks with block-diagonal masks (each of P image–text pairs attends only within itself) followed by S single-stream blocks with full attention across all concatenated pairs. At inference, the global mask is swapped to upper-triangular for causal autoregressive generation.",
+        "claimed_gain": "Stable and efficient fine-tuning on large-scale long-form cinematic datasets while achieving coherent interleaved multi-shot keyframe generation.",
         "claim_type": "method",
         "strength": "improvement",
-        "setting": "Training MM-DiT-based video generation models on long-context, multi-scene cinematic video data, where prior training strategies lack stability and efficiency at such context lengths.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C04",
-        "quote": "Although Diffusion Forcing (Chen et al., 2024a), LTX-Video (HaCohen et al., 2024a) and Pusa (Liu & Liu, 2025) support multi-keyframe conditioning, they remain confined to single-shot scenarios. By contrast, our approach addresses multi-shot interleaved conditioning, explicitly modeling cross-shot coherence for long-form video generation.",
-        "claim": "Multi-shot interleaved conditioning for video generation — explicitly modeling cross-shot coherence, going beyond prior work that supports only single-shot multi-keyframe conditioning.",
-        "claim_type": "method",
-        "strength": "first",
-        "setting": "Video generation conditioned on interleaved keyframes spanning multiple shots; prior methods (Diffusion Forcing, LTX-Video, Pusa) only handle single-shot multi-keyframe conditioning.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "Different from (Guo et al., 2025; Huang et al., 2024a) trained on single-scene data, we directly learn the movie generation task from entire movies.",
-        "claim": "Training movie generation models directly from entire full-length movies rather than from single-scene data.",
-        "claim_type": "task",
-        "strength": "first",
-        "setting": "Movie-scale video generation training; prior work trains only on single-scene data, while this work trains on processed full movies (approximately 500 hours).",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C06",
-        "quote": "our framework explicitly disentangles long-form generation into (i) interleaved keyframe synthesis and (ii) multi-frame-conditioned video completion. This design achieves state-of-the-art results in long narrative movie generation, offering superior visual fidelity, temporal coherence, and robustness to super-long context conditions.",
-        "claim": "Explicit disentanglement of long-form video generation into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video completion, achieving state-of-the-art results in long narrative movie generation.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "Long narrative movie generation requiring both visual fidelity and temporal coherence over super-long context conditions; compared against existing narrative visual generation methods.",
-        "quote_verified": true
+        "setting": "Interleaved image-text keyframe generation from full movies; MM-DiT (Flux 1.Dev) pretrained text-to-image model.",
+        "quote_verified": false
       }
     ],
+    "excluded_performance_only": [
+      "\"Our experiments demonstrate that Captain Cinema performs favorably in the automated creation of visually coherent and narratively consistent short films\" (Abstract) — asserts only a performance outcome tied to the framework claims above.",
+      "\"Extensive experiments and ablation studies demonstrate that Captain Cinema not only achieves strong performance in long-form narrative video synthesis but also enables the automated creation of visually consistent short films that significantly exceed the duration of existing works, setting a new milestone in multimodal video generation capabilities\" (Introduction, final paragraph) — performance/benchmarking claim with no distinct conceptual mechanism.",
+      "\"This design achieves state-of-the-art results in long narrative movie generation, offering superior visual fidelity, temporal coherence, and robustness to super-long context conditions\" (§2, Narrative Visual Generation) — comparative performance claim."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 6,
-    "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "db59d37894ad0af3"
+    "n_claims": 3,
+    "quote_verified_rate": 0.3333333333333333,
+    "prompt_version": "claims_v2",
+    "input_hash": "770f5c5abcd12230"
   },
   "verdicts": {
     "stem": "31",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "P14 (MovieDreamer) proposes 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity.' Its approach 'utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering.' This is the same two-stage paradigm: top-down planning via keyframe-like visual tokens (narrative coherence), then bottom-up synthesis via diffusion. Setting matches: long-duration/movie-scale video generation from narrative descriptions, requiring multi-scene coherence.",
-        "setting_match": "matched",
-        "verdict": "anticipated",
-        "matched_ids": [
-          "P14"
+        "comparisons": [
+          {
+            "candidate_id": "P14",
+            "candidate_quote": "We propose MovieDreamer, a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity. Our approach utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed…",
+            "does_what": "Hierarchical two-stage generation: autoregressive models predict visual tokens for global narrative planning, then diffusion models render those tokens into high-fidelity video frames.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P05",
+            "candidate_quote": "In this paper, we present a large-scale cooking video dataset designed to advance long-form narrative generation in the cooking domain. … We further introduce a Long Narrative Video Director to enhance both visual …",
+            "does_what": "A dataset and a Long Narrative Video Director model for narrative video generation in the cooking domain. The abstract does not describe the director's internal mechanism.",
+            "task_match": "yes",
+            "dataset_match": "no",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P13",
+            "candidate_quote": "we propose a new way of self-attention calculation, termed Consistent Self-Attention, that significantly boosts the consistency between the generated images … To extend our method to long-range video generation, we further introduce a novel semantic space temporal motion prediction module, named Semantic Motion Predictor.",
+            "does_what": "Consistent self-attention for image-sequence coherence plus a learned semantic motion predictor to extend image generation into long video.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
         ],
-        "evidence": "Our approach utilizes autoregressive models for global narrative coherence, predicting sequences of visual tokens that are subsequently transformed into realistic video frames via diffusion rendering."
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "P14 (MovieDreamer) is the closest candidate: it proposes a hierarchical two-stage framework for long-duration narrative video — autoregressive planning followed by diffusion rendering. This shares the high-level idea of disentangling narrative planning from video synthesis, so it partially overlaps with C01. However, MovieDreamer's mechanism (autoregressive visual-token prediction + diffusion rendering) is different from Captain Cinema's specific mechanism (interleaved text-to-image keyframe storyboard generation + video diffusion conditioned on those keyframes to fill spatio-temporal dynamics between them). P05 mentions a Long Narrative Video Director but the abstract gives no mechanism details. P13 uses attention consistency and motion prediction, not a two-stage planning-then-synthesis pipeline. P01 (LCT) is single-stage attention expansion. P09 is retrieval-based, not generative. The residual novelty axis is the specific instantiation: text-to-image keyframe planning followed by video diffusion infilling between keyframes.",
+        "verdict": "unclear",
+        "residual_novelty": "The specific two-stage mechanism — synthesizing narrative-outlining keyframes via an interleaved text-to-image model, then conditioning a long-context video diffusion model on those keyframes to generate the video segments between them — as opposed to MovieDreamer's autoregressive visual-token prediction + diffusion rendering pipeline.",
+        "confidence": "medium",
+        "required_repositioning": "The claim should be narrowed from 'first two-stage framework for short movie generation' to 'a two-stage framework that uses text-to-image keyframe storyboard planning followed by video diffusion infilling between keyframes, in contrast to prior hierarchical approaches like MovieDreamer which use autoregressive token prediction for planning.' The authors should explicitly differentiate from MovieDreamer's autoregressive+diffusion hierarchy and position their contribution as the specific keyframe-conditioned video diffusion paradigm.",
+        "evidence_ids": [
+          "P14"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "GoldenMem is a dedicated memory mechanism that selectively retains and compresses past keyframe information for character/scene consistency under super-long context. P09 (Long Context Tuning) expands attention across shots but does not propose a memory compression/retention module. P14 (MovieDreamer) uses autoregressive models for narrative coherence but without a named memory mechanism. P13 (StoryDiffusion) uses Consistent Self-Attention for long-range consistency but is not a memory compression mechanism. No candidate proposes a selective memory retention-and-compression module for keyframe histories in multi-scene video generation.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "No candidate in the pool discusses any form of recursive golden-ratio downsampling for visual memory compression. P15 (FAR) discusses the token-growth problem in long-context video but addresses it through autoregressive next-frame prediction, not through compression of past keyframes. No other candidate touches on visual memory mechanisms for keyframe sequences. The specific mechanism — s_i = ⌊s_{i−1} / φ⌋ with φ ≈ 1.618 to keep token budget bounded while retaining older frames at coarser scales, combined with semantic-oriented frame selection — appears genuinely novel against the listed prior work.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "The claim is specifically about an interleaved training strategy for Multimodal Diffusion Transformers (MM-DiT) on long-context multi-scene data. P09 (Long Context Tuning) does introduce a training paradigm (LCT) with interleaved 3D position embedding for multi-shot video diffusion models. However, P09 does not mention MM-DiT architecture; it works with generic pre-trained single-shot video diffusion models. No candidate addresses training strategies specifically for the MM-DiT architecture on long-context cinematic data. The architectural specificity (MM-DiT) is central to the claim, and no candidate matches this.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "P09 (Long Context Tuning) explicitly addresses multi-shot video generation with cross-shot conditioning: 'Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation.' This directly models cross-shot coherence with interleaved conditioning across multiple shots—exactly what C04 claims as novel. The claim itself concedes LTX-Video only handles single-shot; P09 goes beyond that.",
-        "setting_match": "matched",
-        "verdict": "anticipated",
-        "matched_ids": [
-          "P09"
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "Recent research has explored the use of diffusion transformers (DiTs) for task-agnostic image generation by simply concatenating attention tokens across images. … we reevaluate and streamline this framework by hypothesizing that text-to-image DiTs inherently possess in-context generation capabilities, requiring only minimal tuning to activate them.",
+            "does_what": "Uses LoRA fine-tuning to activate latent in-context generation capabilities in pre-trained text-to-image DiTs by concatenating attention tokens across multiple images.",
+            "task_match": "unknown",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation …",
+            "does_what": "Expands the attention window of pre-trained single-shot video diffusion models to cover all shots in a scene, using interleaved 3D position embeddings and asynchronous noise for multi-shot generation.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
         ],
-        "evidence": "Our method expands full attention mechanisms from individual shots to encompass all shots within a scene, incorporating interleaved 3D position embedding and an asynchronous noise strategy, enabling both joint and auto-regressive shot generation."
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "P02 (IC-LoRA) is the closest candidate: it addresses in-context generation across multiple images in DiTs by concatenating attention tokens. However, its mechanism is LoRA-based fine-tuning to activate latent capabilities, not the specific hybrid masking strategy claimed in C03. C03's mechanism — splitting MM-DiT blocks into D double-stream blocks with block-diagonal masks (each image-text pair attends only to itself) followed by S single-stream blocks with full bidirectional attention, with inference-time mask swap to upper-triangular for causal autoregressive generation — is a distinct architectural training strategy. P01 (LCT) expands attention across shots but operates on video diffusion models, not MM-DiT for interleaved image-text pairs, and does not use block-diagonal + full-bidirectional masking split. Neither candidate covers the core mechanism.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "medium",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "VideoTetris addresses compositional text-to-video generation for complex scenes with multiple objects, not multi-shot narrative movie generation from interleaved text-keyframe pairs."
       },
       {
-        "claim_id": "C05",
-        "reasoning": "C05 claims training directly on entire full-length movies (~500 hours) rather than single-scene data. P03 (VideoAuteur) works with a cooking video dataset—different domain, not full movies. P09 trains on multi-shot scenes, not full-length movies. P15 (Long-Context Autoregressive Video Modeling) mentions 'training directly on long videos' but this is about long-context video modeling generally, not training on processed full movies as a deliberate dataset strategy. No candidate describes training on full-length cinematic movies at ~500-hour scale.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "candidate_id": "P04",
+        "why_not_comparable": "HiTVideo focuses on hierarchical tokenizer design (3D causal VAE) for text-to-video generation, not on two-stage planning or interleaved keyframe conditioning."
       },
       {
-        "claim_id": "C06",
-        "reasoning": "This claim describes explicit disentanglement into two stages: interleaved keyframe synthesis followed by multi-frame-conditioned video completion. P14 (MovieDreamer) proposes exactly this: 'a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering' where autoregressive models handle global narrative coherence (keyframe synthesis) and diffusion models handle rendering (video completion from those keyframes). The two-stage disentanglement is the core contribution of P14, and the settings match: long narrative video/movie generation requiring visual fidelity and temporal coherence.",
-        "setting_match": "matched",
-        "verdict": "anticipated",
-        "matched_ids": [
-          "P14"
-        ],
-        "evidence": "We propose MovieDreamer, a novel hierarchical framework that integrates the strengths of autoregressive models with diffusion-based rendering to pioneer long-duration video generation with intricate plot progressions and high visual fidelity."
+        "candidate_id": "P06",
+        "why_not_comparable": "Gemini is a family of multimodal understanding models, not a method for video/movie generation."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "SEED-Story generates interleaved image-text stories (static images + text), not video. Different output modality — not the same task."
+      },
+      {
+        "candidate_id": "P08",
+        "why_not_comparable": "Seaweed-7B is a video generation foundation model focused on cost-efficient training; it does not address narrative planning, keyframe memory, or hybrid attention masking for interleaved conditioning."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Animate-A-Story retrieves and customizes existing video clips rather than generating video from scratch via keyframe planning. Fundamentally different paradigm (retrieval-based, not generative)."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "VBench-2.0 is an evaluation benchmark, not a generation method."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "LLaMA is a language model; irrelevant to video generation."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "LTX-Video is a real-time video latent diffusion model focused on VAE-transformer integration and compression ratios, not on narrative planning or keyframe-conditioned generation."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "FAR establishes an autoregressive next-frame prediction baseline for long-context video modeling. It does not use keyframe planning, video diffusion between keyframes, or the interleaved text-image conditioning paradigm."
       }
     ],
     "pool_adequacy": "adequate",
@@ -136,27 +399,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 1,
+      "downgraded_supported_no_evidence": 2,
+      "downgraded_partial_no_residual": 0
     },
-    "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "n_repairs": 3,
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 6,
+    "n_claims": 3,
     "counts": {
-      "novel": 3,
-      "narrowed": 0,
-      "anticipated": 3,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 6,
-    "novelty_support": 0.5,
-    "anticipated_rate": 0.5,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "adequate",
     "n_candidates": 15
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

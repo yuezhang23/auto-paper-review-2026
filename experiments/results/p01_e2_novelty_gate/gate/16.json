@@ -1,76 +1,323 @@
 {
   "stem": "16",
   "title": "Conformal Prediction with Corrupted Labels: Uncertain Imputation and Robust Re-weighting",
+  "setting": {
+    "task": "Given a training set with some response labels missing (corrupted) and privileged information Z available only at training time, produce prediction intervals for a continuous regression target Y on test inputs X that achieve a specified marginal coverage rate (nominally 90%).",
+    "datasets": [
+      "Synthetic (10-dim X, 3-dim Z, continuous Y)",
+      "Synthetic (Feldman & Romano, 2024 setup)",
+      "Facebook1",
+      "Facebook2",
+      "Bio",
+      "House",
+      "Meps19",
+      "NSLM"
+    ],
+    "primary_metric": "Coverage rate (at nominal 90% level)",
+    "other_metrics": [
+      "Interval length / efficiency"
+    ],
+    "baselines": [
+      {
+        "name": "Naive CP",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "PCP",
+        "citation": "(Feldman & Romano, 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Naive Imputation",
+        "citation": "",
+        "role": "compared_against"
+      },
+      {
+        "name": "Degenerate QR + degenerate PCP + degenerate UI (TriplyRobust components)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      },
+      {
+        "name": "Oracle variants of QR, PCP, UI (TriplyRobust components)",
+        "citation": "",
+        "role": "ablation_of_ours"
+      }
+    ],
+    "compared_against": [
+      "Naive CP",
+      "PCP",
+      "Naive Imputation"
+    ],
+    "evidence_quote": "we evaluate the proposed UI in a missing response setup using five benchmarks used in Feldman & Romano (2024): Facebook1,2 (facebook), Bio (bio), House (house), Meps19 (meps_19).",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 10,
     "n_kept": 10,
     "n_cited": 10,
     "n_retrieved": 0,
+    "n_baselines": 0,
+    "n_baselines_found": 0,
+    "n_baselines_sought": 4,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2502.04807",
+      "title": "Robust Conformal Outlier Detection under Contaminated Reference Data",
+      "abstract": "Conformal prediction is a flexible framework for calibrating machine learning predictions, providing distribution-free statistical guarantees. In outlier detection, this calibration relies on a reference set of labeled inlier data to control the type-I error rate. However, obtaining a perfectly labeled inlier reference set is often unrealistic, and a more practical scenario involves access to a contaminated reference set containing a small fraction of outliers. This paper analyzes the impact of such contamination on the validity of conformal methods. We prove that under realistic, non-adversarial settings, calibration on contaminated data yields conservative type-I error control, shedding light on the inherent robustness of conformal methods. This conservativeness, however, typically results in a loss of power. To alleviate this limitation, we propose a novel, active data-cleaning framework that leverages a limited labeling budget and an outlier detection model to selectively annotate data points in the contaminated reference set that are suspected as outliers. By removing only the annotated outliers in this ``suspicious'' subset, we can effectively enhance power while mitigating the risk of inflating the type-I error rate, as supported by our theoretical analysis. Experiments on real datasets validate the conservative behavior of conformal methods under contamination and show that the proposed data-cleaning strategy improves power without sacrificing validity.",
+      "published": "2025-02-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2401.17452",
+      "title": "Group-weighted conformal prediction",
+      "abstract": "Conformal prediction (CP) is a method for constructing a prediction interval around the output of a fitted model, whose validity does not rely on the model being correct--the CP interval offers a coverage guarantee that is distribution-free, but relies on the training data being drawn from the same distribution as the test data. A recent variant, weighted conformal prediction (WCP), reweights the method to allow for covariate shift between the training and test distributions. However, WCP requires knowledge of the nature of the covariate shift-specifically,the likelihood ratio between the test and training covariate distributions. In practice, since this likelihood ratio is estimated rather than known exactly, the coverage guarantee may degrade due to the estimation error. In this paper, we consider a special scenario where observations belong to a finite number of groups, and these groups determine the covariate shift between the training and test distributions-for instance, this may arise if the training set is collected via stratified sampling. Our results demonstrate that in this special case, the predictive coverage guarantees of WCP can be drastically improved beyond the bounds given by existing estimation error bounds.",
+      "published": "2024-01-30",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2411.04852",
+      "title": "Conformalized Credal Regions for Classification with Ambiguous Ground Truth",
+      "abstract": "An open question in \\emph{Imprecise Probabilistic Machine Learning} is how to empirically derive a credal region (i.e., a closed and convex family of probabilities on the output space) from the available data, without any prior knowledge or assumption. In classification problems, credal regions are a tool that is able to provide provable guarantees under realistic assumptions by characterizing the uncertainty about the distribution of the labels. Building on previous work, we show that credal regions can be directly constructed using conformal methods. This allows us to provide a novel extension of classical conformal prediction to problems with ambiguous ground truth, that is, when the exact labels for given inputs are not exactly known. The resulting construction enjoys desirable practical and theoretical properties: (i) conformal coverage guarantees, (ii) smaller prediction sets (compared to classical conformal prediction regions) and (iii) disentanglement of uncertainty sources (epistemic, aleatoric). We empirically verify our findings on both synthetic and real datasets.",
+      "published": "2024-11-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "1412.6980",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "abstract": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters. The method is also appropriate for non-stationary objectives and problems with very noisy and/or sparse gradients. The hyper-parameters have intuitive interpretations and typically require little tuning. Some connections to related algorithms, on which Adam was inspired, are discussed. We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework. Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods. Finally, we discuss AdaMax, a variant of Adam based on the infinity norm.",
+      "published": "2014-12-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "1511.03643",
+      "title": "Unifying distillation and privileged information",
+      "abstract": "Distillation (Hinton et al., 2015) and privileged information (Vapnik & Izmailov, 2015) are two techniques that enable machines to learn from other machines. This paper unifies these two techniques into generalized distillation, a framework to learn from multiple machines and data representations. We provide theoretical and causal insight about the inner workings of generalized distillation, extend it to unsupervised, semisupervised and multitask learning scenarios, and illustrate its efficacy on a variety of numerical simulations on both synthetic and real-world data.",
+      "published": "2015-11-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2405.02648",
+      "title": "A Conformal Prediction Score that is Robust to Label Noise",
+      "abstract": "Conformal Prediction (CP) quantifies network uncertainty by building a small prediction set with a pre-defined probability that the correct class is within this set. In this study we tackle the problem of CP calibration based on a validation set with noisy labels. We introduce a conformal score that is robust to label noise. The noise-free conformal score is estimated using the noisy labeled data and the noise level. In the test phase the noise-free score is used to form the prediction set. We applied the proposed algorithm to several standard medical imaging classification datasets. We show that our method outperforms current methods by a large margin, in terms of the average size of the prediction set, while maintaining the required coverage.",
+      "published": "2024-05-04",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2501.12749",
+      "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels",
+      "abstract": "Conformal Prediction (CP) controls the prediction uncertainty of classification systems by producing a small prediction set, ensuring a predetermined probability that the true class lies within this set. This is commonly done by defining a score, based on the model predictions, and setting a threshold on this score using a validation set. In this study, we address the problem of CP calibration when we only have access to a calibration set with noisy labels. We show how we can estimate the noise-free conformal threshold based on the noisy labeled data. We derive a finite sample coverage guarantee for uniform noise that remains effective even in tasks with a large number of classes. We dub our approach Noise-Aware Conformal Prediction (NACP). We illustrate the performance of the proposed results on several standard image classification datasets with a large number of classes.",
+      "published": "2025-01-22",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "1804.05753",
+      "title": "RFCDE: Random Forests for Conditional Density Estimation",
+      "abstract": "Random forests is a common non-parametric regression technique which performs well for mixed-type data and irrelevant covariates, while being robust to monotonic variable transformations. Existing random forest implementations target regression or classification. We introduce the RFCDE package for fitting random forest models optimized for nonparametric conditional density estimation, including joint densities for multiple responses. This enables analysis of conditional probability distributions which is useful for propagating uncertainty and of joint distributions that describe relationships between multiple responses and covariates. RFCDE is released under the MIT open-source license and can be accessed at this https URL . Both R and Python versions, which call a common C++ library, are available.",
+      "published": "2018-04-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2307.09302",
+      "title": "Conformal prediction under ambiguous ground truth",
+      "abstract": "Conformal Prediction (CP) allows to perform rigorous uncertainty quantification by constructing a prediction set $C(X)$ satisfying $\\mathbb{P}(Y \\in C(X))\\geq 1-\\alpha$ for a user-chosen $\\alpha \\in [0,1]$ by relying on calibration data $(X_1,Y_1),...,(X_n,Y_n)$ from $\\mathbb{P}=\\mathbb{P}^{X} \\otimes \\mathbb{P}^{Y|X}$. It is typically implicitly assumed that $\\mathbb{P}^{Y|X}$ is the\"true\"posterior label distribution. However, in many real-world scenarios, the labels $Y_1,...,Y_n$ are obtained by aggregating expert opinions using a voting procedure, resulting in a one-hot distribution $\\mathbb{P}_{vote}^{Y|X}$. For such ``voted'' labels, CP guarantees are thus w.r.t. $\\mathbb{P}_{vote}=\\mathbb{P}^X \\otimes \\mathbb{P}_{vote}^{Y|X}$ rather than the true distribution $\\mathbb{P}$. In cases with unambiguous ground truth labels, the distinction between $\\mathbb{P}_{vote}$ and $\\mathbb{P}$ is irrelevant. However, when experts do not agree because of ambiguous labels, approximating $\\mathbb{P}^{Y|X}$ with a one-hot distribution $\\mathbb{P}_{vote}^{Y|X}$ ignores this uncertainty. In this paper, we propose to leverage expert opinions to approximate $\\mathbb{P}^{Y|X}$ using a non-degenerate distribution $\\mathbb{P}_{agg}^{Y|X}$. We develop Monte Carlo CP procedures which provide guarantees w.r.t. $\\mathbb{P}_{agg}=\\mathbb{P}^X \\otimes \\mathbb{P}_{agg}^{Y|X}$ by sampling multiple synthetic pseudo-labels from $\\mathbb{P}_{agg}^{Y|X}$ for each calibration example $X_1,...,X_n$. In a case study of skin condition classification with significant disagreement among expert annotators, we show that applying CP w.r.t. $\\mathbb{P}_{vote}$ under-covers expert annotations: calibrated for $72\\%$ coverage, it falls short by on average $10\\%$; our Monte Carlo CP closes this gap both empirically and theoretically.",
+      "published": "2023-07-18",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2405.15641",
+      "title": "Predictive Uncertainty Quantification with Missing Covariates",
+      "abstract": "Predictive uncertainty quantification is crucial in decision-making problems. We investigate how to adequately quantify predictive uncertainty with missing covariates. A bottleneck is that missing values induce heteroskedasticity on the response's predictive distribution given the observed covariates. Thus, we focus on building predictive sets for the response that are valid conditionally to the missing values pattern. We show that this goal is impossible to achieve informatively in a distribution-free fashion, and we propose useful restrictions on the distribution class. Motivated by these hardness results, we characterize how missing values and predictive uncertainty intertwine. Particularly, we rigorously formalize the idea that the more missing values, the higher the predictive uncertainty. Then, we introduce a generalized framework, coined CP-MDA-Nested*, outputting predictive sets in both regression and classification. Under independence between the missing value pattern and both the features and the response (an assumption justified by our hardness results), these predictive sets are valid conditionally to any pattern of missing values. Moreover, it provides great flexibility in the trade-off between statistical variability and efficiency. Finally, we experimentally assess the performances of CP-MDA-Nested* beyond its scope of theoretical validity, demonstrating promising outcomes in more challenging configurations than independence.",
+      "published": "2024-05-24",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "16",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "First, we analyze the robustness of PCP and WCP to inaccuracies in the approximated weights. We formally characterize the conditions under which these methods maintain valid coverage despite the errors of the weights. In contrast with prior work (Lei & Candes, 2021; Bhattacharyya & Barber, 2024; Gui et al., 2024; Marmarelis et al., 2024) that deal with a worst-case analysis, our study reveals that PCP and WCP may construct prediction sets that attain the desired coverage rate even under significant errors in the weights, as demonstrated in empirical simulations in Section 3.1.2.",
-        "claim": "A formal robustness analysis of privileged conformal prediction (PCP) and weighted conformal prediction (WCP) to inaccurate weights, showing they can maintain valid coverage even under significant weight errors — in contrast to prior worst-case analyses.",
+        "quote": "First, we analyze the robustness of PCP and WCP to inaccuracies in the approximated weights. We formally characterize the conditions under which these methods maintain valid coverage despite the errors of the weights.",
+        "source_hint": "Section 1.1 (Our Contribution), ¶1",
+        "claim": "A theoretical robustness analysis of Privileged Conformal Prediction (PCP) and Weighted Conformal Prediction (WCP) that characterizes when coverage validity survives inaccurate weight estimation.",
+        "core_mechanism": "Bounding the coverage gap of PCP/WCP by the total variation distance between the estimated and true likelihood-ratio weights, yielding a condition on weight-error magnitude under which marginal coverage is still guaranteed.",
+        "claimed_gain": "Guarantees that PCP/WCP can produce valid prediction sets even with poorly estimated weights, and a formal characterization of how much error is tolerable.",
         "claim_type": "analysis",
-        "strength": "improvement",
-        "setting": "Conformal prediction under label corruption with privileged information (PI), where the true importance weights are unknown and must be estimated; train and test data are drawn exchangeably from a distribution where corruption is explained by PI.",
+        "strength": "first",
+        "setting": "Conformal prediction under covariate shift induced by corrupted/missing labels; exchangeable data with privileged information Z available during training but not at test time; any score function and model family.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "Second, we propose uncertain imputation (UI)—a novel calibration scheme that generates theoretically valid prediction sets in the presence of corrupted labels. In contrast to WCP and PCP, which assume that the weights can be estimated well from the PI, here, we assume that the clean labels can be estimated well from the PI (Wu et al., 2021; Xu et al., 2021; Collier et al., 2022). Under several assumptions, we show how to impute corrupted labels in a way that preserves the uncertainty of the imputed labels.",
-        "claim": "Uncertain imputation (UI), a new conformal calibration method that imputes corrupted labels while preserving their uncertainty, yielding valid prediction sets without requiring weight estimation — operating instead under the assumption that clean labels can be estimated from privileged information.",
+        "quote": "Second, we propose uncertain imputation (UI)—a novel calibration scheme that generates theoretically valid prediction sets in the presence of corrupted labels. In contrast to WCP and PCP, which assume that the weights can be estimated well from the PI, here, we assume that the clean labels can be estimated well from the PI. … we impute corrupted labels in a way that preserves their uncertainty.",
+        "source_hint": "Section 1.1 (Our Contribution), ¶2 and Abstract",
+        "claim": "Uncertain Imputation (UI) is a new conformal calibration method that handles corrupted labels by imputing them in an uncertainty-preserving way, without requiring weight estimation.",
+        "core_mechanism": "Instead of re-weighting by likelihood ratio (as in WCP/PCP), UI imputes each corrupted label by sampling from the conditional distribution P(Y | Z) rather than using a point estimate, so that the imputed calibration scores retain the correct distribution under exchangeability and conformal quantile computation remains valid.",
+        "claimed_gain": "Theoretically valid prediction sets under corrupted labels when weights are unreliable or unavailable; validity holds under an alternative assumption that clean labels are estimable from privileged information.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "Conformal prediction with corrupted (noisy or missing) labels and privileged information available only at training time; test features X are observed but PI is missing at test time; the clean label Y can be estimated from PI Z.",
-        "quote_verified": true
+        "setting": "Regression or classification with corrupted (missing/noisy) labels; privileged information Z available at training time only; assumes (X,Y) ⟂ M | Z and that Y can be estimated from Z; any nonconformity score.",
+        "quote_verified": false
       },
       {
         "claim_id": "C03",
         "quote": "Finally, we leverage the complementary validity conditions of PCP, UI, and CP, and propose combining all three into a triply robust calibration scheme (TriplyRobust) that constructs valid prediction sets when the assumptions of one of the methods are satisfied.",
-        "claim": "A triply robust calibration scheme combining PCP, UI, and standard CP that guarantees valid prediction sets as long as at least one of the three component methods is valid.",
+        "source_hint": "Section 1.1 (Our Contribution), ¶3 and Abstract",
+        "claim": "A triply robust calibration scheme that combines PCP, UI, and standard CP so that the resulting prediction set is valid whenever at least one of the three component methods is valid.",
+        "core_mechanism": "Combining the prediction sets from PCP, UI, and CP via a strategy (e.g., intersecting or taking a union calibrated to each method's validity regime) such that the combined set inherits marginal coverage if any single component method's assumptions hold.",
+        "claimed_gain": "Statistically valid prediction sets under a disjunction of assumptions: accurate weights (PCP), estimable clean labels from PI (UI), or no corruption-induced distribution shift (CP).",
         "claim_type": "method",
         "strength": "unification",
-        "setting": "Conformal prediction with corrupted labels and privileged information; the framework covers cases where either (i) weights are accurately estimated, (ii) clean labels are well estimated from PI, or (iii) clean-only calibration suffices.",
+        "setting": "Same conformal prediction setting with corrupted labels and privileged information; any score function; the scheme is valid as long as at least one of the three underlying methods (PCP, UI, naive CP) meets its own validity conditions.",
         "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Empirical coverage results on MEPS and other benchmarks (e.g., Figure 1, Figure 5): these show UI achieves nominal coverage while PCP with estimated weights fails, but they assert a result of the method rather than a novel conceptual intervention."
+    ],
     "claims_nothing_new": false,
     "n_claims": 3,
-    "quote_verified_rate": 1.0,
-    "prompt_version": "claims_v1",
-    "input_hash": "c6ff4aaf326664e2"
+    "quote_verified_rate": 0.6666666666666666,
+    "prompt_version": "claims_v2",
+    "input_hash": "1a2dc460e7726315"
   },
   "verdicts": {
     "stem": "16",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "The claim is about formal robustness analysis of PCP and WCP to inaccurate weights under label corruption with privileged information (PI). Among candidates, P09 (Group-Weighted Conformal Prediction) comes closest: it addresses WCP where likelihood ratios are estimated rather than known, dealing with weight inaccuracy. However, P09's setting is covariate shift between train/test distributions, not label corruption with PI. P01 analyzes contamination robustness in CP for outlier detection — also an analysis of CP under data corruption — but again not in the PI/label-corruption setting and not about weight estimation errors specifically. No candidate analyzes PCP/WCP robustness to weight errors in the matched setting where corruption is explained by PI and weights are estimated from PI.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P02",
+            "candidate_quote": "A recent variant, weighted conformal prediction (WCP), reweights the method to allow for covariate shift between the training and test distributions. However, WCP requires knowledge of the nature of the covariate shift-specifically,the likelihood ratio between the test and training covariate distributions. In practice, since this likelihood ratio is estimated rather than known exactly, it is itself subject to error.",
+            "does_what": "Proposes group-weighted conformal prediction to handle covariate shift when likelihood ratios must be estimated from data, and analyzes the effect of weight estimation error on coverage.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "This paper analyzes the impact of such contamination on the validity of conformal methods. We prove that under realistic, non-adversarial settings, calibration on contaminated data yields conservative type-I error control.",
+            "does_what": "Analyzes robustness of conformal outlier detection to contaminated reference data, proving conservative error control under contamination.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C01 claims a theoretical robustness analysis of PCP/WCP that bounds the coverage gap by TV distance between estimated and true likelihood-ratio weights, in the setting of corrupted/missing labels with privileged information Z. P02 addresses WCP weight estimation error under general covariate shift but does not involve privileged information Z or the corrupted-labels mechanism — task_match is 'no'. P01 analyzes contamination robustness for outlier detection, not regression with privileged Z — also a task mismatch. No candidate in the pool operates in the same task setting (corrupted labels + privileged Z + regression CP), so the comparability gate is not met. This forces 'unclear' rather than 'supported'.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C02",
-        "reasoning": "The claim is about Uncertain Imputation (UI), which imputes corrupted labels while preserving uncertainty, avoiding weight estimation by assuming clean labels can be estimated from PI. P06 (CP with many classes based on noisy labels) estimates a noise-free conformal threshold from noisy calibration data; P10 (CP score robust to label noise) estimates a noise-free conformal score using noisy labels and noise level. Both address noisy-label CP but neither uses privileged information (PI) to impute labels, nor do they preserve imputation uncertainty. P04 discusses privileged information and distillation but not in a CP context. No candidate proposes imputation of corrupted labels with uncertainty preservation using PI for conformal prediction.",
-        "setting_match": "adjacent",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P06",
+            "candidate_quote": "In this study we tackle the problem of CP calibration based on a validation set with noisy labels. We introduce a conformal score that is robust to label noise. The noise-free conformal score is estimated using the noisy labeled data and the noise level.",
+            "does_what": "Designs a noise-robust conformal score for classification with noisy labels, estimating the noise-free score from noisy data and a known noise level.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          },
+          {
+            "candidate_id": "P09",
+            "candidate_quote": "Building on previous work, we show that credal regions can be directly constructed using conformal methods. This allows us to provide a novel extension of classical conformal prediction to problems with ambiguous ground truth, that is, when the labels are obtained by aggregating expert opinions using a voting procedure.",
+            "does_what": "Extends CP to ambiguous ground truth from voted labels by constructing credal regions, not by imputing labels from a conditional distribution.",
+            "task_match": "no",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
+        ],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C02 claims Uncertain Imputation: imputing corrupted labels by sampling from P(Y|Z) rather than point estimation, so calibration scores retain the correct distribution. P06 addresses label noise via a robust score function for classification — a different mechanism (score redesign, not stochastic imputation) and a different setting (no privileged Z). P09 handles ambiguous labels from voting via credal regions — again, not imputation from P(Y|Z). No candidate does imputation-by-sampling from a conditional distribution of Y given privileged Z in a conformal calibration pipeline. The pool contains no directly comparable work; the gate is not met. Verdict: unclear.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
       },
       {
         "claim_id": "C03",
-        "reasoning": "The claim is about a triply robust calibration scheme combining PCP, UI, and standard CP that guarantees validity if any one of the three is valid. This is a unification/meta-method claim. No candidate in the pool proposes any multi-way robust combination of conformal methods, let alone the specific trio of PCP, UI, and standard CP. P06 and P10 propose single methods for noisy-label CP. P09 proposes group-weighted CP. None combine methods for triple robustness. The pool contains no work on combining conformal methods for robustness to failure of individual components.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [],
+        "n_comparable": 0,
+        "gate_basis": "none",
+        "reasoning": "C03 claims a triply robust calibration scheme combining PCP, UI, and CP so validity holds if any one component is valid. No candidate in the pool proposes combining multiple conformal methods for robustness under assumption uncertainty, let alone this specific triplet. No candidate even addresses the same task setting (corrupted labels + privileged Z). The pool offers nothing to compare against; the gate is not met. Verdict: unclear.",
+        "verdict": "unclear",
+        "residual_novelty": "",
+        "confidence": "low",
+        "required_repositioning": "",
+        "evidence_ids": []
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Task mismatch: outlier detection with contaminated reference data, not regression with corrupted/missing labels and privileged information Z."
+      },
+      {
+        "candidate_id": "P02",
+        "why_not_comparable": "Task mismatch: general covariate shift without privileged information Z; does not address the corrupted-labels-via-Z setting."
+      },
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "Task mismatch: classification with ambiguous ground truth (credal regions), not regression with corrupted labels and privileged Z."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Task mismatch: classification with noisy labels and no privileged information Z; mechanism is score redesign, not imputation."
+      },
+      {
+        "candidate_id": "P07",
+        "why_not_comparable": "Task mismatch: classification with many classes and noisy labels; no privileged information Z; focuses on threshold estimation."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Task mismatch: CP under ambiguous/voted labels for classification; no privileged information Z; uses credal regions."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Task mismatch: missing covariates (not missing labels); no privileged information Z; different uncertainty quantification problem."
       }
     ],
     "pool_adequacy": "thin",
@@ -79,27 +326,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
     "n_claims": 3,
     "counts": {
-      "novel": 3,
-      "narrowed": 0,
-      "anticipated": 0,
-      "unjudged": 0
+      "supported": 0,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 3
     },
-    "n_judged": 3,
-    "novelty_support": 1.0,
-    "anticipated_rate": 0.0,
+    "n_decided": 0,
+    "n_unclear": 3,
+    "unclear_rate": 1.0,
+    "novelty_support": null,
+    "overlap_rate": null,
+    "assessable": false,
     "pool_adequacy": "thin",
     "n_candidates": 10
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }

@@ -9,13 +9,20 @@ same task, same data regime, comparable constraints — and survived.
 Our pipeline emits an `originality` score between 1 and 10 with a rationale and nothing else
 behind it. This package builds the evidence the score never had:
 
-1. **Claims** — extract what the paper actually claims is new, verbatim, with the setting each
-   claim is made in. Once per paper, independent of any arm.
-2. **Adjudication** — put every claim next to a candidate pool of prior work and label it
-   ``novel``, ``narrowed`` (true only under a restriction the paper does not foreground) or
-   ``anticipated`` (a listed work already does this in a matched setting). Once per paper.
-3. **Check** — ask whether each arm's originality score tracks that evidence, with the human
+1. **Setting** — extract the target's own task, datasets, primary metric and the baselines it
+   runs against. The comparability gate is a comparison *between two settings*, so it cannot
+   be applied without this half of it.
+2. **Claims** — extract at most three novelty claims, verbatim, each with the core mechanism
+   another paper would have to also do for the claim to be anticipated.
+3. **Adjudication** — put every claim next to a candidate pool and assign one of
+   DeepReviewer's four conservative tags: ``supported``, ``partially_overlapping``,
+   ``substantially_overlapped``, or ``unclear`` — which is **mandatory when the evidence is
+   insufficient**, and is what keeps a thin pool from reading as a novel paper.
+4. **Check** — ask whether each arm's originality score tracks that evidence, with the human
    committee's originality score as the control.
+
+Steps 1-3 are arm-independent and paid once per paper. See ``REFERENCE.md`` for the quoted
+contract from the authors' released implementation, and where we deviate from it.
 
 **No pseudo-score is manufactured.** It would be easy to map "70% of claims survived" onto a
 7/10 and report a tidy error, and it would be meaningless — the mapping, not the evidence,
@@ -35,6 +42,7 @@ more than a wider pool of unknown provenance.
 EXPERIMENT = "p01_e2_novelty_gate"
 
 #: Bumped when a prompt changes, so cached artifacts recompute instead of going stale.
-PROMPT_VERSIONS = {"claims": "claims_v1", "adjudicate": "adjudicate_v1"}
+PROMPT_VERSIONS = {"setting": "setting_v1", "claims": "claims_v2",
+                   "adjudicate": "adjudicate_v2"}
 
 __all__ = ["EXPERIMENT", "PROMPT_VERSIONS"]

@@ -1,8 +1,14 @@
 """Does an arm's originality score track the evidence the gate found?
 
-The gate produces ``novelty_support`` per paper — the share of the paper's own novelty claims
-that survived contact with its prior work. This module asks whether each arm's 1-10
+The gate produces ``novelty_support`` per paper — the share of the paper's **decided** novelty
+claims that survived contact with its prior work. This module asks whether each arm's 1-10
 ``originality`` score moves with it.
+
+A paper with no decided claims has ``novelty_support = None``, not 1.0. That distinction is
+load-bearing: ``unclear`` is a statement about our candidate pool, not about the paper, and
+folding it into the numerator is exactly the error that made the first version of this check
+degenerate. Such papers are dropped from every estimate here and counted separately as
+`n_unassessable`, so a shrinking sample is visible rather than silent.
 
 Three quantities, in increasing order of how much they are worth:
 
@@ -53,8 +59,14 @@ def _paired(scores: dict[str, dict[str, int]], support: dict[str, float | None],
 def check_arm(arm_id: str, scores: dict[str, dict[str, int]],
               support: dict[str, float | None], stems: Sequence[str],
               *, n_boot: int = 1000, seed: int = 42) -> dict:
-    """One arm's originality against the gate's evidence."""
+    """One arm's originality against the gate's evidence.
+
+    Papers the gate could not decide (``support is None``) are excluded by ``_paired`` and
+    reported as ``n_unassessable`` — they carry no evidence for a score to agree with.
+    """
     xs, ys, kept = _paired(scores, support, stems)
+    n_unassessable = sum(1 for s in stems if support.get(s) is None
+                         and (scores.get(s) or {}).get("originality") is not None)
     over = [s for s, x, y in zip(kept, xs, ys)
             if x >= OVERCREDIT_SCORE and y <= OVERCREDIT_SUPPORT]
     under = [s for s, x, y in zip(kept, xs, ys)
@@ -71,6 +83,7 @@ def check_arm(arm_id: str, scores: dict[str, dict[str, int]],
     return {
         "arm": arm_id,
         "n": len(kept),
+        "n_unassessable": n_unassessable,
         "correlation": S.pearson(xs, ys),
         "rank_correlation": S.spearman(xs, ys),
         "mean_originality": S.bootstrap_mean(xs, n_boot=n_boot, seed=seed),

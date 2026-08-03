@@ -1,112 +1,422 @@
 {
   "stem": "585",
   "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
+  "setting": {
+    "task": "Given an input text or code snippet that has been perturbed (via bit flips or synonym substitution at varying intensities k ∈ {0,…,5}), the model performs text completion, text summarization, code completion, or code summarization. Performance variation across perturbation intensities is measured to compute Generalization Failure Density (GFD) for detecting memorization.",
+    "datasets": [
+      "The Pile (positive set, 1000 samples)",
+      "RefinedWeb (negative set, 1000 samples)",
+      "HumanEval (100 samples)",
+      "LBPP (100 samples)",
+      "Bible passages (100 samples)",
+      "New York Times articles (100 samples)",
+      "FamousQuotes (100 samples)"
+    ],
+    "primary_metric": "Generalization Failure Density (GFD)",
+    "other_metrics": [
+      "Normalized Compression Distance (NCD)",
+      "ROUGE-L",
+      "Proportion of instances identified as memorized (GFD > τ_b)"
+    ],
+    "baselines": [
+      {
+        "name": "ACR (Adversarial Compression Ratio)",
+        "citation": "(Schwarzschild et al., 2024)",
+        "role": "compared_against"
+      },
+      {
+        "name": "Membership Inference Attack (perplexity-based)",
+        "citation": "(Carlini et al., 2021)",
+        "role": "compared_against"
+      }
+    ],
+    "compared_against": [
+      "ACR (Adversarial Compression Ratio)",
+      "Membership Inference Attack (perplexity-based)"
+    ],
+    "evidence_quote": "\"We evaluate PEARL to validate IPSH through two sets of experiments. The first involves open-source models with known training data. We fine-tune on our positive test set for multiple epochs... The second involves a closed-source model to develop real-world case studies... For Pythia, we create two sets: a positive set of 1,000 samples from The Pile (Gao et al., 2020)... and a negative set of 1,000 samples from RefinedWeb (Penedo et al., 2023)... For GPT-4o, we use four 100-sample sets: HumanEval (Chen et al., 2021)... LBPP (Matton et al., 2024); Bible passages... and New York Times articles... We compare PEARL against state-of-the-art white-box ACR method (Schwarzschild et al., 2024) on the Pythia-410M model.\"",
+    "prompt_version": "setting_v1"
+  },
   "pool": {
     "n_total": 16,
     "n_kept": 16,
     "n_cited": 16,
     "n_retrieved": 0,
+    "n_baselines": 1,
+    "n_baselines_found": 1,
+    "n_baselines_sought": 4,
+    "n_excluded_later": 0,
+    "n_undated": 0,
+    "cutoff": "2025-10-08",
+    "venue": "ICLR2026",
     "truncated": false
   },
+  "candidates": [
+    {
+      "arxiv_id": "2404.15146",
+      "title": "Rethinking LLM Memorization through the Lens of Adversarial Compression",
+      "abstract": "Large language models (LLMs) trained on web-scale datasets raise substantial concerns regarding permissible data usage. One major question is whether these models \"memorize\" all their training data or they integrate many data sources in some way more akin to how a human would learn and synthesize information. The answer hinges, to a large degree, on how we define memorization. In this work, we propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself -- in other words, if these strings can be \"compressed\" with the model by computing adversarial prompts of fewer tokens. The ACR overcomes the limitations of existing notions of memorization by (i) offering an adversarial view of measuring memorization, especially for monitoring unlearning and compliance; and (ii) allowing for the flexibility to measure memorization for arbitrary strings at a reasonably low compute. Our definition serves as a practical tool for determining when model owners may be violating terms around data usage, providing a potential legal tool and a critical lens through which to address such scenarios.",
+      "published": "2024-04-23",
+      "source": "cited",
+      "is_baseline": true,
+      "baseline_match": "adversarial compression ratio (acr)",
+      "candidate_id": "P01"
+    },
+    {
+      "arxiv_id": "2311.17035",
+      "title": "Scalable Extraction of Training Data from (Production) Language Models",
+      "abstract": "This paper studies extractable memorization: training data that an adversary can efficiently extract by querying a machine learning model without prior knowledge of the training dataset. We show an adversary can extract gigabytes of training data from open-source language models like Pythia or GPT-Neo, semi-open models like LLaMA or Falcon, and closed models like ChatGPT. Existing techniques from the literature suffice to attack unaligned models; in order to attack the aligned ChatGPT, we develop a new divergence attack that causes the model to diverge from its chatbot-style generations and emit training data at a rate 150x higher than when behaving properly. Our methods show practical attacks can recover far more data than previously thought, and reveal that current alignment techniques do not eliminate memorization.",
+      "published": "2023-11-28",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P02"
+    },
+    {
+      "arxiv_id": "2304.01373",
+      "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+      "abstract": "How do large language models (LLMs) develop and evolve over the course of training? How do these patterns change as models scale? To answer these questions, we introduce \\textit{Pythia}, a suite of 16 LLMs all trained on public data seen in the exact same order and ranging in size from 70M to 12B parameters. We provide public access to 154 checkpoints for each one of the 16 models, alongside tools to download and reconstruct their exact training dataloaders for further study. We intend \\textit{Pythia} to facilitate research in many areas, and we present several case studies including novel results in memorization, term frequency effects on few-shot performance, and reducing gender bias. We demonstrate that this highly controlled setup can be used to yield novel insights toward LLMs and their training dynamics. Trained models, analysis code, training code, and training data can be found at \\url{https://github.com/EleutherAI/pythia}.",
+      "published": "2023-04-03",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P03"
+    },
+    {
+      "arxiv_id": "2101.00027",
+      "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+      "abstract": "Recent work has demonstrated that increased training dataset diversity improves general cross-domain knowledge and downstream generalization capability for large-scale language models. With this in mind, we present \\textit{the Pile}: an 825 GiB English text corpus targeted at training large-scale language models. The Pile is constructed from 22 diverse high-quality subsets -- both existing and newly constructed -- many of which derive from academic or professional sources. Our evaluation of the untuned performance of GPT-2 and GPT-3 on the Pile shows that these models struggle on many of its components, such as academic writing. Conversely, models trained on the Pile improve significantly over both Raw CC and CC-100 on all components of the Pile, while improving performance on downstream evaluations. Through an in-depth exploratory analysis, we document potentially concerning aspects of the data for prospective users. We make publicly available the code used in its construction.",
+      "published": "2020-12-31",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P04"
+    },
+    {
+      "arxiv_id": "2107.03374",
+      "title": "Evaluating Large Language Models Trained on Code",
+      "abstract": "We introduce Codex, a GPT language model fine-tuned on publicly available code from GitHub, and study its Python code-writing capabilities. A distinct production version of Codex powers GitHub Copilot. On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems, while GPT-3 solves 0% and GPT-J solves 11.4%. Furthermore, we find that repeated sampling from the model is a surprisingly effective strategy for producing working solutions to difficult prompts. Using this method, we solve 70.2% of our problems with 100 samples per problem. Careful investigation of our model reveals its limitations, including difficulty with docstrings describing long chains of operations and with binding operations to variables. Finally, we discuss the potential broader impacts of deploying powerful code generation technologies, covering safety, security, and economics.",
+      "published": "2021-07-07",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P05"
+    },
+    {
+      "arxiv_id": "2407.19262",
+      "title": "Understanding Memorisation in LLMs: Dynamics, Influencing Factors, and Implications",
+      "abstract": "Understanding whether and to what extent large language models (LLMs) have memorised training data has important implications for the reliability of their output and the privacy of their training data. In order to cleanly measure and disentangle memorisation from other phenomena (e.g. in-context learning), we create an experimental framework that is based on repeatedly exposing LLMs to random strings. Our framework allows us to better understand the dynamics, i.e., the behaviour of the model, when repeatedly exposing it to random strings. Using our framework, we make several striking observations: (a) we find consistent phases of the dynamics across families of models (Pythia, Phi and Llama2), (b) we identify factors that make some strings easier to memorise than others, and (c) we identify the role of local prefixes and global context in memorisation. We also show that sequential exposition to different random strings has a significant effect on memorisation. Our results, often surprising, have significant downstream implications in the study and usage of LLMs.",
+      "published": "2024-07-27",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P06"
+    },
+    {
+      "arxiv_id": "2402.07841",
+      "title": "Do Membership Inference Attacks Work on Large Language Models?",
+      "abstract": "Membership inference attacks (MIAs) attempt to predict whether a particular datapoint is a member of a target model's training data. Despite extensive research on traditional machine learning models, there has been limited work studying MIA on the pre-training data of large language models (LLMs). We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains. Our further analyses reveal that this poor performance can be attributed to (1) the combination of a large dataset and few training iterations, and (2) an inherently fuzzy boundary between members and non-members. We identify specific settings where LLMs have been shown to be vulnerable to membership inference and show that the apparent success in such settings can be attributed to a distribution shift, such as when members and non-members are drawn from the seemingly identical domain but with different temporal ranges. We release our code and data as a unified benchmark package that includes all existing MIAs, supporting future work.",
+      "published": "2024-02-12",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P07"
+    },
+    {
+      "arxiv_id": "2401.06059",
+      "title": "Investigating Data Contamination for Pre-training Language Models",
+      "abstract": "Language models pre-trained on web-scale corpora demonstrate impressive capabilities on diverse downstream tasks. However, there is increasing concern whether such capabilities might arise from evaluation datasets being included in the pre-training corpus -- a phenomenon known as \\textit{data contamination} -- in a manner that artificially increases performance. There has been little understanding of how this potential contamination might influence LMs' performance on downstream tasks. In this paper, we explore the impact of data contamination at the pre-training stage by pre-training a series of GPT-2 models \\textit{from scratch}. We highlight the effect of both text contamination (\\textit{i.e.}\\ input text of the evaluation samples) and ground-truth contamination (\\textit{i.e.}\\ the prompts asked on the input and the desired outputs) from evaluation data. We also investigate the effects of repeating contamination for various downstream tasks. Additionally, we examine the prevailing n-gram-based definitions of contamination within current LLM reports, pinpointing their limitations and inadequacy. Our findings offer new insights into data contamination's effects on language model capabilities and underscore the need for independent, comprehensive contamination assessments in LLM studies.",
+      "published": "2024-01-11",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P08"
+    },
+    {
+      "arxiv_id": "2407.07565",
+      "title": "On Leakage of Code Generation Evaluation Datasets",
+      "abstract": "In this paper, we consider contamination by code generation test sets, in particular in their use in modern large language models. We discuss three possible sources of such contamination and show findings supporting each of them: (i) direct data leakage, (ii) indirect data leakage through the use of synthetic data and (iii) overfitting to evaluation sets during model selection. To address this, we release Less Basic Python Problems (LBPP): an uncontaminated new benchmark of 161 prompts with their associated Python solutions. LBPP is released at https://huggingface.co/datasets/CohereForAI/lbpp .",
+      "published": "2024-07-10",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P09"
+    },
+    {
+      "arxiv_id": "2310.18362",
+      "title": "SoK: Memorization in General-Purpose Large Language Models",
+      "abstract": "Large Language Models (LLMs) are advancing at a remarkable pace, with myriad applications under development. Unlike most earlier machine learning models, they are no longer built for one specific application but are designed to excel in a wide range of tasks. A major part of this success is due to their huge training datasets and the unprecedented number of model parameters, which allow them to memorize large amounts of information contained in the training data. This memorization goes beyond mere language, and encompasses information only present in a few documents. This is often desirable since it is necessary for performing tasks such as question answering, and therefore an important part of learning, but also brings a whole array of issues, from privacy and security to copyright and beyond. LLMs can memorize short secrets in the training data, but can also memorize concepts like facts or writing styles that can be expressed in text in many different ways. We propose a taxonomy for memorization in LLMs that covers verbatim text, facts, ideas and algorithms, writing styles, distributional properties, and alignment goals. We describe the implications of each type of memorization - both positive and negative - for model performance, privacy, security and confidentiality, copyright, and auditing, and ways to detect and prevent memorization. We further highlight the challenges that arise from the predominant way of defining memorization with respect to model behavior instead of model weights, due to LLM-specific phenomena such as reasoning capabilities or differences between decoding algorithms. Throughout the paper, we describe potential risks and opportunities arising from memorization in LLMs that we hope will motivate new research directions.",
+      "published": "2023-10-24",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P10"
+    },
+    {
+      "arxiv_id": "2308.08493",
+      "title": "Time Travel in LLMs: Tracing Data Contamination in Large Language Models",
+      "abstract": "Data contamination, i.e., the presence of test data from downstream tasks in the training data of large language models (LLMs), is a potential major issue in measuring LLMs' real effectiveness on other tasks. We propose a straightforward yet effective method for identifying data contamination within LLMs. At its core, our approach starts by identifying potential contamination at the instance level; using this information, our approach then assesses wider contamination at the partition level. To estimate contamination of individual instances, we employ \"guided instruction:\" a prompt consisting of the dataset name, partition type, and the random-length initial segment of a reference instance, asking the LLM to complete it. An instance is flagged as contaminated if the LLM's output either exactly or nearly matches the latter segment of the reference. To understand if an entire partition is contaminated, we propose two ideas. The first idea marks a dataset partition as contaminated if the average overlap score with the reference instances (as measured by ROUGE-L or BLEURT) is statistically significantly better with the completions from guided instruction compared to a \"general instruction\" that does not include the dataset and partition name. The second idea marks a dataset partition as contaminated if a classifier based on GPT-4 with few-shot in-context learning prompt marks multiple generated completions as exact/near-exact matches of the corresponding reference instances. Our best method achieves an accuracy between 92% and 100% in detecting if an LLM is contaminated with seven datasets, containing train and test/validation partitions, when contrasted with manual evaluation by human experts. Further, our findings indicate that GPT-4 is contaminated with AG News, WNLI, and XSum datasets.",
+      "published": "2023-08-16",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P11"
+    },
+    {
+      "arxiv_id": "2403.05156",
+      "title": "On Protecting the Data Privacy of Large Language Models (LLMs): A Survey",
+      "abstract": "Large language models (LLMs) are complex artificial intelligence systems capable of understanding, generating and translating human language. They learn language patterns by analyzing large amounts of text data, allowing them to perform writing, conversation, summarizing and other language tasks. When LLMs process and generate large amounts of data, there is a risk of leaking sensitive information, which may threaten data privacy. This paper concentrates on elucidating the data privacy concerns associated with LLMs to foster a comprehensive understanding. Specifically, a thorough investigation is undertaken to delineate the spectrum of data privacy threats, encompassing both passive privacy leakage and active privacy attacks within LLMs. Subsequently, we conduct an assessment of the privacy protection mechanisms employed by LLMs at various stages, followed by a detailed examination of their efficacy and constraints. Finally, the discourse extends to delineate the challenges encountered and outline prospective directions for advancement in the realm of LLM privacy protection.",
+      "published": "2024-03-08",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P12"
+    },
+    {
+      "arxiv_id": "1312.6199",
+      "title": "Intriguing properties of neural networks",
+      "abstract": "Deep neural networks are highly expressive models that have recently achieved state of the art performance on speech and visual recognition tasks. While their expressiveness is the reason they succeed, it also causes them to learn uninterpretable solutions that could have counter-intuitive properties. In this paper we report two such properties.   First, we find that there is no distinction between individual high level units and random linear combinations of high level units, according to various methods of unit analysis. It suggests that it is the space, rather than the individual units, that contains of the semantic information in the high layers of neural networks.   Second, we find that deep neural networks learn input-output mappings that are fairly discontinuous to a significant extend. We can cause the network to misclassify an image by applying a certain imperceptible perturbation, which is found by maximizing the network's prediction error. In addition, the specific nature of these perturbations is not a random artifact of learning: the same perturbation can cause a different network, that was trained on a different subset of the dataset, to misclassify the same input.",
+      "published": "2013-12-21",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P13"
+    },
+    {
+      "arxiv_id": "2402.15938",
+      "title": "Generalization or Memorization: Data Contamination and Trustworthy Evaluation for Large Language Models",
+      "abstract": "Recent statements about the impressive capabilities of large language models (LLMs) are usually supported by evaluating on open-access benchmarks. Considering the vast size and wide-ranging sources of LLMs' training data, it could explicitly or implicitly include test data, leading to LLMs being more susceptible to data contamination. However, due to the opacity of training data, the black-box access of models, and the rapid growth of synthetic training data, detecting and mitigating data contamination for LLMs faces significant challenges. In this paper, we propose CDD, which stands for Contamination Detection via output Distribution for LLMs. CDD necessitates only the sampled texts to detect data contamination, by identifying the peakedness of LLM's output distribution. To mitigate the impact of data contamination in evaluation, we also present TED: Trustworthy Evaluation via output Distribution, based on the correction of LLM's output distribution. To facilitate this study, we introduce two benchmarks, i.e., DetCon and ComiEval, for data contamination detection and contamination mitigation evaluation tasks. Extensive experimental results show that CDD achieves the average relative improvements of 21.8\\%-30.2\\% over other contamination detection approaches in terms of Accuracy, F1 Score, and AUC metrics, and can effectively detect implicit contamination. TED substantially mitigates performance improvements up to 66.9\\% attributed to data contamination across various contamination setups. In real-world applications, we reveal that ChatGPT exhibits a high potential to suffer from data contamination on HumanEval benchmark.",
+      "published": "2024-02-24",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P14"
+    },
+    {
+      "arxiv_id": "2306.01116",
+      "title": "The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only",
+      "abstract": "Large language models are commonly trained on a mixture of filtered web data and curated high-quality corpora, such as social media conversations, books, or technical papers. This curation process is believed to be necessary to produce performant models with broad zero-shot generalization abilities. However, as larger models requiring pretraining on trillions of tokens are considered, it is unclear how scalable is curation and whether we will run out of unique high-quality data soon. At variance with previous beliefs, we show that properly filtered and deduplicated web data alone can lead to powerful models; even significantly outperforming models from the state-of-the-art trained on The Pile. Despite extensive filtering, the high-quality data we extract from the web is still plentiful, and we are able to obtain five trillion tokens from CommonCrawl. We publicly release an extract of 600 billion tokens from our RefinedWeb dataset, and 1.3/7.5B parameters language models trained on it.",
+      "published": "2023-06-01",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P15"
+    },
+    {
+      "arxiv_id": "2408.04965",
+      "title": "Generalisation First, Memorisation Second? Memorisation Localisation for Natural Language Classification Tasks",
+      "abstract": "Memorisation is a natural part of learning from real-world data: neural models pick up on atypical input-output combinations and store those training examples in their parameter space. That this happens is well-known, but how and where are questions that remain largely unanswered. Given a multi-layered neural model, where does memorisation occur in the millions of parameters? Related work reports conflicting findings: a dominant hypothesis based on image classification is that lower layers learn generalisable features and that deeper layers specialise and memorise. Work from NLP suggests this does not apply to language models, but has been mainly focused on memorisation of facts. We expand the scope of the localisation question to 12 natural language classification tasks and apply 4 memorisation localisation techniques. Our results indicate that memorisation is a gradual process rather than a localised one, establish that memorisation is task-dependent, and give nuance to the generalisation first, memorisation second hypothesis.",
+      "published": "2024-08-09",
+      "source": "cited",
+      "is_baseline": false,
+      "candidate_id": "P16"
+    }
+  ],
+  "excluded_later": [],
   "claims": {
     "stem": "585",
     "claims": [
       {
         "claim_id": "C01",
-        "quote": "we propose the following Input Perturbation Sensitivity Hypothesis (IPSH): For a given model, task, and data point, if the model has memorized the data point, then its task performance will be sensitive to perturbations of that data point.",
-        "claim": "Introduces the Input Perturbation Sensitivity Hypothesis (IPSH), which posits that memorization manifests as performance fragility under input perturbation.",
+        "quote": "For a given model, task, and data point, if the model has memorized the data point, then its task performance will be sensitive to perturbations of that data point.",
+        "source_hint": "Introduction, boxed IPSH statement",
+        "claim": "The paper introduces the Input Perturbation Sensitivity Hypothesis (IPSH): memorization manifests as performance fragility under input perturbations, in contrast to robust generalization.",
+        "core_mechanism": "A causal hypothesis linking memorization to perturbation sensitivity: a memorized data point, unlike a generalized one, cannot be perturbed without degrading task performance, because the model relies on verbatim recall rather than semantic understanding.",
+        "claimed_gain": "A falsifiable hypothesis that provides a theoretical foundation for black-box memorization detection without training data access.",
         "claim_type": "theory",
         "strength": "first",
-        "setting": "LLMs; any task with a performance measure; the hypothesis itself is setting-agnostic.",
+        "setting": "Any LLM, any text-based task, any data point; no access to training data or model internals required.",
         "quote_verified": true
       },
       {
         "claim_id": "C02",
-        "quote": "we propose PEARL (PErturbation Analysis for Revealing Language model memorization), a black-box framework that detects memorization by measuring a model's sensitivity to controlled perturbations.",
-        "claim": "PEARL is a black-box framework that detects memorization by measuring sensitivity to input perturbations, requiring neither training data nor model internals.",
+        "quote": "PEARL assesses the sensitivity of an LLM's performance to input perturbations, enabling detection of memorization in a black-box setting without requiring access to the model's internal parameters or architecture.",
+        "source_hint": "Abstract",
+        "claim": "PEARL is a black-box framework that detects memorization by measuring how much an LLM's task performance degrades when inputs are perturbed via bit-flips or synonym substitution.",
+        "core_mechanism": "Perturbing input text through two task-universal transformations — flipping k% of bits in the binary encoding and decoding back, or replacing k words with synonyms — then measuring the resulting performance drop to infer memorization when degradation is sharp and localized.",
+        "claimed_gain": "Memorization detection in a black-box setting without requiring training data or model internals, operational on commercial API-only models.",
         "claim_type": "method",
         "strength": "first",
-        "setting": "LLMs in a black-box setting without access to training data or model parameters; any task where a performance measure and perturbation-based neighborhood function can be defined.",
-        "quote_verified": false
+        "setting": "Black-box LLM access (API-only), any text-based task (completion, summarization, etc.); validated on Pythia (open-source) and GPT-4o (commercial).",
+        "quote_verified": true
       },
       {
         "claim_id": "C03",
         "quote": "To measure memorization as performance fragility, we propose Generalization Failure Density (GFD), which quantifies how often a model M's performance drops sharply in the neighborhood of a point.",
-        "claim": "Generalization Failure Density (GFD) is a new metric that quantifies memorization as the rate at which performance drops across a perturbed neighborhood of a data point.",
+        "source_hint": "Section 2, 'An Operational Measure of Memorization'",
+        "claim": "GFD is a metric that averages binary indicators of performance drops across a neighborhood of perturbed inputs to quantify localized generalization failure as a signal of memorization.",
+        "core_mechanism": "GFD = (1/k) * sum over k perturbed neighbors of indicator[performance_on_original - performance_on_neighbor > τ], where neighborhood is defined by a declarative ε-performance neighborhood function N_b and τ_b is a task-specific sensitivity threshold.",
+        "claimed_gain": "An operational, task-agnostic metric that translates IPSH into a computable score distinguishing memorization (high GFD) from robust generalization (low GFD).",
         "claim_type": "method",
         "strength": "first",
-        "setting": "LLMs; any task with a defined performance measure and neighborhood function; black-box setting.",
+        "setting": "Any task with a defined performance measure m_b and neighborhood generator N_b; task-specific threshold τ_b must be calibrated.",
         "quote_verified": false
-      },
-      {
-        "claim_id": "C04",
-        "quote": "we investigate how input perturbations affect output consistency, allowing us to distinguish between true generalization and memorization.",
-        "claim": "The perturbation-based approach can distinguish memorization from interpolation (true generalization), rather than conflating membership inference with memorization.",
-        "claim_type": "method",
-        "strength": "improvement",
-        "setting": "LLM memorization detection without training data; black-box setting; contrasts with prior work that conflates membership inference with memorization.",
-        "quote_verified": true
-      },
-      {
-        "claim_id": "C05",
-        "quote": "Applied to GPT-4o, PEARL not only detected memorization of classic texts (e.g., the Bible) and common code snippets from HumanEval but also provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set.",
-        "claim": "PEARL can detect memorization in commercial black-box models (GPT-4o) and infer training set membership of specific data sources (e.g., NYT articles).",
-        "claim_type": "task",
-        "strength": "first",
-        "setting": "Commercial black-box LLMs (GPT-4o); detection of memorized training data and inference of training set membership without access to the training corpus.",
-        "quote_verified": true
       }
     ],
+    "excluded_performance_only": [
+      "Extensive experiments on Pythia models demonstrate that our framework robustly identifies cases where models regurgitate learned information (validation of PEARL, not a novel mechanism).",
+      "Applied to GPT-4o, PEARL not only detected memorization of classic texts (e.g., the Bible) and common code snippets from HumanEval but also provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set (empirical finding / application, not a conceptual contribution).",
+      "Our findings reveal that memorization patterns are strongly task-dependent and more prevalent in unique or distinctive content (observational finding, not a claimed novelty)."
+    ],
     "claims_nothing_new": false,
-    "n_claims": 5,
-    "quote_verified_rate": 0.6,
-    "prompt_version": "claims_v1",
-    "input_hash": "2fa8df959ae5b33f"
+    "n_claims": 3,
+    "quote_verified_rate": 0.6666666666666666,
+    "prompt_version": "claims_v2",
+    "input_hash": "9e2265a937bef166"
   },
   "verdicts": {
     "stem": "585",
     "verdicts": [
       {
         "claim_id": "C01",
-        "reasoning": "No candidate proposes a hypothesis linking memorization to fragility under input perturbation. P12 (Intriguing properties of neural networks) discusses adversarial perturbation sensitivity but not as a memorization detection principle, and is about image classifiers not LLMs. P09 (SoK on memorization) surveys memorization definitions and detection but does not mention perturbation-sensitivity hypotheses. P13 proposes ACR (prompt compression) as a memorization metric — conceptually different. P05 studies memorization dynamics via repeated exposure to random strings, not perturbation sensitivity. None anticipate IPSH.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P07",
+            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
+            "does_what": "Evaluates perplexity-based membership inference attacks on LLMs trained on the Pile; finds MIAs barely beat random, i.e., memorization is hard to detect via conventional MIA.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P14",
+            "candidate_quote": "In this paper, we propose CDD, which stands for Contamination Detection via output Distribution for LLMs. CDD necessitates only the sampled texts to …",
+            "does_what": "Detects data contamination by analyzing statistical properties of model output distributions, without perturbing inputs.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "C01 claims the Input Perturbation Sensitivity Hypothesis: memorization manifests as performance fragility under input perturbations. The two closest comparable candidates both address memorization/contamination detection — the same task — but through entirely different mechanisms. P07 evaluates perplexity-based membership inference attacks (no perturbation); it actually finds MIAs barely outperform random, which motivates the need for new approaches but does not anticipate the perturbation-sensitivity hypothesis. P14 detects contamination via output distribution statistics, again without perturbing inputs. Neither candidate proposes, tests, or even speculates that memorized points are distinguished by their fragility under input perturbation. The core mechanism — a causal link between memorization and perturbation sensitivity — is absent from all candidates. Among the background-only pool, P01 (ACR) uses adversarial compression as the signal, P06 studies memorization dynamics through repeated exposure to random strings, and P16 examines memorization localization in classification tasks — all different mechanisms. None anticipate IPSH.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P07",
+          "P14"
+        ]
       },
       {
         "claim_id": "C02",
-        "reasoning": "No candidate describes a black-box framework that detects memorization through input perturbation sensitivity. P13 (ACR) is black-box but uses prompt compression, not perturbation. P14 (CDD) is black-box for contamination detection via output distribution, not perturbation. P10 uses guided instruction for contamination detection. P06 evaluates MIAs (membership inference) — black-box but not perturbation-based. P01 extracts training data via prompting attacks, not perturbation sensitivity. None match.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
+        "comparisons": [
+          {
+            "candidate_id": "P07",
+            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
+            "does_what": "Evaluates perplexity-based membership inference attacks on LLMs; black-box in the sense of needing only model outputs, but uses loss/perplexity signals, not input perturbation.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P14",
+            "candidate_quote": "In this paper, we propose CDD, which stands for Contamination Detection via output Distribution for LLMs. CDD necessitates only the sampled texts to …",
+            "does_what": "Black-box contamination detection via output distribution statistics; no perturbation of inputs involved.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          }
+        ],
+        "n_comparable": 2,
+        "gate_basis": "partial",
+        "reasoning": "C02 claims PEARL: a black-box framework that detects memorization by perturbing inputs (bit-flips or synonym substitution) and measuring performance degradation. P07 and P14 are the closest comparable candidates — both address black-box memorization/contamination detection. P07 uses perplexity-based MIA; it perturbs nothing, relying instead on the model's own loss signal. P14 uses output distribution statistics. Neither employs input-space perturbation of any kind, let alone the specific bit-flip and synonym-substitution transformations that define PEARL. The background pool contains P01 (ACR — compresses prompts, doesn't perturb data points), P02 (extracts training data via prompting attacks, not perturbation-based detection), and P06 (studies memorization dynamics via repeated exposure to random strings). None of these describe, suggest, or imply a framework that perturbs the target input and watches performance degrade as a memorization signal. The black-box, task-universal, perturbation-based detection pipeline is novel against this pool.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P07",
+          "P14"
+        ]
       },
       {
         "claim_id": "C03",
-        "reasoning": "No candidate proposes a metric like GFD that quantifies memorization as the rate of performance degradation across a perturbed neighborhood. P13 proposes ACR (Adversarial Compression Ratio), which is a different metric based on prompt compression. P14 proposes CDD (Contamination Detection via output Distribution). P06 studies MIA metrics. None define a density-based metric over perturbation neighborhoods.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C04",
-        "reasoning": "No candidate uses a perturbation-based approach to distinguish memorization from interpolation (true generalization). P05 explicitly aims to 'disentangle memorisation from other phenomena (e.g. in-context learning)' using repeated exposure to random strings — not perturbation-based and targeting in-context learning rather than interpolation. P16 studies where memorization vs. generalization occurs in model layers for classification tasks, but does not use perturbation-based methods to distinguish them. P06 and related MIA work conflates membership with memorization, which is exactly what the claim says prior work does. No perturbation-based disentanglement exists in the pool.",
-        "setting_match": "none_close",
-        "verdict": "novel",
-        "matched_ids": [],
-        "evidence": ""
-      },
-      {
-        "claim_id": "C05",
-        "reasoning": "P01 (Scalable Extraction of Training Data from (Production) Language Models) already demonstrates detecting/extracting memorized training data from commercial black-box models (ChatGPT) and inferring training set membership without training corpus access: 'We show an adversary can extract gigabytes of training data from ... closed models like ChatGPT.' This directly anticipates the capability claim that memorization can be detected in commercial black-box LLMs and that training set membership of specific data sources can be inferred. The method differs (extraction vs. perturbation) but the capability claim is the same.",
-        "setting_match": "matched",
-        "verdict": "anticipated",
-        "matched_ids": [
-          "P01"
+        "comparisons": [
+          {
+            "candidate_id": "P07",
+            "candidate_quote": "We perform a large-scale evaluation of MIAs over a suite of language models (LMs) trained on the Pile, ranging from 160M to 12B parameters. We find that MIAs barely outperform random guessing for most settings across varying LLM sizes and domains.",
+            "does_what": "Evaluates MIAs using standard metrics like AUC/TPR; does not propose or use a perturbation-neighborhood metric.",
+            "task_match": "yes",
+            "dataset_match": "yes",
+            "metric_match": "unknown",
+            "covers_core_mechanism": false,
+            "gate_basis": "partial"
+          },
+          {
+            "candidate_id": "P01",
+            "candidate_quote": "In this work, we propose the Adversarial Compression Ratio (ACR) as a metric for assessing memorization in LLMs. A given string from the training data is considered memorized if it can be elicited by a prompt (much) shorter than the string itself.",
+            "does_what": "Proposes ACR, a compression-ratio metric for memorization; entirely different formulation from GFD.",
+            "task_match": "yes",
+            "dataset_match": "unknown",
+            "metric_match": "no",
+            "covers_core_mechanism": false,
+            "gate_basis": "failed"
+          }
         ],
-        "evidence": "We show an adversary can extract gigabytes of training data from open-source language models like Pythia or GPT-Neo, semi-open models like LLaMA or Falcon, and closed models like ChatGPT."
+        "n_comparable": 1,
+        "gate_basis": "partial",
+        "reasoning": "C03 claims GFD: a metric that averages binary indicators of performance drops across k perturbed neighbors. No candidate proposes anything similar. P01 proposes ACR, which measures memorization through compression ratio (prompt length vs. output length) — a fundamentally different formulation with no perturbation neighborhood, no binary thresholding, and no averaging over k. P07 uses standard MIA metrics (AUC, TPR at low FPR) that operate on model confidence/perplexity, not on performance degradation under perturbation. GFD's specific structure — (1/k) * sum of indicator[Δperf > τ] over a declarative ε-neighborhood — is absent from every candidate. Even P01, which the target paper runs as a baseline, measures something orthogonal (compressibility, not perturbation fragility). The metric is novel in both concept and formulation.",
+        "verdict": "supported",
+        "residual_novelty": "",
+        "confidence": "high",
+        "required_repositioning": "",
+        "evidence_ids": [
+          "P07"
+        ]
+      }
+    ],
+    "background_only": [
+      {
+        "candidate_id": "P01",
+        "why_not_comparable": "Different metric: uses ACR (adversarial compression ratio), not GFD. Different mechanism: detects memorization via prompt compression, not input perturbation. Fails metric-match criterion."
+      },
+      {
+        "candidate_id": "P02",
+        "why_not_comparable": "Different task: training data extraction via adversarial prompting, not memorization detection via perturbation analysis."
+      },
+      {
+        "candidate_id": "P03",
+        "why_not_comparable": "Not a memorization detection method; releases the Pythia model suite and checkpoints for studying training dynamics."
+      },
+      {
+        "candidate_id": "P04",
+        "why_not_comparable": "Not a method; introduces The Pile dataset. Used by the target paper but not a competing approach."
+      },
+      {
+        "candidate_id": "P05",
+        "why_not_comparable": "Not about memorization detection; introduces Codex and HumanEval for code generation evaluation."
+      },
+      {
+        "candidate_id": "P06",
+        "why_not_comparable": "Different mechanism: studies memorization dynamics through repeated exposure to random strings, not perturbation-based detection. No perturbation of target inputs."
+      },
+      {
+        "candidate_id": "P08",
+        "why_not_comparable": "Different focus: studies impact of data contamination on downstream performance through controlled pre-training, not a detection method."
+      },
+      {
+        "candidate_id": "P09",
+        "why_not_comparable": "Different focus: discusses code generation benchmark leakage and releases LBPP; not a memorization detection framework."
+      },
+      {
+        "candidate_id": "P10",
+        "why_not_comparable": "Survey paper (SoK) on LLM memorization; catalogues existing work but proposes no new detection mechanism."
+      },
+      {
+        "candidate_id": "P11",
+        "why_not_comparable": "Different mechanism: detects data contamination via guided instruction prompting and partition-level analysis, not input perturbation."
+      },
+      {
+        "candidate_id": "P12",
+        "why_not_comparable": "Survey paper on LLM data privacy; catalogues threats and defenses but proposes no detection method."
+      },
+      {
+        "candidate_id": "P13",
+        "why_not_comparable": "Different domain (image classification), different task (adversarial vulnerability of neural nets, not LLM memorization detection)."
+      },
+      {
+        "candidate_id": "P15",
+        "why_not_comparable": "Not a method; introduces the RefinedWeb dataset. Used by the target paper as a negative set but not a competing approach."
+      },
+      {
+        "candidate_id": "P16",
+        "why_not_comparable": "Different task: studies where memorization occurs in model layers for natural language classification tasks, not a detection framework for generative tasks."
       }
     ],
     "pool_adequacy": "adequate",
@@ -115,27 +425,34 @@
       "duplicate": 0,
       "missing": 0,
       "invalid_verdict": 0,
-      "hallucinated_candidate": 0
+      "hallucinated_candidate": 0,
+      "downgraded_unsupported_overlap": 0,
+      "downgraded_supported_no_evidence": 0,
+      "downgraded_partial_no_residual": 0
     },
     "n_repairs": 0,
-    "prompt_version": "adjudicate_v1"
+    "prompt_version": "adjudicate_v2"
   },
   "support": {
-    "n_claims": 5,
+    "n_claims": 3,
     "counts": {
-      "novel": 4,
-      "narrowed": 0,
-      "anticipated": 1,
-      "unjudged": 0
+      "supported": 3,
+      "partially_overlapping": 0,
+      "substantially_overlapped": 0,
+      "unclear": 0
     },
-    "n_judged": 5,
-    "novelty_support": 0.8,
-    "anticipated_rate": 0.2,
+    "n_decided": 3,
+    "n_unclear": 0,
+    "unclear_rate": 0.0,
+    "novelty_support": 1.0,
+    "overlap_rate": 0.0,
+    "assessable": true,
     "pool_adequacy": "adequate",
     "n_candidates": 16
   },
   "prompt_versions": {
-    "claims": "claims_v1",
-    "adjudicate": "adjudicate_v1"
+    "setting": "setting_v1",
+    "claims": "claims_v2",
+    "adjudicate": "adjudicate_v2"
   }
 }
