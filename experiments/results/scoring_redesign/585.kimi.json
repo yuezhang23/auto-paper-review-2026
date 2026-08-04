@@ -1,0 +1,213 @@
+{
+  "paper_id": "585",
+  "vendor": "kimi",
+  "model": "kimi-k3",
+  "seconds": 847.1,
+  "scores": {
+    "originality": {
+      "rationale": "The paper's central idea — the Input Perturbation Sensitivity Hypothesis, that memorized points are fragile under perturbation while interpolated points are robust [E002] — is a clearly articulated framing, and operationalizing it as a black-box detector requiring neither training data nor model internals [E013] targets a gap the paper correctly identifies in prior work [E022]. However, the novelty is asserted by the authors themselves [E018][E020], and the actual mechanism (bit flips, synonym substitution, thresholded performance-drop density) is a sensible assembly of known components from robustness and contamination-detection literatures rather than a mechanism the field lacked. This is a real, well-framed step, but an incremental one in construction.",
+      "score": 7
+    },
+    "importance_of_research_question": {
+      "rationale": "The problem — detecting memorization in black-box commercial models without training-data access — addresses a recognized bottleneck created by undisclosed training corpora and API-only access [E021], with direct stakes in privacy and copyright litigation [E005]. The memorization-versus-interpolation distinction [E007] matters for the integrity of benchmark evaluation given that memorization is common and scales with model size and duplication [E006]. The application to GPT-4o over Bible, HumanEval, and New York Times data shows immediate real-world relevance [E027], and if perturbation sensitivity is as reliable as claimed [E012], auditors, regulators, and litigants would genuinely change how they probe deployed models.",
+      "score": 8
+    },
+    "claims_well_supported": {
+      "rationale": "The core hypothesis [E002] receives controlled empirical backing summarized as robust identification of regurgitation [E026], plus a membership-vs-memorization asymmetry study [E025]. Limitations are acknowledged with unusual honesty: sensitivity does not imply memorization (false positives) [E016], robust memorization yields false negatives [E017], the task-metric alignment condition fails for summarization [E015], and the neighborhood constraint cannot be guaranteed [E014]. However, claims outrun evidence in places: the memorized/not-memorized decision rests on a threshold justified only by 'a single threshold worked in our experiments' [E011], bit flips are asserted as 'task universal' without support [E009], and the GPT-4o conclusions have no ground truth available, so 'accuracy' on commercial models cannot actually be established. The hedged NYT language in the abstract also sits in tension with the minimal NYT detections the body reports.",
+      "score": 6
+    },
+    "soundness_of_experiments": {
+      "rationale": "The design has reasonable elements: two perturbation operators with graded intensities [E010], an alternative-transformation analysis via synonym substitution [E001], and explicit acknowledgment that thresholds are model/task/dataset-dependent [E004]. But identifiable gaps persist: the classification rule rests on a single threshold justified only by having 'worked in our experiments' [E011], transformed instances cannot be guaranteed to satisfy the neighborhood constraint, with only empirical non-observation offered [E014], and the claimed task-universality of bit flips is untested [E009]. Detection counts are reported without error bars, commercial-model samples are small (100 per set), and since high sensitivity need not imply memorization [E016], the absence of variance and ground-truth verification on GPT-4o weakens the statistical standing of the headline real-world results.",
+      "score": 6
+    },
+    "clarity_of_writing": {
+      "rationale": "The ledger carries only two records bearing on exposition, and both show copyediting sloppiness: the sentence introducing the PEARL acronym never closes its parenthesis [E028], and the core hypothesis is named inconsistently — 'IPSH' in the Figure 2 caption versus 'IPh' in the surrounding body text [E029]. With only these records to draw on, the evidence indicates a paper whose overall organization is standard and recoverable but whose notation and proofreading are loose enough to force occasional re-reading; the ledger provides no evidence of more severe defects, so I score at the borderline-strong edge.",
+      "score": 6
+    },
+    "value_to_research_community": {
+      "rationale": "The authors release full anonymized source code for all experiments [E023][E024], making the framework directly reproducible and extensible. The tool itself has practical heuristic value for auditors probing commercial models [E020], and the documented task-dependence and membership-versus-memorization findings are useful lessons that could save others from dead ends. On the other hand, no new dataset or benchmark is contributed, and the need to calibrate thresholds per setting tempers off-the-shelf reuse — a useful artifact and findings package rather than a community resource of the first rank.",
+      "score": 7
+    },
+    "contextualization_relative_to_prior_work": {
+      "rationale": "The paper accurately identifies the key limitations of prior detectors — dependence on known training data [E021] and conflation of membership inference with memorization [E022] — and fairly attributes the scaling-with-size/duplication/length findings to their sources [E006]. It goes beyond listing citations by empirically separating itself from membership inference [E025] and positioning against the white-box ACR method [E019]. Its weakness is that the nearest neighbors in perturbation-based contamination detection are not engaged, and the direct empirical comparison to ACR is small-scale, so the positioning, while conceptually sharp, is only partially stress-tested.",
+      "score": 7
+    }
+  },
+  "judgments": {
+    "originality": {
+      "rationale": "The paper's central idea — the Input Perturbation Sensitivity Hypothesis, that memorized points are fragile under perturbation while interpolated points are robust [E002] — is a clearly articulated framing, and operationalizing it as a black-box detector requiring neither training data nor model internals [E013] targets a gap the paper correctly identifies in prior work [E022]. However, the novelty is asserted by the authors themselves [E018][E020], and the actual mechanism (bit flips, synonym substitution, thresholded performance-drop density) is a sensible assembly of known components from robustness and contamination-detection literatures rather than a mechanism the field lacked. This is a real, well-framed step, but an incremental one in construction.",
+      "score": 7,
+      "cited_record_ids": [
+        "E002",
+        "E022",
+        "E013",
+        "E018",
+        "E020"
+      ],
+      "resolved_ids": [
+        "E002",
+        "E022",
+        "E013",
+        "E018",
+        "E020"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "importance_of_research_question": {
+      "rationale": "The problem — detecting memorization in black-box commercial models without training-data access — addresses a recognized bottleneck created by undisclosed training corpora and API-only access [E021], with direct stakes in privacy and copyright litigation [E005]. The memorization-versus-interpolation distinction [E007] matters for the integrity of benchmark evaluation given that memorization is common and scales with model size and duplication [E006]. The application to GPT-4o over Bible, HumanEval, and New York Times data shows immediate real-world relevance [E027], and if perturbation sensitivity is as reliable as claimed [E012], auditors, regulators, and litigants would genuinely change how they probe deployed models.",
+      "score": 8,
+      "cited_record_ids": [
+        "E021",
+        "E005",
+        "E007",
+        "E027",
+        "E006",
+        "E012"
+      ],
+      "resolved_ids": [
+        "E021",
+        "E005",
+        "E007",
+        "E027",
+        "E006",
+        "E012"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "claims_well_supported": {
+      "rationale": "The core hypothesis [E002] receives controlled empirical backing summarized as robust identification of regurgitation [E026], plus a membership-vs-memorization asymmetry study [E025]. Limitations are acknowledged with unusual honesty: sensitivity does not imply memorization (false positives) [E016], robust memorization yields false negatives [E017], the task-metric alignment condition fails for summarization [E015], and the neighborhood constraint cannot be guaranteed [E014]. However, claims outrun evidence in places: the memorized/not-memorized decision rests on a threshold justified only by 'a single threshold worked in our experiments' [E011], bit flips are asserted as 'task universal' without support [E009], and the GPT-4o conclusions have no ground truth available, so 'accuracy' on commercial models cannot actually be established. The hedged NYT language in the abstract also sits in tension with the minimal NYT detections the body reports.",
+      "score": 6,
+      "cited_record_ids": [
+        "E016",
+        "E017",
+        "E011",
+        "E014",
+        "E026",
+        "E025",
+        "E015",
+        "E009"
+      ],
+      "resolved_ids": [
+        "E016",
+        "E017",
+        "E011",
+        "E014",
+        "E026",
+        "E025",
+        "E015",
+        "E009"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "soundness_of_experiments": {
+      "rationale": "The design has reasonable elements: two perturbation operators with graded intensities [E010], an alternative-transformation analysis via synonym substitution [E001], and explicit acknowledgment that thresholds are model/task/dataset-dependent [E004]. But identifiable gaps persist: the classification rule rests on a single threshold justified only by having 'worked in our experiments' [E011], transformed instances cannot be guaranteed to satisfy the neighborhood constraint, with only empirical non-observation offered [E014], and the claimed task-universality of bit flips is untested [E009]. Detection counts are reported without error bars, commercial-model samples are small (100 per set), and since high sensitivity need not imply memorization [E016], the absence of variance and ground-truth verification on GPT-4o weakens the statistical standing of the headline real-world results.",
+      "score": 6,
+      "cited_record_ids": [
+        "E010",
+        "E001",
+        "E004",
+        "E011",
+        "E014",
+        "E009",
+        "E016"
+      ],
+      "resolved_ids": [
+        "E010",
+        "E001",
+        "E004",
+        "E011",
+        "E014",
+        "E009",
+        "E016"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "clarity_of_writing": {
+      "rationale": "The ledger carries only two records bearing on exposition, and both show copyediting sloppiness: the sentence introducing the PEARL acronym never closes its parenthesis [E028], and the core hypothesis is named inconsistently — 'IPSH' in the Figure 2 caption versus 'IPh' in the surrounding body text [E029]. With only these records to draw on, the evidence indicates a paper whose overall organization is standard and recoverable but whose notation and proofreading are loose enough to force occasional re-reading; the ledger provides no evidence of more severe defects, so I score at the borderline-strong edge.",
+      "score": 6,
+      "cited_record_ids": [
+        "E029",
+        "E028"
+      ],
+      "resolved_ids": [
+        "E029",
+        "E028"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "value_to_research_community": {
+      "rationale": "The authors release full anonymized source code for all experiments [E023][E024], making the framework directly reproducible and extensible. The tool itself has practical heuristic value for auditors probing commercial models [E020], and the documented task-dependence and membership-versus-memorization findings are useful lessons that could save others from dead ends. On the other hand, no new dataset or benchmark is contributed, and the need to calibrate thresholds per setting tempers off-the-shelf reuse — a useful artifact and findings package rather than a community resource of the first rank.",
+      "score": 7,
+      "cited_record_ids": [
+        "E023",
+        "E024",
+        "E020"
+      ],
+      "resolved_ids": [
+        "E023",
+        "E024",
+        "E020"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "contextualization_relative_to_prior_work": {
+      "rationale": "The paper accurately identifies the key limitations of prior detectors — dependence on known training data [E021] and conflation of membership inference with memorization [E022] — and fairly attributes the scaling-with-size/duplication/length findings to their sources [E006]. It goes beyond listing citations by empirically separating itself from membership inference [E025] and positioning against the white-box ACR method [E019]. Its weakness is that the nearest neighbors in perturbation-based contamination detection are not engaged, and the direct empirical comparison to ACR is small-scale, so the positioning, while conceptually sharp, is only partially stress-tested.",
+      "score": 7,
+      "cited_record_ids": [
+        "E021",
+        "E022",
+        "E025",
+        "E006",
+        "E019"
+      ],
+      "resolved_ids": [
+        "E021",
+        "E022",
+        "E025",
+        "E006",
+        "E019"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    }
+  },
+  "ledger_stats": {
+    "n_records": 29,
+    "n_absence": 0,
+    "n_dropped_unverified": 0,
+    "quote_verified_rate": 1.0,
+    "by_kind": {
+      "ablation": 1,
+      "assumption": 3,
+      "claim": 9,
+      "limitation": 4,
+      "novelty_statement": 3,
+      "prior_work_positioning": 2,
+      "resource": 2,
+      "result": 3,
+      "writing_issue": 2
+    },
+    "coverage_by_dimension": {
+      "originality": 6,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 14,
+      "soundness_of_experiments": 15,
+      "clarity_of_writing": 2,
+      "value_to_research_community": 3,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "shards": [
+      "framing",
+      "method",
+      "evidence",
+      "closing"
+    ]
+  },
+  "context_chars": 76846
+}

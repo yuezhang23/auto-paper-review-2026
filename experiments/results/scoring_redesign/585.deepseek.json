@@ -1,0 +1,238 @@
+{
+  "paper_id": "585",
+  "vendor": "deepseek",
+  "model": "deepseek-v4-pro",
+  "seconds": 181.6,
+  "scores": {
+    "originality": {
+      "rationale": "The paper introduces IPSH [E004] — the hypothesis that memorized points show performance fragility under perturbation — and the PEARL framework [E011, E029] with its GFD metric [E028] and formal memorization-advantage definition [E027]. The black-box framing without requiring training data or model internals [E018] addresses a stated gap in prior work [E031]. However, perturbation-sensitivity analysis is a well-established technique, and the core insight (memorized content is brittle) is intuitive rather than groundbreaking. The framework is a sensible synthesis of known components — perturbation generation, neighborhood averaging, threshold-based classification — rather than a fundamentally new mechanism. It is a real but incremental step.",
+      "score": 6
+    },
+    "importance_of_research_question": {
+      "rationale": "Memorization detection in black-box settings is a genuinely critical problem: it bears directly on privacy, copyright compliance, data contamination, and model evaluation integrity. The black-box constraint [E018] is practically important since most commercial models are API-only. The GPT-4o case studies [E013] demonstrate real-world applicability, and the NYT findings [E040, E046] touch on active legal disputes. The question is well-recognized and actively pursued rather than opening a new subfield, but answering it reliably would have substantial practical impact across industry and regulation.",
+      "score": 7
+    },
+    "claims_well_supported": {
+      "rationale": "The paper is commendably transparent about limitations: three theoretical failure cases are explicitly analyzed [E024, E025, E026], the calibration-data requirement is acknowledged [E023], and the lack of formal guarantees for bit-flip neighborhoods is noted [E022]. However, the abstract's claim that NYT articles were 'likely included in the training set' [E046] overreaches — the results show only ≤5/100 detected as memorized [E040], which is weak evidence for training inclusion. The fixed GFD > 0.2 threshold across all tasks [E017] is a significant simplification the paper acknowledges varies by task. The synonym-substitution assumption that performance remains stable [E005] is asserted without empirical validation. Main claims are mostly supported but some reach beyond the evidence.",
+      "score": 6
+    },
+    "soundness_of_experiments": {
+      "rationale": "The experimental design has clear strengths: a controlled setup with Pythia models trained on known data (Pile vs. RefinedWeb) [E008, E019], fine-tuning to induce memorization on positives [E006], testing across multiple model sizes [E039], comparison against the white-box ACR baseline [E042], and 10 samples per perturbation intensity [E036]. However, there are significant gaps: no error bars, confidence intervals, or standard deviations are reported in any result tables; there is no mention of multiple random seeds; the synonym dictionary source and size are unspecified [E003]; concrete neighborhood construction details are absent from the method section [E002]; and the LBPP calibration data itself shows two instances exceeding the τ_b=0.2 threshold [E044], undermining its role as a 'safe' reference set.",
+      "score": 5
+    },
+    "clarity_of_writing": {
+      "rationale": "The paper has a logical narrative flow from IPSH through PEARL to experiments and results. However, several issues detract: the related-work section is deferred to an appendix [E047], reducing the main paper's self-containedness; there is a terminology inconsistency between 'IPSH' in Figure 2 and 'IPh' in body text [E048]; key implementation details — neighborhood size, synonym dictionary source [E003], and the mechanics of bit-flip transformations on text — are vague or missing from the method section [E002, E015]; and the mathematical notation uses τ_b ambiguously as both a performance-difference threshold (Eq. 2) and a GFD threshold (Eq. 3). A competent reader would struggle to fully reimplement without considerable guesswork.",
+      "score": 5
+    },
+    "value_to_research_community": {
+      "rationale": "The release of full source code [E033, E034] is a concrete, reusable contribution. The black-box nature of PEARL [E011] makes it applicable to commercial models where white-box methods fail, and the GPT-4o case studies [E013] demonstrate practical auditing utility. The comparison with ACR [E042] provides validation against a state-of-the-art white-box method. However, the calibration requirement using known-out-of-distribution data [E023] limits ease of adoption, no new datasets or benchmarks are contributed, and the perturbation strategies are not packaged as standalone reusable tools. The findings offer heuristic value ('memorization is not membership') but the reusable artifact is limited to the codebase.",
+      "score": 6
+    },
+    "contextualization_relative_to_prior_work": {
+      "rationale": "The paper correctly identifies the key gap in prior work: existing methods require training data or exact training sequences [E031], and it properly cites data contamination literature [E014, E032]. The detailed related-work appendix (A.2) covers memorization vs. generalization, training-data extraction, membership inference, and detection frameworks. However, the related work is relegated to an appendix [E047], which weakens the main paper's scholarly framing. Only one direct empirical comparison is made — against ACR [E042] — and the membership-inference comparison uses a single perplexity threshold from Carlini et al. [E009] without discussing alternative MIA methods. The positioning against other black-box sensitivity methods could be sharper.",
+      "score": 5
+    }
+  },
+  "judgments": {
+    "originality": {
+      "rationale": "The paper introduces IPSH [E004] — the hypothesis that memorized points show performance fragility under perturbation — and the PEARL framework [E011, E029] with its GFD metric [E028] and formal memorization-advantage definition [E027]. The black-box framing without requiring training data or model internals [E018] addresses a stated gap in prior work [E031]. However, perturbation-sensitivity analysis is a well-established technique, and the core insight (memorized content is brittle) is intuitive rather than groundbreaking. The framework is a sensible synthesis of known components — perturbation generation, neighborhood averaging, threshold-based classification — rather than a fundamentally new mechanism. It is a real but incremental step.",
+      "score": 6,
+      "cited_record_ids": [
+        "E004",
+        "E011",
+        "E018",
+        "E027",
+        "E028",
+        "E029",
+        "E031"
+      ],
+      "resolved_ids": [
+        "E004",
+        "E011",
+        "E018",
+        "E027",
+        "E028",
+        "E029",
+        "E031"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "importance_of_research_question": {
+      "rationale": "Memorization detection in black-box settings is a genuinely critical problem: it bears directly on privacy, copyright compliance, data contamination, and model evaluation integrity. The black-box constraint [E018] is practically important since most commercial models are API-only. The GPT-4o case studies [E013] demonstrate real-world applicability, and the NYT findings [E040, E046] touch on active legal disputes. The question is well-recognized and actively pursued rather than opening a new subfield, but answering it reliably would have substantial practical impact across industry and regulation.",
+      "score": 7,
+      "cited_record_ids": [
+        "E018",
+        "E013",
+        "E040",
+        "E046"
+      ],
+      "resolved_ids": [
+        "E018",
+        "E013",
+        "E040",
+        "E046"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "claims_well_supported": {
+      "rationale": "The paper is commendably transparent about limitations: three theoretical failure cases are explicitly analyzed [E024, E025, E026], the calibration-data requirement is acknowledged [E023], and the lack of formal guarantees for bit-flip neighborhoods is noted [E022]. However, the abstract's claim that NYT articles were 'likely included in the training set' [E046] overreaches — the results show only ≤5/100 detected as memorized [E040], which is weak evidence for training inclusion. The fixed GFD > 0.2 threshold across all tasks [E017] is a significant simplification the paper acknowledges varies by task. The synonym-substitution assumption that performance remains stable [E005] is asserted without empirical validation. Main claims are mostly supported but some reach beyond the evidence.",
+      "score": 6,
+      "cited_record_ids": [
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E046",
+        "E040",
+        "E017",
+        "E022",
+        "E005"
+      ],
+      "resolved_ids": [
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E046",
+        "E040",
+        "E017",
+        "E022",
+        "E005"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "soundness_of_experiments": {
+      "rationale": "The experimental design has clear strengths: a controlled setup with Pythia models trained on known data (Pile vs. RefinedWeb) [E008, E019], fine-tuning to induce memorization on positives [E006], testing across multiple model sizes [E039], comparison against the white-box ACR baseline [E042], and 10 samples per perturbation intensity [E036]. However, there are significant gaps: no error bars, confidence intervals, or standard deviations are reported in any result tables; there is no mention of multiple random seeds; the synonym dictionary source and size are unspecified [E003]; concrete neighborhood construction details are absent from the method section [E002]; and the LBPP calibration data itself shows two instances exceeding the τ_b=0.2 threshold [E044], undermining its role as a 'safe' reference set.",
+      "score": 5,
+      "cited_record_ids": [
+        "E006",
+        "E008",
+        "E019",
+        "E039",
+        "E042",
+        "E036",
+        "E002",
+        "E003",
+        "E044",
+        "E001"
+      ],
+      "resolved_ids": [
+        "E006",
+        "E008",
+        "E019",
+        "E039",
+        "E042",
+        "E036",
+        "E002",
+        "E003",
+        "E044",
+        "E001"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "clarity_of_writing": {
+      "rationale": "The paper has a logical narrative flow from IPSH through PEARL to experiments and results. However, several issues detract: the related-work section is deferred to an appendix [E047], reducing the main paper's self-containedness; there is a terminology inconsistency between 'IPSH' in Figure 2 and 'IPh' in body text [E048]; key implementation details — neighborhood size, synonym dictionary source [E003], and the mechanics of bit-flip transformations on text — are vague or missing from the method section [E002, E015]; and the mathematical notation uses τ_b ambiguously as both a performance-difference threshold (Eq. 2) and a GFD threshold (Eq. 3). A competent reader would struggle to fully reimplement without considerable guesswork.",
+      "score": 5,
+      "cited_record_ids": [
+        "E047",
+        "E048",
+        "E002",
+        "E003",
+        "E015"
+      ],
+      "resolved_ids": [
+        "E047",
+        "E048",
+        "E002",
+        "E003",
+        "E015"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "value_to_research_community": {
+      "rationale": "The release of full source code [E033, E034] is a concrete, reusable contribution. The black-box nature of PEARL [E011] makes it applicable to commercial models where white-box methods fail, and the GPT-4o case studies [E013] demonstrate practical auditing utility. The comparison with ACR [E042] provides validation against a state-of-the-art white-box method. However, the calibration requirement using known-out-of-distribution data [E023] limits ease of adoption, no new datasets or benchmarks are contributed, and the perturbation strategies are not packaged as standalone reusable tools. The findings offer heuristic value ('memorization is not membership') but the reusable artifact is limited to the codebase.",
+      "score": 6,
+      "cited_record_ids": [
+        "E033",
+        "E034",
+        "E011",
+        "E013",
+        "E042",
+        "E023"
+      ],
+      "resolved_ids": [
+        "E033",
+        "E034",
+        "E011",
+        "E013",
+        "E042",
+        "E023"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    },
+    "contextualization_relative_to_prior_work": {
+      "rationale": "The paper correctly identifies the key gap in prior work: existing methods require training data or exact training sequences [E031], and it properly cites data contamination literature [E014, E032]. The detailed related-work appendix (A.2) covers memorization vs. generalization, training-data extraction, membership inference, and detection frameworks. However, the related work is relegated to an appendix [E047], which weakens the main paper's scholarly framing. Only one direct empirical comparison is made — against ACR [E042] — and the membership-inference comparison uses a single perplexity threshold from Carlini et al. [E009] without discussing alternative MIA methods. The positioning against other black-box sensitivity methods could be sharper.",
+      "score": 5,
+      "cited_record_ids": [
+        "E047",
+        "E031",
+        "E042",
+        "E009",
+        "E032",
+        "E014"
+      ],
+      "resolved_ids": [
+        "E047",
+        "E031",
+        "E042",
+        "E009",
+        "E032",
+        "E014"
+      ],
+      "invented_ids": [],
+      "grounded": true
+    }
+  },
+  "ledger_stats": {
+    "n_records": 48,
+    "n_absence": 2,
+    "n_dropped_unverified": 0,
+    "quote_verified_rate": 0.6304,
+    "by_kind": {
+      "ablation": 1,
+      "absence": 2,
+      "assumption": 4,
+      "baseline": 2,
+      "claim": 9,
+      "dataset": 2,
+      "limitation": 6,
+      "novelty_statement": 4,
+      "prior_work_positioning": 2,
+      "resource": 2,
+      "result": 12,
+      "writing_issue": 2
+    },
+    "coverage_by_dimension": {
+      "originality": 10,
+      "importance_of_research_question": 3,
+      "claims_well_supported": 19,
+      "soundness_of_experiments": 30,
+      "clarity_of_writing": 5,
+      "value_to_research_community": 10,
+      "contextualization_relative_to_prior_work": 5
+    },
+    "shards": [
+      "framing",
+      "method",
+      "evidence",
+      "closing"
+    ]
+  },
+  "context_chars": 81738
+}

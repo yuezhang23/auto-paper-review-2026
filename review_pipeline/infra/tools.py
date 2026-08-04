@@ -436,6 +436,137 @@ REVIEW_TOOL = {
 # decoder level — the integer cannot be produced until the rationale tokens
 # have been generated. Without this, the model commits to a number first and
 # rationalises after, which defeats the design.
+# ── Stage 9b Pass A: the evidence ledger ─────────────────────────────────────
+# Each record pins ONE reviewable fact to a verbatim span, so the span can be checked
+# against the paper with modules/shared/textmatch before any judgment reads it.
+_LEDGER_KINDS = (
+    "claim", "novelty_statement", "prior_work_positioning", "result", "baseline",
+    "dataset", "ablation", "limitation", "assumption", "resource", "ethics",
+    "writing_issue", "absence",
+)
+
+EVIDENCE_LEDGER_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_evidence_records",
+        "description": (
+            "Submit evidence records for the paper excerpt provided. Each record pins ONE "
+            "reviewable fact to a VERBATIM quote copied character-for-character from the "
+            "excerpt — do not paraphrase, do not fix typos, do not close up hyphenation. "
+            "Emit `quote` BEFORE `note`: copy the span first, interpret it second. "
+            "Do NOT judge, score or rate the paper — you are building the evidence base a "
+            "reviewer will reason over afterwards. A fact you cannot quote is admissible "
+            "only as kind='absence', which needs no quote but must be something you "
+            "actually checked for."
+        ),
+        "parameters": {
+            "type": "object",
+            "required": ["records"],
+            "properties": {
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["section", "quote", "note", "kind", "dimensions",
+                                     "polarity"],
+                        "properties": {
+                            "section": {
+                                "type": "string",
+                                "description": (
+                                    "Section heading exactly as given above the excerpt, or "
+                                    "'(whole paper)' when kind='absence'."
+                                ),
+                            },
+                            "quote": {
+                                "type": "string",
+                                "description": (
+                                    "Verbatim span of 10-400 characters, copied exactly from "
+                                    "the excerpt. Empty string ONLY when kind='absence'."
+                                ),
+                            },
+                            "note": {
+                                "type": "string",
+                                "description": (
+                                    "One neutral sentence on what this span establishes. No "
+                                    "praise, no criticism, no score."
+                                ),
+                            },
+                            "kind": {"type": "string", "enum": list(_LEDGER_KINDS)},
+                            "dimensions": {
+                                "type": "array",
+                                "items": {"type": "string", "enum": list(DIMENSIONS)},
+                                "description": (
+                                    "Which quality dimensions a reviewer would weigh this "
+                                    "under. One to four of them."
+                                ),
+                            },
+                            "polarity": {
+                                "type": "string",
+                                "enum": ["supports", "undercuts", "neutral"],
+                                "description": (
+                                    "Whether this is, on its face, favourable to the paper, "
+                                    "unfavourable, or merely descriptive."
+                                ),
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    },
+}
+
+
+# ── Stage 9b Pass B: all 7 dimensions, each citing the ledger ────────────────
+# Same reason-before-score ordering as SCORE_TOOL, extended by one stage: the evidence
+# ids come before the rationale that reads them, which comes before the number.
+GROUNDED_SCORE_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "submit_grounded_scores",
+        "description": (
+            "Submit quality scores for all 7 dimensions. For EVERY dimension emit the fields "
+            "in the declared order: first `cited_record_ids` — the evidence ledger ids you "
+            "are relying on — then the `rationale` that reads them, then the `score` the "
+            "rationale implies. Every id must already appear in the ledger; never invent "
+            "one. If the ledger carries no evidence bearing on a dimension, return an empty "
+            "list and say so in the rationale rather than manufacturing a citation."
+        ),
+        "parameters": {
+            "type": "object",
+            "required": list(DIMENSIONS),
+            "properties": {
+                dim: {
+                    "type": "object",
+                    "description": _DIMENSION_DESCRIPTIONS[dim],
+                    "required": ["cited_record_ids", "rationale", "score"],
+                    "properties": {
+                        "cited_record_ids": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": (
+                                "Ledger ids (e.g. 'E007') this judgment rests on, strongest "
+                                "first. At most 8."
+                            ),
+                        },
+                        "rationale": {
+                            "type": "string",
+                            "description": (
+                                "2-4 sentences, written BEFORE choosing the score. Each "
+                                "substantive assertion must trace to a cited id; refer to "
+                                "them inline as [E007]."
+                            ),
+                        },
+                        "score": {"type": "integer", "minimum": 1, "maximum": 10},
+                    },
+                }
+                for dim in DIMENSIONS
+            },
+        },
+    },
+}
+
+
 SCORE_TOOL = {
     "type": "function",
     "function": {
