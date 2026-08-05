@@ -244,6 +244,21 @@ def check() -> list[str]:
     for arm in all_arms():
         if arm.origin not in known:
             problems.append(f"arm {arm.arm_id}: unknown origin {arm.origin!r}")
+
+    # Scoring arms are validated by their own package, and their ids must not collide with
+    # review-arm ids: both name `scores_<arm_id>.json` files that `dimension_scores.find`
+    # globs, so a collision would silently merge two different systems' scores.
+    try:
+        from experiments.p04_e1_dim_agent_ablation.arms import validate as _validate_scoring
+        problems += _validate_scoring()
+        review_ids = {a.arm_id for a in all_arms()}
+        for arm in scoring_arms():
+            if arm.arm_id in review_ids:
+                problems.append(
+                    f"scoring arm {arm.arm_id!r} collides with a review arm of the same id"
+                )
+    except ImportError:  # the ablation package is optional at import time
+        pass
     return problems
 
 
@@ -427,6 +442,34 @@ def eval_packages() -> list[tuple[PriorWork, Use]]:
     return [(w, u) for slot in (Slot.REVIEW_METRIC, Slot.SCORE_CHECK)
             for w in PRIOR_WORK
             for u in [w.use(slot)] if u and u.built]
+
+
+# ── scoring arms: configurations of Stage 9b, not review-producing systems ─────────
+# Deliberately a separate surface from `Arm`. An `Arm` is a system that writes reviews and
+# occupies a prior-work slot — the registry's tests enforce that every non-reference arm
+# originates from a paper in PRIOR_WORK, which is what keeps the comparison honest about
+# where each row came from. A scoring arm is an internal v0 configuration (which Stage 9b
+# backend, which per-dimension context recipe, which dimension subset); it produces no
+# reviews and belongs to no paper. Filing them under `Arm` would mean either faking an origin
+# or making them reference arms, and both would corrupt a distinction that is load-bearing
+# elsewhere.
+#
+# They are still reachable from here so the registry stays the one place to ask "what arms
+# exist", and their `scores_<arm_id>.json` artifacts are found by
+# `common.dimension_scores.find` exactly like any other arm's.
+
+def scoring_arms() -> tuple:
+    """Stage 9b scoring configurations from ``p04_e1_dim_agent_ablation``.
+
+    Imported lazily: the ablation package imports ``review_pipeline``, and ``registry`` is
+    imported by tests and by the dashboard, neither of which should pay for that.
+    """
+    from experiments.p04_e1_dim_agent_ablation.arms import ALL_ARMS
+    return ALL_ARMS
+
+
+def scoring_arm_by_id(arm_id: str):
+    return next((a for a in scoring_arms() if a.arm_id == arm_id), None)
 
 
 # ── the printed map ───────────────────────────────────────────────────────────────

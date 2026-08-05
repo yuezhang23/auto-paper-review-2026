@@ -43,9 +43,22 @@ class PipelineContext:
     skip_related: bool = False
     score_dimensions: bool = False
 
+    #: Stage 9b configuration. ``score_backend`` is "grounded" (default) or "agents";
+    #: ``score_dimension_subset`` is None for all 7, or the subset to score;
+    #: ``agent_variant`` names an ablation arm from ``.claude/agents/variants.yaml``.
+    #: All three participate in the ``dimension_scores`` cache key, so a subset or a variant
+    #: can never be served a different configuration's cached answer.
+    score_backend: str | None = None
+    score_dimension_subset: tuple[str, ...] | None = None
+    agent_variant: str = "default"
+
     pdf_path: Path | None = None
     markdown_path: Path | None = None
     arxiv_id: str | None = None
+    #: Explicit submission cutoff (``YYYY-MM-DD``), overriding everything the resolver would
+    #: infer. The honest escape hatch for the common path, where a bare ``.md`` carries no
+    #: arXiv id and the bibliography can only establish a lower bound.
+    cutoff_date: str | None = None
     output_path: Path | None = None
     ocr_engine: Any = None
 

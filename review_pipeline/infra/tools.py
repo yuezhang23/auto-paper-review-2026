@@ -517,54 +517,77 @@ EVIDENCE_LEDGER_TOOL = {
 }
 
 
-# ── Stage 9b Pass B: all 7 dimensions, each citing the ledger ────────────────
+# ── Stage 9b Pass B: the requested dimensions, each citing the ledger ─────────
 # Same reason-before-score ordering as SCORE_TOOL, extended by one stage: the evidence
 # ids come before the rationale that reads them, which comes before the number.
-GROUNDED_SCORE_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "submit_grounded_scores",
-        "description": (
-            "Submit quality scores for all 7 dimensions. For EVERY dimension emit the fields "
-            "in the declared order: first `cited_record_ids` — the evidence ledger ids you "
-            "are relying on — then the `rationale` that reads them, then the `score` the "
-            "rationale implies. Every id must already appear in the ledger; never invent "
-            "one. If the ledger carries no evidence bearing on a dimension, return an empty "
-            "list and say so in the rationale rather than manufacturing a citation."
-        ),
-        "parameters": {
-            "type": "object",
-            "required": list(DIMENSIONS),
-            "properties": {
-                dim: {
-                    "type": "object",
-                    "description": _DIMENSION_DESCRIPTIONS[dim],
-                    "required": ["cited_record_ids", "rationale", "score"],
-                    "properties": {
-                        "cited_record_ids": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": (
-                                "Ledger ids (e.g. 'E007') this judgment rests on, strongest "
-                                "first. At most 8."
-                            ),
-                        },
-                        "rationale": {
-                            "type": "string",
-                            "description": (
-                                "2-4 sentences, written BEFORE choosing the score. Each "
-                                "substantive assertion must trace to a cited id; refer to "
-                                "them inline as [E007]."
-                            ),
-                        },
-                        "score": {"type": "integer", "minimum": 1, "maximum": 10},
-                    },
-                }
-                for dim in DIMENSIONS
+
+def _grounded_dimension_schema(dim: str) -> dict:
+    return {
+        "type": "object",
+        "description": _DIMENSION_DESCRIPTIONS[dim],
+        "required": ["cited_record_ids", "rationale", "score"],
+        "properties": {
+            "cited_record_ids": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": (
+                    "Ledger ids (e.g. 'E007') this judgment rests on, strongest first. "
+                    "At most 8."
+                ),
+            },
+            "rationale": {
+                "type": "string",
+                "description": (
+                    "2-4 sentences, written BEFORE choosing the score. Each substantive "
+                    "assertion must trace to a cited id; refer to them inline as [E007]."
+                ),
+            },
+            "score": {"type": "integer", "minimum": 1, "maximum": 10},
+        },
+    }
+
+
+def grounded_score_tool(dimensions: list[str] | tuple[str, ...] | None = None) -> dict:
+    """The Pass B tool schema, restricted to ``dimensions`` (default: all 7).
+
+    Built per call rather than defined once because Stage 9b can be asked for a single
+    dimension. Listing all 7 as ``required`` when only one was requested makes the model
+    invent the other six — the schema is the strongest instruction in the request, so it has
+    to agree with what was actually asked for.
+    """
+    dims = list(dimensions) if dimensions else list(DIMENSIONS)
+    unknown = [d for d in dims if d not in DIMENSIONS]
+    if unknown:
+        raise ValueError(f"unknown dimension(s) {unknown}; expected from {list(DIMENSIONS)}")
+    listed = ", ".join(dims)
+    scope = (
+        f"all {len(DIMENSIONS)} dimensions" if len(dims) == len(DIMENSIONS)
+        else f"exactly these {len(dims)} dimension(s): {listed}"
+    )
+    return {
+        "type": "function",
+        "function": {
+            "name": "submit_grounded_scores",
+            "description": (
+                f"Submit quality scores for {scope}. Emit no other dimension. For EVERY "
+                "dimension emit the fields in the declared order: first `cited_record_ids` — "
+                "the evidence ledger ids you are relying on — then the `rationale` that reads "
+                "them, then the `score` the rationale implies. Every id must already appear in "
+                "the ledger; never invent one. If the ledger carries no evidence bearing on a "
+                "dimension, return an empty list and say so in the rationale rather than "
+                "manufacturing a citation."
+            ),
+            "parameters": {
+                "type": "object",
+                "required": dims,
+                "properties": {dim: _grounded_dimension_schema(dim) for dim in dims},
             },
         },
-    },
-}
+    }
+
+
+#: All-7 schema, kept as a module constant for callers that predate the subset support.
+GROUNDED_SCORE_TOOL = grounded_score_tool()
 
 
 SCORE_TOOL = {

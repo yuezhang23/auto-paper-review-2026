@@ -26,8 +26,12 @@ The package is organized into subpackages by role:
   `literature/`
   (`literature.py` — query generation + Tavily search inline), and `understanding/`
   (`understanding.py` — related-work summarization + ICLR review inline; plus the single-owner
-  scoring cluster `scorer.py` / `section_prep.py` and the runtime resources
-  `scorer.md` + `selection_strategy.md`). Each package's `__init__.py` re-exports its
+  scoring cluster: `scorer.py` the backend router, `scorer_grounded.py` + `agent_scorer.py` the
+  two backends, `ledger.py` Pass A, `rubric.py` the LLM-free section-role classifier and the
+  per-dimension anchors, `context.py` the shared context renderer, `agent_defs.py` the
+  `.claude/agents/` loader, `score_one.py` the standalone CLI, and `compare_scores.py`. The
+  legacy `section_prep.py` / `selection_strategy.md` / `scorer.md` remain but are unused by
+  either backend — see Stage 9b). Each package's `__init__.py` re-exports its
   `PipelineModule`, so `from review_pipeline.modules.<box> import <Module>` still resolves.
   `base.py` (`PipelineContext`, `PipelineModule` + its `stage()` cache envelope),
   `orchestrator.py` (`ReviewPipeline`), and `shared/` sit at the `modules/` root. See "Pipeline
@@ -36,7 +40,13 @@ The package is organized into subpackages by role:
   kept decoupled here rather than folded into one box: `ocr` (Modules 1 + 4),
   `arxiv_client` / `relevance` (Modules 3 + 4), and `utils.py` — the small
   helpers used across nearly every module (`call_tool_json`, the
-  `vendor.chat → get_tool_call → json.loads` boilerplate, and `build_related_work_context`).
+  `vendor.chat → get_tool_call → json.loads` boilerplate, `build_related_work_context`, and
+  `load_cached_summaries`). Plus the three **retrieval-gating** primitives, all deterministic
+  and free, all shared because a second implementation would silently disagree with the first:
+  `cutoff.py` (when was the target written — see "Temporal gating" below), `titlematch.py`
+  (are these two titles the same work; **not** `textmatch.py`, which locates a span and carries
+  an offset map), and `baselines.py` (does this name refer to that paper — the acronym and
+  prefix-blend matcher that recognizes `LoZO` as *Low-rank Zeroth-Order*).
 - **`infra/`** — cross-cutting infrastructure: `clients.py`, `config.py`, `tools.py`,
   `cache.py`.
 - **`eval/`** — standalone analysis scripts (`review_scoring`, `align_review_4_standard`,
@@ -87,12 +97,34 @@ python -m review_pipeline.main --pdf paper.pdf --output out/paper.md
 Key flags: `--force-rerun` (ignore all caches), `--skip-ocr-related` (abstracts-only for
 related papers, no GPU OCR of references), `--skip-related-work` (skip the whole optional
 related-work path — Literature Search + Related Understanding — and review/score the target
-paper alone), `--workers N` (batch parallelism), `--venue`,
+paper alone), `--workers N` (batch parallelism), `--venue`, `--cutoff-date YYYY-MM-DD` (the
+target's submission date; related work published after it is excluded from retrieval and
+reported — default is inferred, see "Temporal gating" below),
 and `--migrate-cache` (one-shot backfill, see Caching below). API keys can be passed as
 `--anthropic-api-key` / `--deepseek-api-key` / `--tavily-api-key` to override `.env`.
 
+Stage 9b flags (see Stage 9b below): `--score-backend grounded|agents`, `--dimensions a,b`
+(score a subset), `--agent-variant NAME` (an ablation arm, `agents` backend only), plus two
+zero-cost introspection flags — `--list-dimensions` and `--validate-agents`.
+
+```bash
+# score every dimension with the default single-context backend
+python -m review_pipeline.main --markdown paper.md --score-dimensions --output out/x.json
+
+# one dimension, one agent — the cheap loop for iterating on a rubric
+python -m review_pipeline.main --markdown paper.md --score-dimensions \
+    --score-backend agents --dimensions originality --output out/x.json
+
+# score one paper standalone, on either backend, with a --dry-run that costs nothing
+python -m review_pipeline.modules.understanding.score_one paper.md \
+    --backend agents --dimensions originality --dry-run
+```
+
 Batch mode auto-skips papers whose output already exists, so reruns are resumable. In
-`--score-dimensions` batch mode every paper appends to one shared `out/ai_results.json`.
+`--score-dimensions` batch mode every paper appends to one shared scores JSON whose filename
+encodes the scoring configuration (`out/ai_results.json` for the default, otherwise
+`out/ai_results.<backend>.<dims>.<variant>.json`) — so two configurations neither mix their
+results nor trigger each other's already-scored skip.
 
 ## Pipeline architecture (the big picture)
 
@@ -158,7 +190,35 @@ The stages themselves are deliberately thin and single-purpose:
    `arxiv` library, falling back to the Semantic Scholar batch API on rate-limits.
 5. **Stage 6 — Relevance ranking** (`modules/shared/relevance.py`): DeepSeek scores all candidates in one
    call; `literature._select_with_cited_cap` then keeps the top `config.TOP_K_RELATED` with cited
-   references capped at `config.MAX_CITED_RATIO` of the final set.
+   references capped at `config.MAX_CITED_RATIO` of the final set. `RelevanceScore` carries
+   `published` / `abstract` / `source` forward from the metadata it already holds — these used
+   to be dropped here, which made the novelty gate's date filter a **no-op on every retrieved
+   candidate** and left its baseline matcher seeing titles with no abstracts.
+
+### Temporal gating (Module 3)
+
+Retrieval used to have no notion of when the target was written, and returned work from the
+future: measured over `eval/out/retrieval_overlap.json`, **15 of 120 retrieved papers (12%)
+postdate submission**, on 9 of 12 papers — including paper 585's top-ranked hit (April 2026,
+seven months late) and paper 575's own later arXiv posting.
+
+`modules/shared/cutoff.py` resolves one date per paper: `recorded` → `--cutoff-date` → the
+target's own arXiv `published` → `max(venue_floor, bibliography_floor + 3mo)` → venue → **no
+filtering**. The bibliography is a *lower* bound and biased low (0–19 months early across the 8
+samples), so it may only ever **loosen** the venue floor, never tighten it — tightening would
+move a year of real prior work out of view, silently, in the direction that flatters novelty.
+Everything fails open: an unresolvable date means no filter, never a guess.
+
+Enforced twice. First on the **arXiv id alone** (`YYMM` is assigned at v1 submission and never
+changes, so this is exact, not an estimate) before Stage 5 spends a metadata call. Then on the
+authoritative `published` field after it. **Tavily's `end_date` is deliberately not used** — it
+filters on a page-level crawl date that for an arXiv abs page reflects the *latest* version, so
+a 2019 paper with a 2026 v4 would vanish. Excluded work is reported in the `retrieval_excluded`
+stage, never silently dropped; the cutoff itself is cached as `retrieval_cutoff` so
+`p01_e2_novelty_gate` replays the pipeline's answer instead of deriving a different one.
+
+Self-retrievals are dropped in the pipeline too (they were previously excluded only in `eval/`),
+using the same `titlematch.same_title` predicate the eval reports `is_self` with.
 6. **Stage 7 — Summarization plan** (`understanding.plan_summarization`): decide which related
    papers get full-text treatment vs. abstract-only (capped by `MAX_FULL_TEXT_PAPERS`).
    `run_pipeline` then pre-downloads needed PDFs into `related_pdfs/<paper_id>/`.
@@ -166,49 +226,100 @@ The stages themselves are deliberately thin and single-purpose:
    summaries (full-text papers are OCR'd here too).
 8. **Stage 9a — Review** (`modules/understanding/understanding.py`): final ICLR-style review with rating + confidence
    (label scales defined as `RATING_LABELS` / `CONFIDENCE_LABELS`), OR
-   **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of 7 `DIMENSIONS`.
-   9b is a **multi-agent orchestration on the Claude Agent SDK** (`claude-agent-sdk`): one
-   autonomous agent per dimension (each with the `paper-quality-rubric` skill, web
-   search, and an in-process MCP `submit_score` tool), run concurrently, then their 7
-   `{rationale, score}` results are assembled directly into the merged `DimensionScores`
-   (no separate judge/reconciliation agent). A PreToolUse hook blocks any web search/fetch
-   touching OpenReview (and filesystem tools are disabled) so agents can't read the paper's
-   human reviews; `AskUserQuestion` is auto-resolved when no human answers.
-   **Vendor:** the orchestration always runs on the Agent SDK, but the model behind the
-   agents is vendor-routed and defaults to **DeepSeek** (not Anthropic). `SCORE_AGENT_VENDOR`
+   **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of the 7
+   `DIMENSIONS`, or on any subset. `scorer.py` is a **backend router**; the work happens in one
+   of two backends, and both score from the same verified evidence ledger so their outputs are
+   comparable. Select with `--score-backend` / `SCORE_BACKEND`.
+
+   **Stage 9b Pass A — the evidence ledger** (`modules/understanding/ledger.py`), used by both
+   backends. One sharded read of the paper (shards are role-partitioned by
+   `rubric.SHARDS`, run in parallel) produces `records`, each pinning a reviewable fact to a
+   **verbatim quote** that is then located character-for-character in the markdown by
+   `modules/shared/textmatch.py` — so a hallucinated quote is caught before any judgment reads
+   it. Ids (`E001…`) are assigned by our code, never by the model. `kind: "absence"` records
+   state what the paper does *not* contain (no error bars, no released code) and carry no
+   quote; each is corroborated by a deterministic regex probe, and a record the probe
+   contradicts is dropped. The ledger is **paper-level, not dimension-level** — it is built
+   once and shared, and its `dimensions` field points attention rather than partitioning.
+
+   **Backend `grounded` (default)** — `modules/understanding/scorer_grounded.py`. Pass B: one
+   context, one structured call, every requested dimension answered together, each citing
+   ledger ids. `tools.grounded_score_tool(dims)` builds the schema per call (restricted to the
+   requested dimensions, because listing all 7 as required when one was asked for makes the
+   model invent the other six) and enforces the ordering **ids → rationale → score**. Context
+   order is `paper card → body → related work → ledger → anchors`: long stable material first,
+   short varying instruction last. `_audit()` resolves every citation and reports
+   `grounded: false` rather than silently rewriting an ungrounded score.
+
+   **Backend `agents`** — `modules/understanding/agent_scorer.py`. One autonomous Claude Agent
+   SDK agent per requested dimension, run concurrently, each **configured entirely from
+   `.claude/agents/score-<dimension>.md`** — model, tool grant, hooks, skills, and the recipe
+   choosing which section roles it sees raw / as a visible stub / omitted. Python contributes
+   no judgment of its own; changing how a dimension is scored is a markdown edit. See
+   `.claude/agents/README.md` for the frontmatter schema. Not the default: the split renders
+   ~4–6× the input of one shared context (measured, see below). It is kept because it does two
+   things the single-context backend structurally cannot — it makes **per-dimension context an
+   experimental variable**, and it lets only the two prior-art dimensions hold web tools. It is
+   also the cheaper backend for a **single dimension** (one agent, vs. re-sending the whole
+   paper), so it is the right one for iterating on one dimension's rubric.
+
+   **Dimension subsetting.** Both backends accept `--dimensions a,b` and return **only** the
+   requested keys — nothing pads a missing dimension with a neutral 5. The subset, the backend
+   and the agent variant all enter the `dimension_scores` cache key (`dimension_scores@<tag>`,
+   see Caching) and the batch output filename, so two configurations can never read each
+   other's answers.
+
+   **Ablation variants.** `.claude/agents/variants.yaml` declares mechanical transforms applied
+   to all 7 agents (`fullraw` = no tailoring, `silent` = the pre-redesign silent-drop
+   behaviour, `noledger`, `noweb`, `ledgeronly`, …), selected with `--agent-variant`. A
+   hand-written `score-<dim>.<variant>.md` overrides the transform for that one dimension. The
+   sweep harness is `experiments/p04_e1_dim_agent_ablation/`.
+
+   **Contamination control** (both backends' concern; enforced on the agents path). The
+   ground-truth human reviews are on disk in `data/metadata_300.json`, so filesystem tools are
+   absent from every allowlist, listed in `disallowed_tools`, denied by `can_use_tool`, and
+   denied again by the `block_fs` hook. `block_openreview` denies web calls mentioning
+   OpenReview. `block_web` is attached to every agent with no web grant. Hook scripts live in
+   `.claude/hooks/` and speak Claude Code's own command-hook protocol (PreToolUse JSON on
+   stdin, decision on stdout), so each works both as a per-agent hook and in `settings.json`,
+   and can be tested with `echo '{...}' | python block_web.py`. `AskUserQuestion` is
+   auto-resolved (no human is watching a batch run).
+
+   **Vendor.** The `agents` orchestration always runs on the Agent SDK, but the model behind
+   the agents is vendor-routed and defaults to **DeepSeek** (not Anthropic). `SCORE_AGENT_VENDOR`
    (default `deepseek`) selects it; `clients.agent_sdk_target()` maps the vendor to the model
    + an env dict merged into `ClaudeAgentOptions.env` that points the SDK's Claude Code CLI at
    that vendor's Anthropic-compatible endpoint (DeepSeek → `…/anthropic`, auth via
    `DEEPSEEK_API_KEY`). `SCORE_AGENT_VENDOR=anthropic` runs Claude natively via
    `ANTHROPIC_API_KEY`; `SCORE_AGENT_BASE_URL`/`SCORE_AGENT_API_KEY` drive any custom
-   Anthropic-compatible gateway. `SCORE_DIMENSION_MODEL` optionally overrides the model name.
-   Models/concurrency/cost are env tunable (`SCORE_AGENT_CONCURRENCY` default 4). Cost
-   controls (the SDK is conversational, so each turn re-bills accumulated context — these
-   bound spend): `SCORE_MAX_TURNS` (default 8), `SCORE_MAX_BUDGET_USD` (default 0.20, a hard
-   per-agent `--max-budget-usd` ceiling — only enforced on the Anthropic vendor, since the CLI
-   needs model pricing), `SCORE_EFFORT` (default `low`), and `SCORE_WEB_DIMENSIONS` (default
-   `originality,contextualization_relative_to_prior_work` — only these agents get
-   WebSearch/WebFetch; the other 5 score from paper text + related-work summaries only).
-   Per-paper total cost is logged as `[scorer] paper scored: $X total`. The skill lives
-   at `.claude/skills/paper-quality-rubric/SKILL.md` (discovered via
-   `setting_sources=["project"]`).
-   **Stage 9-prep — shared section prep** (`modules/understanding/section_prep.py`): the section-prep
-   layer is written to serve the shipped Claude scorer (`scorer.py`) **and** a planned DeepSeek/LangGraph
-   backend (`scorer_deepseek.py`, referenced in the docstrings/tool schemas but **not yet present in the
-   tree**) from one implementation. Both consume the same two artifacts — `paper_sections` and
-   `selections`. `paper_sections` is **reused directly from Module 2's deterministic `paper_structure`**
-   (`sections.extract_sections` / `_split_major_sections`; raw sections only — no second split, no eager
-   summarization), and `selections` is the `section_control` plan (picks raw/summary/omit per section per
-   dimension, learning unknown section types into `selection_strategy.md`).
-   `section_prep.prepare_paper_sections(paper_sections, vendor, cache=…)` takes the already-split sections
-   and computes/caches only `selections` (the `section_selections` stage), so reruns and a switch between
-   backends reuse the work instead of re-spending DeepSeek calls. `section_control` lives in `section_prep`
-   (which has no Claude dependency) and is re-exported from `scorer` for backward compatibility.
-   Per-section **summaries are generated on demand inside the scorer** (Stage 9b, not a prep step):
-   `scorer._attach_needed_summaries` summarizes (via the DeepSeek `vendor`) only the sections a dimension's
-   plan marks as `1`, once, reused across all 7 dimensions. The scorer exposes
-   `score_paper(paper_sections, summaries, vendor, selections=None)` — `main.run_pipeline` passes
-   the cached `selections`; when omitted, `score_paper` computes them itself.
+   Anthropic-compatible gateway. `SCORE_DIMENSION_MODEL` overrides the model name.
+   `SCORE_AGENT_CONCURRENCY` (default 4) bounds agents in flight. Per-agent `max_turns` and
+   `effort` come from each agent's frontmatter. `SCORE_MAX_BUDGET_USD` is a hard
+   `--max-budget-usd` ceiling, **off by default on non-Anthropic vendors** — the CLI prices at
+   Anthropic rates whatever endpoint it is pointed at, so a small cap trips immediately and
+   kills agents before they submit.
+
+   **Cost is reported in tokens, not dollars.** For the same reason: any `total_cost_usd` on
+   DeepSeek is Anthropic pricing applied to another vendor's tokens, and is labelled
+   `cost_basis: "anthropic-cli-estimate"`. The vendor-invariant metric is
+   `context_duplication_ratio` (context chars ÷ paper chars): measured on sample 585 it is
+   **1.12× grounded, 3.8× tailored agents, 5.5–5.6× untailored agents**, which independently
+   reproduces the 5.2× figure in `review_pipeline/docs/scoring-redesign.md`.
+
+   **Section disposition is decided without an LLM.** `rubric.section_role(title)` derives a
+   section's role from its heading by rule. This replaced the old `section_control` 0/1/2
+   reading plan, which cost a call per paper and cached into a git-tracked
+   `selection_strategy.md` that worker threads mutated at runtime — making the reading plan,
+   and therefore the score, a function of the order papers happened to be processed in.
+   `section_prep.py` and `selection_strategy.md` remain in the tree but **no shipped backend
+   uses them**; `scorer.score_paper` still accepts a `selections=` argument and ignores it.
+   Withheld sections are rendered as **visible stubs** (heading, size, subheadings, the ledger
+   ids standing in for them) rather than dropped, so the model can always tell "this paper has
+   no ablation study" from "the ablation study was withheld from you".
+
+   Rendering primitives are shared by both backends in `modules/understanding/context.py`
+   (`paper_card`, `render_body`, `reference_facts`, `describe_disposition`);
+   `scorer_grounded` re-exports them under their old names.
 
 Cross-cutting modules (all in `infra/`):
 - **`infra/clients.py`** — the *only* place API clients are constructed. `PipelineClients.build()`
@@ -219,10 +330,14 @@ Cross-cutting modules (all in `infra/`):
 - **`infra/tools.py`** — centralized OpenAI-style function-calling tool schemas for every stage
   (`QUERY_TOOL`, `RELEVANCE_TOOL`, `PLAN_TOOL`, `REVIEW_TOOL`, `SCORE_TOOL`) plus the
   canonical `DIMENSIONS` list. Structured output on the DeepSeek/`LLMVendor` stages goes
-  through these schemas. (Note: `modules/understanding/scorer.py` no longer uses `SCORE_TOOL` — it moved to the
-  Claude Agent SDK with its own MCP `submit_score` tool; `SCORE_TOOL` is still used by the
-  `eval/review_scoring.py` script. `DIMENSIONS` remains the single source of truth for both
-  paths.)
+  through these schemas. (Note on Stage 9b: the `grounded` backend uses
+  `grounded_score_tool(dims)`, built per call so the schema names exactly the requested
+  dimensions; the `agents` backend uses its own in-process MCP `submit_score` tool with the
+  same ids → rationale → score ordering. `SCORE_TOOL` is now used only by
+  `eval/review_scoring.py`. `DIMENSIONS` and `SCORE_SCALE_GUIDE` remain the single source of
+  truth for every path — the per-dimension band anchors likewise live once, in
+  `rubric.DIMENSION_ANCHORS`, and are injected into both backends' prompts rather than restated
+  in the skills.)
 - **`infra/config.py`** — all tunables and keys. Note the worker knobs are tuned to API rate
   limits: `TAVILY_SEARCH_WORKERS`, `SUMMARY_WORKERS` (per-paper), `PIPELINE_WORKERS`
   (papers in parallel — each paper ≈17 DeepSeek calls, so keep small).
@@ -245,6 +360,12 @@ Two layers, both keyed by paper ID:
 - **`StageCache`** (`infra/cache.py`) — primary cache under `config.CACHE_DIR`
   (default `/tmp/paper_reviewer_cache`). One file per stage; `_STAGE_FILES` maps stage →
   filename, `_TEXT_STAGES` (`ocr`, `review`) are stored as raw text, the rest as JSON.
+  A stage key may carry a **variant suffix**, `"<stage>@<variant>"` (`split_stage` /
+  `stage_filename`), which is folded into the filename. Stage 9b uses it: the same paper
+  scored by two backends, on a dimension subset, or under an ablation arm must land in
+  separate files, or the second configuration silently loads the first's answer and reports it
+  as its own. `ArmStageCache` treats privacy as a property of the base stage, so
+  `private_stages={"dimension_scores"}` also covers every variant of it.
 - **`_PersistentStageCache`** (`main.py`) — wraps `StageCache` and mirrors every stage to
   `step_outputs/<paper_id>/<stage>.json`. This survives a `/tmp` wipe (server restart,
   ephemeral storage) and re-hydrates the primary cache on load, so no API calls are
@@ -280,11 +401,65 @@ These compare pipeline output against real ICLR reviews and are run standalone (
   excluded; the headline metric is the overlap rate. Emits a comparison table
   (`out/retrieval_overlap.md` + `.json`). No API calls — runs entirely off cached Module 3 output.
 
+The **Stage 9b ablation** lives in the experiments tree rather than in `eval/`, because it
+sweeps arms and needs the run-envelope machinery:
+`python -m experiments.p04_e1_dim_agent_ablation.run` compares the two scoring backends and the
+`agents` backend's context variants over one corpus, on cost (token duplication), groundedness
+(citations resolved against the shared ledger), agreement (paired deltas), and inter-dimension
+correlation (the anchoring risk of one shared context). **The evidence ledger is built once per
+paper and shared by every arm**, so an N-arm sweep costs one Pass A plus N judgments and adding
+an arm later is paid at the judgment price only. `--dry-run` prints the plan and the call count
+for free. See `experiments/p04_e1_dim_agent_ablation/README.md`. Its arms are declared in that
+package and surfaced by `registry.scoring_arms()` — deliberately separate from `registry.Arm`,
+which is for review-producing systems occupying a prior-work slot.
+
 Data directories under `review_pipeline/`: `data/mds_a/` and `data/mds_r/`
 (accepted/rejected paper markdown inputs), `data/related_pdfs/` (downloaded references),
 `test_files/` (sample inputs), `step_outputs/` (the persistent cache mirror), `out/`
 (reviews, scores, plots). All of `out/`, `data/`, `test_files/`, and `step_outputs/` are
 git-ignored.
+
+## The `.claude/` control plane (Stage 9b `agents` backend)
+
+Not just Claude Code configuration — for the `agents` scoring backend this directory **is the
+implementation**. `agent_scorer.py` reads it and dispatches; it contributes no judgment of its
+own.
+
+```
+.claude/
+  agents/
+    README.md                     the frontmatter schema — read this first
+    score-<dimension>.md          one per dimension: model, tools, hooks, skills,
+                                  context recipe (frontmatter) + reviewer rules (body)
+    score-<dimension>.<var>.md    optional per-dimension variant override
+    variants.yaml                 mechanical ablation transforms applied to all 7 agents
+  skills/
+    paper-quality-rubric/         shared conduct + evidence rules (no scale — see Conventions)
+    score-<dimension>/            that dimension's criteria, evidence checklist, calibration traps
+  hooks/
+    block_openreview.py           deny web calls mentioning OpenReview  (mandatory)
+    block_fs.py                   deny filesystem/shell tools           (mandatory)
+    block_web.py                  deny all web calls (auto-attached when an agent has no web grant)
+  settings.json                   project hooks for interactive Claude Code sessions
+```
+
+Which file to edit for which change:
+
+| you want to change | edit |
+| --- | --- |
+| what a dimension's reviewer is told to look for | `.claude/skills/score-<dim>/SKILL.md` |
+| which sections a dimension's agent sees | `context.sections` in `.claude/agents/score-<dim>.md` |
+| whether a dimension gets web / the ledger / related work | that file's frontmatter |
+| a tool-policy rule | a script in `.claude/hooks/` |
+| a whole-grid ablation arm | `.claude/agents/variants.yaml` |
+| the 1–10 scale or a dimension's band anchors | `infra/tools.py` / `rubric.py` — **not** here |
+
+Two invariants worth knowing before editing. **Section roles not listed in a recipe become
+visible stubs, never silent drops** — `omit` exists only so an ablation can measure what silent
+dropping costs, and `agent_defs.validate()` fails a default agent that uses it. And
+`block_openreview` + `block_fs` are attached to every agent whether listed or not; listing them
+is documentation, not activation. Run `python -m review_pipeline.main --validate-agents` after
+any edit — it costs nothing and catches schema errors, missing skills, and missing hooks.
 
 ## Dashboard (`dashboard/`)
 
@@ -305,8 +480,14 @@ up with no frontend change. See `dashboard/README.md`.
 - Stage modules return plain JSON-serializable data and rely on `TypedDict`s
   (`PaperMetadata`, `RelevanceScore`, `PaperSummary`, `DimensionScores`) for shape — keep
   these in sync when changing payloads.
-- The 7 quality dimensions are defined once in `tools.py` (`DIMENSIONS`); `scorer.py`
-  provides the human-readable `DIMENSION_LABELS`. Don't redefine the list ad hoc.
+- The 7 quality dimensions are defined once in `tools.py` (`DIMENSIONS`); `agent_scorer.py`
+  provides the human-readable `DIMENSION_LABELS` (re-exported from `scorer.py`). Don't
+  redefine the list ad hoc. Likewise the 1–10 band meanings live once in
+  `tools.SCORE_SCALE_GUIDE` and the per-dimension anchors once in `rubric.DIMENSION_ANCHORS`;
+  both are injected into prompts, never restated in a skill or an agent file. An earlier
+  version had the scale written twice with different wordings and nothing deciding which won.
+- Anything that changes **how a dimension is judged** belongs in `.claude/`, not in Python —
+  see the next section.
 - DeepSeek is the workhorse model (cheap, function-calling) and drives generation for every
   stage **except 9b**; Anthropic/Tavily clients exist in `PipelineClients`. Model names come
   from `config`. The one exception is dimensional scoring (Stage 9b, `scorer.py`), which runs

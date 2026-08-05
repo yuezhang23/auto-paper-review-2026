@@ -19,8 +19,9 @@ stays in ``main.run_pipeline`` so the batch-safe write lock lives in one place.
 
 The related-work summarization logic (Stages 7 + 8) and the ICLR review
 generation (Stage 9a) live directly in this file — neither is used by any other
-module. Section prep and dimensional scoring (Stage 9b) stay in ``stages/``:
-``scorer`` is shared with ``eval`` and is mutually coupled with ``section_prep``.
+module. Dimensional scoring (Stage 9b) stays in ``scorer``, which is shared with
+``eval`` and routes between the two backends (``scorer_grounded`` and
+``agent_scorer``).
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ from typing import Literal, TypedDict
 
 import requests
 
-from review_pipeline.modules.understanding import section_prep, scorer
+from review_pipeline.modules.understanding import scorer
 from review_pipeline.modules.sections.sections import extract_sections
 from review_pipeline.modules.shared.arxiv_client import PaperMetadata, download
 from review_pipeline.modules.shared.relevance import RelevanceScore
@@ -436,29 +437,51 @@ class TargetUnderstandingModule(PipelineModule):
         ctx.data["result"] = {"mode": "review", "output_md": output_md}
 
     def _run_score(self, ctx: PipelineContext) -> None:
-        # Target-paper note: reuse Module 2's deterministic section split (paper_structure)
-        # and compute the per-section × per-dimension reading plan. Caching of the plan lives
-        # inside section_prep.prepare_paper_sections (section_selections stage). Section
-        # summaries, when a dimension's plan needs one, are produced on demand by the scorer.
-        self._banner("score mode — preparing target-paper note (sections + plan)")
+        # Target-paper note: Module 2's deterministic section split. There is no LLM reading
+        # plan any more — `rubric.section_role` decides a section's disposition from its
+        # heading, and on the `agents` backend each agent's `.claude/` recipe refines it.
+        self._banner("score mode — preparing target-paper note (sections)")
         paper_sections = ctx.data.get("paper_structure") or extract_sections(ctx.data["paper_md"])
-        paper_sections, selections = section_prep.prepare_paper_sections(
-            paper_sections, vendor=ctx.vendor("score"),
-            cache=ctx.cache, force_rerun=ctx.force_rerun,
-        )
         print(f"  prepared {len(paper_sections.get('sections', []))} sections")
 
-        print("\n[Stage 9b] scoring paper on 7 quality dimensions")
+        backend = scorer.resolve_backend(ctx.score_backend)
+        dims = scorer.resolve_dimensions(ctx.score_dimension_subset)
+        scope = "all 7 dimensions" if len(dims) == len(scorer.DIMENSIONS) else \
+            f"{len(dims)} dimension(s): {', '.join(dims)}"
+        print(f"\n[Stage 9b] scoring — backend={backend}, {scope}"
+              + (f", agent variant={ctx.agent_variant}" if backend == "agents" else ""))
+
         json_path = Path(ctx.output_path) if ctx.output_path else Path("out/ai_results.json")
-        cost_log_path = json_path.with_name("ai_costs.jsonl")
+        run_log_path = json_path.with_name("ai_costs.jsonl")
         scores = self.stage(
-            ctx, "dimension_scores",
+            ctx, self._score_stage_key(ctx, backend, dims),
             lambda: scorer.score_paper(
                 paper_sections or {}, ctx.data.get("summaries", {}), vendor=ctx.vendor("score"),
-                selections=selections, cost_log_path=cost_log_path, paper_id=ctx.cache_key,
+                paper_md=ctx.data.get("paper_md", ""), dimensions=dims, backend=backend,
+                variant=ctx.agent_variant, cost_log_path=run_log_path, paper_id=ctx.cache_key,
             ),
             label="Stage 9b · scores",
         )
-        for dim in scorer.DIMENSIONS:
-            print(f"  {scorer.DIMENSION_LABELS[dim]}: {scores[dim]['score']}/10")
+        for dim in dims:
+            entry = scores.get(dim) or {}
+            print(f"  {scorer.DIMENSION_LABELS[dim]}: {entry.get('score', '—')}/10")
         ctx.data["result"] = {"mode": "score", "scores": scores}
+
+    @staticmethod
+    def _score_stage_key(ctx: PipelineContext, backend: str, dims: list[str]) -> str:
+        """``dimension_scores`` plus everything that changes what it contains.
+
+        Backend, dimension subset and agent variant all change the scores while leaving the
+        stage's identity alone, so they belong in the cache key rather than in a comment
+        warning people to use --force-rerun. Without this, scoring one dimension and then all
+        seven would return the one-dimension answer for both.
+        """
+        parts = [backend]
+        if len(dims) != len(scorer.DIMENSIONS):
+            parts.append("-".join(d[:4] for d in dims))
+        if backend == "agents" and ctx.agent_variant != "default":
+            parts.append(ctx.agent_variant)
+        suffix = "-".join(parts)
+        # The default configuration keeps the bare key, so caches predating variants still hit.
+        return f"dimension_scores@{suffix}" if suffix != scorer.DEFAULT_BACKEND else \
+            "dimension_scores"

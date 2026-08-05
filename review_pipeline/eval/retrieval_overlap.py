@@ -43,174 +43,21 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import re
 import sys
-from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from review_pipeline.modules.literature.query_design import _normalize_title
+# The matching machinery lives in the pipeline now — see
+# ``modules/literature/citation_match.py``. It moved rather than being imported in place
+# because Module 3 needs the same predicates (a self-retrieval the eval reports must be the
+# same one the pipeline drops), and ``modules`` may not import ``eval``.
+from review_pipeline.modules.literature.citation_match import match_retrieved
 
 logger = logging.getLogger(__name__)
 
 _SAMPLES_DIR = Path(__file__).parent.parent / "data" / "samples"
 _OUT_DIR = Path(__file__).parent / "out"
-
-# Body-section buckets used as comparison-table columns. A section is assigned to a
-# bucket when its normalized title contains any of the substrings.
-_BODY_BUCKETS: dict[str, tuple[str, ...]] = {
-    "baselines": ("baseline",),
-    "experiments": ("experiment", "evaluation", "result", "ablation"),
-    "background": ("related work", "related works", "background", "preliminar"),
-}
-
-
-# ─── Normalization helpers ────────────────────────────────────────────────────
-def _alnum(s: str) -> str:
-    """Collapse to lowercase alphanumerics — uniformly absorbs OCR hyphenation
-    ('learning- based'), spacing, and punctuation so titles/ids compare cleanly."""
-    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
-
-
-def _deocr(s: str) -> str:
-    """Lowercase + repair OCR word-break hyphenation, keeping word boundaries
-    (used for author-year proximity search in body text)."""
-    return re.sub(r"\s+", " ", (s or "").replace("- ", "").lower())
-
-
-def _coverage(needle: str, haystack: str) -> float:
-    """Fraction of ``needle`` covered by matching blocks against ``haystack``.
-    1.0 on containment; degrades gracefully with small OCR errors. Robust to the
-    extra author/venue text surrounding a title in a reference entry."""
-    if not needle:
-        return 0.0
-    sm = SequenceMatcher(None, needle, haystack, autojunk=False)
-    return sum(b.size for b in sm.get_matching_blocks()) / len(needle)
-
-
-# ─── Section access ───────────────────────────────────────────────────────────
-def _references_block(paper_structure: dict) -> str:
-    for sec in paper_structure.get("sections", []):
-        if _normalize_title(sec.get("title", "")).startswith(("reference", "bibliograph")):
-            return sec.get("raw", "")
-    return ""
-
-
-def _body_bucket_text(paper_structure: dict) -> dict[str, str]:
-    """Concatenate the raw text of every section belonging to each body bucket."""
-    out: dict[str, list[str]] = {k: [] for k in _BODY_BUCKETS}
-    for sec in paper_structure.get("sections", []):
-        norm = _normalize_title(sec.get("title", ""))
-        if norm.startswith(("reference", "bibliograph")):
-            continue
-        for bucket, needles in _BODY_BUCKETS.items():
-            if any(n in norm for n in needles):
-                out[bucket].append(sec.get("raw", ""))
-    return {k: "\n".join(v) for k, v in out.items()}
-
-
-def _target_title(paper_md: str) -> str:
-    """The paper's own title — first level-1 markdown heading, else first non-empty line."""
-    m = re.search(r"^#\s+(.+)$", paper_md, re.MULTILINE)
-    if m:
-        return m.group(1).strip()
-    for line in paper_md.splitlines():
-        if line.strip():
-            return line.strip()
-    return ""
-
-
-def _reference_entries(refs_block: str) -> list[str]:
-    """Split the References block into individual entries (blank-line separated),
-    dropping the header line and OCR page-split markers."""
-    cleaned = re.sub(r"<---\s*Page Split\s*--->", "", refs_block)
-    cleaned = re.sub(r"^\s*#+\s*references\s*$", "", cleaned, flags=re.IGNORECASE | re.MULTILINE)
-    entries = [e.strip() for e in re.split(r"\n\s*\n", cleaned)]
-    return [e for e in entries if len(e) > 20]
-
-
-# ─── Author-year key + body-mention detection ─────────────────────────────────
-def _author_year(entry: str) -> tuple[str, str]:
-    """Extract (first-author surname, year) from a reference entry.
-    'Jie Cheng, Yingbing Chen, and Qifeng Chen. Pluto: ...' -> ('cheng', '2024')."""
-    first = re.split(r",| and ", entry, maxsplit=1)[0].strip()
-    words = re.findall(r"[A-Za-z]+", first)
-    surname = words[-1].lower() if words else ""
-    years = re.findall(r"\b(?:19|20)\d{2}[a-z]?\b", entry)  # last year-like token
-    year = re.sub(r"[a-z]$", "", years[-1]) if years else ""
-    return surname, year
-
-
-def _mentioned(surname: str, year: str, section_text: str) -> bool:
-    """Best-effort: is this author-year cited in the section? Matches 'Surname ... year'
-    (within ~40 chars) or 'Surname et al'. Common surnames can false-positive."""
-    if not surname or len(surname) < 3:
-        return False
-    text = _deocr(section_text)
-    if re.search(rf"\b{re.escape(surname)}\b.{{0,40}}\b{re.escape(year)}\b", text) and year:
-        return True
-    return bool(re.search(rf"\b{re.escape(surname)}\b\s+et\s+al", text))
-
-
-# ─── Per-retrieved-paper matching ─────────────────────────────────────────────
-def match_retrieved(
-    ranked: list[dict],
-    paper_md: str,
-    paper_structure: dict,
-    title_threshold: float,
-) -> list[dict]:
-    refs_block = _references_block(paper_structure)
-    entries = _reference_entries(refs_block)
-    entries_alnum = [_alnum(e) for e in entries]
-    body_text = _body_bucket_text(paper_structure)
-    tgt_alnum = _alnum(_target_title(paper_md))
-
-    rows: list[dict] = []
-    for rp in ranked:
-        title = rp.get("title", "") or ""
-        aid = re.sub(r"v\d+$", "", (rp.get("arxiv_id", "") or ""))  # version-strip
-        t_alnum, aid_alnum = _alnum(title), _alnum(aid)
-
-        # Self-retrieval: the search returned the target paper itself.
-        is_self = False
-        if t_alnum and tgt_alnum:
-            shorter, longer = sorted((t_alnum, tgt_alnum), key=len)
-            is_self = _coverage(shorter, longer) >= 0.9
-
-        method, matched_entry, best_cov = "none", "", 0.0
-        for entry, e_alnum in zip(entries, entries_alnum):
-            if aid_alnum and aid_alnum in e_alnum:
-                method, matched_entry, best_cov = "arxiv_id", entry, 1.0
-                break
-            if len(t_alnum) >= 15:
-                cov = _coverage(t_alnum, e_alnum)
-                if cov > best_cov:
-                    best_cov, matched_entry = cov, entry
-        if method == "none" and best_cov >= title_threshold:
-            method = "title"
-
-        cited = method != "none"
-        sections = {"references": cited, "baselines": False,
-                    "experiments": False, "background": False}
-        if cited and matched_entry:
-            surname, year = _author_year(matched_entry)
-            for bucket in _BODY_BUCKETS:
-                sections[bucket] = _mentioned(surname, year, body_text.get(bucket, ""))
-
-        rows.append({
-            "arxiv_id": aid,
-            "title": title,
-            "relevance_score": rp.get("relevance_score"),
-            "relationship_type": rp.get("relationship_type"),
-            "is_self": is_self,
-            "cited": cited and not is_self,
-            "match_method": method,
-            "title_coverage": round(best_cov, 3),
-            "matched_reference": (matched_entry[:300] if cited else ""),
-            "sections": sections,
-        })
-    return rows
 
 
 # ─── Live Modules 1-3 runner ──────────────────────────────────────────────────

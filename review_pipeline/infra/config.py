@@ -242,13 +242,27 @@ MAX_TAVILY_RESULTS: int = int(os.getenv("MAX_TAVILY_RESULTS", "5"))
 #: that many in one relevance call overflows the model's output: the tool-call JSON is
 #: truncated and ``json.loads`` fails with "Unterminated string". Keep the top N by Tavily
 #: relevance and rank those.
-MAX_RELATED_CANDIDATES: int = int(os.getenv("MAX_RELATED_CANDIDATES", "20"))
+MAX_RELATED_CANDIDATES: int = int(os.getenv("MAX_RELATED_CANDIDATES", "30"))
 
 #: Ceiling on the paper's *own* arXiv-id references entering that pool (Stage 4b). Cited
 #: references are the paper's baselines — the strongest novelty signal — so they fill the
 #: pool first and Tavily takes the remaining slots. A paper can cite 50+ arXiv works, so
-#: this is what keeps the merged pool bounded.
-MAX_CITED_REFERENCES: int = int(os.getenv("MAX_CITED_REFERENCES", "15"))
+#: this is what keeps the merged pool bounded. They enter ordered by how prominently the paper
+#: discusses them (``references.rank_cited_by_prominence``), not alphabetically by first author.
+#:
+#: Raised from 15 alongside the larger pool, deliberately: the prominence ordering is a
+#: heuristic resting on best-effort author-year matching, and on paper 546 it swaps five works
+#: — promoting HELENE and GaLore, but also demoting LoRA, which is plainly relevant. The
+#: ordering is better motivated than alphabetical-by-first-author, but it is not good enough to
+#: be trusted with a tight cut. The real protection is cutting fewer works: at 18, a paper with
+#: 21 cited arXiv references loses 3 rather than 6.
+MAX_CITED_REFERENCES: int = int(os.getenv("MAX_CITED_REFERENCES", "18"))
+
+#: Slots reserved for Tavily before cited references may claim any. Under the previous
+#: arithmetic (15 cited out of a 20-slot pool) search was left 5 candidates — and search is the
+#: only source that can surface work the authors did not already cite, which is the one thing a
+#: novelty judgement most needs. Cited work still fills whatever Tavily does not use.
+MIN_TAVILY_CANDIDATES: int = int(os.getenv("MIN_TAVILY_CANDIDATES", "12"))
 
 #: How many related papers survive relevance ranking (Stage 6) into ``ranked_papers``.
 TOP_K_RELATED: int = int(os.getenv("TOP_K_RELATED", "10"))

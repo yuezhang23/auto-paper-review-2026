@@ -59,17 +59,35 @@ def _baseline_tables() -> tuple[dict[str, str], set[str]]:
 
 
 def stage_filename(stage: str) -> str:
+    """Filename for a stage key. A ``@variant`` suffix is folded into the stem.
+
+    Variants matter here for the same reason arms do: Stage 9b can be run with a different
+    backend, dimension subset, or agent ablation on the same paper, and each must occupy its
+    own file even inside one arm.
+    """
+    from review_pipeline.infra.cache import split_stage
+    base, variant = split_stage(stage)
     files, _ = _baseline_tables()
-    if stage in files:
-        return files[stage]
-    if stage in EXPERIMENT_STAGE_FILES:
-        return EXPERIMENT_STAGE_FILES[stage]
-    raise KeyError(f"unknown stage {stage!r}; call experiments.common.cache.register_stage first")
+    if base in files:
+        name = files[base]
+    elif base in EXPERIMENT_STAGE_FILES:
+        name = EXPERIMENT_STAGE_FILES[base]
+    else:
+        raise KeyError(
+            f"unknown stage {base!r}; call experiments.common.cache.register_stage first"
+        )
+    if not variant:
+        return name
+    stem, dot, ext = name.rpartition(".")
+    safe = "".join(c if (c.isalnum() or c in "-_") else "-" for c in variant)
+    return f"{stem}.{safe}{dot}{ext}" if dot else f"{name}.{safe}"
 
 
 def is_text_stage(stage: str) -> bool:
+    from review_pipeline.infra.cache import split_stage
+    base = split_stage(stage)[0]
     _, text = _baseline_tables()
-    return stage in text or stage in EXPERIMENT_TEXT_STAGES
+    return base in text or base in EXPERIMENT_TEXT_STAGES
 
 
 def known_stages() -> set[str]:
@@ -158,19 +176,31 @@ class ArmStageCache:
         """Where modules that write side files (e.g. related PDFs) should put them."""
         return self._arm.primary
 
+    def _is_private(self, stage: str) -> bool:
+        """Privacy is a property of the *stage*, not of its variant.
+
+        ``private_stages={"dimension_scores"}`` must also cover
+        ``dimension_scores@agents-originality``. Matching the full key would silently push
+        every variant into the shared layer, which is precisely the cross-arm bleed the
+        private list exists to prevent — and it would be invisible, because the value loaded
+        would be a well-formed score from the wrong arm.
+        """
+        from review_pipeline.infra.cache import split_stage
+        return split_stage(stage)[0] in self.private_stages or stage in self.private_stages
+
     def _layer_for_write(self, stage: str) -> _Layer:
-        return self._arm if stage in self.private_stages else self._shared
+        return self._arm if self._is_private(stage) else self._shared
 
     def path(self, stage: str) -> Path:
         return self._layer_for_write(stage).primary_path(stage)
 
     def exists(self, stage: str) -> bool:
-        if stage in self.private_stages:
+        if self._is_private(stage):
             return self._arm.exists(stage)
         return self._arm.exists(stage) or self._shared.exists(stage)
 
     def load(self, stage: str) -> Any:
-        if stage not in self.private_stages and not self._arm.exists(stage):
+        if not self._is_private(stage) and not self._arm.exists(stage):
             return self._shared.load(stage)
         return self._arm.load(stage)
 

@@ -1,0 +1,91 @@
+# Ablation variants for the dimension-scoring agents.
+#
+# A variant is a *mechanical transform* of every agent definition, applied at load time. It
+# lives here rather than in Python so the whole ablation grid stays in the control plane, and
+# so adding an arm to `experiments/p04_e1_dim_agent_ablation` is a config edit.
+#
+# Use a variant for context-shape ablations that are the same edit to all 7 agents. When you
+# want to change one dimension's *prose* instead, write a sibling file
+# `score-<dimension>.<variant>.md` — a file always wins over a transform for that dimension.
+#
+# Selected with `--agent-variant <name>`; `default` means no transform.
+#
+# Supported keys per variant:
+#   sections_raw_all: true     every role rendered raw (no tailoring, no stubs)
+#   sections_omit_all: true    no section body at all (ledger/card only)
+#   stub_becomes_omit: true    every stub silently dropped instead of shown
+#   ledger: true|false         force the ledger on/off for all agents
+#   related_work: true|false   force related-work summaries on/off for all agents
+#   paper_card: true|false     force the paper card on/off for all agents
+#   web: true|false            force web tools on/off for all agents
+#   effort: <level>            override reasoning effort for all agents
+#   max_turns: <int>           override the turn cap for all agents
+
+variants:
+
+  # ── The control the redesign doc asks for ────────────────────────────────────────
+  # Every agent sees the identical full paper. Isolates the one variable that matters:
+  # does per-dimension context tailoring buy anything over one shared rendering?
+  # Expect this to cost ~5x the input of `default` — that is the measurement.
+  fullraw:
+    description: >
+      No context tailoring. Every dimension agent receives every section raw, so the 7
+      contexts are byte-identical apart from the system prompt. The head-to-head against
+      `default` is the test of whether tailoring the context — rather than the prompt —
+      is worth its cost multiple.
+    sections_raw_all: true
+
+  # ── Measures the cost of a bug that used to be live ──────────────────────────────
+  # The pre-redesign scorer dropped unselected sections with a bare `continue`, so an agent
+  # could not tell "this paper has no ablation study" from "the ablation was withheld from
+  # you" — and penalized the paper for the second. This variant reproduces that exactly.
+  # Its delta against `default` is the price of silent omission, in score points.
+  silent:
+    description: >
+      Stubs are replaced by silent omission, reproducing the pre-redesign behaviour. Run
+      against `default` to measure what visible stubs are worth. Expect the largest effect
+      on soundness_of_experiments and value_to_research_community, the two dimensions whose
+      evidence is most often absent-by-omission.
+    stub_becomes_omit: true
+
+  # ── Isolates each context component ──────────────────────────────────────────────
+  noledger:
+    description: >
+      The verified evidence ledger is withheld from every agent; they score from section text
+      alone. Tests how much of the grounding comes from Pass A rather than from the prose.
+    ledger: false
+
+  norelated:
+    description: >
+      Related-work summaries withheld from every agent. Only originality and
+      contextualization receive them by default, so this variant is a targeted test of
+      whether Modules 3-4 change either score at all.
+    related_work: false
+
+  ledgeronly:
+    description: >
+      The ledger and paper card only — no section body. The cheapest possible arm, and the
+      one the redesign doc calls a mistake ("keeping the body preserves the ability to catch
+      a bad ledger"). Included so that claim is measured rather than assumed.
+    sections_omit_all: true
+    ledger: true
+
+  # ── Tool and budget ablations ────────────────────────────────────────────────────
+  noweb:
+    description: >
+      Web tools off everywhere, including for originality and contextualization. Isolates the
+      contribution of prior-art lookup — the only capability the multi-agent backend has that
+      the single-context `grounded` backend does not.
+    web: false
+
+  allweb:
+    description: >
+      Web tools on for all 7 dimensions. The expensive upper bound; run on a small corpus.
+    web: true
+
+  higheffort:
+    description: >
+      Same contexts, more reasoning per agent. Separates context-design effects from
+      thinking-budget effects, which are otherwise easy to confuse.
+    effort: high
+    max_turns: 14

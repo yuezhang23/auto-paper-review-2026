@@ -25,9 +25,16 @@ than discarding it.
 
 What this pool cannot do is worth saying plainly: **a paper does not cite the work that
 scoops it.** Sources 1 and 3 find overlap the authors already knew about. Source 2 is the
-only one that could find a blind spot, and on a corpus generated with retrieval off it is
-empty. So `substantially_overlapped` is a lower bound and the gate is conservative in a
-single, statable direction.
+only one that could find a blind spot. So `substantially_overlapped` is a lower bound and the
+gate is conservative in a single, statable direction.
+
+Source 2 was, until recently, *always* empty — :func:`retrieved_neighbours` looked in one
+directory that no run has ever written to. The effect was not a slightly thinner pool: with
+only self-acknowledged citations to work from, the adjudicator returned `supported` or
+`unclear` and never once an overlap tag, so `novelty_support` was the constant 1.0 on every
+assessable paper. The lesson worth keeping is that a silently empty source and a genuinely
+novel corpus produce identical numbers — which is why `n_retrieved` and `pool_adequacy` are
+reported rather than inferred.
 """
 from __future__ import annotations
 
@@ -36,7 +43,7 @@ import re
 from pathlib import Path
 from typing import Any, Sequence
 
-from experiments.common import RESULTS_ROOT, STEP_OUTPUTS_ROOT
+from experiments.common import REPO_ROOT, RESULTS_ROOT, STEP_OUTPUTS_ROOT
 from experiments.common.corpus import PaperRecord
 from experiments.common.envelope import write_json_atomic
 
@@ -50,7 +57,7 @@ MAX_CANDIDATES = 40
 #: Bumped whenever pool construction changes — ordering, filtering, or baseline matching.
 #: Without it a cached pool built by an older matcher is silently reused, which is exactly
 #: how an acronym-matching fix went unnoticed on a re-run.
-POOL_VERSION = "pool_v2"
+POOL_VERSION = "pool_v3"
 
 #: Abstracts are truncated: the judge needs to know what a work does, not read it.
 ABSTRACT_CHARS = 700
@@ -63,8 +70,17 @@ DEFAULT_VENUE = "ICLR2026"
 
 
 def _paper_structure(paper: PaperRecord) -> dict:
-    from review_pipeline.modules.sections.sections import extract_sections
-    return extract_sections(paper.markdown())
+    """Module 2's section split for this paper, or ``{}`` when it has no markdown to split.
+
+    Tolerant on purpose. The cutoff resolver reads the bibliography out of this, and its whole
+    contract is to fail open — a paper that cannot produce text contributes no date evidence and
+    falls back to the venue floor, rather than taking the pool down with it.
+    """
+    try:
+        from review_pipeline.modules.sections.sections import extract_sections
+        return extract_sections(paper.markdown()) or {}
+    except (AttributeError, OSError):
+        return {}
 
 
 def cited_references(paper: PaperRecord) -> list[dict]:
@@ -81,24 +97,103 @@ def cited_references(paper: PaperRecord) -> list[dict]:
             for aid, meta in metadata.items() if (meta or {}).get("title")]
 
 
-def retrieved_neighbours(stem: str) -> list[dict]:
-    """Module 3's ``ranked_papers`` for this paper, if any cached run produced them."""
-    out: list[dict] = []
-    seen: set[str] = set()
-    for path in sorted(STEP_OUTPUTS_ROOT.rglob(f"{stem}/ranked_papers.json")):
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
+#: Every place a Module 3 run may have left its ``ranked_papers``. Both roots are real and the
+#: distinction is invisible from here: ``main._PersistentStageCache`` mirrors a plain
+#: ``python -m review_pipeline.main`` run to **repo-root** ``step_outputs/``, while
+#: ``ArmStageCache`` mirrors an experiment run to ``experiments/step_outputs/``. Globbing only
+#: the second is why this function returned nothing for every paper — see the note in
+#: :func:`retrieved_neighbours`.
+_RANKED_ROOTS = (STEP_OUTPUTS_ROOT, REPO_ROOT / "step_outputs")
+
+#: ``eval/retrieval_overlap.py``'s accumulated output. Not a cache mirror — it is the eval's own
+#: artifact — but it holds real Module 3 output for 12 papers under
+#: ``papers[stem]["ranked"]``, already carrying ``relevance_score``, ``relationship_type`` and
+#: the deterministic ``cited`` / ``match_method`` / section trace. It is the only retrieval
+#: record that currently exists on disk, so refusing to read it would keep the pool empty on
+#: principle.
+_RETRIEVAL_OVERLAP = REPO_ROOT / "review_pipeline" / "eval" / "out" / "retrieval_overlap.json"
+
+
+def _ranked_from_step_outputs(stem: str) -> list[dict]:
+    for root in _RANKED_ROOTS:
+        if not root.exists():
             continue
-        for entry in _as_list(payload):
-            aid = str(entry.get("arxiv_id") or entry.get("id") or "").strip()
-            if not aid or aid in seen or not entry.get("title"):
+        for path in sorted(root.rglob(f"{stem}/ranked_papers.json")):
+            try:
+                yield from _as_list(json.loads(path.read_text(encoding="utf-8")))
+            except (json.JSONDecodeError, OSError):
                 continue
-            seen.add(aid)
-            out.append({"arxiv_id": aid, "title": entry.get("title", ""),
-                        "abstract": entry.get("abstract", ""),
-                        "published": entry.get("published", ""), "source": "retrieved"})
+
+
+def _ranked_from_eval(stem: str) -> list[dict]:
+    if not _RETRIEVAL_OVERLAP.exists():
+        return []
+    try:
+        payload = json.loads(_RETRIEVAL_OVERLAP.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return []
+    entry = (payload.get("papers") or {}).get(stem) or {}
+    # Self-retrievals are already flagged there; a paper cannot anticipate itself.
+    return [r for r in (entry.get("ranked") or []) if not r.get("is_self")]
+
+
+def retrieved_neighbours(stem: str, *, hydrate: bool = True) -> list[dict]:
+    """Module 3's retrieved related work for this paper, from wherever a run left it.
+
+    **This function used to return nothing, for every paper.** It globbed only
+    ``experiments/step_outputs``, and no ``ranked_papers.json`` has ever been written there — so
+    across all 22 cached gate payloads the retrieved-candidate count summed to zero, the pool was
+    100% the paper's own citations, and ``novelty_support`` came back a constant 1.0 on every
+    assessable paper. A constant is not evidence. Source 2 is the *only* source that can surface
+    an overlap the authors did not already know about, so it failing silently removed the whole
+    point of the gate.
+
+    ``hydrate`` fetches ``published`` and ``abstract`` for entries that lack them. Both matter
+    and neither used to arrive: ``_published_after`` filters on the date, and
+    :func:`mark_baselines` matches against title *and* abstract, so an unhydrated candidate is
+    both undateable and half-invisible to baseline matching.
+    """
+    seen: set[str] = set()
+    out: list[dict] = []
+    for entry in (*_ranked_from_step_outputs(stem), *_ranked_from_eval(stem)):
+        aid = str(entry.get("arxiv_id") or entry.get("id") or "").strip()
+        if not aid or aid in seen or not entry.get("title"):
+            continue
+        seen.add(aid)
+        out.append({"arxiv_id": aid, "title": entry.get("title", ""),
+                    "abstract": entry.get("abstract", "") or "",
+                    "published": entry.get("published", "") or "",
+                    "relevance_score": entry.get("relevance_score"),
+                    "relationship_type": entry.get("relationship_type") or "",
+                    "cited_by_target": entry.get("cited"),
+                    "source": "retrieved"})
+    if hydrate:
+        _hydrate(out)
     return out
+
+
+def _hydrate(candidates: list[dict]) -> None:
+    """Fill in missing ``published`` / ``abstract`` from arXiv, in place.
+
+    One batched call for everything still missing a date. Failures are tolerated: an undated
+    candidate stays eligible (``_published_after``'s contract), and an abstract-less one is
+    simply weaker evidence — neither is worth aborting the pool over.
+    """
+    need = [c["arxiv_id"] for c in candidates if not c["published"] or not c["abstract"]]
+    if not need:
+        return
+    try:
+        from review_pipeline.modules.shared import arxiv_client
+        fetched = arxiv_client.fetch_metadata(need)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    metadata hydration failed for {len(need)} candidate(s): "
+              f"{type(exc).__name__}: {exc}")
+        return
+    for cand in candidates:
+        meta = fetched.get(cand["arxiv_id"]) or {}
+        cand["published"] = cand["published"] or meta.get("published", "")
+        cand["abstract"] = cand["abstract"] or meta.get("abstract", "")
+        cand["title"] = cand["title"] or meta.get("title", "")
 
 
 def _as_list(payload: Any) -> list[dict]:
@@ -111,78 +206,55 @@ def _as_list(payload: Any) -> list[dict]:
     return []
 
 
-_NON_WORD = re.compile(r"[^a-z0-9]+")
+# The acronym matcher moved to ``review_pipeline.modules.shared.baselines`` so Module 3 can
+# order its candidate pool with the same predicate this pool promotes baselines with. Re-exported
+# here because ``build_pool`` and the tests refer to it by these names.
+from review_pipeline.modules.shared.baselines import (  # noqa: E402
+    mark_baselines, norm as _norm, title_acronyms,
+)
 
 
-def _norm(text: str) -> str:
-    return _NON_WORD.sub(" ", (text or "").lower()).strip()
+def resolved_cutoff(paper: PaperRecord, venue: str = DEFAULT_VENUE):
+    """This paper's submission cutoff, from the pipeline's resolver.
 
-
-#: Words that carry no initial in an acronym.
-_STOP = frozenset("for of the a an with and in to on via using from at by as is are".split())
-
-
-def title_acronyms(title: str) -> set[str]:
-    """Acronyms a title could plausibly be cited by.
-
-    Papers are cited by an acronym their own title spells out rather than states: this
-    corpus cites "LCT" for *Long Context Tuning for Video Generation* and "IC-LoRA" for
-    *In-Context LoRA for Diffusion Transformers*. Neither string appears in its title, so
-    literal matching found 0 of 4 baselines on the trial papers.
-
-    Two shapes cover almost all of it — pure initials (``L``ong ``C``ontext ``T``uning), and
-    initials followed by one whole word (``I``n-``C``ontext ``LoRA``) — so we generate both
-    over every prefix of the title's content words and let the caller test membership.
+    Delegated rather than reimplemented so the gate and Module 3 cannot disagree about when a
+    paper was written — if they did, retrieval would hand the pool candidates the pool then
+    filters out, or worse, wouldn't. The resolver is pure, so identical inputs give identical
+    answers on both sides without either having to coordinate.
     """
-    # The leading word always counts even when it is a stopword: "In-Context LoRA" is cited
-    # as IC-LoRA, and dropping the "In" turns that into CLoRA and loses the match.
-    raw = [w for w in _norm(title).split() if w]
-    words = raw[:1] + [w for w in raw[1:] if w not in _STOP]
-    out: set[str] = set()
-    for k in range(2, min(len(words), 6) + 1):
-        initials = "".join(w[0] for w in words[:k])
-        out.add(initials)
-        # initials of the first k-1 words, then the k-th spelled out
-        out.add("".join(w[0] for w in words[:k - 1]) + words[k - 1])
-    return out
+    from review_pipeline.modules.literature.references import extract_reference_arxiv_ids
+    from review_pipeline.modules.shared.cutoff import resolve_cutoff
+    return resolve_cutoff(
+        reference_arxiv_ids=extract_reference_arxiv_ids(_paper_structure(paper)),
+        venue=venue,
+        recorded=_recorded_cutoff(paper.stem),
+    )
 
 
-def mark_baselines(candidates: Sequence[dict], keys: Sequence[str]) -> int:
-    """Flag candidates matching a baseline the paper runs against.
+def _recorded_cutoff(stem: str) -> dict | None:
+    """A cutoff a pipeline run already resolved and persisted, if one exists.
 
-    Two matchers, because papers are named two ways. **Whole words** against title and
-    abstract catches a literal mention (word-bounded, so ``LCT`` does not hit "collecting");
-    :func:`title_acronyms` catches the far more common case where the paper is cited by an
-    acronym its own title merely spells out. A name shorter than three characters is skipped:
-    below that the false-positive rate swamps any recall.
-
-    Misses are safe. The work stays in the pool as an ordinary citation and only loses its
-    priority slot, so this can afford to be conservative.
+    Covers the asymmetric case: a run invoked with ``--arxiv-id`` knows the target's real
+    submission date, while the gate reading bare markdown can only infer a floor. Replaying the
+    recorded value keeps the better answer.
     """
-    hits = 0
-    patterns, compact = [], []
-    for key in keys:
-        norm = _norm(key)
-        if len(norm) < 3:
+    for root in _RANKED_ROOTS:
+        if not root.exists():
             continue
-        patterns.append((key, re.compile(rf"(?<![a-z0-9]){re.escape(norm)}(?![a-z0-9])")))
-        compact.append((key, norm.replace(" ", "")))
-
-    for entry in candidates:
-        title = entry.get("title", "")
-        haystack = _norm(f"{title} {entry.get('abstract', '')}")
-        acronyms = title_acronyms(title)
-        matched = [k for k, pat in patterns if pat.search(haystack)]
-        matched += [k for k, c in compact if c in acronyms and k not in matched]
-        entry["is_baseline"] = bool(matched)
-        if matched:
-            entry["baseline_match"] = matched[0]
-            hits += 1
-    return hits
+        for path in sorted(root.rglob(f"{stem}/retrieval_cutoff.json")):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            if isinstance(payload, dict) and payload.get("date"):
+                return payload
+    return None
 
 
 def cutoff_for(paper: PaperRecord, venue: str = DEFAULT_VENUE) -> str:
-    return VENUE_CUTOFF.get(venue, VENUE_CUTOFF[DEFAULT_VENUE])
+    """The cutoff date as a plain string — the form ``build_pool`` records and compares."""
+    return resolved_cutoff(paper, venue).date or VENUE_CUTOFF.get(
+        venue, VENUE_CUTOFF[DEFAULT_VENUE])
 
 
 def _published_after(entry: dict, cutoff: str) -> bool:

@@ -226,6 +226,12 @@ def parse_args() -> argparse.Namespace:
     )
     # ── Pipeline options ─────────────────────────────────────────────────────
     parser.add_argument("--venue", default="ICLR", help="Target venue (default: ICLR).")
+    parser.add_argument("--cutoff-date", default=None, metavar="YYYY-MM-DD",
+                        help="The target's submission date. Related work published after it is "
+                             "excluded from retrieval (and reported, never silently dropped). "
+                             "Default: inferred — the target's arXiv date when known, else the "
+                             "paper's own bibliography floored by the venue deadline. Pass this "
+                             "when you know the real date; inference is a lower bound.")
     parser.add_argument("--workers",
         type=int,
         default=None,
@@ -252,8 +258,44 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--score-dimensions",
         action="store_true",
         help=(
-            "Run Stage 9-b instead of the default review: score the paper on 7 "
-            "quality dimensions and compute a final score via linear regression."
+            "Run Stage 9-b instead of the default review: score the paper on the 7 "
+            "quality dimensions (or the subset given by --dimensions)."
+        ),
+    )
+    parser.add_argument("--score-backend",
+        choices=("grounded", "agents"), default=None,
+        help=(
+            "Stage 9-b backend (default: grounded, or $SCORE_BACKEND). 'grounded' scores every "
+            "requested dimension in one context, each citing a verified evidence ledger. "
+            "'agents' runs one Claude Agent SDK agent per dimension in parallel, each "
+            "configured from .claude/agents/score-<dimension>.md — cheaper for a single "
+            "dimension, and the backend that makes per-dimension context an ablation variable."
+        ),
+    )
+    parser.add_argument("--dimensions",
+        default=None, metavar="D1,D2",
+        help=(
+            "Comma-separated subset of quality dimensions to score (default: all 7). Only the "
+            "requested dimensions are computed and written; nothing is padded with a neutral "
+            "default. Cached separately per subset."
+        ),
+    )
+    parser.add_argument("--agent-variant",
+        default="default", metavar="NAME",
+        help=(
+            "With --score-backend agents: the ablation arm from .claude/agents/variants.yaml "
+            "(e.g. fullraw, silent, noledger, noweb). Default: 'default'."
+        ),
+    )
+    parser.add_argument("--list-dimensions",
+        action="store_true",
+        help="Print the dimension keys and the available agent variants, then exit.",
+    )
+    parser.add_argument("--validate-agents",
+        action="store_true",
+        help=(
+            "Check the .claude/agents/ control plane (schema, hooks, skills, section recipes) "
+            "and exit. Costs nothing; run it before a sweep."
         ),
     )
     parser.add_argument("--migrate-cache",
@@ -300,7 +342,11 @@ def run_pipeline(
     skip_related: bool = False,
     markdown_path: Path | None = None,
     arxiv_id: str | None = None,
+    cutoff_date: str | None = None,
     score_dimensions: bool = False,
+    score_backend: str | None = None,
+    dimensions: tuple[str, ...] | None = None,
+    agent_variant: str = "default",
     anthropic_api_key: str | None = None,
     llm_api_key: str | None = None,
     tavily_api_key: str | None = None,
@@ -343,10 +389,14 @@ def run_pipeline(
         cache=cache,
         clients=clients,
         venue=venue,
+        cutoff_date=cutoff_date,
         force_rerun=force_rerun,
         skip_ocr_related=skip_ocr_related,
         skip_related=skip_related,
         score_dimensions=score_dimensions,
+        score_backend=score_backend,
+        score_dimension_subset=tuple(dimensions) if dimensions else None,
+        agent_variant=agent_variant,
         pdf_path=Path(pdf_path) if pdf_path is not None else None,
         markdown_path=Path(markdown_path) if markdown_path is not None else None,
         arxiv_id=arxiv_id,
@@ -449,8 +499,48 @@ def run_pipeline_batch(
     return outputs
 
 
+def _parse_dimensions(raw: str | None) -> tuple[str, ...] | None:
+    """``"originality, clarity_of_writing"`` → validated tuple, or None for all 7."""
+    from review_pipeline.modules.understanding.scorer import resolve_dimensions
+    if not raw:
+        return None
+    try:
+        return tuple(resolve_dimensions([d for d in raw.replace(" ", "").split(",") if d]))
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+
 def main():
     args = parse_args()
+
+    # ── Zero-cost introspection paths — run before anything else and exit ─────
+    if args.list_dimensions:
+        from review_pipeline.infra.tools import DIMENSIONS
+        from review_pipeline.modules.understanding import agent_defs
+        print("Quality dimensions (--dimensions):")
+        for dim in DIMENSIONS:
+            print(f"  {dim}")
+        print("\nAgent variants (--agent-variant, with --score-backend agents):")
+        for name in agent_defs.available_variants():
+            print(f"  {name}")
+        return
+
+    if args.validate_agents:
+        from review_pipeline.modules.understanding import agent_defs
+        problems = agent_defs.validate(variant=args.agent_variant)
+        if problems:
+            print(f"{len(problems)} problem(s) in {agent_defs.AGENTS_DIR}:", file=sys.stderr)
+            for p in problems:
+                print(f"  - {p}", file=sys.stderr)
+            sys.exit(1)
+        agents = agent_defs.load_agents(variant=args.agent_variant)
+        print(f"{len(agents)} agent(s) valid (variant={args.agent_variant}):")
+        for dim, agent in agents.items():
+            print(f"  {dim:44} {agent.source.name:52} "
+                  f"web={'yes' if agent.allow_web else 'no ':3} "
+                  f"raw_roles={len(agent.sections.raw)}")
+        return
 
     # One-shot migration path — runs before everything else and exits.
     if args.migrate_cache:
@@ -474,10 +564,14 @@ def main():
     )
     pipeline_kwargs = dict(
         venue=args.venue,
+        cutoff_date=args.cutoff_date,
         force_rerun=args.force_rerun,
         skip_ocr_related=args.skip_ocr_related,
         skip_related=args.skip_related,
         score_dimensions=args.score_dimensions,
+        score_backend=args.score_backend,
+        dimensions=_parse_dimensions(args.dimensions),
+        agent_variant=args.agent_variant,
         **api_kwargs,
     )
 
@@ -571,8 +665,24 @@ def main():
     shared_scores_json: Path | None = None
     already_scored: set[str] = set()
     if args.score_dimensions:
+        # The filename carries the scoring configuration. Two backends, two dimension subsets
+        # or two agent variants produce different numbers for the same paper, and a single
+        # ai_results.json would both mix them and — via the already-scored skip below — make
+        # the second configuration a no-op that silently reports the first one's scores.
+        from review_pipeline.modules.understanding.scorer import (
+            DEFAULT_BACKEND, resolve_backend,
+        )
+        backend = resolve_backend(args.score_backend)
+        dims = _parse_dimensions(args.dimensions)
+        tag_parts = [] if backend == DEFAULT_BACKEND else [backend]
+        if dims:
+            tag_parts.append("-".join(d[:4] for d in dims))
+        if backend == "agents" and args.agent_variant != "default":
+            tag_parts.append(args.agent_variant)
+        tag = ("." + ".".join(tag_parts)) if tag_parts else ""
         shared_scores_json = (
-            output_dir / "ai_results.json" if output_dir else Path("out/ai_results.json")
+            output_dir / f"ai_results{tag}.json" if output_dir
+            else Path(f"out/ai_results{tag}.json")
         )
         if shared_scores_json.exists():
             try:

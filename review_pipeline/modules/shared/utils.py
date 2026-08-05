@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from review_pipeline.infra.clients import LLMVendor, get_tool_call
@@ -89,6 +90,40 @@ def loads_tool_arguments(arguments: str) -> dict:
     if merged:
         return merged
     raise ValueError(f"tool arguments were not valid JSON: {arguments[:200]!r}")
+
+
+#: Every root a Module 4 run may have mirrored ``summaries.json`` to.
+#: ``main._PersistentStageCache`` writes the first, ``ArmStageCache`` the second.
+_STEP_OUTPUT_ROOTS = (
+    Path(__file__).resolve().parents[3] / "step_outputs",
+    Path(__file__).resolve().parents[3] / "experiments" / "step_outputs",
+)
+
+
+def load_cached_summaries(stem: str) -> dict:
+    """Related-work summaries a previous Module 4 run left on disk, or ``{}``.
+
+    Exists because the two fast iteration loops — ``score_one`` and the p04 ablation harness —
+    both passed a hard-coded ``{}`` for ``summaries``. That is not a small gap: the
+    ``related_work`` context flag is what distinguishes the two prior-art agents from the other
+    five, and the ``norelated`` ablation variant exists precisely to turn it off. With an empty
+    dict on both sides, `norelated` and `default` render byte-identical prompts, so **every
+    `norelated` number produced through those entry points measured nothing**.
+
+    Callers that require summaries should check the result rather than trusting it: a silent
+    empty dict is exactly how the no-op went unnoticed.
+    """
+    for root in _STEP_OUTPUT_ROOTS:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob(f"{stem}/summaries.json")):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            if isinstance(payload, dict) and payload:
+                return payload
+    return {}
 
 
 def build_related_work_context(summaries: dict) -> str:

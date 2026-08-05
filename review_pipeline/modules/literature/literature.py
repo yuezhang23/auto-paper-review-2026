@@ -89,7 +89,12 @@ from review_pipeline.modules.literature.query_design import (
     build_paper_profile,
     generate_search_queries,
 )
-from review_pipeline.modules.literature.references import fetch_reference_metadata
+from review_pipeline.modules.literature.references import (extract_reference_arxiv_ids,
+                                                           fetch_reference_metadata,
+                                                           rank_cited_by_prominence)
+from review_pipeline.modules.shared.cutoff import (Cutoff, partition_ids, partition_metadata,
+                                                   resolve_cutoff)
+from review_pipeline.modules.shared.titlematch import same_title, target_title
 from review_pipeline.infra import config
 from review_pipeline.modules.base import PipelineContext, PipelineModule
 
@@ -192,6 +197,42 @@ def run_searches(
     return results
 
 
+def drop_self_hits(
+    results: list[dict],
+    *,
+    target_title_text: str,
+    target_arxiv_id: Optional[str] = None,
+) -> tuple[list[dict], list[dict]]:
+    """Split Tavily results into ``(kept, self_hits)``.
+
+    The search does return the paper being reviewed — usually because a later arXiv version of
+    it exists and matches its own topic better than anything else does. Paper 575 in the eval
+    corpus retrieves ``2603.03903``, its own posting, at relevance 10/10; treating that as prior
+    work would let a paper anticipate itself.
+
+    This runs on the **raw Tavily results**, before ``extract_arxiv_ids``, because Tavily already
+    hands back a title (``literature.py``'s ``_search_one`` keeps it) and dropping here costs no
+    metadata call. It uses ``titlematch.same_title``, the same predicate
+    ``eval/retrieval_overlap`` reports ``is_self`` with, so the eval can never report a
+    self-retrieval the pipeline believes it removed.
+    """
+    canonical = re.sub(r"v\d+$", "", (target_arxiv_id or "").strip())
+    kept: list[dict] = []
+    dropped: list[dict] = []
+    for item in results:
+        url = item.get("url", "")
+        match = _ARXIV_ID_RE.search(url)
+        hit_id = re.sub(r"v\d+$", "", match.group(1)) if match else ""
+        by_id = bool(canonical) and hit_id == canonical
+        by_title = same_title(item.get("title", ""), target_title_text)
+        if by_id or by_title:
+            dropped.append({"arxiv_id": hit_id, "title": item.get("title", ""),
+                            "matched_on": "arxiv_id" if by_id else "title"})
+        else:
+            kept.append(item)
+    return kept, dropped
+
+
 def extract_arxiv_ids(results: list[dict]) -> list[str]:
     """Parse arXiv IDs from result URLs, stripping version suffixes.
 
@@ -261,6 +302,21 @@ class LiteratureSearchModule(PipelineModule):
 
         paper_structure = ctx.data.get("paper_structure")
 
+        # Resolve when this paper was written, before anything searches on its behalf. Cached
+        # as its own stage so the novelty gate can replay the exact same answer rather than
+        # re-deriving a possibly different one — see ``modules/shared/cutoff.py``.
+        cutoff = Cutoff.from_json(self.stage(
+            ctx, "retrieval_cutoff",
+            lambda: resolve_cutoff(
+                paper_metadata=target_meta,
+                reference_arxiv_ids=extract_reference_arxiv_ids(paper_structure),
+                venue=ctx.venue,
+                explicit_date=ctx.cutoff_date,
+            ).to_json(),
+            label="Stage 3 · cutoff",
+        ))
+        print(f"  submission cutoff: {cutoff.describe()}")
+
         # Stage 3a — profile the paper into a question→answer dictionary
         self._banner("profiling the paper (question→answer dictionary)")
         profile = self.stage(
@@ -328,14 +384,62 @@ class LiteratureSearchModule(PipelineModule):
             results = run_searches(search_queries, client=ctx.clients.tavily)
             ctx.cache.save("search_results", results)
             tavily_ids = extract_arxiv_ids(results)
+
+        # Drop the target paper's own postings before anything spends a metadata call on them.
+        # Applied to the extracted ids rather than to ``results`` so it survives the cached
+        # ``search_results`` path — the cache holds raw Tavily output, and re-filtering it on
+        # every load keeps old caches correct without invalidating them.
+        self_title = (target_meta or {}).get("title") or target_title(paper_md)
+        _, self_hits = drop_self_hits(
+            results, target_title_text=self_title, target_arxiv_id=ctx.arxiv_id,
+        )
+        self_ids = {h["arxiv_id"] for h in self_hits if h["arxiv_id"]}
+        if self_ids:
+            tavily_ids = [a for a in tavily_ids if a not in self_ids]
+            print(f"  [4a] dropped {len(self_hits)} self-retrieval(s): "
+                  f"{', '.join(sorted(self_ids))}")
+
+        # Temporal gate, first pass — from the id string alone, before Stage 5 spends a metadata
+        # call on anything. An arXiv id's YYMM is assigned at v1 submission and never changes,
+        # so this is exact rather than an estimate, and it catches every leak measured on the
+        # eval corpus. Deliberately *not* done with Tavily's ``end_date``: that filters on a
+        # page-level crawl date which for an arXiv abs page reflects the latest version, so a
+        # 2019 paper with a 2026 v4 would vanish.
+        tavily_ids, later_by_id = partition_ids(tavily_ids, cutoff)
+        cited_later: list[str] = []
+        if cutoff.enforced:
+            # Cited references get the same treatment. A paper can cite something posted after
+            # it (a later preprint of a work it saw in submission), and that work still cannot
+            # have anticipated it.
+            cited_eligible, cited_later = partition_ids(list(reference_metadata), cutoff)
+            reference_metadata = {a: reference_metadata[a] for a in cited_eligible}
+        excluded_later = [
+            {"arxiv_id": a, "title": "", "published": "", "source": src, "stage": "arxiv_id"}
+            for a, src in [*((i, "tavily") for i in later_by_id),
+                           *((i, "cited") for i in cited_later)]
+        ]
+        if excluded_later:
+            print(f"  dropped {len(excluded_later)} candidate(s) published after "
+                  f"{cutoff.date} ({len(later_by_id)} Tavily, {len(cited_later)} cited)")
         # Merge the two sources without duplicates: drop Tavily hits already cited (4b), then let
         # cited references fill the pool first (priority, capped by ``MAX_CITED_REFERENCES``) and
         # Tavily fill the remaining slots up to ``MAX_RELATED_CANDIDATES``.
         tavily_ids = [a for a in tavily_ids if a not in reference_metadata]
-        cited_kept = list(reference_metadata)[:config.MAX_CITED_REFERENCES]
+        # Cited references are ordered by how prominently the paper discusses them, not by the
+        # References section's alphabetical-by-first-author order. Under the old cut the 15
+        # cited slots went to authors A-D whether or not the paper compared against them.
+        cited_ranked = rank_cited_by_prominence(
+            list(reference_metadata), paper_structure, reference_metadata)
+        # Tavily keeps a reserved floor. Cited work used to take up to 15 of a 20-slot pool,
+        # leaving search 5 — and search is the only source that can surface work the authors
+        # did not already know about, which is the whole point of retrieving anything.
+        tavily_floor = min(config.MIN_TAVILY_CANDIDATES, len(tavily_ids))
+        cited_kept = cited_ranked[:min(config.MAX_CITED_REFERENCES,
+                                       config.MAX_RELATED_CANDIDATES - tavily_floor)]
         tavily_kept = tavily_ids[:max(0, config.MAX_RELATED_CANDIDATES - len(cited_kept))]
         print(f"  {len(cited_kept)} cited + {len(tavily_kept)} Tavily candidates "
-              f"(pool capped at {config.MAX_RELATED_CANDIDATES})")
+              f"(pool capped at {config.MAX_RELATED_CANDIDATES}, "
+              f"Tavily floor {config.MIN_TAVILY_CANDIDATES})")
 
         # Stage 5 — metadata: fetch Tavily candidates, then merge the cited references on top
         # (dict keyed by arXiv id, so the merge is naturally deduplicated).
@@ -350,6 +454,29 @@ class LiteratureSearchModule(PipelineModule):
         )
         print(f"  metadata for {len(metadata_map)} papers (cited + Tavily)")
 
+        # Second self-retrieval pass, now against authoritative titles. Stage 4a's check runs on
+        # Tavily's title, which is sometimes truncated or is the listing page's boilerplate; the
+        # arXiv metadata title is the real one. Cheap, and it catches what the first pass can't.
+        late_self = [aid for aid, meta in (metadata_map or {}).items()
+                     if same_title((meta or {}).get("title", ""), self_title)]
+        for aid in late_self:
+            metadata_map.pop(aid, None)
+            self_hits.append({"arxiv_id": aid, "title": "", "matched_on": "metadata_title"})
+        if late_self:
+            print(f"  dropped {len(late_self)} further self-retrieval(s) on metadata title: "
+                  f"{', '.join(late_self)}")
+
+        # Temporal gate, second pass — the guarantee. The id pre-filter cannot see a v1 whose
+        # posted date disagrees with its id month, a Semantic Scholar row dated from a bare
+        # year, or a reference whose id was mistyped in the bibliography. This one reads the
+        # authoritative ``published`` field. Unknown dates stay eligible, by contract.
+        metadata_map, later_by_date = partition_metadata(metadata_map, cutoff)
+        for row in later_by_date:
+            row["source"] = "cited" if row["arxiv_id"] in reference_metadata else "tavily"
+        excluded_later.extend(later_by_date)
+        if later_by_date:
+            print(f"  dropped {len(later_by_date)} further candidate(s) on published date")
+
         # Stage 6 — relevance ranking. Rank the WHOLE pool, then keep the top ``TOP_K_RELATED``
         # with cited references capped at ``MAX_CITED_RATIO`` of the final set (the cap is applied
         # after ranking because that is where the final composition is decided; a pool-level cap
@@ -362,6 +489,7 @@ class LiteratureSearchModule(PipelineModule):
                 relevance.evaluate_relevance(
                     paper_md, metadata_map or {}, vendor=ctx.vendor("relevance"),
                     top_k=len(metadata_map) or None, target_metadata=target_meta,
+                    cited_ids=cited_ids,
                 ),
                 cited_ids=cited_ids, top_k=config.TOP_K_RELATED, ratio=config.MAX_CITED_RATIO,
             ),
@@ -375,3 +503,26 @@ class LiteratureSearchModule(PipelineModule):
         ctx.data["paper_profile"] = profile
         ctx.data["arxiv_metadata"] = metadata_map
         ctx.data["ranked_papers"] = ranked
+        # Cited references are a cached stage but were a local variable until now; downstream
+        # consumers (the novelty pool) would otherwise re-fetch what Stage 4b already resolved.
+        ctx.data["reference_metadata"] = reference_metadata
+        # What retrieval refused, and why. Reported rather than silently dropped: "we found
+        # overlap but it postdates you" is information for a reader even though it is not
+        # evidence against the paper, and a thin pool has to be distinguishable from a paper
+        # with genuinely little prior art.
+        ctx.data["retrieval_cutoff"] = cutoff.to_json()
+        ctx.data["retrieval_excluded"] = self.stage(
+            ctx, "retrieval_excluded",
+            lambda: {
+                "cutoff": cutoff.to_json(),
+                "self": self_hits,
+                "later": excluded_later,
+                "counts": {
+                    "self": len(self_hits),
+                    "later_by_id": sum(1 for r in excluded_later if r["stage"] == "arxiv_id"),
+                    "later_by_published": sum(1 for r in excluded_later
+                                              if r["stage"] == "metadata"),
+                },
+            },
+            label="Stage 6 · excluded",
+        )

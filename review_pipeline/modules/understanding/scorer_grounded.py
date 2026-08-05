@@ -23,112 +23,33 @@ for an ablation that was merely withheld from it.
 from __future__ import annotations
 
 import logging
-import re
-from typing import Any
+from typing import Any, Sequence
 
 from review_pipeline.infra.tools import (
     DIMENSIONS,
-    GROUNDED_SCORE_TOOL,
+    grounded_score_tool,
     SCORE_SCALE_GUIDE,
     _DIMENSION_DESCRIPTIONS,
 )
 from review_pipeline.modules.shared.utils import build_related_work_context, call_tool_json
+from review_pipeline.modules.understanding import context as ctx_mod
 from review_pipeline.modules.understanding import ledger as ledger_mod
-from review_pipeline.modules.understanding.rubric import (
-    DIMENSION_ANCHORS,
-    STUB_ROLES,
-    section_role,
-)
+from review_pipeline.modules.understanding.rubric import DIMENSION_ANCHORS
 
 logger = logging.getLogger(__name__)
 
-#: Body budget in characters. Papers here top out near 240k, so this rarely binds; when it
-#: does, the largest appendix-role sections are stubbed first.
-BODY_BUDGET_CHARS = 170_000
-
-_ARXIV_RE = re.compile(r"arXiv:\s*(\d{4}\.\d{4,5})", re.IGNORECASE)
-_YEAR_RE = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
-
-
-def _reference_facts(raw: str) -> str:
-    """References replaced by what a reviewer actually uses them for."""
-    years = [int(y) for y in _YEAR_RE.findall(raw)]
-    entries = max(raw.count("\n["), raw.count("\n- "), len(_ARXIV_RE.findall(raw)))
-    bits = [f"~{entries} entries" if entries else "entry count unclear"]
-    if years:
-        recent = sum(1 for y in years if y >= max(years) - 2)
-        bits.append(f"years {min(years)}-{max(years)}, {recent} from the last three")
-    bits.append(f"{len(set(_ARXIV_RE.findall(raw)))} distinct arXiv ids")
-    return "; ".join(bits)
-
-
-def _stub(sec: dict, role: str, reason: str, ledger: dict) -> str:
-    subs = [s for s in (sec.get("subheadings") or []) if s]
-    ids = [r["id"] for r in ledger.get("records", [])
-           if r.get("section") and r["section"].strip() == (sec.get("title") or "").strip()]
-    detail = [f"{len(sec.get('raw') or ''):,} chars", reason]
-    if subs:
-        detail.append("subheadings: " + ", ".join(subs[:6]))
-    if ids:
-        detail.append("represented by ledger records " + ", ".join(ids[:8]))
-    return f"## {sec.get('title', '')}\n[not shown in full — {'; '.join(detail)}]"
-
-
-def render_body(paper_sections: dict, ledger: dict, budget: int = BODY_BUDGET_CHARS) -> str:
-    """The paper in document order: raw by default, visible stubs where not.
-
-    Nothing ever disappears. The previous backend dropped omitted sections with a bare
-    ``continue``, which left the model unable to tell "this paper has no ablation" from
-    "the ablation was withheld from you" — a distinction that matters enormously for
-    `soundness_of_experiments`.
-    """
-    sections = paper_sections.get("sections", []) if isinstance(paper_sections, dict) else []
-    rendered: list[tuple[int, str, int]] = []  # (index, text, cost) in document order
-    for i, sec in enumerate(sections):
-        role = section_role(sec.get("title", ""))
-        raw = (sec.get("raw") or "").strip()
-        if role == "references":
-            rendered.append((i, _stub(sec, role, _reference_facts(raw), ledger), 0))
-        elif role in STUB_ROLES:
-            rendered.append((i, _stub(sec, role, "administrative section", ledger), 0))
-        else:
-            rendered.append((i, f"## {sec.get('title', '')}\n{raw}", len(raw)))
-
-    total = sum(c for _, _, c in rendered)
-    if total > budget:
-        # Over budget: stub the largest appendix-role sections first, then the largest of
-        # anything else. Still visible, still counted.
-        order = sorted(
-            (i for i, _, c in rendered if c),
-            key=lambda i: (section_role(sections[i].get("title", "")) != "appendix",
-                           -len(sections[i].get("raw") or "")),
-        )
-        for i in order:
-            if total <= budget:
-                break
-            cost = len(sections[i].get("raw") or "")
-            rendered[i] = (i, _stub(sections[i], section_role(sections[i].get("title", "")),
-                                    "elided to fit the context budget", ledger), 0)
-            total -= cost
-    return "\n\n".join(text for _, text, _ in rendered)
-
-
-def _paper_card(paper_sections: dict) -> str:
-    """Title, abstract and the complete section outline with sizes — the paper's shape."""
-    sections = paper_sections.get("sections", []) if isinstance(paper_sections, dict) else []
-    front = next((s for s in sections if section_role(s.get("title", "")) in ("front", "abstract")), None)
-    head = ((front or {}).get("raw") or "")[:2500].strip()
-    outline = "\n".join(
-        f"  {i + 1:2}. {s.get('title', '')}  ({len(s.get('raw') or ''):,} chars, "
-        f"role={section_role(s.get('title', ''))})"
-        for i, s in enumerate(sections)
-    )
-    return f"=== PAPER CARD ===\n{head}\n\n--- full section outline ---\n{outline}"
+# The rendering primitives moved to `context.py` when the `agents` backend needed the same
+# operation with a per-dimension section recipe. Re-exported so this module's public surface
+# (used by `score_one.py` and the experiments harness) is unchanged.
+BODY_BUDGET_CHARS = ctx_mod.BODY_BUDGET_CHARS
+render_body = ctx_mod.render_body
+_paper_card = ctx_mod.paper_card
+_reference_facts = ctx_mod.reference_facts
 
 
 _SYSTEM = (
-    "You are a meticulous peer reviewer for top ML/CS venues. You are scoring ONE paper on 7 "
-    "quality dimensions.\n\n"
+    "You are a meticulous peer reviewer for top ML/CS venues. You are scoring ONE paper on "
+    "{n_dims} quality {dim_word}.\n\n"
     "{scale}\n\n"
     "You are given the paper, an evidence ledger, and per-dimension anchors. The ledger is "
     "the checkable part: every record was extracted from this paper and its quote was "
@@ -147,19 +68,49 @@ _SYSTEM = (
 )
 
 
-def build_context(paper_sections: dict, ledger: dict, summaries: dict | None = None) -> str:
-    """The user message: card, body, related work, ledger — then nothing dimension-specific.
+def resolve_dimensions(dimensions: Sequence[str] | None) -> list[str]:
+    """Normalize a requested dimension subset to ``DIMENSIONS`` order, validating names.
 
-    Everything here is identical for all 7 dimensions by construction, because all 7 are
-    answered in one call. That is the whole cost argument.
+    Canonical order matters beyond tidiness: it makes the rendered context and the cache key
+    independent of the order the caller happened to list dimensions in, so
+    ``--dimensions clarity_of_writing,originality`` and the reverse are the same run.
     """
+    if dimensions is None:
+        return list(DIMENSIONS)
+    wanted = [str(d).strip() for d in dimensions if str(d).strip()]
+    unknown = [d for d in wanted if d not in DIMENSIONS]
+    if unknown:
+        raise ValueError(
+            f"unknown dimension(s) {unknown}; expected from {list(DIMENSIONS)}"
+        )
+    if not wanted:
+        raise ValueError("no dimensions requested")
+    return [d for d in DIMENSIONS if d in set(wanted)]
+
+
+def build_context(
+    paper_sections: dict,
+    ledger: dict,
+    summaries: dict | None = None,
+    dimensions: Sequence[str] | None = None,
+) -> str:
+    """The user message: card, body, related work, ledger — then the dimension anchors.
+
+    Everything up to the anchors is identical for every dimension by construction, because they
+    are all answered in one call. That is the whole cost argument. When ``dimensions`` is a
+    subset, only those anchors are included — the body is unchanged, so a single-dimension run
+    here costs nearly the same as all seven. (That asymmetry is the point of comparing this
+    backend against ``agents``, where a single-dimension run costs a seventh.)
+    """
+    dims = resolve_dimensions(dimensions)
     related = build_related_work_context(summaries or {})
     anchors = "\n\n".join(
         f"### {dim}\n{_DIMENSION_DESCRIPTIONS[dim].splitlines()[0]}\n{DIMENSION_ANCHORS[dim]}\n"
         f"ledger records tagged for this dimension: "
         f"{', '.join(ledger_mod.relevant_ids(ledger, dim)) or '(none)'}"
-        for dim in DIMENSIONS
+        for dim in dims
     )
+    listed = ", ".join(dims)
     return "\n\n".join(filter(None, [
         _paper_card(paper_sections),
         "=== PAPER ===",
@@ -169,16 +120,16 @@ def build_context(paper_sections: dict, ledger: dict, summaries: dict | None = N
         ledger_mod.format_ledger(ledger),
         "=== DIMENSION ANCHORS ===",
         anchors,
-        "Now call submit_grounded_scores for all 7 dimensions.",
+        f"Now call submit_grounded_scores for exactly these {len(dims)} dimension(s): {listed}.",
     ]))
 
 
-def _audit(payload: dict, ledger: dict) -> dict:
+def _audit(payload: dict, ledger: dict, dimensions: Sequence[str] | None = None) -> dict:
     """Resolve every citation against the ledger. A score citing nothing verifiable is
     reported as ungrounded — it is not silently rewritten."""
     known = {r["id"]: r for r in ledger.get("records", [])}
     out: dict[str, dict] = {}
-    for dim in DIMENSIONS:
+    for dim in resolve_dimensions(dimensions):
         entry = payload.get(dim) if isinstance(payload, dict) else None
         entry = entry if isinstance(entry, dict) else {}
         cited = [str(i).strip() for i in (entry.get("cited_record_ids") or [])]
@@ -205,27 +156,35 @@ def score_paper_grounded(
     vendor: Any,
     paper_md: str,
     ledger: dict | None = None,
+    dimensions: Sequence[str] | None = None,
 ) -> tuple[dict, dict, dict]:
-    """``(scores, judgments, ledger)`` — the 7 dimensions, their audit trail, the evidence.
+    """``(scores, judgments, ledger)`` — the requested dimensions, their audit trail, the evidence.
 
     ``scores`` keeps the exact ``{dim: {rationale, score}}`` shape every consumer expects, so
-    nothing downstream changes.
+    nothing downstream changes. ``dimensions`` defaults to all 7; a subset scores only those and
+    returns only those keys, so a caller can never mistake an unrequested dimension's default
+    for a real judgment.
     """
+    dims = resolve_dimensions(dimensions)
     if ledger is None:
         ledger = ledger_mod.build_ledger(paper_md, paper_sections, vendor)
 
-    system = _SYSTEM.format(scale=SCORE_SCALE_GUIDE)
-    user = build_context(paper_sections, ledger, summaries)
-    logger.info("[scorer] one context, %d chars, %d ledger records",
-                len(user), len(ledger.get("records", [])))
+    system = _SYSTEM.format(
+        scale=SCORE_SCALE_GUIDE,
+        n_dims=len(dims),
+        dim_word="dimension" if len(dims) == 1 else "dimensions",
+    )
+    user = build_context(paper_sections, ledger, summaries, dimensions=dims)
+    logger.info("[scorer] one context, %d chars, %d ledger records, %d dimension(s)",
+                len(user), len(ledger.get("records", [])), len(dims))
 
-    payload = call_tool_json(vendor, GROUNDED_SCORE_TOOL, system, user,
+    payload = call_tool_json(vendor, grounded_score_tool(dims), system, user,
                              max_tokens=8192, thinking=False)
-    judgments = _audit(payload if isinstance(payload, dict) else {}, ledger)
+    judgments = _audit(payload if isinstance(payload, dict) else {}, ledger, dimensions=dims)
     scores = {d: {"rationale": j["rationale"], "score": j["score"]} for d, j in judgments.items()}
 
     grounded = sum(1 for j in judgments.values() if j["grounded"])
     invented = sum(len(j["invented_ids"]) for j in judgments.values())
-    logger.info("[scorer] %d/7 dimensions grounded in verified evidence; %d invented ids",
-                grounded, invented)
+    logger.info("[scorer] %d/%d dimensions grounded in verified evidence; %d invented ids",
+                grounded, len(dims), invented)
     return scores, judgments, ledger

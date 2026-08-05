@@ -59,6 +59,13 @@ class LedgerRecord(TypedDict, total=False):
     quote_verified: bool | None
     char_start: int | None
     char_end: int | None
+    #: Which document ``quote`` and the offsets belong to. Absent or ``None`` means the target
+    #: paper's markdown — the original and overwhelmingly common case, so nothing needs
+    #: migrating. A value like ``"arXiv:2410.07698"`` means the quote was copied from *that*
+    #: document and was verified against it, which matters because a record quoting a candidate
+    #: paper's abstract can never be located in the target and would otherwise be stamped
+    #: unverified and silently excluded from every groundedness count.
+    source_ref: str | None
 
 
 class Ledger(TypedDict):
@@ -167,7 +174,7 @@ def _clean(record: dict) -> LedgerRecord | None:
     if not note or (kind != "absence" and len(quote) < 10):
         return None
     dims = [d for d in (record.get("dimensions") or []) if d in DIMENSIONS]
-    return {
+    cleaned: LedgerRecord = {
         "kind": kind or "claim",
         "section": str(record.get("section") or "").strip(),
         "quote": quote,
@@ -176,6 +183,11 @@ def _clean(record: dict) -> LedgerRecord | None:
         "polarity": record.get("polarity") if record.get("polarity") in
                     ("supports", "undercuts", "neutral") else "neutral",
     }
+    # This function deliberately rebuilds the record rather than copying it, so anything the
+    # model invented is dropped. ``source_ref`` has to be listed explicitly to survive that.
+    if record.get("source_ref"):
+        cleaned["source_ref"] = str(record["source_ref"]).strip()
+    return cleaned
 
 
 def _dedupe(records: list[LedgerRecord]) -> list[LedgerRecord]:
@@ -192,16 +204,26 @@ def _dedupe(records: list[LedgerRecord]) -> list[LedgerRecord]:
     return out
 
 
-def _verify(records: list[LedgerRecord], paper_md: str) -> list[LedgerRecord]:
-    """Locate every quote in the paper; corroborate every absence with a probe."""
+def _verify(records: list[LedgerRecord], paper_md: str) -> tuple[list[LedgerRecord], int]:
+    """Locate every quote in the paper; corroborate every absence with a probe.
+
+    Returns ``(kept, n_absence_dropped_by_probe)``. Records carrying a ``source_ref`` are
+    skipped: their quote belongs to another document and was verified by whoever produced them,
+    so locating it in the target would fail by construction.
+    """
     probes = {name: bool(pattern.search(paper_md)) for name, pattern in _PROBES.items()}
     kept: list[LedgerRecord] = []
+    dropped = 0
     for rec in records:
+        if rec.get("source_ref"):
+            kept.append(rec)
+            continue
         if rec["kind"] == "absence":
             probe = _probe_for(rec["note"])
             if probe is not None and probes.get(probe):
                 logger.info("[ledger] dropped absence contradicted by probe %r: %s",
                             probe, rec["note"][:70])
+                dropped += 1
                 continue
             rec["quote_verified"] = None
             kept.append(rec)
@@ -210,7 +232,7 @@ def _verify(records: list[LedgerRecord], paper_md: str) -> list[LedgerRecord]:
         rec["quote_verified"] = bool(ok)
         rec["char_start"], rec["char_end"] = start, end
         kept.append(rec)
-    return kept
+    return kept, dropped
 
 
 def build_ledger(paper_md: str, paper_sections: dict, vendor: Any,
@@ -228,30 +250,86 @@ def build_ledger(paper_md: str, paper_sections: dict, vendor: Any,
                 raw.extend(fut.result())
 
     cleaned = [c for c in (_clean(r) for r in raw) if c is not None]
-    records = _verify(_dedupe(cleaned), paper_md)
+    records, n_probe_dropped = _verify(_dedupe(cleaned), paper_md)
     # Ids last, over the final ordering, so they are dense and stable.
     records.sort(key=lambda r: (r["kind"], r["section"]))
     for i, rec in enumerate(records, 1):
         rec["id"] = f"E{i:03d}"
 
-    verifiable = [r for r in records if r["kind"] != "absence"]
-    verified = [r for r in verifiable if r.get("quote_verified")]
-    by_dim = {d: sum(1 for r in records if d in r["dimensions"]) for d in DIMENSIONS}
-    stats = {
-        "n_records": len(records),
-        "n_absence": sum(1 for r in records if r["kind"] == "absence"),
-        "n_dropped_unverified": 0,
-        "quote_verified_rate": round(len(verified) / len(verifiable), 4) if verifiable else None,
-        "by_kind": {k: sum(1 for r in records if r["kind"] == k) for k in
-                    sorted({r["kind"] for r in records})},
-        "coverage_by_dimension": by_dim,
-        "shards": [j[0] for j in jobs],
-    }
+    stats = ledger_stats(records, shards=[j[0] for j in jobs],
+                         n_absence_dropped_by_probe=n_probe_dropped)
     logger.info("[ledger] %d records, %s quotes verified, %d absence",
                 len(records),
                 f"{stats['quote_verified_rate']:.0%}" if stats["quote_verified_rate"] is not None else "n/a",
                 stats["n_absence"])
     return {"prompt_version": PROMPT_VERSION, "records": records, "stats": stats}
+
+
+def ledger_stats(
+    records: list[LedgerRecord],
+    *,
+    shards: list[str] | None = None,
+    n_absence_dropped_by_probe: int = 0,
+) -> dict[str, Any]:
+    """Summary counts over a record list.
+
+    Extracted from :func:`build_ledger` so it can be recomputed after :func:`merge` — a merged
+    ledger whose stats still describe only the first half is worse than no stats.
+
+    Two fields replace the old ``n_dropped_unverified``, which was hard-coded to ``0`` and
+    misleading in both directions: unverified quotes are **kept** (and were uncounted), while
+    absence records contradicted by a probe genuinely **are** dropped (and were also uncounted).
+    ``n_unverified_kept`` and ``n_absence_dropped_by_probe`` say what actually happens.
+    """
+    verifiable = [r for r in records if r["kind"] != "absence" and not r.get("source_ref")]
+    verified = [r for r in verifiable if r.get("quote_verified")]
+    external = [r for r in records if r.get("source_ref")]
+    external_ok = [r for r in external if r.get("quote_verified")]
+    return {
+        "n_records": len(records),
+        "n_absence": sum(1 for r in records if r["kind"] == "absence"),
+        "n_unverified_kept": sum(1 for r in records if r.get("quote_verified") is False),
+        "n_absence_dropped_by_probe": n_absence_dropped_by_probe,
+        "quote_verified_rate": round(len(verified) / len(verifiable), 4) if verifiable else None,
+        # Reported separately: an external quote is verified against the document it came from,
+        # so averaging it into the paper's rate would conflate two different measurements.
+        "n_external": len(external),
+        "external_quote_verified_rate": (round(len(external_ok) / len(external), 4)
+                                         if external else None),
+        "by_kind": {k: sum(1 for r in records if r["kind"] == k) for k in
+                    sorted({r["kind"] for r in records})},
+        "coverage_by_dimension": {d: sum(1 for r in records if d in r["dimensions"])
+                                  for d in DIMENSIONS},
+        "shards": shards or [],
+    }
+
+
+def merge(ledger: Ledger, extra: list[LedgerRecord]) -> Ledger:
+    """Append externally-produced records to a ledger and recompute its stats.
+
+    Used to fold prior-work evidence (built by :mod:`review_pipeline.modules.novelty`) into the
+    paper's own ledger, so both Stage 9b backends read one list and neither ``_audit`` has to
+    learn about a second evidence source.
+
+    ``extra`` must already carry ids, and those ids must not collide with the ledger's own.
+    Renumbering here would invalidate every cached judgement that cites an ``E###``, which is
+    why the prior-work pack uses its own ``N###`` namespace rather than continuing the sequence.
+    """
+    if not extra:
+        return ledger
+    existing = {r.get("id") for r in ledger.get("records", [])}
+    clashes = sorted(existing & {r.get("id") for r in extra})
+    if clashes:
+        raise ValueError(f"cannot merge: ids already in the ledger: {', '.join(clashes[:5])}")
+    missing = [r for r in extra if not r.get("id")]
+    if missing:
+        raise ValueError(f"cannot merge: {len(missing)} record(s) carry no id")
+
+    records = [*ledger.get("records", []), *extra]
+    stats = ledger_stats(records, shards=(ledger.get("stats") or {}).get("shards"),
+                         n_absence_dropped_by_probe=(ledger.get("stats") or {}).get(
+                             "n_absence_dropped_by_probe", 0))
+    return {**ledger, "records": records, "stats": stats}
 
 
 # ── rendering for Pass B ──────────────────────────────────────────────────────────
@@ -273,7 +351,15 @@ def format_ledger(ledger: Ledger) -> str:
             mark = "" if rec.get("quote_verified") is not False else "  [UNVERIFIED QUOTE]"
             where = f" §{rec['section']}" if rec.get("section") else ""
             body = f'"{rec["quote"]}"' if rec["quote"] else "(nothing found in the paper)"
-            lines.append(f"[{rec['id']}]{where} {body} — {rec['note']}{mark}")
+            # ``source_ref`` names the document a quote came from when it is not this paper.
+            # Without it a reader cannot tell an admission by the authors from a sentence
+            # lifted out of a competing paper's abstract — opposite meanings, same shape.
+            origin = f" [from {rec['source_ref']}]" if rec.get("source_ref") else ""
+            # Polarity was collected and validated from the first version of this module and
+            # then never rendered, so the extractor was paying to produce a field no reader saw.
+            stance = (f"  [{rec['polarity']}]"
+                      if rec.get("polarity") and rec["polarity"] != "neutral" else "")
+            lines.append(f"[{rec['id']}]{where}{origin} {body} — {rec['note']}{stance}{mark}")
     return "\n".join(lines)
 
 
@@ -283,6 +369,20 @@ def relevant_ids(ledger: Ledger, dim: str, k: int = 12) -> list[str]:
     Pass B always sees the whole ledger. Cross-dimension evidence (a limitation admitted in
     the conclusion bearing on `claims_well_supported`) is exactly what per-dimension slicing
     used to destroy, so this only nudges attention.
+
+    The budget is split evenly across **id prefixes**. A paper's own evidence is ``E###`` and
+    prior-work evidence is ``N###``; taking a flat first-``k`` would let whichever namespace
+    sorts first consume the entire pointer list, and for `originality` — where the pack can run
+    to twenty-odd records — that would push every one of the paper's own novelty statements out
+    of view.
     """
     hits = [r["id"] for r in ledger.get("records", []) if dim in r.get("dimensions", [])]
-    return hits[:k]
+    prefixes = sorted({h[0] for h in hits if h})
+    if len(prefixes) < 2:
+        return hits[:k]
+    share = max(1, k // len(prefixes))
+    picked = [h for p in prefixes for h in [x for x in hits if x.startswith(p)][:share]]
+    # Any budget the smaller namespaces left unspent goes back to the rest, in original order.
+    if len(picked) < k:
+        picked += [h for h in hits if h not in set(picked)][:k - len(picked)]
+    return [h for h in hits if h in set(picked)][:k]

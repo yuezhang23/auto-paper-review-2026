@@ -5,7 +5,7 @@ All candidates are evaluated in a single API call to minimize round trips.
 """
 from __future__ import annotations
 
-from typing import TypedDict
+from typing import NotRequired, Sequence, TypedDict
 
 from review_pipeline.infra import config
 from review_pipeline.modules.shared.arxiv_client import PaperMetadata
@@ -20,11 +20,27 @@ is to score each candidate's relevance to the target paper for the purpose of gr
 
 
 class RelevanceScore(TypedDict):
+    """One ranked candidate.
+
+    The first five keys are the model's judgement. The rest are **facts carried forward** from
+    the ``PaperMetadata`` this function already holds — they used to be dropped here, and
+    everything downstream then had to re-fetch them or do without.
+
+    Dropping ``published`` in particular was not cosmetic: it is what
+    ``p01_e2_novelty_gate.evidence._published_after`` filters on, so the novelty gate's date
+    filter has been a **no-op on every retrieved candidate** since it was written, and
+    ``mark_baselines`` — which matches against title *and abstract* — has only ever seen the
+    title. They are ``NotRequired`` so that ``ranked_papers.json`` files cached before this
+    change still satisfy the type.
+    """
     arxiv_id: str
     title: str
     relevance_score: int
     relevance_reason: str
     relationship_type: str
+    published: NotRequired[str]
+    abstract: NotRequired[str]
+    source: NotRequired[str]          # "cited" | "tavily" | "" when unknown
 
 
 def evaluate_relevance(
@@ -33,6 +49,7 @@ def evaluate_relevance(
     vendor: LLMVendor | None = None,
     top_k: int = None,
     target_metadata: PaperMetadata | None = None,
+    cited_ids: Sequence[str] | None = None,
 ) -> list[RelevanceScore]:
     """Score each candidate paper and return the top_k most relevant.
 
@@ -95,6 +112,7 @@ def evaluate_relevance(
         user_message, max_tokens=8192,
     ).get("scores", [])
 
+    cited = set(cited_ids or ())
     results: list[RelevanceScore] = []
     for s in raw_scores:
         arxiv_id = s["arxiv_id"]
@@ -106,6 +124,10 @@ def evaluate_relevance(
                 relevance_score=s["relevance_score"],
                 relevance_reason=s["relevance_reason"],
                 relationship_type=s["relationship_type"],
+                # Carried forward, not re-derived — ``meta`` is right here.
+                published=meta.get("published", ""),
+                abstract=meta.get("abstract", ""),
+                source=("cited" if arxiv_id in cited else "tavily") if cited else "",
             )
         )
 
