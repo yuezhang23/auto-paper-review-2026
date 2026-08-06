@@ -1,6 +1,6 @@
 """Rendering a paper into a scoring context — shared by both Stage 9b backends.
 
-``scorer_grounded`` renders one context for all 7 dimensions; ``agent_scorer`` renders one per
+``scorer`` renders one context for all 7 dimensions; ``agent_scorer`` renders one per
 dimension from that dimension's ``.claude/scoring-agents/`` recipe. They are the same
 operation with a different section disposition, so it lives here once rather than twice.
 
@@ -37,8 +37,8 @@ _YEAR_RE = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
 class Recipe(Protocol):
     """Anything that can say how a section role should be rendered.
 
-    Structurally typed so this module does not import ``agent_defs`` (which imports the tool
-    registry, which nothing here needs). ``agent_defs.SectionRecipe`` satisfies it.
+    Structurally typed so this module does not import ``agent_scorer`` (which pulls in the
+    Agent SDK, which nothing here needs). ``agent_scorer.SectionRecipe`` satisfies it.
     """
 
     def disposition(self, role: str) -> str:  # "raw" | "stub" | "omit"

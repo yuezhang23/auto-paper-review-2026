@@ -1,7 +1,7 @@
 """**p04 · e1** — what does per-dimension context design actually buy?
 
 Stage 9b can score a paper two ways, and until now nobody had measured the difference.
-``scorer_grounded`` renders one context and answers every dimension in a single call.
+``scorer``'s grounded backend renders one context and answers every dimension in one call.
 ``agent_scorer`` runs one autonomous agent per dimension, each shown a different slice of the
 paper according to its ``.claude/scoring-agents/score-<dimension>.md`` recipe. The second is
 the older

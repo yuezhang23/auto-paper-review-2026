@@ -1,11 +1,16 @@
 """Tabulate one paper's dimension scores across vendors, against the human committee.
 
-    python -m review_pipeline.modules.understanding.compare_scores 585 --dir out/scores585
+    python -m review_pipeline.eval.compare_scores 585 --dir out/scores585
 
 Reads whatever ``<stem>.<vendor>.json`` files ``score_one`` wrote and joins them to the
 human-aligned dimension scores for the same paper. The human column is the committee's real
 reviews put through ``eval/review_scoring``'s aligner, which is what every other comparison
 in this project uses as ground truth.
+
+Lives in ``eval/`` rather than beside the scorer because it is analysis over finished
+artifacts, not a stage: it reads JSON that a run already wrote, makes no API call, and reaches
+into ``experiments.common.corpus`` for the human column — a direction ``review_pipeline``'s
+pipeline packages deliberately do not import in.
 """
 from __future__ import annotations
 

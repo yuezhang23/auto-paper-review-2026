@@ -548,24 +548,25 @@ def main():
     # ── Zero-cost introspection paths — run before anything else and exit ─────
     if args.list_dimensions:
         from review_pipeline.infra.tools import DIMENSIONS
-        from review_pipeline.modules.understanding import agent_defs
+        from review_pipeline.modules.understanding import agent_scorer
         print("Quality dimensions (--dimensions):")
         for dim in DIMENSIONS:
             print(f"  {dim}")
         print("\nAgent variants (--agent-variant, with --score-backend agents):")
-        for name in agent_defs.available_variants():
+        for name in agent_scorer.available_variants():
             print(f"  {name}")
         return
 
     if args.validate_agents:
-        from review_pipeline.modules.understanding import agent_defs
-        problems = agent_defs.validate(variant=args.agent_variant)
+        from review_pipeline.modules.understanding import agent_scorer
+        problems = agent_scorer.validate(variant=args.agent_variant)
         if problems:
-            print(f"{len(problems)} problem(s) in {agent_defs.AGENTS_DIR}:", file=sys.stderr)
+            print(f"{len(problems)} problem(s) in {agent_scorer.SCORING_AGENTS_DIR}:",
+                  file=sys.stderr)
             for p in problems:
                 print(f"  - {p}", file=sys.stderr)
             sys.exit(1)
-        agents = agent_defs.load_agents(variant=args.agent_variant)
+        agents = agent_scorer.load_agents(variant=args.agent_variant)
         print(f"{len(agents)} agent(s) valid (variant={args.agent_variant}):")
         for dim, agent in agents.items():
             print(f"  {dim:44} {agent.source.name:52} "

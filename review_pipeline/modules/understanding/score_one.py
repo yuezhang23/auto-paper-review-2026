@@ -42,7 +42,7 @@ from review_pipeline.infra import clients
 from review_pipeline.infra.tools import DIMENSIONS
 from review_pipeline.modules.sections.sections import extract_sections
 from review_pipeline.modules.shared.utils import load_cached_summaries
-from review_pipeline.modules.understanding import agent_defs, agent_scorer, scorer
+from review_pipeline.modules.understanding import agent_scorer, scorer
 
 
 def _build_vendor(name: str):
@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── dry run: everything that costs nothing ────────────────────────────────
     if args.dry_run:
-        problems = agent_defs.validate(variant=args.agent_variant) if backend == "agents" else []
+        problems = agent_scorer.validate(variant=args.agent_variant) if backend == "agents" else []
         if problems:
             print(f"{len(problems)} control-plane problem(s):", file=sys.stderr)
             for problem in problems:

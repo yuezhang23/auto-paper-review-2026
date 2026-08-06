@@ -15,7 +15,7 @@ DIMENSIONS = [
     "contextualization_relative_to_prior_work",
 ]
 
-_DIMENSION_DESCRIPTIONS = {
+DIMENSION_DESCRIPTIONS = {
     "originality": (
         "Originality & Technical Novelty — How novel and creative is the work? Does it "
         "introduce genuinely new ideas, methods, or perspectives rather than incremental "
@@ -524,7 +524,7 @@ EVIDENCE_LEDGER_TOOL = {
 def _grounded_dimension_schema(dim: str) -> dict:
     return {
         "type": "object",
-        "description": _DIMENSION_DESCRIPTIONS[dim],
+        "description": DIMENSION_DESCRIPTIONS[dim],
         "required": ["cited_record_ids", "rationale", "score"],
         "properties": {
             "cited_record_ids": {
@@ -607,7 +607,7 @@ SCORE_TOOL = {
             "properties": {
                 dim: {
                     "type": "object",
-                    "description": _DIMENSION_DESCRIPTIONS[dim],
+                    "description": DIMENSION_DESCRIPTIONS[dim],
                     "required": ["rationale", "score"],
                     "properties": {
                         "rationale": {
@@ -674,70 +674,6 @@ DIMENSION_SCORE_TOOL = {
                     ),
                 },
             },
-        },
-    },
-}
-
-# ── Stage 9b helper: per-section reading strategy ────────────────────────────
-# Column headers of the section × dimension matrix in selection_strategy.md, in the SAME
-# order as DIMENSIONS. This is the single source of truth that ties the human-readable
-# table columns to the canonical dimension keys (used to parse AND to append rows).
-SELECTION_DIMENSION_COLUMNS = [
-    "Originality",
-    "Research Importance",
-    "Claims Supported",
-    "Experiment Soundness",
-    "Clarity",
-    "Value to Community",
-    "Prior Work Context",
-]
-assert len(SELECTION_DIMENSION_COLUMNS) == len(DIMENSIONS)
-
-# Function schema for scoring how important an UNKNOWN paper section (one not yet in
-# selection_strategy.md) is to each dimension. The decoder must return, per section, one
-# integer per dimension following the rule below. scorer.section_control calls this once for
-# all unknown sections, then appends the results back into the table.
-_IMPORTANCE_RULE = (
-    "0 = the section's RAW full text is required (its detail is critical for this dimension); "
-    "1 = a SUMMARY preserves the key information needed for this dimension; "
-    "2 = OMIT (the section is of little significance to this dimension)."
-)
-
-SECTION_IMPORTANCE_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "submit_section_importance",
-        "description": (
-            "Submit, for each given paper section, how its content should be presented to a "
-            "reviewer evaluating each of the 7 quality dimensions. For every dimension emit "
-            f"exactly one integer: {_IMPORTANCE_RULE}"
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "selections": {
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "section": {
-                                "type": "string",
-                                "description": "The section title exactly as provided.",
-                            },
-                            **{
-                                dim: {
-                                    "type": "integer",
-                                    "enum": [0, 1, 2],
-                                    "description": f"{_DIMENSION_DESCRIPTIONS[dim].splitlines()[0]} — {_IMPORTANCE_RULE}",
-                                }
-                                for dim in DIMENSIONS
-                            },
-                        },
-                        "required": ["section", *DIMENSIONS],
-                    },
-                },
-            },
-            "required": ["selections"],
         },
     },
 }

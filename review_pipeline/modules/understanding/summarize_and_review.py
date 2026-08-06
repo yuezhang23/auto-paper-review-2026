@@ -28,7 +28,7 @@ stays in ``main.run_pipeline`` so the batch-safe write lock lives in one place.
 
 Both stage implementations live inline here because neither is used by any other module.
 Stage 9b is the opposite case and stays in ``scorer``: ``eval`` shares it, and it routes
-between the ``scorer_grounded`` and ``agent_scorer`` backends.
+between its own ``grounded`` backend and ``agent_scorer``.
 """
 from __future__ import annotations
 

@@ -38,7 +38,7 @@ from review_pipeline.infra import clients
 from review_pipeline.infra.tools import DIMENSIONS
 from review_pipeline.modules.sections.sections import extract_sections
 from review_pipeline.modules.shared.utils import load_cached_summaries
-from review_pipeline.modules.understanding import agent_defs, ledger as ledger_mod, scorer
+from review_pipeline.modules.understanding import agent_scorer, ledger as ledger_mod, scorer
 
 LEDGER_DIR = RESULTS_ROOT / EXPERIMENT / "ledger"
 SCORES_DIR = RESULTS_ROOT / EXPERIMENT / "scores"
@@ -346,7 +346,7 @@ def do_dry_run(corpus: Corpus, selected: Sequence[A.ScoringArm], args) -> int:
     if any(a.backend == "agents" for a in selected):
         variants = {a.variant for a in selected if a.backend == "agents"}
         for variant in sorted(variants):
-            problems += [f"[{variant}] {p}" for p in agent_defs.validate(variant=variant)]
+            problems += [f"[{variant}] {p}" for p in agent_scorer.validate(variant=variant)]
     if problems:
         print(f"{len(problems)} problem(s) — fix before spending:", file=sys.stderr)
         for problem in problems:
@@ -373,7 +373,6 @@ def do_dry_run(corpus: Corpus, selected: Sequence[A.ScoringArm], args) -> int:
     print("Rendered context per arm (first paper, 0 API calls):")
     first = corpus.papers[0] if corpus.papers else None
     if first is not None:
-        from review_pipeline.modules.understanding import agent_scorer
         sections = extract_sections(first.markdown())
         for arm in selected:
             if arm.backend != "agents":

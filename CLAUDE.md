@@ -25,12 +25,12 @@ The package is organized into subpackages by role:
   `literature/`
   (`literature.py` — query generation + Tavily search inline), and `understanding/`
   (`summarize_and_review.py` — related-work summarization + ICLR review inline; plus the
-  single-owner scoring cluster: `scorer.py` the backend router, `scorer_grounded.py` + `agent_scorer.py` the
-  two backends, `ledger.py` Pass A, `rubric.py` the LLM-free section-role classifier and the
-  per-dimension anchors, `context.py` the shared context renderer, `agent_defs.py` the
-  `.claude/scoring-agents/` loader, `score_one.py` the standalone CLI, and `compare_scores.py`. The
-  legacy `section_prep.py` / `selection_strategy.md` / `scorer.md` remain but are unused by
-  either backend — see Stage 9b). Each package's `__init__.py` re-exports its
+  single-owner **Stage 9b scoring pipeline**, four modules in dependency order: `rubric.py`
+  the LLM-free section-role classifier + Pass A shards + band anchors, `context.py` the shared
+  renderer, `ledger.py` Pass A + the shared citation audit, `scorer.py` the router *and* the
+  default `grounded` backend, dispatching to `agent_scorer.py` — the `.claude/scoring-agents/`
+  control plane and its Agent SDK dispatcher. Plus `score_one.py`, the standalone CLI). Each
+  package's `__init__.py` re-exports its
   `PipelineModule`, so `from review_pipeline.modules.<box> import <Module>` still resolves.
   `base.py` (`PipelineContext`, `PipelineModule` + its `stage()` cache envelope),
   `orchestrator.py` (`ReviewPipeline`), and `shared/` sit at the `modules/` root. See "Pipeline
@@ -50,6 +50,7 @@ The package is organized into subpackages by role:
 - **`infra/`** — cross-cutting infrastructure: `clients.py`, `config.py`, `tools.py`,
   `cache.py`.
 - **`eval/`** — standalone analysis scripts (`review_scoring`, `align_review_4_standard`,
+  `compare_scores`,
   `compare_distributions`, `train_classifier`, `find_novelty_rejections`, `retrieval_overlap`);
   their results land in `eval/out/`. The ground-truth `metadata_300.json` lives in `data/` (not `eval/`).
 - **`docs/`** — `reviewer_flowchart.drawio`.
@@ -270,7 +271,7 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    contradicts is dropped. The ledger is **paper-level, not dimension-level** — it is built
    once and shared, and its `dimensions` field points attention rather than partitioning.
 
-   **Backend `grounded` (default)** — `modules/understanding/scorer_grounded.py`. Pass B: one
+   **Backend `grounded` (default)** — inline in `modules/understanding/scorer.py`. Pass B: one
    context, one structured call, every requested dimension answered together, each citing
    ledger ids. `tools.grounded_score_tool(dims)` builds the schema per call (restricted to the
    requested dimensions, because listing all 7 as required when one was asked for makes the
@@ -351,16 +352,16 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    section's role from its heading by rule. This replaced the old `section_control` 0/1/2
    reading plan, which cost a call per paper and cached into a git-tracked
    `selection_strategy.md` that worker threads mutated at runtime — making the reading plan,
-   and therefore the score, a function of the order papers happened to be processed in.
-   `section_prep.py` and `selection_strategy.md` remain in the tree but **no shipped backend
-   uses them**; `scorer.score_paper` still accepts a `selections=` argument and ignores it.
+   and therefore the score, a function of the order papers happened to be processed in. That
+   machinery (`section_prep.py`, `selection_strategy.md`, `scorer.md`, `tools`'
+   `SECTION_IMPORTANCE_TOOL`, and `score_paper`'s ignored `selections=` argument) is deleted.
    Withheld sections are rendered as **visible stubs** (heading, size, subheadings, the ledger
    ids standing in for them) rather than dropped, so the model can always tell "this paper has
    no ablation study" from "the ablation study was withheld from you".
 
    Rendering primitives are shared by both backends in `modules/understanding/context.py`
-   (`paper_card`, `render_body`, `reference_facts`, `describe_disposition`);
-   `scorer_grounded` re-exports them under their old names.
+   (`paper_card`, `render_body`, `reference_facts`, `describe_disposition`) — one
+   implementation, so the two backends' contexts differ only where a recipe says they should.
 
 Cross-cutting modules (all in `infra/`):
 - **`infra/clients.py`** — the *only* place API clients are constructed. `PipelineClients.build()`
@@ -436,6 +437,10 @@ These compare pipeline output against real ICLR reviews and are run standalone (
   ICLR accept/reject decisions.
 - **`eval/find_novelty_rejections.py`** — scans `data/metadata_300.json` for `Reject` papers and
   uses DeepSeek to flag those rejected primarily on novelty/originality grounds.
+- **`eval/compare_scores.py`** — tabulates one paper's dimension scores across vendors against
+  the human committee, from whatever `score_one` wrote. Lives here, not beside the scorer: it
+  is analysis over finished artifacts, spends no API call, and reads `experiments.common.corpus`
+  for the human column — a direction the pipeline packages deliberately do not import in.
 - **`eval/retrieval_overlap.py`** — evaluates Modules 1-3: for each sample paper it runs Module 1
   (read markdown) + Module 2 (`extract_sections`, live) and loads the cached Module 3
   `ranked_papers` from `step_outputs/<id>/`, then checks whether each retrieved paper is already
@@ -489,7 +494,7 @@ own.
 **Why `scoring-agents/` and not `agents/`.** Claude Code globs `.claude/agents/*.md` and loads
 each as one of *its* subagents, under a frontmatter schema that is not this one: it reads
 `name`/`description`/`tools`/`model` and ignores `dimension`, `skills`, `max_turns`, `effort`,
-`context` and `hooks`. Living there, the seven files said one thing to `agent_defs.py` and
+`context` and `hooks`. Living there, the seven files said one thing to `agent_scorer.py` and
 another to Claude Code, which read `tools: []` as *unrestricted* and attached no hooks at all —
 so the five no-web dimensions became interactively invocable agents holding filesystem tools
 with no `block_fs`, one directory from the answer key in `data/metadata_300.json`. The scoring
@@ -510,7 +515,7 @@ Which file to edit for which change:
 
 Two invariants worth knowing before editing. **Section roles not listed in a recipe become
 visible stubs, never silent drops** — `omit` exists only so an ablation can measure what silent
-dropping costs, and `agent_defs.validate()` fails a default agent that uses it. And
+dropping costs, and `agent_scorer.validate()` fails a default agent that uses it. And
 `block_openreview` + `block_fs` are attached to every agent whether listed or not; listing them
 is documentation, not activation. Run `python -m review_pipeline.main --validate-agents` after
 any edit — it costs nothing and catches schema errors, missing skills, and missing hooks.

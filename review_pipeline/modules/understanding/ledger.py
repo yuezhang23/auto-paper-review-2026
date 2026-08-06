@@ -349,7 +349,7 @@ def audit_citations(
 ) -> dict:
     """Resolve one dimension's citations against the ledger, identically for both backends.
 
-    Lives here rather than in either backend because the two had drifted: ``scorer_grounded``
+    Lives here rather than in either backend because the two had drifted: ``scorer``
     substituted a 5 for an unparseable score without recording that it had, while
     ``agent_scorer`` set a ``defaulted`` flag. The p04 ablation compares the backends on
     exactly that field via ``j.get("defaulted")``, so the grounded arm scored a structural
