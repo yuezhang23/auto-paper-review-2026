@@ -2,14 +2,18 @@
 Module 1 — Paper to Markdown.
 
 Turns the paper source into markdown, from one of three inputs: a provided
-markdown file, an arXiv ID, or a PDF to OCR. It also (optionally) fetches the
+markdown file, an arXiv ID, or a PDF to convert. It also (optionally) fetches the
 target paper's real metadata.
 
 Markdown acquisition precedence:
-  1. a provided ``markdown_path`` is read directly (and overwrites the ``ocr`` cache);
-  2. otherwise a cached ``ocr`` result is reused (unless ``--force-rerun``);
-  3. otherwise, when an ``arxiv_id`` is given, the PDF is downloaded from arXiv and OCR'd;
-  4. otherwise the provided ``pdf_path`` is OCR'd.
+  1. a provided ``markdown_path`` is read directly (and overwrites the ``paper_md`` cache);
+  2. otherwise a cached ``paper_md`` result is reused (unless ``--force-rerun``);
+  3. otherwise, when an ``arxiv_id`` is given, the PDF is downloaded from arXiv and converted;
+  4. otherwise the provided ``pdf_path`` is converted.
+
+Supplying markdown directly is the common path, and the only one that costs nothing:
+conversion goes through :mod:`review_pipeline.modules.shared.pdf2md` (MinerU's API, or the
+local text layer when it is unavailable).
 
 When ``arxiv_id`` is set, the paper's metadata (title/abstract/authors/categories)
 is fetched via the ``paper_metadata`` stage and written to
@@ -17,7 +21,7 @@ is fetched via the ``paper_metadata`` stage and written to
 ground on it. ``ctx.data["paper_metadata"]`` is always set (``None`` when no
 arXiv ID), so downstream reads are uniform.
 
-This module keeps the OCR-vs-markdown branching that ``run_pipeline`` used to do
+This module keeps the convert-vs-markdown branching that ``run_pipeline`` used to do
 inline; the special case (a provided ``markdown_path`` always overwrites the
 cache) is why the markdown step doesn't use the generic :meth:`PipelineModule.stage`
 envelope.
@@ -58,10 +62,10 @@ class MarkdownModule(PipelineModule):
         if ctx.markdown_path is not None:
             self._banner(f"using provided markdown file: {ctx.markdown_path}")
             paper_md = Path(ctx.markdown_path).read_text(encoding="utf-8")
-            cache.save("ocr", paper_md)
-        elif not ctx.force_rerun and cache.exists("ocr") and cache.load("ocr"):
-            self._banner("OCR cache hit — loading existing markdown")
-            paper_md = cache.load("ocr")
+            cache.save("paper_md", paper_md)
+        elif not ctx.force_rerun and cache.exists("paper_md") and cache.load("paper_md"):
+            self._banner("markdown cache hit — loading existing markdown")
+            paper_md = cache.load("paper_md")
         else:
             if ctx.arxiv_id and (ctx.pdf_path is None or not Path(ctx.pdf_path).exists()):
                 from review_pipeline.modules.shared import arxiv_client
@@ -73,14 +77,21 @@ class MarkdownModule(PipelineModule):
                 )
                 print(f"  Saved PDF: {ctx.pdf_path}")
 
-            self._banner("converting PDF to Markdown (DeepSeek-OCR)")
-            from review_pipeline.modules.shared import ocr
+            if ctx.pdf_path is None or not Path(ctx.pdf_path).exists():
+                raise FileNotFoundError(
+                    "Module 1 has nothing to read: no --markdown file, no cached markdown, "
+                    f"and no readable PDF at {ctx.pdf_path!r}."
+                )
 
-            ocr_output_path = ctx.pdf_path.parent / f"{ctx.cache_key}_ocr_output"
-            paper_md, _ = ocr.convert_pdf_to_markdown(
-                ctx.paper_id, ctx.pdf_path, ocr_output_path, ocr_engine=ctx.ocr_engine
+            self._banner("converting PDF to Markdown")
+            from review_pipeline.modules.shared import pdf2md
+
+            paper_md, parsed = pdf2md.convert_pdf_to_markdown(
+                ctx.cache_key, ctx.pdf_path, output_dir=cache.dir,
             )
-            cache.save("ocr", paper_md)
-            print(f"  Saved markdown ({len(paper_md):,} chars)")
+            if parsed.warning:
+                print(f"  WARNING: {parsed.warning}")
+            cache.save("paper_md", paper_md)
+            print(f"  Saved markdown via {parsed.provider} ({len(paper_md):,} chars)")
 
         ctx.data["paper_md"] = paper_md

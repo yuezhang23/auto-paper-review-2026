@@ -4,7 +4,7 @@ from typing import Any
 
 
 _STAGE_FILES = {
-    "ocr": "paper.mmd",
+    "paper_md": "paper.mmd",
     "paper_metadata": "paper_metadata.json",
     "paper_structure": "paper_structure.json",
     "paper_profile": "paper_profile.json",
@@ -25,7 +25,14 @@ _STAGE_FILES = {
     "dimension_scores": "dimension_scores.json",
 }
 
-_TEXT_STAGES = {"ocr", "review"}
+_TEXT_STAGES = {"paper_md", "review"}
+
+#: Stage keys that have been renamed, ``old → new``. Reads accept either spelling so caches
+#: written before a rename still hit; writes always use the new name. ``ocr`` became
+#: ``paper_md`` when PDF conversion moved from a vendored DeepSeek-OCR to the MinerU API —
+#: the stage's job never changed, only the tool, and re-fetching every paper to rename a
+#: file would have been the expensive way to say so.
+_STAGE_ALIASES = {"ocr": "paper_md"}
 
 
 def split_stage(stage: str) -> tuple[str, str]:
@@ -36,9 +43,18 @@ def split_stage(stage: str) -> tuple[str, str]:
     a dimension subset, or under an ablation arm, and each must land in its own file. Without
     it the second configuration silently loads the first one's answer and reports it as its
     own — the same class of bug that made two experiment arms share cached reviews.
+
+    The base is normalized through :data:`_STAGE_ALIASES`, so every caller — filenames,
+    text-vs-JSON, and the experiments layer's ``private_stages`` — agrees on one spelling.
     """
     base, _, variant = stage.partition("@")
-    return base, variant
+    return _STAGE_ALIASES.get(base, base), variant
+
+
+def canonical_stage(stage: str) -> str:
+    """Resolve a possibly-legacy stage key to its current name, variant suffix preserved."""
+    base, variant = split_stage(stage)
+    return f"{base}@{variant}" if variant else base
 
 
 def stage_filename(stage: str) -> str:

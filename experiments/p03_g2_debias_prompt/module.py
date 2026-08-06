@@ -75,6 +75,6 @@ def make_arm(*, venue: str = "ICLR", related_work: bool = False) -> ArmSpec:
         private_stages=PRIVATE_STAGES,
         venue=venue,
         skip_related=not related_work,
-        skip_ocr_related=True,
+        skip_fulltext_related=True,
         calls_per_paper=1 + (12 if related_work else 0),
     )

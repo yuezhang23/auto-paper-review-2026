@@ -63,7 +63,7 @@ def v0_arm(*, related_work: bool = False, venue: str = "ICLR",
         env=env,
         venue=venue,
         skip_related=not related_work,
-        skip_ocr_related=True,
+        skip_fulltext_related=True,
         # Review mode with related work off is a single Stage-9a call per paper.
         calls_per_paper=13 if related_work else 1,
     )

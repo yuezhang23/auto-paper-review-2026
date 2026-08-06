@@ -16,10 +16,10 @@ section's outline is legible without reading its full text.
 
 The split is fully deterministic Python — no LLM call is made in this stage.
 
-This project's markdown (DeepSeek-OCR output) follows a fixed convention: the paper **title**
+This project's markdown follows a fixed convention: the paper **title**
 is the single level-1 heading (``#``) and **major section** names are level-2 headings
 (``##``). So splitting happens at ``##`` boundaries — the ``#`` title and everything before
-the first ``##`` become "Front Matter". Two wrinkles in the OCR output are handled: appendix
+the first ``##`` become "Front Matter". Two wrinkles in converter output are handled: appendix
 subsections are sometimes emitted at ``##`` too (``## B.1``, ``## C.2``, ``## D.1``) and inline
 blocks occasionally are (``## Algorithm 1``, ``## QA Example``). Both are folded into their
 parent via a dotted-number guard + an enumerator/keyword check, so the granularity matches the
@@ -34,7 +34,7 @@ _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 # Leading "1", "4", "A", "B" … but NOT dotted ("3.1") nor multi-letter run ("Algorithm").
 _TOP_TOKEN_RE = re.compile(r"^(?:\d+|[A-Z])\b(?!\.)")
 # Subsection numbering: "3.1", "B.4.3", "C.2", "D.1", "E.1.2" — always a subsection, never
-# a major section, even when emitted at ## (OCR) or when its text contains a major keyword.
+# a major section, even when emitted at ## by the converter, or when its text contains a major keyword.
 _SUB_NUMBER_RE = re.compile(r"^(?:\d+|[A-Za-z])\.\d")
 # Markdown level at which major sections live by project convention (## = title's children).
 _MAJOR_HEADING_LEVEL = 2

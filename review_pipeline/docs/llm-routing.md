@@ -328,7 +328,7 @@ Roughly **269 lines out of `clients.py` and ~40 out of `config.py`**, for ~120 l
 
 - **`import litellm` costs 1.57s** — almost exactly the tokenizer import just removed from
   `config.py`. It must be imported *inside* `chat()`, not at module scope, or the cleanup is
-  undone. Same pattern as the OCR backend in `modules/shared/ocr.py`.
+  undone. Same pattern as the PDF backend in `modules/shared/pdf2md.py`.
 - **LiteLLM is a large, fast-moving dependency.** Pin it (`litellm==1.81.5`) and treat a bump as
   a change that needs a smoke run, not a lockfile detail.
 - **`drop_params=True` silently drops** what a model does not accept. That is the point, but it

@@ -58,7 +58,7 @@ class ArmSpec:
     env: dict[str, str] = field(default_factory=dict)
     venue: str = "ICLR"
     skip_related: bool = True
-    skip_ocr_related: bool = True
+    skip_fulltext_related: bool = True
     score_dimensions: bool = False
     #: Expected LLM calls per paper — used by ``--dry-run`` to price a run before spending.
     calls_per_paper: int = 0
@@ -77,7 +77,7 @@ class ArmSpec:
             "env": self.env,
             "venue": self.venue,
             "skip_related": self.skip_related,
-            "skip_ocr_related": self.skip_ocr_related,
+            "skip_fulltext_related": self.skip_fulltext_related,
             "score_dimensions": self.score_dimensions,
             "fingerprint": self.fingerprint(),
         }
@@ -114,7 +114,7 @@ def assert_pipeline_contract() -> None:
             f"swaps modules by attribute and must be updated alongside the baseline."
         )
     required_fields = {"paper_id", "cache_key", "cache", "clients", "venue", "force_rerun",
-                       "skip_related", "skip_ocr_related", "score_dimensions",
+                       "skip_related", "skip_fulltext_related", "score_dimensions",
                        "markdown_path", "pdf_path", "output_path", "data"}
     have = set(PipelineContext.__dataclass_fields__)
     if not required_fields <= have:
@@ -188,7 +188,7 @@ def build_context(
         clients=clients,
         venue=arm.venue,
         force_rerun=force_rerun,
-        skip_ocr_related=arm.skip_ocr_related,
+        skip_fulltext_related=arm.skip_fulltext_related,
         skip_related=arm.skip_related,
         score_dimensions=arm.score_dimensions,
         pdf_path=_PLACEHOLDER_PDF,

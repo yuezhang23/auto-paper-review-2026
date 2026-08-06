@@ -49,7 +49,7 @@ def references_block(paper_structure: dict | None) -> str:
 def reference_entries(refs_block: str) -> list[str]:
     """Split a references block into individual entries.
 
-    Strips OCR ``<--- Page Split --->`` markers and a leading ``# references`` header, splits on
+    Strips converter ``<--- Page Split --->`` markers and a leading ``# references`` header, splits on
     blank lines, and keeps only entries long enough to be a real reference (``len > 20``).
     """
     cleaned = re.sub(r"<---\s*Page Split\s*--->", "", refs_block)

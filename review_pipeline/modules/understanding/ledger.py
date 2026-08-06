@@ -192,7 +192,7 @@ def _clean(record: dict) -> LedgerRecord | None:
 
 def _dedupe(records: list[LedgerRecord]) -> list[LedgerRecord]:
     """Drop records whose normalized quote is already present — shards can overlap on a
-    figure caption that OCR emitted twice."""
+    figure caption the converter emitted twice."""
     seen: set[str] = set()
     out: list[LedgerRecord] = []
     for rec in records:

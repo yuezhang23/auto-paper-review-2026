@@ -32,7 +32,7 @@ the directory listing *is* the matrix.
 
 | paper | 1.1 external baseline | 1.2 hybrid stage | 2.1 review metric | 2.2 score check |
 |---|---|---|---|---|
-| **p01** DeepReviewer 2.0 | **held** — `p01_g1_deepreviewer_model/`, needs a GPU | **deferred** — its ledger needs page anchors our OCR'd markdown lacks | **shipped** — `p01_e1_issue_coverage/` | **shipped** — `p01_e2_novelty_gate/` |
+| **p01** DeepReviewer 2.0 | **held** — `p01_g1_deepreviewer_model/`, needs a GPU | **deferred** — its ledger needs page anchors our converted markdown lacks | **shipped** — `p01_e1_issue_coverage/` | **shipped** — `p01_e2_novelty_gate/` |
 | **p02** Co-RevieweR | — no released system | **shipped** — `p02_g2_coreviewer_chain/` | **shipped** — `p02_e1_review_quality/` | **shipped** — `p02_e2_score_recovery/` |
 | **p03** LLM-REVal | — no released system | **shipped** — `p03_g2_debias_prompt/` | — its features describe the paper, not the review | **shipped** — `p03_e2_style_bias_check/` |
 
@@ -280,8 +280,9 @@ the results JSON under `operationalization` rather than presented as theirs.
    `--limit` dead — why `data/human_ds.json` covers 266/300 papers and misses stem `32`.
 2. `review_pipeline/eval/compare_distributions.py` reads flat scores only, so it breaks on
    the nested schema, and one of its hardcoded paths doesn't match what its producer writes.
-3. `review_pipeline/modules/shared/ocr.py:14` resolves the OCR backend to a directory that
-   does not exist (`review_pipeline/DeepSeek-OCR-vllm/`). Only affects GPU/OCR runs.
+3. *(resolved)* The OCR backend pointed at a directory that did not exist. PDF conversion
+   now goes through `review_pipeline/modules/shared/pdf2md.py` (MinerU API, local `pypdf`
+   fallback) and needs no GPU.
 4. `main.run_pipeline_batch` swallows per-paper exceptions with no structured record.
 5. `CLAUDE.md` says `eval/retrieval_overlap.py` makes no API calls; it runs Modules 1–3 live.
 6. `infra.clients.llm_chat` retries a *missing* tool call but not unparseable arguments, and

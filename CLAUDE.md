@@ -4,18 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A fork of DeepSeek's open-source **DeepSeek-OCR** project, extended with a custom
-**`review_pipeline`** that turns research-paper PDFs (or pre-converted markdown) into
-ICLR-style peer reviews and 7-dimension quality scores. The OCR model is used as one
-stage (PDF → markdown); the bulk of the original work lives in the top-level
-`review_pipeline/` package.
+A **`review_pipeline`** that turns machine-learning papers — markdown, or a PDF it
+converts first — into ICLR-style peer reviews and 7-dimension quality scores.
 
-Two layers coexist:
-- **Upstream OCR code** — `DeepSeek-OCR-master/DeepSeek-OCR-vllm/` (vLLM backend, GPU)
-  and `DeepSeek-OCR-master/DeepSeek-OCR-hf/` (transformers backend). Largely unmodified
-  from upstream; the README at repo root documents install/inference for these.
-- **The review pipeline** — `review_pipeline/` at the repo root. This is where almost
-  all custom work happens.
+**Markdown is the real input.** Everything downstream of Module 1 reads markdown, and
+feeding the pipeline a `.md` file is both the normal path and the free one. PDF and arXiv-ID
+inputs exist, and are converted by `modules/shared/pdf2md.py` (MinerU's API, falling back to
+the PDF's own text layer) — see "PDF → markdown" below.
+
+This repo began as a fork of DeepSeek-OCR, which supplied that conversion stage. The
+vendored model code is gone: conversion is now an HTTP call, so the pipeline needs no GPU,
+no vLLM and no model weights, and runs anywhere.
 
 ### Package layout (`review_pipeline/`)
 The package is organized into subpackages by role:
@@ -37,7 +36,8 @@ The package is organized into subpackages by role:
   `orchestrator.py` (`ReviewPipeline`), and `shared/` sit at the `modules/` root. See "Pipeline
   architecture" below.
 - **`modules/shared/`** — stage implementations **shared across 2+ modules** (or with `eval`),
-  kept decoupled here rather than folded into one box: `ocr` (Modules 1 + 4),
+  kept decoupled here rather than folded into one box: `pdf2md` (Modules 1 + 4, and the
+  dashboard's parse window),
   `arxiv_client` / `relevance` (Modules 3 + 4), and `utils.py` — the small
   helpers used across nearly every module (`call_tool_json`, the
   `vendor.chat → get_tool_call → json.loads` boilerplate, `build_related_work_context`, and
@@ -64,9 +64,9 @@ consumer so `Path(__file__).parent` lookups resolve without path juggling.
   `review_pipeline/config.py` via `python-dotenv`. Required keys: `ANTHROPIC_API_KEY`,
   `TAVILY_API_KEY`, `DEEPSEEK_API_KEY`. Optional overrides (models, cache dir, worker
   counts, `TOP_K_PAPERS`, etc.) are also read from `.env` — see `config.py` for the full list.
-- OCR (PDF→markdown) requires a GPU + vLLM and the DeepSeek-OCR model weights. The
-  pipeline can skip OCR entirely by feeding it pre-converted `.md`/`.mmd` files, which is
-  the common path during development on non-GPU machines.
+- PDF→markdown conversion is optional and needs no GPU. `MINERU_API_TOKEN` enables the
+  MinerU API; without it the pipeline reads the PDF's own text layer via `pypdf`. Feeding
+  pre-converted `.md`/`.mmd` files skips the stage entirely, which is the common path.
 
 ### Markdown input format (images)
 The paper markdown files have the **inserted images stripped out**, but each image's
@@ -75,6 +75,31 @@ number in the image filename matches the figure indexing in the text, and both t
 in-text **citation and its explanatory caption/discussion are preserved** in the markdown.
 So a placeholder marks where a figure sits, but the actual image bytes are absent — any
 stage reasoning over a paper sees the surrounding text and caption, not the image itself.
+
+### PDF → markdown (`modules/shared/pdf2md.py`)
+
+Only reached when the input is a PDF or an arXiv ID. Two backends behind one
+`convert_pdf_to_markdown()`:
+
+- **MinerU** (`MINERU_API_TOKEN`) — the hosted parsing API: apply for a pre-signed upload
+  URL → PUT the bytes → poll the batch → collect markdown. The response is handled
+  defensively because markdown can arrive inline, behind a URL, or only inside a result zip,
+  and the status payload nests differently depending on which polling endpoint answers — so
+  `MINERU_POLL_ENDPOINTS` is a *list* tried in order, and a 404 from one spelling is treated
+  as "wrong endpoint", not "batch gone".
+- **Local `pypdf`** — the PDF's own text layer, with headings recognized by shape.
+
+The local backend is a **fallback, not an equal**. It takes over when no token is set and
+when a MinerU call fails, so a missing key degrades a run instead of ending it; every
+fallback is recorded in `PdfParseResult.warning`, logged, and printed by Module 1.
+`MINERU_ALLOW_LOCAL_FALLBACK=0` makes those cases raise instead — the right setting for an
+experiment sweep, where a silently degraded paper would enter the results as if comparable.
+
+`promote_headings()` is why the local path is usable at all: Module 2's splitter keys on
+`##`, so a text layer dumped verbatim would parse as one giant section and every downstream
+stage would see a structureless paper. The dashboard's parse window imports the same
+function rather than keeping its own copy — two implementations would drift and then
+disagree about what counts as a section.
 
 ## Running the pipeline
 
@@ -90,12 +115,13 @@ python -m review_pipeline.main --markdown-dir review_pipeline/data/mds_a --outpu
 # Score on 7 quality dimensions instead of writing a prose review
 python -m review_pipeline.main --markdown-dir review_pipeline/data/mds_a --output-dir out/ --score-dimensions
 
-# Single PDF (runs OCR — needs GPU)
+# Single PDF (converted via MinerU, or the local text layer)
 python -m review_pipeline.main --pdf paper.pdf --output out/paper.md
 ```
 
-Key flags: `--force-rerun` (ignore all caches), `--skip-ocr-related` (abstracts-only for
-related papers, no GPU OCR of references), `--skip-related-work` (skip the whole optional
+Key flags: `--force-rerun` (ignore all caches), `--skip-fulltext-related` (abstracts-only
+for related papers, so their PDFs are never downloaded or converted),
+`--skip-related-work` (skip the whole optional
 related-work path — Literature Search + Related Understanding — and review/score the target
 paper alone), `--workers N` (batch parallelism), `--venue`, `--cutoff-date YYYY-MM-DD` (the
 target's submission date; related work published after it is excluded from retrieval and
@@ -134,7 +160,8 @@ runs one or more cached steps via `self.stage(ctx, stage_key, compute, label=…
 state through a shared `PipelineContext` (`.data` blackboard). (The former Module 2, Paper
 Classification, was removed; the slot is now reused by Section Parsing below.)
 
-1. `MarkdownModule` (`markdown.py`) — Module 1: PDF/markdown → `paper_md` (`ocr` stage).
+1. `MarkdownModule` (`markdown.py`) — Module 1: PDF/markdown → `paper_md` (`paper_md` stage,
+   named `ocr` before the MinerU switch; reads still accept the old key, see Caching).
 2. `SectionParseModule` (`sections.py`) — Module 2: deterministic split of `paper_md` into the
    major-section JSON `paper_structure` (`{"sections": [{"title", "raw"}, ...]}`, `paper_structure`
    stage). Always runs; no LLM. Reuses the paper-tuned splitter in `sections/paper_prep.py`.
@@ -176,14 +203,8 @@ each module delegates to them.
 
 The stages themselves are deliberately thin and single-purpose:
 
-1. **Stage 2 — OCR** (`modules/shared/ocr.py` → `run_dpsk_ocr_pdf.py`): PDF → markdown.
-   Lazily imported so the GPU model only loads when actually needed; skipped when a
-   `--markdown` file is supplied. `build_ocr_engine()` warms the vLLM model once so it's
-   reused across papers in a batch. Note: `ocr.py` resolves the backend at
-   `<review_pipeline>/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py` (three parents up from
-   `modules/shared/ocr.py`), but the upstream code actually lives at
-   `DeepSeek-OCR-master/DeepSeek-OCR-vllm/` — so a GPU/OCR run needs that dir reachable there
-   (move/symlink it).
+1. **Stage 2 — PDF → markdown** (`modules/shared/pdf2md.py`): skipped entirely when a
+   `--markdown` file is supplied, which is the usual case. See "PDF → markdown" below.
 2. **Stage 3 — Query generation** (`modules/literature/literature.py`): DeepSeek generates arXiv search queries from the query-relevant sections of `paper_structure` (`sections.build_query_context` drops references + appendices), not the full paper text.
 3. **Stage 4a — Search** (`modules/literature/literature.py`): Tavily search → candidate arXiv IDs. Runs in parallel with **Stage 4b — Cited references** (`modules/literature/references.py`): the paper's own arXiv-id references → `reference_metadata`.
 4. **Stage 5 — Metadata** (`modules/shared/arxiv_client.py`): fetch title/abstract/authors from the
@@ -223,7 +244,7 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    papers get full-text treatment vs. abstract-only (capped by `MAX_FULL_TEXT_PAPERS`).
    `run_pipeline` then pre-downloads needed PDFs into `related_pdfs/<paper_id>/`.
 7. **Stage 8 — Summaries** (`understanding.build_all_summaries`): per-paper related-work
-   summaries (full-text papers are OCR'd here too).
+   summaries (full-text papers are downloaded and converted here too).
 8. **Stage 9a — Review** (`modules/understanding/understanding.py`): final ICLR-style review with rating + confidence
    (label scales defined as `RATING_LABELS` / `CONFIDENCE_LABELS`), OR
    **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of the 7
@@ -359,7 +380,9 @@ so the `compute` callable only needs the actual work.
 Two layers, both keyed by paper ID:
 - **`StageCache`** (`infra/cache.py`) — primary cache under `config.CACHE_DIR`
   (default `/tmp/paper_reviewer_cache`). One file per stage; `_STAGE_FILES` maps stage →
-  filename, `_TEXT_STAGES` (`ocr`, `review`) are stored as raw text, the rest as JSON.
+  filename, `_TEXT_STAGES` (`paper_md`, `review`) are stored as raw text, the rest as JSON.
+  `_STAGE_ALIASES` maps a renamed stage's old key to its current one (`ocr` → `paper_md`),
+  so caches written before a rename still hit instead of being silently re-spent.
   A stage key may carry a **variant suffix**, `"<stage>@<variant>"` (`split_stage` /
   `stage_filename`), which is folded into the filename. Stage 9b uses it: the same paper
   scored by two backends, on a dimension subset, or under an ablation arm must land in

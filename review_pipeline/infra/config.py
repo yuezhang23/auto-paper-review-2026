@@ -29,9 +29,7 @@ pinned to its own endpoint should not be dragged along by a global flag.
 
 **Configured elsewhere, deliberately.** Stage 9b's scoring agents read ``SCORE_*`` variables
 in ``modules/understanding/scorer.py`` and ``infra/clients.agent_sdk_target()``, beside the
-code that acts on them. The DeepSeek-OCR image constants (``BASE_SIZE``, ``CROP_MODE``,
-``MODEL_PATH``, the tokenizer, …) live with the backend that imports them, in
-``DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py``.
+code that acts on them.
 """
 from __future__ import annotations
 
@@ -66,6 +64,53 @@ QWEN_API_KEY: str = os.getenv("DASHSCOPE_API_KEY", "")
 
 #: Tavily search key (Module 3, Stage 4a).
 TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY", "")
+
+#: MinerU token — the PDF → markdown service (Module 1). **Optional**: with no token the
+#: pipeline falls back to reading the PDF's own text layer locally, which costs nothing and
+#: needs no network but only works on digital-native PDFs. See :data:`MINERU_ALLOW_LOCAL_FALLBACK`.
+MINERU_API_TOKEN: str = os.getenv("MINERU_API_TOKEN", "")
+
+
+# ── Module 1: PDF → markdown ──────────────────────────────────────────────────────
+# Only reached when the input is a PDF or an arXiv ID. The common path — feeding the
+# pipeline a ``.md`` file — never touches any of this.
+
+MINERU_BASE_URL: str = os.getenv("MINERU_BASE_URL", "https://mineru.net")
+
+#: Which MinerU extraction model to request. ``vlm`` is the document-understanding model;
+#: ``pipeline`` is the faster, less accurate classical stack.
+MINERU_MODEL_VERSION: str = os.getenv("MINERU_MODEL_VERSION", "vlm")
+
+#: Where to apply for a pre-signed upload URL, and where to poll the resulting batch.
+#: Both are settable because MinerU has moved these paths between API versions, and a
+#: pinned path in code would mean a code edit to follow it.
+MINERU_UPLOAD_ENDPOINT: str = os.getenv(
+    "MINERU_UPLOAD_ENDPOINT", "/api/v4/file-urls/batch",
+)
+
+#: Candidate status URLs, tried in order until one answers; ``{batch_id}`` is substituted.
+#: A list rather than one path because a 404 from one spelling does not mean the batch is
+#: gone — see ``pdf2md.MineruAdapter._poll_batch_result``.
+MINERU_POLL_ENDPOINTS: tuple[str, ...] = tuple(
+    p.strip() for p in os.getenv(
+        "MINERU_POLL_ENDPOINTS",
+        "/api/v4/extract-results/batch/{batch_id},/api/v4/extract/task/batch/{batch_id}",
+    ).split(",") if p.strip()
+)
+
+MINERU_POLL_INTERVAL_SECONDS: float = float(os.getenv("MINERU_POLL_INTERVAL_SECONDS", "3"))
+
+#: How long to wait for one PDF before giving up. A full paper is typically well under a
+#: minute; the generous default covers a queued batch at busy times.
+MINERU_POLL_TIMEOUT_SECONDS: int = int(os.getenv("MINERU_POLL_TIMEOUT_SECONDS", "600"))
+
+#: Whether an unconfigured or failing MinerU degrades to the local pypdf text layer instead
+#: of raising. Default on, so a missing token never ends a batch run. Turn it off when the
+#: markdown quality matters more than completing the run — an experiment sweep, say, where a
+#: silently degraded paper would enter the results as if it were comparable.
+MINERU_ALLOW_LOCAL_FALLBACK: bool = _flag("MINERU_ALLOW_LOCAL_FALLBACK", "1") not in {
+    "0", "false", "no", "off",
+}
 
 # ── models ────────────────────────────────────────────────────────────────────────
 

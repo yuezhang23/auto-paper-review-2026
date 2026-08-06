@@ -37,7 +37,7 @@ from review_pipeline.modules.understanding import scorer
 from review_pipeline.modules.sections.sections import extract_sections
 from review_pipeline.modules.shared.arxiv_client import PaperMetadata, download
 from review_pipeline.modules.shared.relevance import RelevanceScore
-from review_pipeline.modules.shared.ocr import convert_pdf_to_markdown
+from review_pipeline.modules.shared.pdf2md import convert_pdf_to_markdown
 from review_pipeline.modules.shared.utils import call_tool_json, build_related_work_context
 from review_pipeline.infra import config
 from review_pipeline.infra.clients import LLMVendor
@@ -156,20 +156,19 @@ def _summarize_one(
     paper_markdown: str,
     cache_dir: Path,
     vendor: LLMVendor,
-    ocr_engine,
 ) -> PaperSummary:
     """Summarize a single related paper. Called concurrently from build_all_summaries."""
     arxiv_id = plan["arxiv_id"]
     if plan["method"] == "full_text":
         paper_id = arxiv_id.replace(".", "_")
-        # check if we've already done OCR + markdown conversion for this paper to avoid redundant work
-        local_mmd_dir = f"related_mds/{paper_id}.mmd"
-        mmd_path = cache_dir / f"{paper_id}.mmd" or Path(local_mmd_dir)
-        if mmd_path.exists():
-            related_md = mmd_path.read_text(encoding="utf-8")
+        # Reuse an earlier conversion of this paper rather than paying for it again — the
+        # same related work is often ranked in for several targets.
+        md_path = cache_dir / f"{paper_id}.md"
+        if md_path.exists():
+            related_md = md_path.read_text(encoding="utf-8")
         else:
             pdf_path = download(arxiv_id, cache_dir)
-            related_md, _ = convert_pdf_to_markdown(paper_id, pdf_path, cache_dir, ocr_engine=ocr_engine)
+            related_md, _ = convert_pdf_to_markdown(paper_id, pdf_path, output_dir=cache_dir)
         summary_text = _summarize_full_text(meta, related_md, plan["focus_areas"], paper_markdown, vendor)
     else:
         summary_text = _summarize_abstract_only(meta, paper_markdown, vendor)
@@ -182,14 +181,12 @@ def build_all_summaries(
     metadata_map: dict[str, PaperMetadata],
     cache_dir: Path,
     vendor: LLMVendor,
-    ocr_engine=None,
     max_workers: int = None,
 ) -> dict[str, PaperSummary]:
     """Generate summaries for all planned papers in parallel.
 
-    abstract_only summaries (pure API calls) all run concurrently.
-    full_text summaries share the same thread pool; OCR inside them is serialized
-    by vLLM's own queue so GPU contention is handled automatically.
+    abstract_only summaries (pure API calls) all run concurrently. full_text summaries share
+    the same thread pool, and each spends a PDF download plus a MinerU conversion first.
     max_workers defaults to config.SUMMARY_WORKERS.
     """
     max_workers = max_workers or config.SUMMARY_WORKERS
@@ -206,7 +203,7 @@ def build_all_summaries(
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futures = {
-            pool.submit(_summarize_one, plan, meta, paper_markdown, cache_dir, vendor, ocr_engine): plan["arxiv_id"]
+            pool.submit(_summarize_one, plan, meta, paper_markdown, cache_dir, vendor): plan["arxiv_id"]
             for plan, meta in valid_plans
         }
         for fut in as_completed(futures):
@@ -367,7 +364,7 @@ class RelatedUnderstandingModule(PipelineModule):
 
         # Stage 7 — summarization plan
         self._banner("planning summarization strategy")
-        max_ft = 0 if ctx.skip_ocr_related else config.MAX_FULL_TEXT_PAPERS
+        max_ft = 0 if ctx.skip_fulltext_related else config.MAX_FULL_TEXT_PAPERS
         plans = self.stage(
             ctx, "summarization_plan",
             lambda: plan_summarization(
@@ -386,7 +383,7 @@ class RelatedUnderstandingModule(PipelineModule):
             ctx, "summaries",
             lambda: build_all_summaries(
                 paper_md, plans or [], metadata_map or {}, cache_dir=ctx.cache.dir / "related",
-                vendor=ctx.vendor("summary"), ocr_engine=ctx.ocr_engine,
+                vendor=ctx.vendor("summary"),
             ),
             label="Stage 8 · summaries",
         )

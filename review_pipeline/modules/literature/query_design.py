@@ -96,7 +96,7 @@ def build_paper_profile(
 
     The model reads the query-relevant sections, picks the 3-4 that cover the proposed idea,
     and answers ``PROFILE_QUESTIONS``. ``extra_context`` (fetched target metadata) is prepended
-    to ground the profile when the OCR'd markdown is noisy.
+    to ground the profile when the converted markdown is noisy.
 
     Returns ``{"sections_used": [titles], "qa": {question_text: answer}}`` — ``qa`` is the
     literal question→answer mapping consumed by ``generate_search_queries``.

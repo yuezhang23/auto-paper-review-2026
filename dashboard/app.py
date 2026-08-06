@@ -6,8 +6,8 @@ otherwise reads what is already on disk:
 
 * **parse** an uploaded paper with Module 2's deterministic splitter
   (:func:`review_pipeline.modules.sections.extract_sections`) — no LLM call, no API key, no
-  cost. A PDF is read through its text layer only; a scanned PDF needs the GPU OCR stage and
-  is reported as such rather than silently mis-parsed.
+  cost. A PDF is read through its text layer only; a scanned PDF needs the pipeline's MinerU
+  conversion stage and is reported as such rather than silently mis-parsed.
 * **accept a prior-work PDF** into ``prior_work/``, and show which of the four registry slots
   it currently fills.
 
@@ -26,7 +26,6 @@ Run it with::
 """
 from __future__ import annotations
 
-import io
 import json
 import re
 from pathlib import Path
@@ -39,6 +38,7 @@ from dashboard import results
 from experiments import registry
 from experiments.common import REPO_ROOT, RESULTS_ROOT
 from review_pipeline.modules.sections import extract_sections
+from review_pipeline.modules.shared.pdf2md import parse_pdf_locally
 
 STATIC_DIR = Path(__file__).parent / "static"
 PRIOR_WORK_DIR = REPO_ROOT / "prior_work"
@@ -52,61 +52,16 @@ app = FastAPI(title="Paper analytics dashboard")
 
 # ── window 1: parse a paper ───────────────────────────────────────────────────────
 
-#: Section titles that appear unnumbered in nearly every paper.
-_NAMED_SECTIONS = (
-    r"abstract|introduction|related\s*work|background|preliminaries|methods?|methodology|"
-    r"approach|experiments?|experimental\s*setup|results?|evaluation|discussion|limitations|"
-    r"conclusions?|references|bibliography|acknowledge?ments?|appendix|ethics\s*statement|"
-    r"reproducibility\s*statement|broader\s*impacts?"
-)
-_RE_NAMED = re.compile(rf"^(?:\d{{1,2}}\.?\s+)?({_NAMED_SECTIONS})$", re.IGNORECASE)
-_RE_NUMBERED = re.compile(r"^\d{1,2}\.?\s+[A-Z][^.!?]{2,70}$")
-_RE_SUBNUMBERED = re.compile(r"^\d{1,2}\.\d{1,2}(?:\.\d{1,2})?\.?\s+[A-Za-z][^.!?]{2,70}$")
-_RE_APPENDIX_LETTER = re.compile(r"^[A-H]\.?\s+[A-Z][^.!?]{2,70}$")
-_RE_ALLCAPS = re.compile(r"^(?:\d{1,2}\.?\s+)?[A-Z][A-Z0-9 \-:&/']{2,60}$")
-#: The ICLR/NeurIPS line-number gutter, extracted as a column of bare integers.
-_RE_GUTTER = re.compile(r"^\d{1,4}$")
-
-
-def _promote_headings(text: str) -> str:
-    """Mark the section headings a PDF's text layer leaves as ordinary lines.
-
-    A PDF carries no markdown, so Module 2's splitter — which keys on ``##`` — would see the
-    whole paper as one section. Papers are formulaic enough that their headings can be
-    recognized by shape: a number then a capitalized phrase, a small-caps title, or one of
-    the standard unnumbered names. Anything not recognized simply stays body text, so the
-    worst case is the single-section fallback we would have had anyway.
-    """
-    out: list[str] = []
-    for line in text.splitlines():
-        s = line.strip()
-        if not s or _RE_GUTTER.match(s):
-            continue  # blank, or a line-number from the review template's gutter
-        if s.startswith("#"):
-            out.append(" " + s)  # '#' is literal here — don't let it become a heading
-        elif _RE_NAMED.match(s) or _RE_NUMBERED.match(s) or _RE_APPENDIX_LETTER.match(s):
-            out.append(f"## {s}")
-        elif _RE_SUBNUMBERED.match(s):
-            out.append(f"### {s}")
-        elif _RE_ALLCAPS.match(s) and len(s.split()) <= 8:
-            out.append(f"## {s}")
-        else:
-            out.append(line)
-    return "\n".join(out)
-
-
 def _pdf_to_markdownish_text(data: bytes) -> str:
     """The PDF's text layer, with its section headings promoted to markdown.
 
-    Deliberately *not* OCR: the real pipeline reaches for DeepSeek-OCR (and a GPU) for that.
-    Digital-native papers carry a text layer good enough to see the section skeleton, which
-    is all this window promises.
+    This is the pipeline's own local fallback backend
+    (:func:`review_pipeline.modules.shared.pdf2md.parse_pdf_locally`), not a second
+    implementation — the dashboard's job is to preview what Module 2 would see, which it can
+    only do honestly by running the same code. Deliberately *not* the MinerU path: that
+    spends API credit, and this window promises to be free.
     """
-    from pypdf import PdfReader
-
-    reader = PdfReader(io.BytesIO(data))
-    pages = [(page.extract_text() or "").strip() for page in reader.pages]
-    return _promote_headings("\n\n".join(p for p in pages if p))
+    return parse_pdf_locally(data).markdown
 
 
 def _headingless(text: str) -> bool:
@@ -135,13 +90,13 @@ async def parse_paper(file: UploadFile = File(...)) -> JSONResponse:
             raise HTTPException(
                 422,
                 "This PDF has no usable text layer — it looks scanned. The pipeline handles "
-                "that case with the DeepSeek-OCR stage, which needs a GPU; convert it with "
+                "that case with the MinerU conversion stage; convert it with "
                 "`python -m review_pipeline.main --pdf …` and upload the markdown here.",
             )
         notes.append(
-            "Read from the PDF text layer, not OCR, with headings recognized by shape. "
-            "Expect it to be rougher than pipeline markdown — run the paper through "
-            "`--pdf` for the real conversion."
+            "Read from the PDF text layer, with headings recognized by shape. Expect it to "
+            "be rougher than pipeline markdown — run the paper through `--pdf` for the "
+            "MinerU conversion."
         )
     elif suffix in MARKDOWN_SUFFIXES:
         try:

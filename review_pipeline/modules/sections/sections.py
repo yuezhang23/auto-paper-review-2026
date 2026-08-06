@@ -7,7 +7,7 @@ cached artifact (stage ``paper_structure``) for any downstream module to consume
 
 The heavy lifting is the deterministic splitter that lives alongside this module in
 ``paper_prep.py`` (``_split_major_sections``): it extracts major sections by the markdown header
-identifier (``##`` by the DeepSeek-OCR convention), with paper-oriented titles cleaned from the
+identifier (``##`` by the converter's convention), with paper-oriented titles cleaned from the
 headers and the paper-specific handling of appendix letters, dotted subsections, ``#``-title
 front matter and heading-less papers. Each section also carries a ``subheadings`` list — its
 secondary-layer heading titles — so the section's internal scaffold is legible at a glance. No

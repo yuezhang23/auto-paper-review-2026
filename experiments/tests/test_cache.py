@@ -20,8 +20,23 @@ def make(stem="6", arm="a", private=(), roots=None, experiment="demo"):
 
 def test_baseline_stage_keys_resolve_without_registration():
     assert C.stage_filename("review") == "review.md"
-    assert C.is_text_stage("review") and C.is_text_stage("ocr")
+    assert C.is_text_stage("review") and C.is_text_stage("paper_md")
     assert not C.is_text_stage("paper_structure")
+
+
+def test_renamed_stage_still_answers_to_its_old_key():
+    """``ocr`` became ``paper_md`` when conversion moved to MinerU.
+
+    The alias is what stops a rename from orphaning every cached paper on disk and
+    silently re-spending its API calls, so both spellings must resolve to one file.
+    """
+    from review_pipeline.infra.cache import canonical_stage
+
+    assert canonical_stage("ocr") == "paper_md"
+    assert C.stage_filename("ocr") == C.stage_filename("paper_md")
+    assert C.is_text_stage("ocr")
+    # A variant suffix survives the rename rather than being swallowed by it.
+    assert canonical_stage("ocr@armX") == "paper_md@armX"
 
 
 def test_register_stage_is_idempotent_but_rejects_conflicts():

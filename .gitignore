@@ -24,4 +24,6 @@ prior_work/*.pdf
 __pycache__/
 *.pyc
 .DS_Store
+.pytest_cache/
+.deepeval/
 

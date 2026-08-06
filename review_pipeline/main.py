@@ -5,7 +5,7 @@ Agentic Academic Paper Reviewer — CLI entry point.
 Usage:
     python -m review_pipeline.main --pdf paper.pdf [--venue ICLR] [--output review.md]
                                     [--markdown existing.mmd] [--force-rerun]
-                                    [--skip-ocr-related] [--score-dimensions]
+                                    [--skip-fulltext-related] [--score-dimensions]
 """
 from __future__ import annotations
 
@@ -52,16 +52,39 @@ class _PersistentStageCache:
         return self._upstream.dir
 
     def _backup_path(self, stage: str) -> Path:
-        return self._backup_dir / f"{stage}.json"
+        from review_pipeline.infra.cache import canonical_stage
+        return self._backup_dir / f"{canonical_stage(stage)}.json"
+
+    def _readable_backup(self, stage: str) -> Path | None:
+        """The backup file for ``stage``, accepting a pre-rename filename.
+
+        Backups are named by stage key, so renaming a stage would otherwise orphan every
+        paper already on disk and re-spend its API calls. Writes always use the canonical
+        name; only reads look for the old one.
+        """
+        from review_pipeline.infra.cache import _STAGE_ALIASES, canonical_stage, split_stage
+        canonical = self._backup_path(stage)
+        if canonical.exists():
+            return canonical
+        base, variant = split_stage(stage)
+        wanted = canonical_stage(stage)
+        for old, new in _STAGE_ALIASES.items():
+            if new != base:
+                continue
+            legacy = f"{old}@{variant}" if variant else old
+            path = self._backup_dir / f"{legacy}.json"
+            if path.exists() and wanted == canonical_stage(legacy):
+                return path
+        return None
 
     def exists(self, stage: str) -> bool:
-        return self._upstream.exists(stage) or self._backup_path(stage).exists()
+        return self._upstream.exists(stage) or self._readable_backup(stage) is not None
 
     def load(self, stage: str):
         if self._upstream.exists(stage):
             return self._upstream.load(stage)
-        bp = self._backup_path(stage)
-        if bp.exists():
+        bp = self._readable_backup(stage)
+        if bp is not None:
             data = json.loads(bp.read_text(encoding="utf-8"))
             # Rehydrate the primary cache so subsequent loads in this run
             # hit it directly without re-reading the backup.
@@ -191,19 +214,21 @@ def parse_args() -> argparse.Namespace:
             """,
     )
     # ── Input ────────────────────────────────────────────────────────────────
-    parser.add_argument("--pdf", default=None, help="Path to a single input PDF (used when --markdown is absent).")
+    parser.add_argument("--pdf", default=None,
+                        help="Path to a single input PDF, converted to markdown via MinerU "
+                             "(or the local text layer). Used when --markdown is absent.")
     parser.add_argument("--pdf_name", default=None, help="Paper ID for a single PDF run (defaults to PDF stem).")
     parser.add_argument("--markdown",
         nargs="+",
         default=None,
         metavar="FILE",
-        help="One or more .mmd markdown files. Skips OCR. For a single file you may also pass --output.",
+        help="One or more .md/.mmd markdown files — the cheapest input, no conversion. For a single file you may also pass --output.",
     )
     parser.add_argument("--markdown-dir",
         default=None,
         metavar="DIR",
         help=(
-            "Directory to search for .mmd files (searched recursively). "
+            "Directory to search for .md files (searched recursively). "
             "Mutually exclusive with --markdown."
         ),
     )
@@ -214,7 +239,7 @@ def parse_args() -> argparse.Namespace:
         help=(
             "arXiv ID of a single target paper (e.g. 2405.18881). Fetches the paper's "
             "metadata and, if no --markdown/cached markdown is available, downloads the "
-            "PDF and OCRs it. May be combined with --markdown (metadata only, no download)."
+            "PDF and converts it. May be combined with --markdown (metadata only, no download)."
         ),
     )
     # ── Output ───────────────────────────────────────────────────────────────
@@ -242,9 +267,13 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Ignore all cached results and rerun every stage.",
     )
-    parser.add_argument("--skip-ocr-related",
+    parser.add_argument("--skip-fulltext-related",
+        dest="skip_fulltext_related",
         action="store_true",
-        help="Use abstracts only for related papers — skips GPU-intensive OCR of related PDFs.",
+        help=(
+            "Use abstracts only for related papers — skips downloading and converting their "
+            "PDFs. Cheaper, and the default in every experiment arm."
+        ),
     )
     parser.add_argument("--skip-related-work",
         dest="skip_related",
@@ -338,7 +367,7 @@ def run_pipeline(
     venue: str = "ICLR",
     output_path: Path | None = None,
     force_rerun: bool = True,
-    skip_ocr_related: bool = False,
+    skip_fulltext_related: bool = False,
     skip_related: bool = False,
     markdown_path: Path | None = None,
     arxiv_id: str | None = None,
@@ -354,7 +383,6 @@ def run_pipeline(
     llm_model: str | None = None,
     llm_provider: str | None = None,
     deepseek_api_key: str | None = None,  # legacy alias for llm_api_key
-    ocr_engine=None,
 ) -> str:
     """Execute all pipeline stages with per-stage caching. Returns output file path."""
     sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -391,7 +419,7 @@ def run_pipeline(
         venue=venue,
         cutoff_date=cutoff_date,
         force_rerun=force_rerun,
-        skip_ocr_related=skip_ocr_related,
+        skip_fulltext_related=skip_fulltext_related,
         skip_related=skip_related,
         score_dimensions=score_dimensions,
         score_backend=score_backend,
@@ -401,7 +429,6 @@ def run_pipeline(
         markdown_path=Path(markdown_path) if markdown_path is not None else None,
         arxiv_id=arxiv_id,
         output_path=Path(output_path) if output_path is not None else None,
-        ocr_engine=ocr_engine,
     )
     result = ReviewPipeline(ctx).run()
 
@@ -435,7 +462,6 @@ def run_pipeline_batch(
     llm_model: str | None = None,
     llm_provider: str | None = None,
     deepseek_api_key: str | None = None,  # legacy alias for llm_api_key
-    ocr_engine=None,
 ) -> list[str]:
     """Process multiple papers in parallel. Returns list of output file paths.
 
@@ -478,7 +504,6 @@ def run_pipeline_batch(
         llm_base_url=llm_base_url,
         llm_model=llm_model,
         llm_provider=llm_provider,
-        ocr_engine=ocr_engine,
     )
     outputs: list[str] = []
 
@@ -566,7 +591,7 @@ def main():
         venue=args.venue,
         cutoff_date=args.cutoff_date,
         force_rerun=args.force_rerun,
-        skip_ocr_related=args.skip_ocr_related,
+        skip_fulltext_related=args.skip_fulltext_related,
         skip_related=args.skip_related,
         score_dimensions=args.score_dimensions,
         score_backend=args.score_backend,
@@ -604,7 +629,7 @@ def main():
             sys.exit(1)
 
     # ── arXiv-ID mode (single paper) ──────────────────────────────────────────
-    # Fetch metadata + reuse a provided/cached markdown, else download + OCR.
+    # Fetch metadata + reuse a provided/cached markdown, else download + convert.
     if args.arxiv_id:
         if args.markdown_dir or len(md_files) > 1:
             print(

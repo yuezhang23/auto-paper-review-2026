@@ -28,8 +28,8 @@ class PipelineContext:
 
     ``data`` is the shared blackboard: each module writes its output(s) under a
     well-known key (``paper_md``, ``ranked_papers``, ``summaries``,
-    ``paper_sections``, ``selections``, …) and reads its inputs from keys
-    written by upstream modules.
+    ``paper_structure``, …) and reads its inputs from keys written by upstream
+    modules.
     """
 
     paper_id: str
@@ -39,7 +39,9 @@ class PipelineContext:
 
     venue: str = "ICLR"
     force_rerun: bool = False
-    skip_ocr_related: bool = False
+    #: Summarize related papers from their abstracts only, instead of downloading and
+    #: converting each PDF to markdown. Cheaper, and what every experiment arm uses.
+    skip_fulltext_related: bool = False
     skip_related: bool = False
     score_dimensions: bool = False
 
@@ -60,7 +62,6 @@ class PipelineContext:
     #: arXiv id and the bibliography can only establish a lower bound.
     cutoff_date: str | None = None
     output_path: Path | None = None
-    ocr_engine: Any = None
 
     data: dict[str, Any] = field(default_factory=dict)
 

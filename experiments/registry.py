@@ -144,7 +144,7 @@ PRIOR_WORK: tuple[PriorWork, ...] = (
             Use(Slot.HYBRID_STAGE, Status.DEFERRED,
                 "The traceable claim-evidence-risk ledger and export gate replacing Stage 9a.",
                 reason="Its ledger anchors every claim to a page and paragraph. Our input is "
-                       "OCR'd markdown carrying no such anchors, so the mechanism cannot be "
+                       "converted markdown carrying no such anchors, so the mechanism cannot be "
                        "reproduced faithfully — only imitated, which would measure our "
                        "imitation rather than their method."),
             Use(Slot.REVIEW_METRIC, Status.SHIPPED,

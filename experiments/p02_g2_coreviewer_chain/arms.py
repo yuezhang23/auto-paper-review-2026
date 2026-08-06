@@ -45,7 +45,7 @@ def make_arm(name: str, *, context_mode: str = "full", venue: str = "ICLR",
         private_stages=PRIVATE_STAGES,
         venue=venue,
         skip_related=not related_work,
-        skip_ocr_related=True,
+        skip_fulltext_related=True,
         calls_per_paper=_MARGINAL_CALLS[name] + (12 if related_work else 0),
     )
 

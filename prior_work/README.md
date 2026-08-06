@@ -27,7 +27,7 @@ code: [`ResearAI/DeepReviewer-v2`](https://github.com/ResearAI/DeepReviewer-v2)
 | slot | status | what we take | package |
 |---|---|---|---|
 | 1.1 | **held** | The open-weight DeepReviewer-7B/14B models as arms of their own. Needs a GPU; the Colab notebook is generated and waiting for a session. | `experiments/p01_g1_deepreviewer_model/` |
-| 1.2 | *deferred* | The traceable claim–evidence–risk ledger replacing Stage 9a. Its ledger anchors every claim to a page and paragraph, and our OCR'd markdown carries no such anchors — reproducing it would measure our imitation rather than their method. | — |
+| 1.2 | *deferred* | The traceable claim–evidence–risk ledger replacing Stage 9a. Its ledger anchors every claim to a page and paragraph, and our converted markdown carries no such anchors — reproducing it would measure our imitation rather than their method. | — |
 | 2.1 | **shipped** | Strict issue coverage: a canonical issue list per paper, then a binary coverage judge. This is how every arm in the project is scored. | `experiments/p01_e1_issue_coverage/` |
 | 2.2 | **shipped** | The matched-setting novelty gate, rebuilt as a check on the `originality` dimension. | `experiments/p01_e2_novelty_gate/` |
 
