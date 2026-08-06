@@ -534,6 +534,30 @@ writes are the prior-work PDFs it accepts into `prior_work/` (never overwriting)
 and slots are derived from `experiments/registry.py`, so a newly registered prior work shows
 up with no frontend change. See `dashboard/README.md`.
 
+## Committing
+
+**When a major change lands, commit it and push to `origin`.** Standing authorization — don't
+stop to ask. "Major" means a change someone would want to be able to return to: a new module or
+package, a stage's behaviour changed, a bug fixed, a schema or cache key changed, an experiment's
+results regenerated. Not: a scratch file, a half-finished edit, or a run you are about to redo.
+
+The rules that make this safe:
+
+- **Push to the current feature branch, never to `main`.** If the current branch *is* `main`,
+  branch first.
+- **Stage and commit in a single tool invocation** — `git add -A && git commit -m "…"`. The git
+  index does not persist between invocations in this environment, so a `git add` in one call and
+  a `git commit` in the next commits an empty index and can discard unstaged work.
+- **Leave the tree green.** Run the affected tests first; if they fail, fix or say so in the
+  commit body rather than committing silently over them.
+- **Never commit secrets or data.** `.env`, `review_pipeline/data/`, `out/`, `step_outputs/`,
+  `novelty_rag/{cache,runs}/` are git-ignored — check `git status` before `-A`.
+- **Say what changed and why**, not what files moved. End the message with the
+  `Co-Authored-By:` trailer.
+
+Anything hard to reverse — force-push, rebasing shared history, a tag, a release, opening a PR —
+is still a stop-and-ask.
+
 ## Conventions
 
 - Stage modules return plain JSON-serializable data and rely on `TypedDict`s

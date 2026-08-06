@@ -20,6 +20,14 @@ prior_work/*.pdf
 # git worktrees created for side-by-side experiments (a full second checkout)
 .claude/worktrees/
 
+# novelty_rag: scratch caches and disposable run directories.
+# `novelty_rag/goldset/` is deliberately NOT ignored — a benchmark oracle that is not frozen and
+# citable is not an oracle, so the gold set, its manifest hashes, its splits and the hand-audited
+# name-match table are all tracked. `cache/` is regenerable and `runs/` holds only the envelope
+# and a report, both regenerable for free.
+novelty_rag/cache/
+novelty_rag/runs/
+
 # Python / OS cruft
 __pycache__/
 *.pyc
