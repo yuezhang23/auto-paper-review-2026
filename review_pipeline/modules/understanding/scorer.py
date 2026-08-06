@@ -14,7 +14,8 @@ merely similarly shaped:
 
 ``agents`` (:mod:`agent_scorer`)
     One autonomous Claude Agent SDK agent per dimension, run in parallel, each configured
-    entirely from ``.claude/agents/score-<dimension>.md`` — model, tools, hooks, skills, and
+    entirely from ``.claude/scoring-agents/score-<dimension>.md`` — model, tools, hooks,
+    skills, and
     which sections of the paper it is shown. Kept because it does two things the single-context
     backend structurally cannot: it makes per-dimension context design an experimental variable,
     and it lets only the two prior-art dimensions hold web tools. It is also the cheaper backend

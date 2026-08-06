@@ -17,7 +17,7 @@ httpx>=0.27              # the MinerU v4 API client
 pypdf>=5.0               # local text-layer fallback when MinerU is unconfigured or fails
 
 # Stage 9b `agents` backend: multi-agent orchestration, and the YAML frontmatter of the
-# per-dimension agent definitions in .claude/agents/.
+# per-dimension agent definitions in .claude/scoring-agents/.
 claude-agent-sdk>=0.2.90
 PyYAML>=6.0
 

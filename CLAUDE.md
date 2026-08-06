@@ -28,7 +28,7 @@ The package is organized into subpackages by role:
   scoring cluster: `scorer.py` the backend router, `scorer_grounded.py` + `agent_scorer.py` the
   two backends, `ledger.py` Pass A, `rubric.py` the LLM-free section-role classifier and the
   per-dimension anchors, `context.py` the shared context renderer, `agent_defs.py` the
-  `.claude/agents/` loader, `score_one.py` the standalone CLI, and `compare_scores.py`. The
+  `.claude/scoring-agents/` loader, `score_one.py` the standalone CLI, and `compare_scores.py`. The
   legacy `section_prep.py` / `selection_strategy.md` / `scorer.md` remain but are unused by
   either backend — see Stage 9b). Each package's `__init__.py` re-exports its
   `PipelineModule`, so `from review_pipeline.modules.<box> import <Module>` still resolves.
@@ -287,10 +287,11 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
 
    **Backend `agents`** — `modules/understanding/agent_scorer.py`. One autonomous Claude Agent
    SDK agent per requested dimension, run concurrently, each **configured entirely from
-   `.claude/agents/score-<dimension>.md`** — model, tool grant, hooks, skills, and the recipe
-   choosing which section roles it sees raw / as a visible stub / omitted. Python contributes
-   no judgment of its own; changing how a dimension is scored is a markdown edit. See
-   `.claude/agents/README.md` for the frontmatter schema. Not the default: the split renders
+   `.claude/scoring-agents/score-<dimension>.md`** — model, tool grant, hooks, skills, and
+   the recipe choosing which section roles it sees raw / as a visible stub / omitted. Python
+   contributes no judgment of its own; changing how a dimension is scored is a markdown edit.
+   See `.claude/scoring-agents/README.md` for the frontmatter schema. Not the default: the
+   split renders
    ~4–6× the input of one shared context (measured, see below). It is kept because it does two
    things the single-context backend structurally cannot — it makes **per-dimension context an
    experimental variable**, and it lets only the two prior-art dimensions hold web tools. It is
@@ -303,9 +304,10 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    see Caching) and the batch output filename, so two configurations can never read each
    other's answers.
 
-   **Ablation variants.** `.claude/agents/variants.yaml` declares mechanical transforms applied
-   to all 7 agents (`fullraw` = no tailoring, `silent` = the pre-redesign silent-drop
-   behaviour, `noledger`, `noweb`, `ledgeronly`, …), selected with `--agent-variant`. A
+   **Ablation variants.** `.claude/scoring-agents/variants.yaml` declares mechanical
+   transforms applied to all 7 agents (`fullraw` = no tailoring, `silent` = the pre-redesign
+   silent-drop behaviour, `noledger`, `noweb`, `ledgeronly`, …), selected with
+   `--agent-variant`. A
    hand-written `score-<dim>.<variant>.md` overrides the transform for that one dimension. The
    sweep harness is `experiments/p04_e1_dim_agent_ablation/`.
 
@@ -467,13 +469,13 @@ own.
 
 ```
 .claude/
-  agents/
+  scoring-agents/                 NOT `agents/` — see below
     README.md                     the frontmatter schema — read this first
     score-<dimension>.md          one per dimension: model, tools, hooks, skills,
                                   context recipe (frontmatter) + reviewer rules (body)
     score-<dimension>.<var>.md    optional per-dimension variant override
     variants.yaml                 mechanical ablation transforms applied to all 7 agents
-  skills/
+  skills/                         discovered by the SDK — must stay at this path
     paper-quality-rubric/         shared conduct + evidence rules (no scale — see Conventions)
     score-<dimension>/            that dimension's criteria, evidence checklist, calibration traps
   hooks/
@@ -483,15 +485,26 @@ own.
   settings.json                   project hooks for interactive Claude Code sessions
 ```
 
+**Why `scoring-agents/` and not `agents/`.** Claude Code globs `.claude/agents/*.md` and loads
+each as one of *its* subagents, under a frontmatter schema that is not this one: it reads
+`name`/`description`/`tools`/`model` and ignores `dimension`, `skills`, `max_turns`, `effort`,
+`context` and `hooks`. Living there, the seven files said one thing to `agent_defs.py` and
+another to Claude Code, which read `tools: []` as *unrestricted* and attached no hooks at all —
+so the five no-web dimensions became interactively invocable agents holding filesystem tools
+with no `block_fs`, one directory from the answer key in `data/metadata_300.json`. The scoring
+pipeline was never exposed (its agents hold no `Task` tool and cannot dispatch a subagent), but
+an interactive session in this repo was. One directory name retires the whole class: one file,
+one schema, one reader. `skills/` and `hooks/` stay put — the SDK *does* need to find those.
+
 Which file to edit for which change:
 
 | you want to change | edit |
 | --- | --- |
 | what a dimension's reviewer is told to look for | `.claude/skills/score-<dim>/SKILL.md` |
-| which sections a dimension's agent sees | `context.sections` in `.claude/agents/score-<dim>.md` |
+| which sections a dimension's agent sees | `context.sections` in its `score-<dim>.md` |
 | whether a dimension gets web / the ledger / related work | that file's frontmatter |
 | a tool-policy rule | a script in `.claude/hooks/` |
-| a whole-grid ablation arm | `.claude/agents/variants.yaml` |
+| a whole-grid ablation arm | `.claude/scoring-agents/variants.yaml` |
 | the 1–10 scale or a dimension's band anchors | `infra/tools.py` / `rubric.py` — **not** here |
 
 Two invariants worth knowing before editing. **Section roles not listed in a recipe become

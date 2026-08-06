@@ -1,7 +1,7 @@
 """Stage 9b, ``agents`` backend — one autonomous agent per dimension, run in parallel.
 
-Every agent is configured entirely from ``.claude/agents/score-<dimension>.md``: its model, its
-tool grant, its hooks, its skills, and the recipe deciding which sections of the paper it is
+Every agent is configured entirely from ``.claude/scoring-agents/score-<dimension>.md``: its
+model, its tool grant, its hooks, its skills, and the recipe deciding which sections of the paper it is
 shown. This module contributes no judgement of its own — it renders each agent's context, runs
 the requested agents concurrently on the Claude Agent SDK, and audits what comes back. Changing
 how a dimension is scored is a markdown edit; see that directory's README.

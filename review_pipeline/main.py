@@ -297,7 +297,7 @@ def parse_args() -> argparse.Namespace:
             "Stage 9-b backend (default: grounded, or $SCORE_BACKEND). 'grounded' scores every "
             "requested dimension in one context, each citing a verified evidence ledger. "
             "'agents' runs one Claude Agent SDK agent per dimension in parallel, each "
-            "configured from .claude/agents/score-<dimension>.md — cheaper for a single "
+            "configured from .claude/scoring-agents/score-<dimension>.md — cheaper for a single "
             "dimension, and the backend that makes per-dimension context an ablation variable."
         ),
     )
@@ -312,7 +312,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--agent-variant",
         default="default", metavar="NAME",
         help=(
-            "With --score-backend agents: the ablation arm from .claude/agents/variants.yaml "
+            "With --score-backend agents: the ablation arm from "
+            ".claude/scoring-agents/variants.yaml "
             "(e.g. fullraw, silent, noledger, noweb). Default: 'default'."
         ),
     )
@@ -323,7 +324,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--validate-agents",
         action="store_true",
         help=(
-            "Check the .claude/agents/ control plane (schema, hooks, skills, section recipes) "
+            "Check the .claude/scoring-agents/ control plane (schema, hooks, skills, "
+            "section recipes) "
             "and exit. Costs nothing; run it before a sweep."
         ),
     )

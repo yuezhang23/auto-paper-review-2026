@@ -81,5 +81,5 @@ ID, so a logic change alone will not invalidate old output.
 - [`experiments/`](experiments/) — the arm-based experiment harness and its results.
 - [`dashboard/`](dashboard/) — a read-mostly browser view over the pipeline and
   the experiment results (`python -m dashboard`).
-- [`.claude/`](.claude/agents/README.md) — for the Stage 9b `agents` backend this
+- [`.claude/`](.claude/scoring-agents/README.md) — for the Stage 9b `agents` backend this
   directory *is* the implementation: one markdown file per scoring dimension.

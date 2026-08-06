@@ -4,7 +4,7 @@
     python -m review_pipeline.modules.understanding.score_one \
         review_pipeline/data/samples/585.md --vendor kimi
 
-    # one agent per dimension, in parallel, configured from .claude/agents/
+    # one agent per dimension, in parallel, configured from .claude/scoring-agents/
     python -m review_pipeline.modules.understanding.score_one \
         review_pipeline/data/samples/585.md --vendor kimi --backend agents
 
@@ -73,7 +73,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--dimensions", default=None, metavar="D1,D2",
                    help="Comma-separated subset to score (default: all 7)")
     p.add_argument("--agent-variant", default="default", metavar="NAME",
-                   help="With --backend agents: an ablation arm from .claude/agents/variants.yaml")
+                   help="With --backend agents: an ablation arm from "
+                        ".claude/scoring-agents/variants.yaml")
     p.add_argument("--agent-vendor", default=None,
                    help="With --backend agents: vendor behind the agents (default $SCORE_AGENT_VENDOR)")
     p.add_argument("--summaries", type=Path, default=None, metavar="PATH",

@@ -1,8 +1,8 @@
-"""Load the dimension-scoring agents from ``.claude/agents/``.
+"""Load the dimension-scoring agents from ``.claude/scoring-agents/``.
 
 Stage 9b's ``agents`` backend keeps its control plane in markdown, not in Python: one
-``.claude/agents/score-<dimension>.md`` per quality dimension, whose frontmatter declares the
-model, tool grant, hooks, skills and — the part that matters for ablations — **which sections of
+``.claude/scoring-agents/score-<dimension>.md`` per quality dimension, whose frontmatter
+declares the model, tool grant, hooks, skills and — the part that matters for ablations — **which sections of
 the paper that dimension's agent is shown**. The body is the agent's system prompt. This module
 turns those files into :class:`AgentDef` records and nothing else; the dispatcher in
 ``agent_scorer`` decides what to do with them.
@@ -43,9 +43,24 @@ logger = logging.getLogger(__name__)
 #: at ``<repo>/.claude/``, alongside the skills the Agent SDK discovers via
 #: ``setting_sources=["project"]``.
 REPO_ROOT = Path(__file__).resolve().parents[3]
-AGENTS_DIR = REPO_ROOT / ".claude" / "agents"
+
+#: **Deliberately not ``.claude/agents/``.** Claude Code globs that directory and loads every
+#: ``*.md`` in it as one of its own subagents, and its frontmatter schema is not ours: it reads
+#: ``name``/``description``/``tools``/``model`` and ignores ``dimension``, ``skills``,
+#: ``max_turns``, ``effort``, ``context`` and — the dangerous one — ``hooks``. So the same seven
+#: files described one thing to this loader and another to Claude Code, which read ``tools: []``
+#: as "unrestricted" and attached no hooks at all. The five no-web dimensions became
+#: interactively invocable agents holding filesystem tools with no ``block_fs``, one directory
+#: away from the human reviews in ``data/metadata_300.json``.
+#:
+#: The pipeline itself was never exposed (scoring agents hold no ``Task`` tool, so they cannot
+#: dispatch a subagent), but an interactive session in this repo was. Renaming the directory
+#: retires the whole class: one file, one schema, one reader. ``skills/`` and ``hooks/`` stay
+#: where they are because the SDK *does* need to discover those.
+SCORING_AGENTS_DIR = REPO_ROOT / ".claude" / "scoring-agents"
+AGENTS_DIR = SCORING_AGENTS_DIR  # legacy alias; prefer SCORING_AGENTS_DIR
 HOOKS_DIR = REPO_ROOT / ".claude" / "hooks"
-VARIANTS_FILE = AGENTS_DIR / "variants.yaml"
+VARIANTS_FILE = SCORING_AGENTS_DIR / "variants.yaml"
 
 #: Web tools are the only ones an agent definition may request. Everything else is either
 #: granted unconditionally (``Skill``, ``TodoWrite``, the ``submit_score`` MCP tool) or denied
@@ -107,7 +122,7 @@ class SectionRecipe:
 
 @dataclass(frozen=True)
 class AgentDef:
-    """One dimension's scoring agent, as declared in ``.claude/agents/``."""
+    """One dimension's scoring agent, as declared in ``.claude/scoring-agents/``."""
 
     name: str
     dimension: str
@@ -238,7 +253,7 @@ def _parse_sections(value: Any, source: Path) -> SectionRecipe:
 
 
 def parse_agent_file(path: Path) -> AgentDef:
-    """Parse one ``.claude/agents/score-*.md`` into an :class:`AgentDef`."""
+    """Parse one ``.claude/scoring-agents/score-*.md`` into an :class:`AgentDef`."""
     text = path.read_text(encoding="utf-8")
     match = _FRONTMATTER_RE.match(text)
     if not match:
@@ -307,7 +322,7 @@ ALL_ROLES: tuple[str, ...] = tuple(SectionRole.__args__)  # type: ignore[attr-de
 
 @lru_cache(maxsize=1)
 def load_variants() -> dict[str, dict[str, Any]]:
-    """The transform table from ``.claude/agents/variants.yaml`` (empty if absent)."""
+    """The transform table from ``.claude/scoring-agents/variants.yaml`` (empty if absent)."""
     if not VARIANTS_FILE.exists():
         return {}
     try:
@@ -378,7 +393,8 @@ def _agent_files() -> list[Path]:
     if not AGENTS_DIR.exists():
         raise AgentDefError(
             f"no agent control plane at {AGENTS_DIR}. The 'agents' scoring backend is "
-            "configured entirely from .claude/agents/score-*.md; see that directory's README."
+            "configured entirely from .claude/scoring-agents/score-*.md; see that "
+            "directory's README."
         )
     return sorted(AGENTS_DIR.glob("score-*.md"))
 

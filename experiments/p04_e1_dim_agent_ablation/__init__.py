@@ -3,7 +3,8 @@
 Stage 9b can score a paper two ways, and until now nobody had measured the difference.
 ``scorer_grounded`` renders one context and answers every dimension in a single call.
 ``agent_scorer`` runs one autonomous agent per dimension, each shown a different slice of the
-paper according to its ``.claude/agents/score-<dimension>.md`` recipe. The second is the older
+paper according to its ``.claude/scoring-agents/score-<dimension>.md`` recipe. The second is
+the older
 design and the more intuitive one — a specialist reviewer per dimension, each reading what
 matters to them — and ``docs/scoring-redesign.md`` argues from token counts that it is 5x the
 input for tailoring that was 62-81% byte-identical.
@@ -62,7 +63,8 @@ and is off by default.
 EXPERIMENT = "p04_e1_dim_agent_ablation"
 
 #: Bumped when a prompt changes so cached artifacts recompute instead of going stale. The
-#: agent prompts live in markdown under ``.claude/agents/``, so their contribution to identity
+#: agent prompts live in markdown under ``.claude/scoring-agents/``, so their contribution
+#: to identity
 #: is the per-agent fingerprint recorded in each run's ``run.json`` rather than a version here.
 PROMPT_VERSIONS = {"ledger": "ledger.v1", "agents": "agents.v2"}
 

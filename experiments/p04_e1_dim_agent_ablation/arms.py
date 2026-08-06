@@ -28,7 +28,7 @@ class ScoringArm:
     arm_id: str
     label: str
     backend: str                                  # "grounded" | "agents"
-    variant: str = "default"                      # .claude/agents/variants.yaml
+    variant: str = "default"                      # .claude/scoring-agents/variants.yaml
     dimensions: tuple[str, ...] | None = None     # None → all 7
     vendor: str = "deepseek"                      # Pass A + the grounded backend
     agent_vendor: str | None = None               # agents backend (None → $SCORE_AGENT_VENDOR)
@@ -78,7 +78,8 @@ ARMS: tuple[ScoringArm, ...] = (
     ScoringArm(
         "sc_agents", "agents · tailored context", "agents", order=10, baseline="sc_grounded",
         description="One agent per dimension, each shown only the sections its "
-                    ".claude/agents/ recipe selects. The architecture the redesign replaced.",
+                    ".claude/scoring-agents/ recipe selects. The architecture the redesign "
+                    "replaced.",
     ),
     ScoringArm(
         "sc_agents_fullraw", "agents · full paper each", "agents", variant="fullraw",

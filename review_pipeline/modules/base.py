@@ -47,7 +47,7 @@ class PipelineContext:
 
     #: Stage 9b configuration. ``score_backend`` is "grounded" (default) or "agents";
     #: ``score_dimension_subset`` is None for all 7, or the subset to score;
-    #: ``agent_variant`` names an ablation arm from ``.claude/agents/variants.yaml``.
+    #: ``agent_variant`` names an ablation arm from ``.claude/scoring-agents/variants.yaml``.
     #: All three participate in the ``dimension_scores`` cache key, so a subset or a variant
     #: can never be served a different configuration's cached answer.
     score_backend: str | None = None

@@ -1,8 +1,8 @@
 """Rendering a paper into a scoring context — shared by both Stage 9b backends.
 
 ``scorer_grounded`` renders one context for all 7 dimensions; ``agent_scorer`` renders one per
-dimension from that dimension's ``.claude/agents/`` recipe. They are the same operation with a
-different section disposition, so it lives here once rather than twice.
+dimension from that dimension's ``.claude/scoring-agents/`` recipe. They are the same
+operation with a different section disposition, so it lives here once rather than twice.
 
 The invariant this module exists to enforce: **the paper's table of contents is always
 complete**. A section is shown in full, or shown as a stub that states its size, its

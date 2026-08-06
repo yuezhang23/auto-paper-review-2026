@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook — deny every web call.
 
-Attached to any dimension agent whose `.claude/agents/score-*.md` grants no web tools.
+Attached to any dimension agent whose `.claude/scoring-agents/score-*.md` grants no web tools.
 The dispatcher already omits WebSearch/WebFetch from those agents' `allowed_tools`, so this
 is defence in depth: the tool allowlist is advice the model can try to route around (via a
 skill, an MCP server, a renamed tool), while a PreToolUse deny is enforcement.
