@@ -126,27 +126,22 @@ def build_context(
 
 def _audit(payload: dict, ledger: dict, dimensions: Sequence[str] | None = None) -> dict:
     """Resolve every citation against the ledger. A score citing nothing verifiable is
-    reported as ungrounded — it is not silently rewritten."""
-    known = {r["id"]: r for r in ledger.get("records", [])}
+    reported as ungrounded — it is not silently rewritten.
+
+    The resolution itself is :func:`ledger.audit_citations`, shared with the ``agents``
+    backend so ``grounded`` and ``defaulted`` mean the same thing in both artifacts.
+    """
     out: dict[str, dict] = {}
     for dim in resolve_dimensions(dimensions):
         entry = payload.get(dim) if isinstance(payload, dict) else None
         entry = entry if isinstance(entry, dict) else {}
-        cited = [str(i).strip() for i in (entry.get("cited_record_ids") or [])]
-        resolved = [i for i in cited if i in known]
-        verified = [i for i in resolved if known[i].get("quote_verified") is not False]
-        try:
-            score = max(1, min(10, int(entry.get("score"))))
-        except (TypeError, ValueError):
-            score = 5
-        out[dim] = {
-            "rationale": str(entry.get("rationale") or "(no rationale returned)").strip(),
-            "score": score,
-            "cited_record_ids": cited,
-            "resolved_ids": resolved,
-            "invented_ids": [i for i in cited if i not in known],
-            "grounded": bool(verified),
-        }
+        out[dim] = ledger_mod.audit_citations(
+            ledger,
+            cited_ids=entry.get("cited_record_ids"),
+            rationale=entry.get("rationale"),
+            score=entry.get("score"),
+            missing_rationale="(no rationale returned)",
+        )
     return out
 
 
@@ -157,13 +152,18 @@ def score_paper_grounded(
     paper_md: str,
     ledger: dict | None = None,
     dimensions: Sequence[str] | None = None,
-) -> tuple[dict, dict, dict]:
-    """``(scores, judgments, ledger)`` — the requested dimensions, their audit trail, the evidence.
+) -> tuple[dict, dict, dict, int]:
+    """``(scores, judgments, ledger, context_chars)`` — the dimensions, their audit trail, the
+    evidence, and the size of the context they were judged from.
 
     ``scores`` keeps the exact ``{dim: {rationale, score}}`` shape every consumer expects, so
     nothing downstream changes. ``dimensions`` defaults to all 7; a subset scores only those and
     returns only those keys, so a caller can never mistake an unrequested dimension's default
     for a real judgment.
+
+    ``context_chars`` is returned rather than left for the caller to recompute: ``scorer`` used
+    to call :func:`build_context` a second time purely to measure it, re-rendering up to the
+    full 170k-char body on every scored paper.
     """
     dims = resolve_dimensions(dimensions)
     if ledger is None:
@@ -187,4 +187,4 @@ def score_paper_grounded(
     invented = sum(len(j["invented_ids"]) for j in judgments.values())
     logger.info("[scorer] %d/%d dimensions grounded in verified evidence; %d invented ids",
                 grounded, len(dims), invented)
-    return scores, judgments, ledger
+    return scores, judgments, ledger, len(user)

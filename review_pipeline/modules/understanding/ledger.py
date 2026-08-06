@@ -332,6 +332,52 @@ def merge(ledger: Ledger, extra: list[LedgerRecord]) -> Ledger:
     return {**ledger, "records": records, "stats": stats}
 
 
+# ── auditing a Pass B judgment ────────────────────────────────────────────────────
+
+#: Substituted when a backend returns no usable score. Reported as ``defaulted``, never
+#: silently averaged in — see :func:`audit_citations`.
+DEFAULT_SCORE = 5
+
+
+def audit_citations(
+    ledger: Ledger | dict | None,
+    *,
+    cited_ids: Any,
+    rationale: Any,
+    score: Any,
+    missing_rationale: str,
+) -> dict:
+    """Resolve one dimension's citations against the ledger, identically for both backends.
+
+    Lives here rather than in either backend because the two had drifted: ``scorer_grounded``
+    substituted a 5 for an unparseable score without recording that it had, while
+    ``agent_scorer`` set a ``defaulted`` flag. The p04 ablation compares the backends on
+    exactly that field via ``j.get("defaulted")``, so the grounded arm scored a structural
+    zero defaults whatever actually happened, in the direction that flattered it.
+
+    An ungrounded or defaulted judgment is *reported*, never rewritten — clamping a score
+    toward the middle would be an untested intervention on the metric under comparison.
+    """
+    known = {r["id"]: r for r in (ledger or {}).get("records", [])}
+    cited = [str(i).strip() for i in (cited_ids or []) if str(i).strip()]
+    resolved = [i for i in cited if i in known]
+    verified = [i for i in resolved if known[i].get("quote_verified") is not False]
+    try:
+        clamped, defaulted = max(1, min(10, int(score))), False
+    except (TypeError, ValueError):
+        clamped, defaulted = DEFAULT_SCORE, True
+    return {
+        "rationale": str(rationale or missing_rationale).strip(),
+        "score": clamped,
+        "cited_record_ids": cited,
+        "resolved_ids": resolved,
+        "invented_ids": [i for i in cited if i not in known],
+        "grounded": bool(verified),
+        # Explicit so a consumer can drop defaulted dimensions instead of averaging them in.
+        "defaulted": defaulted,
+    }
+
+
 # ── rendering for Pass B ──────────────────────────────────────────────────────────
 
 def format_ledger(ledger: Ledger) -> str:

@@ -441,14 +441,18 @@ def run_pipeline(
         return str(json_path)
 
     output_md = result["output_md"]
-    if output_path is not None:
-        import shutil
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        # Handle case where output_path exists as a directory
-        if output_path.is_dir():
-            shutil.rmtree(output_path)
-        output_path.write_text(output_md, encoding="utf-8")
+    if output_path is None:
+        return ""
+    output_path = Path(output_path)
+    # A directory here is a typo for --output-dir, not something to clear out of the way.
+    # This used to shutil.rmtree() it, so `--output out/` deleted every review in out/.
+    if output_path.is_dir():
+        raise IsADirectoryError(
+            f"--output must name a file, but {output_path} is a directory. "
+            "Use --output-dir for batch output."
+        )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(output_md, encoding="utf-8")
     return str(output_path)
 
 

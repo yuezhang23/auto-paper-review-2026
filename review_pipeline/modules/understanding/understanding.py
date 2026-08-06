@@ -25,13 +25,10 @@ module. Dimensional scoring (Stage 9b) stays in ``scorer``, which is shared with
 """
 from __future__ import annotations
 
-import os
 import logging
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Literal, TypedDict
-
-import requests
 
 from review_pipeline.modules.understanding import scorer
 from review_pipeline.modules.sections.sections import extract_sections
@@ -375,7 +372,12 @@ class RelatedUnderstandingModule(PipelineModule):
         n_full = sum(1 for p in plans if p["method"] == "full_text")
         print(f"  {n_full} full-text, {len(plans) - n_full} abstract-only")
 
-        self._predownload_pdfs(ctx, plans)
+        # No pre-download step: Stage 8 fetches a PDF only for the papers the plan marked
+        # `full_text`, through `arxiv_client.download` (timeout, retries, status check) into
+        # the same cache dir it converts from. An earlier `_predownload_pdfs` here fetched
+        # *every* ranked paper into `related_pdfs/<paper_id>/` under a filename nothing read,
+        # so it re-downloaded on every run, ignored --skip-fulltext-related, and wrote 404
+        # bodies to disk as .pdf.
 
         # Stage 8 — summaries
         print("\n[Stage 8] generating related-work summaries")
@@ -390,24 +392,6 @@ class RelatedUnderstandingModule(PipelineModule):
         print(f"  summarized {len(summaries)} papers")
 
         ctx.data["summaries"] = summaries
-
-    @staticmethod
-    def _predownload_pdfs(ctx: PipelineContext, plans: list) -> None:
-        """Ensure a local PDF exists for each ranked paper (used for full-text
-        summaries / OCR). Mirrors the old inline loop in ``run_pipeline``."""
-        rank_pad = max(2, len(str(len(plans))))
-        for rank, plan in enumerate(plans, 1):
-            arxiv_id = plan["arxiv_id"]
-            pid = arxiv_id.replace(".", "_")
-            filename = f"r{rank:0{rank_pad}d}_{pid}.pdf"
-            local_dir = f"related_pdfs/{ctx.paper_id}/{filename}"
-            if not Path(local_dir).exists():
-                pdf_url = f"https://arxiv.org/pdf/{arxiv_id}.pdf"
-                print(f"  Downloading rank-{rank} PDF for {arxiv_id}...")
-                response = requests.get(pdf_url)
-                os.makedirs(os.path.dirname(local_dir), exist_ok=True)
-                with open(local_dir, "wb") as f:
-                    f.write(response.content)
 
 
 # ── Module 5 (terminal) ──────────────────────────────────────────────────────

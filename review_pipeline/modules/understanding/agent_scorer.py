@@ -51,9 +51,8 @@ from claude_agent_sdk import (
     tool,
 )
 
-from review_pipeline.infra import config
 from review_pipeline.infra.clients import agent_sdk_target
-from review_pipeline.infra.tools import DIMENSIONS, SCORE_SCALE_GUIDE, _DIMENSION_DESCRIPTIONS
+from review_pipeline.infra.tools import SCORE_SCALE_GUIDE, _DIMENSION_DESCRIPTIONS
 from review_pipeline.modules.shared.utils import build_related_work_context
 from review_pipeline.modules.understanding import agent_defs, context as ctx_mod
 from review_pipeline.modules.understanding import ledger as ledger_mod
@@ -449,9 +448,10 @@ async def _run_one(
                     telemetry.update(_usage_tokens(msg))
                     if msg.is_error:
                         telemetry["error"] = f"cli error (subtype={msg.subtype})"
-                    if not holder.get("rationale"):
+                    if not holder.get("rationale") or holder.get("score") is None:
                         # The agent may have been cut off by the turn or budget cap before it
-                        # called submit_score. Try to recover a verdict from its final text.
+                        # called submit_score, or submitted a score that would not parse.
+                        # Try to recover a verdict from its final text.
                         _recover(holder, msg.result or "")
         except Exception as exc:  # noqa: BLE001 — one dimension must not kill the batch
             logger.warning("[agent_scorer] %s agent failed: %s", agent.dimension, exc)
@@ -476,12 +476,21 @@ async def _run_one(
 
 
 def _recover(holder: dict, text: str) -> None:
-    """Best-effort ``{rationale, score}`` from a free-text final message."""
+    """Best-effort ``{rationale, score}`` from a free-text final message.
+
+    Fills whatever is *missing or empty*, not merely absent. ``submit_score`` writes
+    ``score=None`` when the model hands it an unparseable number and ``rationale=""`` when it
+    hands it nothing, so the earlier ``setdefault`` saw both keys present and recovered
+    nothing — exactly in the case a malformed submit needs it.
+    """
     obj = _extract_json_obj(text)
-    if isinstance(obj, dict) and "score" in obj:
-        holder.setdefault("rationale", str(obj.get("rationale", "")).strip())
+    if not isinstance(obj, dict) or "score" not in obj:
+        return
+    if not holder.get("rationale"):
+        holder["rationale"] = str(obj.get("rationale", "")).strip()
+    if holder.get("score") is None:
         try:
-            holder.setdefault("score", max(1, min(10, int(obj["score"]))))
+            holder["score"] = max(1, min(10, int(obj["score"])))
         except (TypeError, ValueError):
             pass
 
@@ -503,29 +512,20 @@ def _extract_json_obj(text: str):
 
 
 # ── audit ──────────────────────────────────────────────────────────────────────────
-def _audit(dim: str, result: dict, ledger: dict) -> dict:
+def _audit(result: dict, ledger: dict) -> dict:
     """Resolve an agent's citations against the ledger.
 
-    Same audit the ``grounded`` backend applies, so ``grounded: false`` means the same thing in
-    both artifacts. An ungrounded score is *reported*, never silently rewritten — clamping it
-    toward 5 would be an untested intervention on the very metric being compared.
+    Literally the same audit the ``grounded`` backend applies — one shared implementation in
+    :func:`ledger.audit_citations` — so ``grounded: false`` and ``defaulted: true`` mean the
+    same thing in both artifacts.
     """
-    known = {r["id"]: r for r in (ledger or {}).get("records", [])}
-    cited = list(result.get("cited_record_ids") or [])
-    resolved = [i for i in cited if i in known]
-    verified = [i for i in resolved if known[i].get("quote_verified") is not False]
-    score = result.get("score")
-    missing = score is None
-    return {
-        "rationale": result.get("rationale") or "(agent produced no rationale)",
-        "score": 5 if missing else int(score),
-        "cited_record_ids": cited,
-        "resolved_ids": resolved,
-        "invented_ids": [i for i in cited if i not in known],
-        "grounded": bool(verified),
-        # Explicit so a consumer can drop defaulted dimensions instead of averaging them in.
-        "defaulted": missing,
-    }
+    return ledger_mod.audit_citations(
+        ledger,
+        cited_ids=result.get("cited_record_ids"),
+        rationale=result.get("rationale"),
+        score=result.get("score"),
+        missing_rationale="(agent produced no rationale)",
+    )
 
 
 def _needs_ledger(agents: dict[str, AgentDef]) -> bool:
@@ -587,7 +587,7 @@ def score_paper_agents(
     results = asyncio.run(_run_all())
     by_dim = dict(zip(dims, results))
 
-    judgments = {dim: _audit(dim, by_dim[dim], ledger) for dim in dims}
+    judgments = {dim: _audit(by_dim[dim], ledger) for dim in dims}
     scores = {d: {"rationale": j["rationale"], "score": j["score"]} for d, j in judgments.items()}
 
     telemetry = [by_dim[dim]["telemetry"] for dim in dims]

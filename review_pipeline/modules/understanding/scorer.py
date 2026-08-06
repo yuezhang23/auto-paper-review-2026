@@ -116,11 +116,10 @@ def score_paper_detailed(
             "the 'grounded' backend needs paper_md to build the evidence ledger (quotes are "
             "verified against the raw markdown). Pass paper_md=… or a prebuilt ledger=…."
         )
-    scores, judgments, ledger = scorer_grounded.score_paper_grounded(
+    scores, judgments, ledger, ctx_chars = scorer_grounded.score_paper_grounded(
         paper_sections, summaries, vendor, paper_md=paper_md, ledger=ledger, dimensions=dims,
     )
     paper_chars = sum(len(s.get("raw") or "") for s in paper_sections.get("sections", []))
-    ctx_chars = len(scorer_grounded.build_context(paper_sections, ledger, summaries, dims))
     run_info = {
         "backend": "grounded",
         "prompt_version": ledger.get("prompt_version"),
@@ -132,6 +131,8 @@ def score_paper_detailed(
         # One shared context, so this sits near 1.0 by construction whatever the dimension
         # count — the number the `agents` backend is measured against.
         "context_duplication_ratio": round(ctx_chars / paper_chars, 2) if paper_chars else None,
+        # Reported on both backends, so an arm comparison reads the same field for each.
+        "n_defaulted": sum(1 for j in judgments.values() if j["defaulted"]),
         "n_grounded": sum(1 for j in judgments.values() if j["grounded"]),
         "n_invented_ids": sum(len(j["invented_ids"]) for j in judgments.values()),
         "ledger_stats": ledger.get("stats", {}),

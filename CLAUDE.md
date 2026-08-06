@@ -242,9 +242,15 @@ Self-retrievals are dropped in the pipeline too (they were previously excluded o
 using the same `titlematch.same_title` predicate the eval reports `is_self` with.
 6. **Stage 7 — Summarization plan** (`understanding.plan_summarization`): decide which related
    papers get full-text treatment vs. abstract-only (capped by `MAX_FULL_TEXT_PAPERS`).
-   `run_pipeline` then pre-downloads needed PDFs into `related_pdfs/<paper_id>/`.
+   No PDF is fetched here — there is deliberately **no pre-download step**. An earlier one
+   fetched *every* ranked paper into `related_pdfs/<paper_id>/` under a filename no consumer
+   ever read, so it re-downloaded on each run, ignored `--skip-fulltext-related`, and wrote
+   404 bodies to disk as `.pdf`.
 7. **Stage 8 — Summaries** (`understanding.build_all_summaries`): per-paper related-work
-   summaries (full-text papers are downloaded and converted here too).
+   summaries. This is the **only** place a related PDF is downloaded, and only for the papers
+   Stage 7 marked `full_text` — via `arxiv_client.download` (timeout, retries,
+   `raise_for_status`) into the same `<cache>/related/` dir it converts from and reuses across
+   targets.
 8. **Stage 9a — Review** (`modules/understanding/understanding.py`): final ICLR-style review with rating + confidence
    (label scales defined as `RATING_LABELS` / `CONFIDENCE_LABELS`), OR
    **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of the 7
@@ -271,6 +277,13 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    order is `paper card → body → related work → ledger → anchors`: long stable material first,
    short varying instruction last. `_audit()` resolves every citation and reports
    `grounded: false` rather than silently rewriting an ungrounded score.
+
+   **Both backends audit through one function**, `ledger.audit_citations`, so `grounded` and
+   `defaulted` mean the same thing in both artifacts and `run_info` carries `n_defaulted` on
+   each. They had drifted: `grounded` substituted a 5 for an unreturned score without recording
+   it, while `agents` set a `defaulted` flag — and `p04_e1_dim_agent_ablation` compares the
+   backends on exactly that field, so the grounded arm reported a structural zero defaults
+   whatever actually happened.
 
    **Backend `agents`** — `modules/understanding/agent_scorer.py`. One autonomous Claude Agent
    SDK agent per requested dimension, run concurrently, each **configured entirely from
@@ -437,7 +450,7 @@ package and surfaced by `registry.scoring_arms()` — deliberately separate from
 which is for review-producing systems occupying a prior-work slot.
 
 Data directories under `review_pipeline/`: `data/mds_a/` and `data/mds_r/`
-(accepted/rejected paper markdown inputs), `data/related_pdfs/` (downloaded references),
+(accepted/rejected paper markdown inputs),
 `test_files/` (sample inputs), `step_outputs/` (the persistent cache mirror), `out/`
 (reviews, scores, plots). All of `out/`, `data/`, `test_files/`, and `step_outputs/` are
 git-ignored.
