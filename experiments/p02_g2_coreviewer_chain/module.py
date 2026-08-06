@@ -5,7 +5,7 @@ mode (Stage 9b) is inherited untouched and this module can also serve an arm tha
 dimension scores out of the refined review.
 
 Unlike v0, this persists the **structured** ``ILCRReview``, not just its rendered
-markdown. v0 discards the dict (``understanding.py`` keeps ``[1]`` of the
+markdown. v0 discards the dict (``summarize_and_review.py`` keeps ``[1]`` of the
 ``generate_review`` tuple and stage ``review`` is a text stage), which would force every
 downstream metric to re-parse prose. Markdown is re-derived from the dict on read, so
 nothing is lost.
@@ -22,7 +22,7 @@ from experiments.p02_g2_coreviewer_chain.agents import ALL_AGENTS, run_chain
 
 def _target_module_base():
     """Imported lazily — ``modules.understanding`` pulls in the API SDKs."""
-    from review_pipeline.modules.understanding.understanding import TargetUnderstandingModule
+    from review_pipeline.modules.understanding.summarize_and_review import TargetUnderstandingModule
     return TargetUnderstandingModule
 
 
@@ -41,7 +41,7 @@ def build_module(agents: Sequence[str] = ALL_AGENTS, *, year: int = 2026,
             self.context_mode = context_mode_
 
         def _run_review(self, ctx) -> None:
-            from review_pipeline.modules.understanding.understanding import (
+            from review_pipeline.modules.understanding.summarize_and_review import (
                 format_review_markdown, generate_review,
             )
 

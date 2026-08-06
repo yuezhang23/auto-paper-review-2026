@@ -24,8 +24,8 @@ The package is organized into subpackages by role:
   the major-section JSON `paper_structure`; owns the section splitter `paper_prep.py`),
   `literature/`
   (`literature.py` — query generation + Tavily search inline), and `understanding/`
-  (`understanding.py` — related-work summarization + ICLR review inline; plus the single-owner
-  scoring cluster: `scorer.py` the backend router, `scorer_grounded.py` + `agent_scorer.py` the
+  (`summarize_and_review.py` — related-work summarization + ICLR review inline; plus the
+  single-owner scoring cluster: `scorer.py` the backend router, `scorer_grounded.py` + `agent_scorer.py` the
   two backends, `ledger.py` Pass A, `rubric.py` the LLM-free section-role classifier and the
   per-dimension anchors, `context.py` the shared context renderer, `agent_defs.py` the
   `.claude/scoring-agents/` loader, `score_one.py` the standalone CLI, and `compare_scores.py`. The
@@ -180,10 +180,10 @@ Classification, was removed; the slot is now reused by Section Parsing below.)
    `ranked_papers` caps cited references at `config.MAX_CITED_RATIO` (default 0.6) of the set
    (via `_select_with_cited_cap`) so Tavily-found work always keeps a share of the slots
    (relaxed only when Tavily under-delivers).
-4. `RelatedUnderstandingModule` (`understanding.py`) — *optional* — build a learning note
+4. `RelatedUnderstandingModule` (`summarize_and_review.py`) — *optional* — build a learning note
    (summary) per related paper: `summarization_plan`+`summaries` (+ related-PDF pre-download).
    Runs **before** Module 5.
-5. `TargetUnderstandingModule` (`understanding.py`) — the **terminal** module: understand +
+5. `TargetUnderstandingModule` (`summarize_and_review.py`) — the **terminal** module: understand +
    evaluate the target paper and emit the final artifact in one of **two modes** —
    review (`review` stage, 9a) or score (in score mode it reuses Module 2's `paper_structure`
    as the target-paper note and computes the `section_selections` plan, then the
@@ -251,8 +251,9 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    Stage 7 marked `full_text` — via `arxiv_client.download` (timeout, retries,
    `raise_for_status`) into the same `<cache>/related/` dir it converts from and reuses across
    targets.
-8. **Stage 9a — Review** (`modules/understanding/understanding.py`): final ICLR-style review with rating + confidence
-   (label scales defined as `RATING_LABELS` / `CONFIDENCE_LABELS`), OR
+8. **Stage 9a — Review** (`modules/understanding/summarize_and_review.py`): final ICLR-style
+   review with rating + confidence (label scales defined as `RATING_LABELS` /
+   `CONFIDENCE_LABELS`), OR
    **Stage 9b — Scoring** (`modules/understanding/scorer.py`): integer 1–10 on each of the 7
    `DIMENSIONS`, or on any subset. `scorer.py` is a **backend router**; the work happens in one
    of two backends, and both score from the same verified evidence ledger so their outputs are

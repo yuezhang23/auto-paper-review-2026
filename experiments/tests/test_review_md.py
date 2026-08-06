@@ -27,9 +27,9 @@ FIXTURE = {
 
 def _render(review):
     """Render through the real baseline formatter; skip if the pipeline can't be imported."""
-    pytest.importorskip("review_pipeline.modules.understanding.understanding",
+    pytest.importorskip("review_pipeline.modules.understanding.summarize_and_review",
                         reason="baseline pipeline not importable in this environment")
-    from review_pipeline.modules.understanding.understanding import format_review_markdown
+    from review_pipeline.modules.understanding.summarize_and_review import format_review_markdown
     return format_review_markdown(review)
 
 

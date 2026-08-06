@@ -4,7 +4,7 @@ Also home to the single-owner scoring cluster (``scorer``, ``section_prep``) tha
 Module 5 consumes. (The section splitter ``paper_prep`` now lives in ``modules/sections/``,
 owned by Module 2.)
 """
-from review_pipeline.modules.understanding.understanding import (
+from review_pipeline.modules.understanding.summarize_and_review import (
     RelatedUnderstandingModule,
     TargetUnderstandingModule,
 )

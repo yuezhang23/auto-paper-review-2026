@@ -25,7 +25,7 @@ PRIVATE_STAGES = frozenset({STAGE_REVIEW})
 
 def build_module(clause: str = BIAS_CONTROL_CLAUSE, *, year: int = 2026):
     """A Stage-9a module with the fairness clause appended to the system prompt."""
-    from review_pipeline.modules.understanding.understanding import TargetUnderstandingModule
+    from review_pipeline.modules.understanding.summarize_and_review import TargetUnderstandingModule
 
     class DebiasedReviewModule(TargetUnderstandingModule):
         name = "Module 5 · Target Understanding (bias-controlled)"
@@ -37,7 +37,7 @@ def build_module(clause: str = BIAS_CONTROL_CLAUSE, *, year: int = 2026):
 
         def _run_review(self, ctx) -> None:
             from review_pipeline.modules.shared.utils import build_related_work_context
-            from review_pipeline.modules.understanding import understanding as U
+            from review_pipeline.modules.understanding import summarize_and_review as U
 
             self._banner("review mode — bias-controlled prompt")
             paper_md = ctx.data["paper_md"]

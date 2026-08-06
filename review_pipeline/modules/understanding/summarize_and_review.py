@@ -1,6 +1,15 @@
 """
-Understanding modules — the two stages that turn retrieved context + the target
-paper into the final artifact. They run in sequence 4 → 5:
+Related-work summarization (Stages 7 + 8) and ICLR review generation (Stage 9a) — the
+**non-scoring** half of the ``understanding`` package, plus the two ``PipelineModule``
+classes that drive them.
+
+The name is deliberate on both counts. It was ``understanding.py``, which collided with
+its own package (``modules.understanding.understanding``); and everything else in this
+directory is Stage 9b scoring (``scorer``, ``ledger``, ``rubric``, ``context``,
+``agent_*``), so the useful distinction to draw is summarize-and-review versus score.
+
+These are the two stages that turn retrieved context + the target paper into the final
+artifact. They run in sequence 4 → 5:
 
     3. Literature Search  (upstream)
               │  ranked_papers, arxiv_metadata
@@ -17,11 +26,9 @@ The module writes its output to ``ctx.data["result"]``; the file-level
 persistence (writing the review ``.md`` or appending to the shared scores JSON)
 stays in ``main.run_pipeline`` so the batch-safe write lock lives in one place.
 
-The related-work summarization logic (Stages 7 + 8) and the ICLR review
-generation (Stage 9a) live directly in this file — neither is used by any other
-module. Dimensional scoring (Stage 9b) stays in ``scorer``, which is shared with
-``eval`` and routes between the two backends (``scorer_grounded`` and
-``agent_scorer``).
+Both stage implementations live inline here because neither is used by any other module.
+Stage 9b is the opposite case and stays in ``scorer``: ``eval`` shares it, and it routes
+between the ``scorer_grounded`` and ``agent_scorer`` backends.
 """
 from __future__ import annotations
 

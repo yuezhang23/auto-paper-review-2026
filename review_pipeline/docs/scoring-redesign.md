@@ -46,7 +46,8 @@ These will silently corrupt the first baseline, so they come first. All cost zer
    the `--vendor` work already hit with cached reviews. `dimension_scores` and
    `section_selections` must be private on any scoring arm.
 2. **Cost logs land outside the results tree.** `driver.py:196` passes `output_path=None`, so
-   `understanding.py:452` falls back to `out/ai_costs.jsonl` relative to cwd — a git-ignored
+   `summarize_and_review.py:436` falls back to `out/ai_costs.jsonl` relative to cwd — a
+   git-ignored
    directory. This is almost certainly why no cost log has ever survived.
 3. **No token accounting.** `scorer.py:293` reads only `total_cost_usd`, which on DeepSeek is
    *Anthropic pricing applied to another vendor's tokens* — the code says so itself

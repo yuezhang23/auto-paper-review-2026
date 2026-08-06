@@ -16,7 +16,7 @@ from typing import Any, TypedDict
 
 
 class ILCRReviewLike(TypedDict, total=False):
-    """Mirrors ``review_pipeline.modules.understanding.understanding.ILCRReview``."""
+    """Mirrors ``review_pipeline.modules.understanding.summarize_and_review.ILCRReview``."""
     summary: str
     strengths: list[str]
     weaknesses: list[str]
@@ -123,7 +123,7 @@ def render_review_markdown(review: ILCRReviewLike, *, venue: str = "ICLR", year:
     Imported lazily: ``review_pipeline.modules.understanding`` pulls in the API SDKs
     (``anthropic``, ``claude_agent_sdk``, ``openai``, ``tavily``), which rendering never needs.
     """
-    from review_pipeline.modules.understanding.understanding import format_review_markdown
+    from review_pipeline.modules.understanding.summarize_and_review import format_review_markdown
     return format_review_markdown(review, venue=venue, year=year)
 
 
