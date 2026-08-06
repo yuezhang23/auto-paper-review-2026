@@ -121,11 +121,20 @@ and as a project hook in `settings.json`.
 | hook | what it enforces |
 | --- | --- |
 | `block_openreview` | denies any web call mentioning OpenReview — the paper's human reviews |
-| `block_web` | denies all web calls; attached automatically to agents with no web tools |
+| `block_web` | denies all web calls; attached to exactly those agents with no web grant |
 | `block_fs` | denies filesystem/shell tools |
 
 `block_openreview` and `block_fs` are attached to every agent whether listed or not. Listing
 them is documentation, not activation; you cannot opt out.
+
+**`block_web` is derived from `tools`, not read from the frontmatter.** An agent with an empty
+`tools` always gets it; an agent holding `WebSearch`/`WebFetch` never does, however the file is
+written. Listing it (as the five no-web files do) is documentation like the other two. This
+used to be honoured literally, which broke in both directions: an agent that forgot to list it
+silently ran with no web guard, and `variants.yaml`'s `allweb` arm — which sets `tools` and
+never touches `hooks` — granted web to five agents that kept the hook denying every web call,
+so the arm quietly measured `default`. `validate()` now fails any agent whose grant and guard
+disagree, and the ablation runner checks every variant.
 
 ## What lives here vs. what lives in Python
 

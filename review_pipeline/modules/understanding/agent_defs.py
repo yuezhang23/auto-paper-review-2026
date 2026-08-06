@@ -60,6 +60,15 @@ ALWAYS_TOOLS = ("Skill", "TodoWrite", "mcp__score__submit_score")
 #: Listing them in a file is documentation; you cannot opt out.
 MANDATORY_HOOKS = ("block_openreview", "block_fs")
 
+#: Attached to exactly those agents with no web grant, and *removed* from those with one —
+#: derived from ``allow_web`` rather than read from frontmatter. The README and CLAUDE.md always
+#: described it as automatic, but it used to arrive only because all five no-web files happened
+#: to list it by hand, and two things went wrong. A new agent that omitted it silently got no web
+#: guard while the docs said it was covered. And ``variants.yaml``'s ``allweb`` arm, which sets
+#: ``tools`` and never touches ``hooks``, granted WebSearch/WebFetch to five agents that kept the
+#: hook denying every web call — so the arm measured ``default`` with wasted turns.
+WEB_BLOCK_HOOK = "block_web"
+
 #: Denied at the SDK level in addition to the `block_fs` hook. Belt and braces: an allowlist is
 #: configuration, a PreToolUse deny is enforcement, and the thing being protected is the
 #: ground-truth scores this pipeline exists to predict.
@@ -134,8 +143,14 @@ class AgentDef:
         A declared hook with no script on disk is dropped with a warning rather than raising:
         losing an optional guard should not abort a scoring run, and the two guards that
         actually protect against contamination are validated at load time instead.
+
+        :data:`WEB_BLOCK_HOOK` is decided here from :attr:`allow_web`, not taken from the
+        frontmatter — an agent with no web grant always gets it, and an agent with one never
+        does, however the file is written. See that constant for the two bugs this closes.
         """
-        wanted: list[str] = [*MANDATORY_HOOKS, *self.hooks]
+        declared = [h for h in self.hooks if h != WEB_BLOCK_HOOK]
+        web_guard = [] if self.allow_web else [WEB_BLOCK_HOOK]
+        wanted: list[str] = [*MANDATORY_HOOKS, *web_guard, *declared]
         seen: set[str] = set()
         out: list[Path] = []
         for stem in wanted:
@@ -427,7 +442,7 @@ def validate(variant: str = "default") -> list[str]:
     except AgentDefError as exc:
         return [str(exc)]
 
-    for stem in MANDATORY_HOOKS:
+    for stem in (*MANDATORY_HOOKS, WEB_BLOCK_HOOK):
         if not (HOOKS_DIR / f"{stem}.py").exists():
             problems.append(
                 f"mandatory hook {stem}.py is missing from {HOOKS_DIR} — scoring agents would "
@@ -435,7 +450,25 @@ def validate(variant: str = "default") -> list[str]:
             )
 
     skills_dir = REPO_ROOT / ".claude" / "skills"
-    for dim, agent in agents.items():
+    for agent in agents.values():
+        # Tool grant and tool policy have to agree. `hook_scripts` now derives the web guard
+        # from `allow_web` so neither state below is reachable, which is the point: this is the
+        # regression guard for the invariant, and it is what the validator was missing when it
+        # passed an `allweb` arm whose five no-web agents held a web grant *and* the hook
+        # denying every web call.
+        attached = {p.stem for p in agent.hook_scripts}
+        if agent.allow_web and WEB_BLOCK_HOOK in attached:
+            problems.append(
+                f"{agent.source.name} (variant={agent.variant}): holds a web grant "
+                f"({sorted(agent.tools)}) and the {WEB_BLOCK_HOOK} hook, which denies every web "
+                "call. The grant is dead and the arm measures the no-web condition."
+            )
+        if not agent.allow_web and WEB_BLOCK_HOOK not in attached:
+            problems.append(
+                f"{agent.source.name} (variant={agent.variant}): has no web grant but no "
+                f"{WEB_BLOCK_HOOK} hook either, so nothing enforces the restriction beyond the "
+                "allowlist."
+            )
         if "unknown" not in agent.sections.raw and "unknown" not in agent.sections.omit:
             problems.append(
                 f"{agent.source.name}: role 'unknown' is neither raw nor omitted, so "

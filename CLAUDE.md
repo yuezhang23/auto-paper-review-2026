@@ -313,7 +313,11 @@ using the same `titlematch.same_title` predicate the eval reports `is_self` with
    ground-truth human reviews are on disk in `data/metadata_300.json`, so filesystem tools are
    absent from every allowlist, listed in `disallowed_tools`, denied by `can_use_tool`, and
    denied again by the `block_fs` hook. `block_openreview` denies web calls mentioning
-   OpenReview. `block_web` is attached to every agent with no web grant. Hook scripts live in
+   OpenReview. `block_web` is attached to exactly those agents with no web grant — **derived
+   from `tools`, not read from the frontmatter**, so it is also *removed* when a variant grants
+   web. Both directions used to be wrong: an agent that forgot to list it ran unguarded, and the
+   `allweb` arm granted web to five agents that kept the hook denying every web call, so it
+   measured `default`. `validate()` now rejects any grant/guard mismatch. Hook scripts live in
    `.claude/hooks/` and speak Claude Code's own command-hook protocol (PreToolUse JSON on
    stdin, decision on stdout), so each works both as a per-agent hook and in `settings.json`,
    and can be tested with `echo '{...}' | python block_web.py`. `AskUserQuestion` is
@@ -475,7 +479,7 @@ own.
   hooks/
     block_openreview.py           deny web calls mentioning OpenReview  (mandatory)
     block_fs.py                   deny filesystem/shell tools           (mandatory)
-    block_web.py                  deny all web calls (auto-attached when an agent has no web grant)
+    block_web.py                  deny all web calls (attached iff the agent has no web grant)
   settings.json                   project hooks for interactive Claude Code sessions
 ```
 
