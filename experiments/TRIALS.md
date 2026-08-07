@@ -23,6 +23,57 @@ left behind.
 
 ---
 
+## `novelty_rag` — `gold-smoke` / `loop-smoke`, papers 6 9 32 505 532 546 558 585
+
+**PASSED on completion, and the output check caught three things no exception would have.** The
+first paid run of the reviewer-grounded novelty benchmark: mine the committee's novelty arguments,
+resolve the works they named, build the gold set, then three loop iterations against it. 8 papers
+mined, 5 admitted, 9 scoop targets. Total spend: 10 LLM calls.
+
+**Caught by reading the output — the run that succeeds and produces nothing.** The first system
+run on 585 completed cleanly with `n_ranked: 0`. Every one of its 24 keyless Semantic Scholar
+searches was rate-limited, so the retriever had no pool at all and the adjudicator dutifully
+returned `unclear` for a paper it had been shown no candidates for. Nothing failed; the number was
+simply meaningless.
+*Fix:* `core/search.py` — an arXiv fallback that engages after three consecutive keyless
+rate-limits, is chosen once per run and held constant (two iterations on different indexes are not
+comparable), keys the search cache by backend, and is recorded in every manifest. The resolver
+deliberately does **not** get the fallback: there a wrong resolution corrupts the oracle
+permanently, so an unresolvable name stays unresolved. Keyless, that costs two thirds of the gold
+set — 14 of 47 names resolved.
+
+**Caught by reading the per-paper table — the dev metric was scoring the test split.** The loop's
+`measure()` filtered gold records by the contamination firewall but not by the corpus actually
+run, so papers 32/505/532/546/558 appeared in a dev-split iteration with guaranteed misses. That
+both deflated recall and quietly measured the held-out split on every iteration — the one thing
+the split exists to prevent. Regression test added.
+
+**Caught by reading the graph — a cost bug and a bad channel.** Enabling one channel invalidated
+*every* channel's cached queries, making "try turning this free channel on" the single most
+expensive move in the sweep; the query cache now keys on a per-channel sub-hash. And in 585's
+graph the `per_claim` channel owned ranks 1–10 with wildfire detection, atrial fibrillation and
+reactor perturbation papers, while the three genuinely on-topic hits came from `abstract` at ranks
+22/24/34. Its query prompt generalizes "perturbation sensitivity" past the point of meaning. Not
+fixed — it is exactly what the loop's channel-weight sweep exists to find, and fixing it by hand
+before measuring would be guessing.
+
+**Quality check before scaling.** Hand-read 585's full graph: the extracted claim is the paper's
+own IPSH hypothesis and not a summary, the quote verifies against the markdown, all three edges
+carry the candidate's own abstract text and honest `task yes / dataset unknown / metric unknown`
+gate booleans, and no edge was drawn from an `unclear` verdict. Also confirmed the oracle
+reproduces two facts recorded independently in `novelty_rag/README.md`: 585 carries 6–8 scoop
+targets, and 505 trips the `multiple_golds_named_in_body` revision flag — its markdown is the
+camera-ready that added FineFilter/SCMRAG/SIM-RAG in response to the very reviewers who form the
+answer key.
+
+**The honest headline: `recall_absent_at_20` = 0.00.** The system found none of the reviewer-named
+works — below even the 8% citation-only baseline this package exists to beat. With one scoreable
+dev paper, an arXiv-only pool and an untuned policy, that is the expected starting point rather
+than a result. Both proposals were correctly discarded (a paired interval at n=1 cannot clear
+zero), which is the accept rule working.
+
+---
+
 ## p01 · 2.2 novelty gate — `gate-smoke`, papers 6 and 585
 
 **FAILED, then passed on the second attempt.** Two problems, one of which no exception would

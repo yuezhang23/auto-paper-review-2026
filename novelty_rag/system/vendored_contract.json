@@ -1,0 +1,295 @@
+{
+  "_source": "experiments/p01_e2_novelty_gate/{schemas,gate}.py",
+  "_why": "Vendored, not imported: novelty_rag may not import experiments.* (AST-enforced). Generated mechanically so it is byte-exact; novelty_rag/tests/test_vendored_contract.py diffs it against the upstream and fails when the two drift.",
+  "vocabularies": {
+    "CLAIM_TYPES": [
+      "method",
+      "theory",
+      "task",
+      "resource",
+      "analysis"
+    ],
+    "CLAIM_STRENGTHS": [
+      "first",
+      "improvement",
+      "unification",
+      "simplification"
+    ],
+    "VERDICTS": [
+      "supported",
+      "partially_overlapping",
+      "substantially_overlapped",
+      "unclear"
+    ],
+    "DECIDED": [
+      "supported",
+      "partially_overlapping",
+      "substantially_overlapped"
+    ],
+    "CONFIDENCE": [
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "tools": {
+    "CLAIMS_TOOL": {
+      "type": "function",
+      "function": {
+        "name": "submit_novelty_claims",
+        "description": "The 1-3 novelty claims this paper makes about itself, verbatim.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "claims": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string",
+                    "description": "The claim copied verbatim from the paper, one or two sentences."
+                  },
+                  "source_hint": {
+                    "type": "string",
+                    "description": "Where it came from: 'Abstract', 'Introduction ¶3', 'Conclusion', 'Title'."
+                  },
+                  "claim": {
+                    "type": "string",
+                    "description": "The claim restated plainly: what specifically is asserted to be new."
+                  },
+                  "core_mechanism": {
+                    "type": "string",
+                    "description": "The mechanism that does the work — the thing another paper would have to also do for the claim to be anticipated. This is what gets compared, so state it concretely."
+                  },
+                  "claimed_gain": {
+                    "type": "string",
+                    "description": "What the mechanism is claimed to buy."
+                  },
+                  "claim_type": {
+                    "type": "string",
+                    "enum": [
+                      "method",
+                      "theory",
+                      "task",
+                      "resource",
+                      "analysis"
+                    ]
+                  },
+                  "strength": {
+                    "type": "string",
+                    "enum": [
+                      "first",
+                      "improvement",
+                      "unification",
+                      "simplification"
+                    ]
+                  },
+                  "setting": {
+                    "type": "string",
+                    "description": "Task, data regime, model family and any stated constraint. A competing work must match this to refute the claim."
+                  }
+                },
+                "required": [
+                  "quote",
+                  "source_hint",
+                  "claim",
+                  "core_mechanism",
+                  "claimed_gain",
+                  "claim_type",
+                  "strength",
+                  "setting"
+                ]
+              }
+            },
+            "excluded_performance_only": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Claims deliberately left out because they assert only a performance gain with no conceptual intervention. Recorded so the exclusion is auditable, not silent."
+            },
+            "claims_nothing_new": {
+              "type": "boolean",
+              "description": "True only if the paper makes no novelty claim at all."
+            }
+          },
+          "required": [
+            "claims",
+            "excluded_performance_only",
+            "claims_nothing_new"
+          ]
+        }
+      }
+    },
+    "ADJUDICATE_TOOL": {
+      "type": "function",
+      "function": {
+        "name": "submit_novelty_verdicts",
+        "description": "For each claim, whether listed prior work anticipates it under a matched setting.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "claim_id": {
+                    "type": "string",
+                    "description": "The claim id exactly as given (C01, C02, ...)."
+                  },
+                  "comparisons": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "description": "The closest candidates, weighed one by one. Empty when nothing in the pool is close — which forces 'unclear', not 'supported'.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "candidate_id": {
+                          "type": "string",
+                          "description": "The candidate id exactly as given (P01, P02, ...)."
+                        },
+                        "candidate_quote": {
+                          "type": "string",
+                          "description": "Verbatim from that candidate's title or abstract — the sentence that shows what it does. This is the other half of the confrontation and must be copied, not summarized."
+                        },
+                        "does_what": {
+                          "type": "string",
+                          "description": "What this candidate's mechanism is, in your own words."
+                        },
+                        "task_match": {
+                          "type": "string",
+                          "enum": [
+                            "yes",
+                            "no",
+                            "unknown"
+                          ],
+                          "description": "Same task definition as the target's claim?"
+                        },
+                        "dataset_match": {
+                          "type": "string",
+                          "enum": [
+                            "yes",
+                            "no",
+                            "unknown"
+                          ],
+                          "description": "Same dataset or benchmark? Answer 'unknown' when the candidate's abstract does not say which data it used — that is the common case and it is not the same as a mismatch. Answer 'no' only when you can see it used different data."
+                        },
+                        "metric_match": {
+                          "type": "string",
+                          "enum": [
+                            "yes",
+                            "no",
+                            "unknown"
+                          ],
+                          "description": "Same primary evaluation metric? 'unknown' when the abstract does not say; 'no' only when you can see it measured something else."
+                        },
+                        "covers_core_mechanism": {
+                          "type": "boolean",
+                          "description": "Does it do the same core mechanism the claim rests on?"
+                        }
+                      },
+                      "required": [
+                        "candidate_id",
+                        "candidate_quote",
+                        "does_what",
+                        "task_match",
+                        "dataset_match",
+                        "metric_match",
+                        "covers_core_mechanism"
+                      ]
+                    }
+                  },
+                  "reasoning": {
+                    "type": "string",
+                    "description": "Why the comparisons above lead to your tag. Written before the tag, and referring to the candidates by id."
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "partially_overlapping",
+                      "substantially_overlapped",
+                      "unclear"
+                    ]
+                  },
+                  "residual_novelty": {
+                    "type": "string",
+                    "description": "For 'partially_overlapping', the axis on which the claim still stands. Required for that tag; empty otherwise."
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "required_repositioning": {
+                    "type": "string",
+                    "description": "For an overlapping verdict: how the authors should narrow the claim — scope bound, differentiation axis, and revised wording. Empty when the claim stands."
+                  }
+                },
+                "required": [
+                  "claim_id",
+                  "comparisons",
+                  "reasoning",
+                  "verdict",
+                  "residual_novelty",
+                  "confidence",
+                  "required_repositioning"
+                ]
+              }
+            },
+            "background_only": {
+              "type": "array",
+              "description": "Candidates that are topically related but failed the comparability gate. Recorded as context, never counted as overlap evidence.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "candidate_id": {
+                    "type": "string"
+                  },
+                  "why_not_comparable": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "candidate_id",
+                  "why_not_comparable"
+                ]
+              }
+            },
+            "pool_adequacy": {
+              "type": "string",
+              "enum": [
+                "adequate",
+                "thin",
+                "unusable"
+              ],
+              "description": "Was the candidate pool rich enough to judge these claims at all? Say 'thin' rather than inventing certainty."
+            }
+          },
+          "required": [
+            "verdicts",
+            "background_only",
+            "pool_adequacy"
+          ]
+        }
+      }
+    }
+  },
+  "prompts": {
+    "CLAIMS_SYSTEM": "You are extracting the novelty claims a paper makes about itself.\n\nYou are a transcriber, not a reviewer. Do not judge whether a claim is true, fair, or\nimportant. Do not invent claims the authors did not make.\n\nExtract AT MOST THREE claims — the paper's actual contributions, not a summary of it. If the\npaper asserts more, keep the three the authors lead with.\n\n**Exclude performance-only claims.** \"We outperform prior work by 4 points\" asserts a result,\nnot a novelty: there is no conceptual intervention for prior work to have anticipated. A\nclaim qualifies only if it names a mechanism, formulation, task, resource, or finding that is\nasserted to be new. List anything you exclude on these grounds so the decision is auditable.\n\nFor each claim record:\n- the verbatim quote, and where in the paper it came from;\n- the **core mechanism** — the thing another paper would have to also do for this claim to be\n  anticipated. This is what gets compared, so state it concretely. \"A better router\" is\n  useless; \"routes tokens by entropy of the draft model's output distribution\" is checkable.\n- the setting: task, data regime, model family, and any stated constraint.\n\nEvery quote must be copied verbatim from the text you were given.",
+    "CLAIMS_USER": "Paper: {title}\n\n{text}\n\nExtract this paper's novelty claims using the submit_novelty_claims tool.",
+    "ADJUDICATE_SYSTEM": "You are checking a paper's novelty claims against prior work under a matched-setting gate.\n\nTHE COMPARABILITY GATE. A candidate counts as directly comparable to a claim only if all\nthree hold:\n  1. the same task definition,\n  2. the same dataset or benchmark,\n  3. the same primary evaluation metric.\nModel scale, compute budget and architecture family are ordering cues, not gate criteria.\n\nYou are given the target paper's own task, datasets and primary metric. Record each of the\nthree criteria per candidate as \"yes\", \"no\", or \"unknown\". Use \"unknown\" honestly and often:\nyou are shown abstracts, and most abstracts do not name their benchmark or their headline\nmetric. \"unknown\" means you cannot tell; \"no\" means you can see it used something different.\nDo not guess either way. A candidate counts as comparable when the task matches and neither\nother criterion is a positive mismatch.\n\nWhen a candidate is topically related but fails the gate, put it in background_only with the\nreason. It is context; it is never overlap evidence.\n\nTHE FOUR VERDICTS.\n- \"supported\" — no directly comparable prior work covers the core mechanism under the\n  matched setting.\n- \"partially_overlapping\" — overlap exists AND a clear residual novelty axis remains. Name\n  the axis.\n- \"substantially_overlapped\" — directly comparable prior work already covers the core\n  mechanism under the matched setting.\n- \"unclear\" — the evidence is insufficient or contradictory, or the claim cannot be mapped\n  to a checkable mechanism.\n\nTHE RULE THAT GOVERNS ALL FOUR. If the evidence gate is not met, you may NOT answer\n\"supported\". Downgrade to \"unclear\" or to an overlap tag. \"supported\" is a positive finding —\nit asserts that you looked at directly comparable work and it does not cover this claim. An\nempty or off-topic candidate pool does not license it; that situation is \"unclear\".\n\nWork candidate by candidate before you name a tag. For each of the closest candidates, quote\nverbatim from its title or abstract, say what it does, and set the three gate booleans. Then\nwrite your reasoning referring to candidates by id, and only then choose the tag.\n\nBe strict about the setting and generous about wording: two papers describing the same\nmechanism in different vocabulary are a match; a paper doing something superficially similar\non a different task or modality is not.\n\nWhen you return an overlapping verdict, say how the authors should reposition the claim —\nthe scope bound, the differentiation axis, and revised wording they could actually use.\n\nJudge only against the candidates listed. Do not assert that something is well known without\na candidate to point at.",
+    "ADJUDICATE_USER": "Paper: {title}\n\nTHE TARGET PAPER'S OWN SETTING (compare candidates against this)\n{setting}\n\nCLAIMS TO ADJUDICATE\n{claims}\n\nCANDIDATE PRIOR WORK (all published on or before {cutoff})\n{candidates}\n\nAdjudicate every claim using the submit_novelty_verdicts tool. Return exactly one verdict per\nclaim id listed above."
+  },
+  "constants": {
+    "CLAIM_CONTEXT_CHARS": 16000,
+    "CONCLUSION_CHARS": 4000
+  }
+}

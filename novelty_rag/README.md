@@ -78,27 +78,63 @@ form the oracle.
 
 ## Status
 
-Built and tested (128 tests, no network, no API calls):
+All three halves are built and end-to-end tested (**228 tests, no network, no API calls**):
 
 ```
-core/     corpus ids stats cache envelope mdfmt llm     the self-contained spine
-bench/    schemas                                        vocabularies, MINE_TOOL, record shapes
-tests/    corpus ids stats schemas cache envelope mdfmt llm boundaries
+core/     corpus ids stats cache envelope mdfmt llm s2 search   the self-contained spine
+bench/    mine label resolve citations temporal goldset         the frozen oracle
+          firewall metrics report run FROZEN
+system/   policy claims retrieve adjudicate graph run           the tunable half
+loop/     ledger propose scorecard run                          the driver
 ```
-
-Not yet built: `bench/{mine,label,citations,resolve,goldset,firewall,oracle,metrics,audit,report,run}`,
-all of `system/`, all of `loop/`. Build order and the full design are in the approved plan.
 
 ```bash
-python -m pytest novelty_rag/tests -q                    # 0 API calls
-python -m novelty_rag.core.corpus --describe             # 0 API calls
+python -m pytest novelty_rag/tests -q                              # 0 API calls
+python -m novelty_rag.bench.run build --dry-run                    # 0 API calls, prices it
+python -m novelty_rag.bench.run build --papers-dir review_pipeline/data/samples
+python -m novelty_rag.loop.run --iterations 3 --split dev --papers-dir review_pipeline/data/samples
+python -m novelty_rag.bench.FROZEN                                 # is the test still intact?
 ```
+
+## The loop
+
+`loop/run.py` is the `karpathy/autoresearch` driver: propose an edit to `system/policy.yaml`,
+apply it, run the system over the **dev** split, score it against the frozen oracle, and
+
+```
+keep iff bootstrap_paired_delta(candidate, incumbent).ci_low > 0
+```
+
+Not `value > incumbent`. At this sample size a positive point estimate is usually noise, and a
+loop that accepts on point estimates hill-climbs the noise. Every iteration appends one row to
+`ledger.tsv` and writes one fixed-template PNG to `iterations/`; `iterations.png` is the contact
+sheet.
+
+After `--patience` consecutive *measured-and-rejected* iterations (crashes do not count), the
+**stagnation hatch** opens: an agent writes a new retrieval channel — one file, one
+`queries(ctx, n_queries)` function — into `system/channels/`, validated before it lands. That is
+the only path by which new code enters the system.
+
+The cost model is what makes long runs possible. Retuning a fusion weight, `fusion.k` or
+`final_cap` re-spends **nothing**: no sub-hash moves and the iteration re-fuses cached channel
+output. Changing one channel's query count re-spends that one channel. Measured on the smoke run:
+iteration 1 cost 10 calls, iterations 2 and 3 cost **0**.
 
 ## Prerequisite
 
-A free `SEMANTIC_SCHOLAR_API_KEY`. This is a throughput constraint rather than an accuracy one —
-probed keyless with backoff, S2 search returns the correct paper as top-1 for the hard acronym
-cases — but the resolver and the per-claim retrieval channel need several queries per paper across
-~90–300 papers, and every quick keyless attempt returned HTTP 429. arXiv search is **not** a
-substitute: `ti:"FineFilter"` returns nothing, `all:"SIM-RAG"` returns unrelated papers, and many
-reviewer-named works are non-arXiv venue papers.
+A free `SEMANTIC_SCHOLAR_API_KEY`, and it is closer to mandatory than the earlier draft of this
+file suggested. Measured on paper 585 keyless: **24 searches, 24 rate-limited, 6 hard failures, a
+retrieved pool of exactly zero.** The run completed cleanly and produced nothing.
+
+So `core/search.py` now carries an **arXiv fallback**, on the same terms as this repo's
+MinerU → `pypdf` path: it takes over after three consecutive keyless rate-limits, it is chosen
+once per run and held constant so two iterations are never scored against different indexes, and
+every run records which backend it used. It is **not an equal** — it indexes only arXiv and
+matches words rather than a citation graph — but a weak pool is a measurable baseline and an
+empty one is nothing.
+
+The resolver in `bench/resolve.py` deliberately has **no** fallback. There, arXiv genuinely is not
+a substitute (`ti:"FineFilter"` returns nothing, `all:"SIM-RAG"` returns unrelated work), and a
+wrong resolution corrupts the oracle permanently — so a name that cannot be resolved is recorded
+as unresolved and the paper is dropped. Keyless, that costs about **two thirds of the gold set**:
+the smoke run resolved 14 of 47 names.

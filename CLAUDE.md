@@ -534,6 +534,56 @@ writes are the prior-work PDFs it accepts into `prior_work/` (never overwriting)
 and slots are derived from `experiments/registry.py`, so a newly registered prior work shows
 up with no frontend change. See `dashboard/README.md`.
 
+## `novelty_rag/` — the reviewer-grounded novelty tester
+
+A **separate top-level package**, beside `review_pipeline/` and `experiments/`. It answers a
+question neither of them can: when a real ICLR reviewer argued a paper was not novel *and named
+the work that anticipated it*, does a retrieval system independently surface that work, and does a
+judge given it reach the reviewer's conclusion?
+
+That turns the human reviews in `review_pipeline/data/metadata_300.json` into a **held-out
+retrieval oracle**, and it exists because `experiments/p01_e2_novelty_gate` has no way to know
+whether it works. Its own `REFERENCE.md` names the gap: the candidate pool is the target's own
+bibliography, and *a paper does not cite the work that scoops it*. Measured — 1 of 13 id-carrying
+reviewer-named works appears in its target's references, so that pool caps near **8% recall**.
+
+Three halves, and the separation is the design (it is `karpathy/autoresearch`, restated):
+
+| | | |
+| --- | --- | --- |
+| `bench/` | the frozen oracle | autoresearch's `prepare.py` |
+| `system/` | the thing under test; tunable surface is `policy.yaml` alone | its `train.py` |
+| `loop/` | propose → measure → keep or revert, with an append-only ledger | its driver |
+
+**Freezing the evaluator is what makes the loop mean anything** — otherwise the agent improves
+the test instead of the system. Enforced three independent ways: `bench/FROZEN.py` pins a sha256
+per path (a test asserts it), `.claude/hooks/block_frozen.py` denies the edit by tool policy, and
+an AST scan proves `bench/` never imports `system`.
+
+Four invariants worth knowing before editing:
+
+- **The package may import `review_pipeline.*` but never `experiments.*`** — AST-enforced. The
+  *tests* may, which is exactly how the vendored p01_e2 adjudication contract
+  (`system/vendored_contract.json`, generated mechanically) is diffed against its source without
+  the shipped code taking the dependency.
+- **The gold set never reaches the system.** It reads only `goldset/public.json` — stem, title,
+  has-markdown, split — and every prompt it sends is scanned for gold needles. A hit
+  **quarantines the paper** rather than flagging it.
+- **The headline is `recall_absent_at_20`**, a macro mean over papers, restricted to gold works
+  the paper does *not* already discuss. `named_in_body` is void (the answer is in the input;
+  paper 505 is the worked example) and `unknown` is never folded into `absent`.
+- **The accept rule reads an interval, not a point**: keep iff the paired bootstrap `ci_low > 0`.
+
+Cost: retuning a fusion weight, `fusion.k` or `final_cap` re-spends **nothing** — no sub-hash
+moves and the iteration re-fuses cached channel output. See `novelty_rag/README.md`; the first
+paid run is written up in `experiments/TRIALS.md`.
+
+**A free `SEMANTIC_SCHOLAR_API_KEY` is close to mandatory.** Keyless, paper 585 got 24 searches,
+24 rate-limits and a pool of zero. `core/search.py` falls back to arXiv (recorded, held constant
+per run, never mixed into one comparison), but `bench/resolve.py` deliberately does not — there a
+wrong resolution corrupts the oracle, so unresolvable names are dropped, which keyless costs about
+two thirds of the gold set.
+
 ## Committing
 
 **When a major change lands, commit it and push to `origin`.** Standing authorization — don't
