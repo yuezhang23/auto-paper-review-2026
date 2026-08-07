@@ -15,7 +15,8 @@ Two halves, in this order:
 2. **The dispatcher** — building each agent's prompt, running it, recovering a verdict, and
    auditing its citations through the shared :func:`ledger.audit_citations`.
 
-**This is not the default backend.** ``scorer_grounded`` is, and ``docs/scoring-redesign.md``
+**This is not the default backend.** ``grounded`` (inline in ``scorer.py``) is, and
+``docs/scoring-redesign.md``
 records the measurement behind that: rendering seven per-dimension contexts costs about 5x the
 input of one shared context, for tailoring that was 62-81% byte-identical anyway. This backend
 exists for two things the single-context one structurally cannot do:

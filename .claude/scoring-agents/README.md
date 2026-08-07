@@ -9,7 +9,7 @@ how a dimension is judged is a markdown edit, not a code change.** That is the p
 makes the context design an ablation variable rather than a hardcoded prompt.
 
 Stage 9b has two backends. `grounded`
-(`scorer_grounded.py`) is the **default** — all 7 dimensions in one context, one call,
+(inline in `scorer.py`) is the **default** — all 7 dimensions in one context, one call,
 each citing a verified evidence ledger. `agents` is this one. See
 `review_pipeline/docs/scoring-redesign.md` for the measurement that made `grounded` the
 default; this backend exists to be *measured against it*, and to make per-dimension context
