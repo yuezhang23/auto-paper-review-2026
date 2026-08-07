@@ -82,6 +82,13 @@ def build_record(paper: Paper, mined: dict, resolver, *, split: str | None = Non
             "role": raw["role"],
             "composition_group": raw.get("composition_group"),
             "arxiv_id_hint": raw.get("arxiv_id_hint", ""),
+            # The identifier the reviewer actually linked, and which attribution tier found it.
+            # Carried onto the record rather than consumed by the resolver and dropped: it is the
+            # most auditable fact about a target, it is what a human override table needs to
+            # adjudicate one, and without it a wrong resolution cannot be traced to its source.
+            "external_ref": raw.get("external_ref"),
+            "id_source": raw.get("id_source", "none"),
+            "id_conflict": raw.get("id_conflict", ""),
             "resolution": resolution,
             "citation_status": status,
             "citation_evidence": evidence,

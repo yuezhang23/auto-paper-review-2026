@@ -23,8 +23,8 @@ from __future__ import annotations
 #: Bumped when a mining or resolution prompt changes, so cached artifacts recompute rather than
 #: going stale. A warm cache that answers with the *old* prompt's output would report it as the
 #: new prompt's result — a silent false negative written permanently into the loop's ledger.
-MINE_VERSION = "mine.v1"
-RESOLVE_VERSION = "resolve.v1"
+MINE_VERSION = "mine.v2"   # v2: identifiers backfilled from reviewer-written links
+RESOLVE_VERSION = "resolve.v2"  # v2: url_id_verified channel, keyless id lookup
 GOLD_VERSION = "gold.v1"
 ORACLE_VERSION = "oracle.v1"
 CITATIONS_VERSION = "citations.v1"

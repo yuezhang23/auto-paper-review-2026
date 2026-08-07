@@ -28,6 +28,7 @@ from typing import Any, Sequence
 
 from novelty_rag import GOLDSET_DIR, PROMPT_VERSIONS
 from novelty_rag.bench import RESOLVE_VERSION
+from novelty_rag.core import lookup as lookup_mod
 from novelty_rag.core import s2 as s2mod
 from novelty_rag.core.cache import ImmutableStore
 from novelty_rag.core.ids import AliasIndex, canonicalize, normalize_arxiv
@@ -140,8 +141,11 @@ class Resolver:
     """
 
     def __init__(self, *, client: s2mod.S2Client | None = None,
-                 overrides: dict[str, dict] | None = None) -> None:
+                 overrides: dict[str, dict] | None = None, tavily=None) -> None:
         self.client = client or s2mod.S2Client()
+        # Built once and shared. Only the OpenReview path uses it, and only for ids a reviewer
+        # actually linked, so on most corpora it is never touched at all.
+        self.tavily = tavily
         self.overrides = load_overrides() if overrides is None else overrides
         self.searches = ImmutableStore("s2_search", shard=True)
         self.nodes = ImmutableStore("s2_node", shard=True)
@@ -180,6 +184,60 @@ class Resolver:
         if not out["canonical_key"] and out["arxiv_id"]:
             out["canonical_key"] = f"arxiv:{out['arxiv_id']}"
         return out if out["canonical_key"] else None
+
+    def _by_external_ref(self, name: str, ref_payload: dict) -> dict | None:
+        """An identifier the reviewer *linked*, cashed in against the issuing authority.
+
+        This is the strongest channel there is and it runs before search: the reviewer told us
+        exactly which paper they meant, so there is nothing to disambiguate. Every kind has a free
+        keyless resolver — arXiv's own API, ``doi.org`` content negotiation, the ACL Anthology's
+        ``.bib`` — which matters because keyless Semantic Scholar answers nothing at all.
+
+        OpenReview is the exception and gets an extra step. Its record carries a title and no
+        usable identity (their API is behind a bot challenge, so the title comes from an
+        id-verified web search), and a title-hash identity would not match what a retriever
+        returns for the same work. So the recovered title is pushed back through title search to
+        upgrade it to a real arXiv/DOI identity, and the OpenReview identity is kept only as the
+        fallback.
+        """
+        from novelty_rag.core import lookup, urls
+
+        if not ref_payload:
+            return None
+        ref = urls.PaperRef(kind=str(ref_payload.get("kind") or ""),
+                            value=str(ref_payload.get("value") or ""),
+                            start=0, end=0, matched=str(ref_payload.get("matched") or ""))
+        if not ref.kind or not ref.value:
+            return None
+
+        def fetch() -> dict:
+            found, why = lookup.resolve_ref(ref, client=self.client,
+                                            tavily=self.tavily)
+            # Wrapped so a *negative* answer caches too. Without the envelope an unresolvable id
+            # looks like a cache miss forever and every rebuild re-pays for the same 404.
+            return {"record": found, "note": why}
+
+        cached = self.nodes.get_or_fetch(f"ref|{ref.kind}|{ref.value}", fetch) or {}
+        record, note = cached.get("record"), cached.get("note", "id_not_found")
+        if not record:
+            out = _unresolved(note if note in ("id_not_found",) else "id_not_found")
+            out["candidates_considered"] = [{"linked_id": f"{ref.kind}:{ref.value}",
+                                             "why": f"the reviewer linked this and it {note}"}]
+            return out
+
+        if ref.kind == "openreview":
+            if upgraded := self._by_search(record.get("title") or ""):
+                if upgraded.get("status") == "resolved":
+                    upgraded["method"] = "url_id_verified"
+                    upgraded["reason"] = "openreview id -> title -> search"
+                    return upgraded
+
+        self._register(record)
+        fields = _record_to_fields(record)
+        if not fields["canonical_key"]:
+            return None
+        return _resolved(fields, method="url_id_verified", confidence="high",
+                         reason=f"reviewer linked {ref.kind}:{ref.value}")
 
     def _by_arxiv_hint(self, name: str, hint: str) -> dict | None:
         """A reviewer-written arXiv id, confirmed against the paper it actually points at."""
@@ -325,6 +383,16 @@ class Resolver:
 
         if (hit := self._by_override(name)) is not None:
             return hit
+        # An identifier the reviewer linked beats everything below it: they told us which paper
+        # they meant, so there is nothing left to disambiguate. Only a *resolved* answer short-
+        # circuits, though — a linked id that the issuing authority does not recognize is a typo,
+        # and the name may still be findable by search.
+        if (hit := self._by_external_ref(name, target.get("external_ref") or {})) is not None:
+            if hit.get("status") == "resolved":
+                return hit
+            unresolved_by_link = hit
+        else:
+            unresolved_by_link = None
         if hint := str(target.get("arxiv_id_hint") or "").strip():
             if (hit := self._by_arxiv_hint(name, hint)) is not None:
                 return hit
@@ -335,7 +403,10 @@ class Resolver:
             return _unresolved("network_unavailable")
         if bibliography and (hit := self._by_bibliography(name, bibliography)) is not None:
             return hit
-        return _unresolved("no_search_hit")
+        # Report the most specific failure available. "the reviewer linked an id and it did not
+        # exist" is a different, actionable problem from "we never had an id and search found
+        # nothing", and collapsing them hides typo'd links in the audit's largest bucket.
+        return unresolved_by_link or _unresolved("no_search_hit")
 
     def stats(self) -> dict:
         return {
@@ -343,6 +414,7 @@ class Resolver:
             "search_cache": self.searches.stats(),
             "node_cache": self.nodes.stats(),
             "n_overrides": len(self.overrides),
+            "id_lookup": lookup_mod.describe(),
             "resolve_version": RESOLVE_VERSION,
             "prompt_version": PROMPT_VERSIONS["resolve"],
         }

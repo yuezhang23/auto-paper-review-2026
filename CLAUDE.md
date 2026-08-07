@@ -581,8 +581,16 @@ paid run is written up in `experiments/TRIALS.md`.
 **A free `SEMANTIC_SCHOLAR_API_KEY` is close to mandatory.** Keyless, paper 585 got 24 searches,
 24 rate-limits and a pool of zero. `core/search.py` falls back to arXiv (recorded, held constant
 per run, never mixed into one comparison), but `bench/resolve.py` deliberately does not — there a
-wrong resolution corrupts the oracle, so unresolvable names are dropped, which keyless costs about
-two thirds of the gold set.
+wrong resolution corrupts the oracle, so unresolvable names are dropped.
+
+**Reviewer-written links are mined by regex, not by the model** (`core/urls.py` +
+`core/lookup.py`). Five kinds — `arxiv`, `doi`, `acl`, `openreview`, `corpus` — each with a free
+keyless resolver, which is what keeps the oracle buildable without an S2 key. Attribution of a
+link to a name is tiered (`in_name` > `markdown_link` > `reference_marker` > `proximity`) and the
+tier is recorded; `proximity` refuses outright when two ids sit in its window, because a coin flip
+there is a permanent wrong answer nothing downstream can detect. OpenReview's API is behind a bot
+challenge, so a forum id is resolved by a web search whose hit must carry the **exact** id in its
+URL. Worth +9 points of name resolution on the smoke corpus.
 
 ## Committing
 

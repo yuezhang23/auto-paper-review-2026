@@ -48,16 +48,16 @@ FROZEN_FILES: tuple[str, ...] = (
 
 #: sha256 per path, relative to ``bench/``. Regenerate with ``--update``.
 HASHES: dict[str, str] = {
-    "__init__.py": "f5e0f7e414483a018acbd73430552f4fd2e24b8cc47994039f91c77bc747aefc",
+    "__init__.py": "6cb975a9cf6f25d7df1b252d1802eee3c683ba420024c5f08e5f43bed034eafb",
     "citations.py": "41ee6933afe4ee28564ca248b602a2e3fb68022711bcff804fe3f4b3782c42ba",
     "firewall.py": "3bc20c7e8204103390b5b8386b4a53e89fe4cc3cf67435b4a180f4472c02ef18",
-    "goldset.py": "c7aa545c78df5b531dba3bd00d8f8f5e4b9b36ad9c57c982908fe75a47aa104a",
+    "goldset.py": "6ce5ae1cd4c5caf00dadb2520709b55fc1b49164086164d6c1609ee20d6b4000",
     "label.py": "e417554f06efb7f2770f6b66396ba6121a8429213ef78b43b29fa23caf799162",
     "metrics.py": "b4801ad301f6dc7db1d274ddf294341eed6b19f4fcf1ed7defda5388c37dd729",
-    "mine.py": "e2a8da866d2d113ac27f84c5df35bbc1429d14b6731f10588d4bd38456376f8d",
+    "mine.py": "a71c7056b84683eba42343d8edc2ebccf1047b4673b45157594bd7a5db44f235",
     "report.py": "8003875248ede56fcf7399083de3342ac9de01a6d93d554ed2ff82c9606aa653",
-    "resolve.py": "bb99c7ca7fdc8fe7d428f33b5eea065b3c69d42dd1e65a2a657854075ef04cfc",
-    "schemas.py": "f197e1d7d90493516b633e800b733ba74a0f798100fbcfbdef5d8ad056b080d3",
+    "resolve.py": "7f7de3c1ba8bae56e4b4c04ac307e51bb40967200059ea348f12b45259ca06b6",
+    "schemas.py": "9e4f062ad4fbaad5edf20ff8d4b1fe34aaaaca49bd108721899e9ac43cdbf89c",
     "temporal.py": "5924d18895c30d4110466f7d2434039b38d49cdc5162cc2fcf4ee23fb016726d",
 }
 

@@ -31,7 +31,9 @@ from novelty_rag.bench import MINE_VERSION
 from novelty_rag.bench.schemas import (
     CONCERN_TYPES, MINE_TOOL, POLARITIES, REFERENT_TYPES, role_for,
 )
+from novelty_rag.core import urls
 from novelty_rag.core.corpus import Paper, Reviewer
+from novelty_rag.core.ids import normalize_arxiv
 from novelty_rag.core.llm import CallLedger, call_tool_json
 
 SYSTEM = """\
@@ -112,8 +114,17 @@ def _verify_quote(quote: str, reviewer: Reviewer | None) -> tuple[bool, tuple[in
     return bool(ok), ((start, end) if ok and start is not None else None)
 
 
-def _clean_referent(raw: dict, group_seen: dict[int, int]) -> dict | None:
-    """One referent, typed and normalized. ``None`` when it carries no usable name."""
+def _clean_referent(raw: dict, group_seen: dict[int, int],
+                    reviewer_text: str = "") -> dict | None:
+    """One referent, typed, normalized, and given the identifier its reviewer linked.
+
+    The link is found by regex over the reviewer's literal text, not asked of the model. The
+    model *is* asked for ``arxiv_id_hint`` and it half-works — on paper 585 it recovered 8 of the
+    12 URLs its committee wrote — but "the arXiv id ONLY if the reviewer wrote one" is ambiguous
+    when what the reviewer wrote is ``https://arxiv.org/pdf/2404.06209``, and the package's own
+    rule is that ids come from our code. So the regex wins where the two disagree, and the
+    disagreement is recorded rather than resolved silently.
+    """
     name = str(raw.get("raw_name") or "").strip()
     if not name:
         return None
@@ -123,6 +134,18 @@ def _clean_referent(raw: dict, group_seen: dict[int, int]) -> dict | None:
     group = int(group) if isinstance(group, (int, float)) and not isinstance(group, bool) else None
     if group is not None:
         group_seen[group] = group_seen.get(group, 0) + 1
+
+    model_hint = normalize_arxiv(str(raw.get("arxiv_id_hint") or "").strip())
+    ref, how = urls.attribute(name, reviewer_text)
+
+    external_ref = ref.to_dict() if ref is not None else None
+    arxiv_hint = model_hint
+    conflict = ""
+    if ref is not None and ref.kind == "arxiv":
+        if model_hint and model_hint != ref.value:
+            conflict = f"model said {model_hint}, the reviewer's link says {ref.value}"
+        arxiv_hint = ref.value
+
     return {
         "raw_name": name,
         "referent_type": rtype,
@@ -130,7 +153,13 @@ def _clean_referent(raw: dict, group_seen: dict[int, int]) -> dict | None:
         # inventing a seventh type should cost one unscored referent, not a crashed 300-paper run.
         "role": role_for(rtype),
         "invented_type": invented,
-        "arxiv_id_hint": str(raw.get("arxiv_id_hint") or "").strip(),
+        "arxiv_id_hint": arxiv_hint,
+        "external_ref": external_ref,
+        # ``in_name`` > ``reference_marker`` > ``proximity`` > ``model`` > ``none``. Kept so the
+        # audit can show how confident the identity is, and so a bad attribution tier can be
+        # switched off later without re-mining.
+        "id_source": how if ref is not None else ("model" if model_hint else "none"),
+        "id_conflict": conflict,
         "composition_group": group,
     }
 
@@ -182,7 +211,8 @@ def normalize(payload: dict, paper: Paper) -> dict:
         for raw_ref in raw.get("referents") or []:
             if not isinstance(raw_ref, dict):
                 continue
-            ref = _clean_referent(raw_ref, group_seen)
+            ref = _clean_referent(raw_ref, group_seen,
+                                  reviewer.all_fields_text() if reviewer else "")
             if ref is None:
                 dropped["no_name"] += 1
                 continue
@@ -195,8 +225,14 @@ def normalize(payload: dict, paper: Paper) -> dict:
                 target_ids.append(existing)
                 slot = next(t for t in targets if t["target_id"] == existing)
                 slot["source_arguments"].append(argument_id)
-                if not slot["arxiv_id_hint"]:
+                # One work named by three reviewers may be linked by only one of them. Take the
+                # first identifier any of them supplied rather than only the first reviewer's.
+                if not slot["arxiv_id_hint"] and ref["arxiv_id_hint"]:
                     slot["arxiv_id_hint"] = ref["arxiv_id_hint"]
+                    slot["id_source"] = ref["id_source"]
+                if not slot.get("external_ref") and ref.get("external_ref"):
+                    slot["external_ref"] = ref["external_ref"]
+                    slot["id_source"] = ref["id_source"]
                 continue
             target_id = f"G{len(targets) + 1:02d}"
             seen_targets[dedupe_key] = target_id
@@ -236,6 +272,8 @@ def normalize(payload: dict, paper: Paper) -> dict:
             # A composition group with one member is "just X plus Y" missing its Y. Conjunctive
             # scoring would then silently become single-target scoring, so it is surfaced.
             "singleton_composition_groups": sorted(g for g, n in group_seen.items() if n < 2),
+            "id_sources": _id_sources(targets),
+            "id_conflicts": [t["raw_name"] for t in targets if t.get("id_conflict")],
         },
         "mine_version": MINE_VERSION,
         "prompt_version": PROMPT_VERSIONS["mine"],
@@ -244,6 +282,14 @@ def normalize(payload: dict, paper: Paper) -> dict:
 
 def _name_key(name: str) -> str:
     return "".join(ch for ch in str(name).lower() if ch.isalnum())
+
+
+def _id_sources(targets) -> dict:
+    """How each target got its identifier. A drop in the strong tiers is a regression signal."""
+    counts: dict[str, int] = {}
+    for target in targets:
+        counts[target.get("id_source", "none")] = counts.get(target.get("id_source", "none"), 0) + 1
+    return dict(sorted(counts.items()))
 
 
 def mine_paper(paper: Paper, vendor: Any, *, ledger: CallLedger | None = None) -> dict:

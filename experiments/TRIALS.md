@@ -66,6 +66,28 @@ targets, and 505 trips the `multiple_golds_named_in_body` revision flag — its 
 camera-ready that added FineFilter/SCMRAG/SIM-RAG in response to the very reviewers who form the
 answer key.
 
+**Second pass — reviewer links were being thrown away.** Reading the gold set by hand afterwards:
+paper 585's committee wrote twelve URLs and the miner recovered eight, because `MINE_TOOL` asks a
+*model* for "the arXiv id ONLY if the reviewer wrote one" and a URL is not literally that. Worse,
+`resolve._strip_citation_furniture` deleted URLs before searching, so a link that did survive into
+a name was discarded rather than parsed.
+*Fix:* `core/urls.py` extracts five identifier kinds by regex and `core/lookup.py` cashes each in
+against its issuing authority — all four common kinds have a free keyless resolver, which matters
+because keyless S2 answers nothing. Attribution is tiered and self-recording; `proximity` refuses
+when two ids share its window. OpenReview needed a bespoke path: both API versions answer
+`ChallengeRequiredError` 403 and the forum page serves a browser challenge, so the title comes
+from a web search whose hit must carry the exact forum id in its URL.
+*Caught by reading the output again:* the first version put `markdown_link` after `proximity`, and
+585's `[Oren et al. 2023](…KS8mIvetg2)` and `[Mirzadeh et al. 2024](…AjXkRZIvjB)` sit one sentence
+apart — both URLs landed in the proximity window, that tier correctly refused, and an explicit
+binding was lost. Reordering recovered both. Also `goldset.build_record` was dropping
+`external_ref` from the stored record, so the most auditable fact about a target never reached the
+file a human overrides from.
+*Result:* names resolved **29% → 38%**, papers admitted **4 → 6**, and paper 585 went from 6 of 9
+targets resolved to **9 of 9**. `MINE_VERSION`→`mine.v2`, `RESOLVE_VERSION`→`resolve.v2`,
+`RESOLUTION_METHODS` gained `url_id_verified`, and `FROZEN.py` was re-pinned deliberately — the
+frozen test failed first, which is the guard working.
+
 **The honest headline: `recall_absent_at_20` = 0.00.** The system found none of the reviewer-named
 works — below even the 8% citation-only baseline this package exists to beat. With one scoreable
 dev paper, an arXiv-only pool and an untuned policy, that is the expected starting point rather

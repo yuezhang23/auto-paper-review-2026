@@ -157,6 +157,11 @@ RESOLUTION_STATUS: tuple[str, ...] = ("resolved", "ambiguous", "conflict", "unre
 #: Search finds the candidate; the matcher confirms it.
 RESOLUTION_METHODS: tuple[str, ...] = (
     "human_override",
+    # An identifier the reviewer *linked*, extracted by regex from their own text and cashed in
+    # against the issuing authority (arXiv, doi.org, the ACL Anthology). Above
+    # ``arxiv_id_verified`` because that one is an id the *model* said the reviewer wrote, and a
+    # link parsed out of the literal text is strictly more trustworthy than a model's report of it.
+    "url_id_verified",
     "arxiv_id_verified",
     "title_search",
     "name_search_verified",
@@ -177,6 +182,10 @@ UNRESOLVED_REASONS: tuple[str, ...] = (
     "id_title_conflict",
     "network_unavailable",
     "not_attempted",
+    #: A linked identifier was found and the issuing authority did not recognize it — a typo in
+    #: the reviewer's URL, a withdrawn record, or (for OpenReview) no search hit carrying the
+    #: exact forum id. Distinct from ``no_search_hit``, which means we never had an id to try.
+    "id_not_found",
 )
 
 # ── the mining tool schema ────────────────────────────────────────────────────────

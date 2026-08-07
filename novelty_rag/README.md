@@ -133,8 +133,45 @@ every run records which backend it used. It is **not an equal** — it indexes o
 matches words rather than a citation graph — but a weak pool is a measurable baseline and an
 empty one is nothing.
 
-The resolver in `bench/resolve.py` deliberately has **no** fallback. There, arXiv genuinely is not
-a substitute (`ti:"FineFilter"` returns nothing, `all:"SIM-RAG"` returns unrelated work), and a
-wrong resolution corrupts the oracle permanently — so a name that cannot be resolved is recorded
-as unresolved and the paper is dropped. Keyless, that costs about **two thirds of the gold set**:
-the smoke run resolved 14 of 47 names.
+The resolver in `bench/resolve.py` deliberately has **no** search fallback. There, arXiv genuinely
+is not a substitute (`ti:"FineFilter"` returns nothing, `all:"SIM-RAG"` returns unrelated work),
+and a wrong resolution corrupts the oracle permanently — so a name that cannot be resolved is
+recorded as unresolved and the paper is dropped.
+
+## Links are the strongest signal in the corpus, so they are read by regex
+
+Reviewers cite by link constantly — paper 585's committee wrote twelve URLs. A link needs no
+search, no fuzzy title match and no judgement, so `core/urls.py` extracts five identifier kinds
+(`arxiv`, `doi`, `acl`, `openreview`, `corpus`) from the reviewer's literal text and
+`core/lookup.py` cashes each one in against its issuing authority. **All four common kinds have a
+free keyless resolver** — arXiv's own API, `doi.org` content negotiation, the ACL Anthology's
+`.bib` — which matters precisely because keyless Semantic Scholar answers nothing.
+
+The model is *also* asked for an `arxiv_id_hint` and it half-works: it recovered 8 of 585's 12
+links, because "the arXiv id ONLY if the reviewer wrote one" is ambiguous when what they wrote is
+`https://arxiv.org/pdf/2404.06209`. Where regex and model disagree the regex wins and the conflict
+is recorded — the package's rule is that ids come from our code.
+
+Attributing a link to the right name is the part that can go wrong invisibly, so it is tiered and
+each tier records itself:
+
+| tier | example | why it is safe |
+| --- | --- | --- |
+| `in_name` | the model returned the URL inside the name | nothing to attribute |
+| `markdown_link` | `[Oren et al. 2023](https://openreview.net/pdf?id=KS8mIvetg2)` | the binding is explicit |
+| `reference_marker` | `[1] …` in the prose, `[1] … (url)` in the reference list | exact |
+| `proximity` | one — and only one — id within 240 chars after the name | refuses when ambiguous |
+
+`markdown_link` has to outrank `proximity`: OpenReview renders reviews as markdown, and two linked
+works one sentence apart put both URLs inside the proximity window, where that tier correctly
+refuses and loses a citation that was never ambiguous.
+
+**OpenReview needed its own path.** `api.openreview.net` and `api2.openreview.net` both answer
+`ChallengeRequiredError` 403 — authenticated or not — and the forum page serves a browser
+challenge. So the title comes from a web search restricted to `openreview.net`, and a hit counts
+only when **its URL carries the exact forum id**; that recovered title is then pushed back through
+title search to upgrade it to a real arXiv/DOI identity. Search discovers, the identifier verifies
+— the same division of labour as the rest of the resolver.
+
+Measured on the 8-paper smoke corpus, adding this: **29% → 38% of names resolved, 4 → 6 papers
+admitted**, and paper 585 went from 6 of 9 targets resolved to **9 of 9**.
