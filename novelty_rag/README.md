@@ -120,18 +120,41 @@ The cost model is what makes long runs possible. Retuning a fusion weight, `fusi
 output. Changing one channel's query count re-spends that one channel. Measured on the smoke run:
 iteration 1 cost 10 calls, iterations 2 and 3 cost **0**.
 
-## Prerequisite
+## Search: three backends, and Tavily is the default
 
-A free `SEMANTIC_SCHOLAR_API_KEY`, and it is closer to mandatory than the earlier draft of this
-file suggested. Measured on paper 585 keyless: **24 searches, 24 rate-limited, 6 hard failures, a
-retrieved pool of exactly zero.** The run completed cleanly and produced nothing.
+`--search-backend tavily|s2|arxiv|auto`, or `NOVELTY_SEARCH_BACKEND`. Chosen **once per run and
+held constant** — two iterations on different indexes would make their paired delta a measurement
+of the search engine rather than of the policy — and the backend name is part of the search cache
+key, so one backend is never served out of another's cache.
 
-So `core/search.py` now carries an **arXiv fallback**, on the same terms as this repo's
-MinerU → `pypdf` path: it takes over after three consecutive keyless rate-limits, it is chosen
-once per run and held constant so two iterations are never scored against different indexes, and
-every run records which backend it used. It is **not an equal** — it indexes only arXiv and
-matches words rather than a citation graph — but a weak pool is a measurable baseline and an
-empty one is nothing.
+| | |
+| --- | --- |
+| **`tavily`** | **the default.** Web search over paper hosts. This repo already pays for the key and Module 3 already retrieves this way. |
+| `s2` | the best *paper* index — a citation graph, and top-1 on the hard acronym cases. Needs `SEMANTIC_SCHOLAR_API_KEY`; **keyless it does not work.** |
+| `arxiv` | last resort. arXiv only, word matching. |
+
+Keyless S2 measured on paper 585: **24 searches, 24 rate-limited, 6 hard failures, a pool of exactly
+zero.** The run completed cleanly and produced nothing. A free S2 key is still worth having — it is
+the better index, and `bench/resolve.py` needs it for bare acronyms — but the default moved to
+Tavily because a backend you can reach beats a better one you cannot.
+
+**Tavily needs a second step, and it is not optional.** Tavily answers "which *pages* match this
+text", so `TavilyBackend` keeps its ranking exactly (`fuse()` consumes ranks) and then hands each
+URL to `core/urls.py` → `core/lookup.py` to be cashed in for the authoritative record. Tavily's own
+snippet is **never** used as an abstract: it is a truncated page extract, and the adjudicator quotes
+candidate abstracts as evidence, so a snippet would land mangled text in the graph as if it were the
+paper's own words.
+
+**arXiv's API is the most rate-limited dependency in the package**, and it fails in the worst
+possible shape — a batch is one request, so one 429 returns nothing for every id in it. Two things
+follow, both learned the hard way (see `experiments/TRIALS.md`):
+
+- A failed request is evidence about **nothing** and is never cached. It once was, and a poisoned
+  run wrote 47 known-good papers into the metadata cache as permanent misses that no later run
+  would retry.
+- `lookup.by_arxiv_via_doi` resolves an arXiv id through its DataCite DOI (`10.48550/arXiv.<id>`)
+  when arXiv itself refuses. Same metadata, same authority, a far more generous front door —
+  measured on the 585 run, arXiv failed all 6 batches and this recovered **58 of 79** records.
 
 The resolver in `bench/resolve.py` deliberately has **no** search fallback. There, arXiv genuinely
 is not a substitute (`ti:"FineFilter"` returns nothing, `all:"SIM-RAG"` returns unrelated work),

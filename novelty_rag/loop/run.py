@@ -55,6 +55,10 @@ def parse_args(argv=None) -> argparse.Namespace:
                         help="sweep = a fixed deterministic edit list, free; agent = ask a model")
     parser.add_argument("--policy", type=Path, default=None)
     parser.add_argument("--vendor", default=None)
+    parser.add_argument("--search-backend", choices=list(search_mod.BACKENDS), default="auto",
+                        help="auto = Tavily when TAVILY_API_KEY is set, else Semantic Scholar. "
+                             "Chosen once and held for the whole loop; it is part of the search "
+                             "cache key, so switching does not read the other backend's pool")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--patience", type=int, default=STAGNATION_PATIENCE,
                         help="consecutive discards before the new-channel hatch opens")
@@ -143,8 +147,9 @@ def main(argv=None) -> int:
         print(f"iterations {args.iterations}, proposer {args.proposer}")
         print(f"calls      ≤ {per_paper} × {n} × {args.iterations} = "
               f"{per_paper * n * args.iterations} worst case (cold cache every iteration)")
-        print("           in practice far fewer: fusion-only edits re-spend nothing, and S2 "
-              "search is write-once")
+        print("           in practice far fewer: fusion-only edits re-spend nothing, and search "
+              "is write-once per backend")
+        print(f"search     {args.search_backend}")
         print(f"metric     {HEADLINE_METRIC}, kept iff the paired interval clears zero")
         return 0
 
@@ -153,7 +158,7 @@ def main(argv=None) -> int:
         policy_hash=policy.policy_hash, policy_subhashes=policy.subhashes(),
         params={"iterations": args.iterations, "split": args.split,
                 "proposer": args.proposer, "patience": args.patience,
-                "frozen": FROZEN.describe()},
+                "search_backend": args.search_backend, "frozen": FROZEN.describe()},
         vendors={"system": args.vendor or "$LLM_*"}, run_id=args.run_id,
     )
     led = ledger_mod.Ledger(manifest.path / "ledger.tsv")
@@ -163,7 +168,8 @@ def main(argv=None) -> int:
           f"{args.iterations} iterations, proposer={args.proposer}")
 
     vendor = llm.vendor_for("claims", vendor=args.vendor)
-    service = search_mod.SearchService()
+    service = search_mod.SearchService(prefer=args.search_backend)
+    print(f"[{PREFIX}] search backend {service.backend.name} ({service.reason})")
     incumbent = policy
     incumbent_summary: dict | None = None
     shots: list[Path] = []

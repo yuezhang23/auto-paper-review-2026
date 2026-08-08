@@ -376,9 +376,14 @@ Four invariants worth knowing before editing:
   `absent`.
 - **The accept rule reads an interval, not a point**: keep iff the paired bootstrap `ci_low > 0`.
 
-**A free `SEMANTIC_SCHOLAR_API_KEY` is close to mandatory** — keyless, paper 585 got 24 searches,
-24 rate-limits and a pool of zero. `core/search.py` falls back to arXiv (recorded, held constant per
-run); `bench/resolve.py` deliberately does not, because there a wrong resolution corrupts the oracle.
+**Search defaults to Tavily**, not Semantic Scholar — `--search-backend tavily|s2|arxiv|auto`,
+chosen once per run, held constant, and part of the search cache key. Keyless S2 gave paper 585 24
+searches, 24 rate-limits and a pool of zero, so the default is the backend this repo can actually
+reach. Tavily ranks *pages*, so its hits are cashed in via `core/urls.py` → `core/lookup.py` for
+real metadata; its snippet is never used as an abstract. arXiv's API is the most rate-limited
+dependency here and fails per-batch, so a failed lookup is never cached as a miss and
+`lookup.by_arxiv_via_doi` retries through the DataCite DOI. `bench/resolve.py` still has no search
+fallback, because there a wrong resolution corrupts the oracle.
 
 Details, including how reviewer-written links are mined by regex rather than by the model, are in
 `novelty_rag/README.md`; the first paid run is in `experiments/TRIALS.md`.

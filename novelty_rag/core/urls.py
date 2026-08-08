@@ -14,7 +14,8 @@ last place that was not true.
 Five identifier kinds, chosen by what actually appears in these reviews:
 
 ===============  ====================================================================
-``arxiv``        ``arxiv.org/abs/2410.05229``, ``/pdf/2404.06209v2``, ``arXiv:1903.02380``
+``arxiv``        ``arxiv.org/abs/2410.05229``, ``/pdf/2404.06209v2``, ``/html/2505.03019v1``,
+                 ``arXiv:1903.02380``
 ``doi``          ``doi.org/10.1162/tacl_a_00276``, ``doi:10.…``, a bare ``10.xxxx/…``
 ``acl``          ``aclanthology.org/2023.acl-long.1``
 ``openreview``   ``openreview.net/forum?id=…``, ``/pdf?id=…``
@@ -40,9 +41,13 @@ _ARXIV_NEW = r"\d{4}\.\d{4,5}"
 _ARXIV_OLD = r"[a-z-]+(?:\.[A-Z]{2})?/\d{7}"
 
 _PATTERNS: tuple[tuple[str, re.Pattern[str], int], ...] = (
-    # arXiv, from a URL: abs/, pdf/, or the bare path. Trailing ".pdf" and "vN" are stripped.
+    # arXiv, from a URL. ``html`` is not optional decoration: arXiv now serves an HTML rendering
+    # at ``/html/<id>v1`` and web search overwhelmingly prefers it to the PDF — on a live Tavily
+    # probe, 8 of 10 arxiv.org hits were ``/html/`` and every one of them was being dropped as
+    # unidentifiable. Trailing ".pdf" and "vN" are stripped.
     ("arxiv", re.compile(
-        rf"arxiv\.org/(?:abs|pdf|format)/(?P<id>{_ARXIV_NEW}|{_ARXIV_OLD})(?:v\d+)?(?:\.pdf)?",
+        rf"arxiv\.org/(?:abs|pdf|html|format|ps)/(?P<id>{_ARXIV_NEW}|{_ARXIV_OLD})(?:v\d+)?"
+        rf"(?:\.pdf)?",
         re.IGNORECASE), 100),
     # arXiv, from the "arXiv:2410.05229" form a reviewer types inline.
     ("arxiv", re.compile(rf"arxiv[:\s]\s*(?P<id>{_ARXIV_NEW}|{_ARXIV_OLD})(?:v\d+)?",

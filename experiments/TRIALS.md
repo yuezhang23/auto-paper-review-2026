@@ -96,6 +96,53 @@ zero), which is the accept rule working.
 
 ---
 
+## `novelty_rag` — `tavily-585`, paper 585 only, 3 loop iterations on Tavily
+
+**PASSED on completion at the third attempt, and reading the output caught three bugs that no
+exception would have.** Switching the retrieval backend from Semantic Scholar to Tavily, then one
+paper × three iterations. Total spend: 2 LLM calls plus 6 Tavily searches.
+
+The first run completed cleanly, reported `recall_absent_at_20 = 0.000`, and was **not measuring
+retrieval at all**. Three defects in a row, each hidden by the one in front of it:
+
+**1. `arxiv.org/html/` was not recognized as an arXiv URL.** `core/urls.py` matched
+`abs|pdf|format` but not `html`, and arXiv now serves an HTML rendering that web search
+overwhelmingly prefers to the PDF. Measured on a live probe: **8 of 10 arxiv.org hits were
+`/html/`, and every one was dropped as unidentifiable.** Same 10 URLs after the fix: 2 records → 7.
+This also fixes the gold-set miner, which would have missed any reviewer pasting an `/html/` link.
+
+**2. A batched arXiv lookup that failed was cached as a permanent "this paper does not exist".**
+`by_arxiv` returns `{}` both when arXiv has never heard of an id and when arXiv refused to talk to
+us, and a batch is one HTTP request — so one 429 returned nothing for all ~13 ids in it, and the
+write-once metadata cache recorded every one as a miss. **47 known-good papers were poisoned this
+way**, where no later run would ever retry them. Fix: `by_arxiv_batch` returns `(records, error)`,
+and a failed request is now evidence about nothing and never cached. The 47 were purged by hand.
+
+**3. arXiv's API had rate-limited us out of the run entirely.** Even a single-id lookup answered
+429, minutes apart — `delay_seconds=0.0` and three worker threads had earned a sustained ban. The
+throttle is now 3s and global, but the real fix is a second door: **`by_arxiv_via_doi` resolves an
+arXiv id through its DataCite DOI** (`10.48550/arXiv.<id>`), which is arXiv's own metadata reached
+through a far more generous service. On the final run arXiv failed **all 6** batches and this
+recovered **58 of 79** records. Identifier resolution went 19/90 → **79/79**.
+
+**Quality check.** Hand-read 585's graph: 33 candidates, every one with a real title, date and
+abstract from its issuing authority; the extracted claim is the paper's own IPSH hypothesis with a
+verified quote; the pool is correctly temporally gated. The scorecards render all four panels and
+the accept test correctly shows `Δ +0.000 [+0.000, +0.000] — discarded: interval straddles zero`.
+
+**The honest headline: `recall_absent_at_20` is still 0.000, and the plumbing fixes did not move
+it.** None of the six reviewer-named works is in the pool. What Tavily returns is topically adjacent
+— *Detecting Learning vs Memorization in Deep Neural Networks*, *A Multi-Perspective Analysis of
+Memorization* — while the golds it must find are *GSM-Symbolic*, *Elephants Never Forget*,
+*Data-Copying in Generative Models*. That is a **query** problem, which is exactly what the loop's
+channel sweep exists to find, and **it cannot be measured at n=1**: a paired bootstrap over one
+paper cannot produce an interval that clears zero, so iterations 2 and 3 were structurally
+discarded whatever they did. The 0.000 is a working pipeline with an untuned policy, not a result.
+
+Iterations 2 and 3 cost **0 and 1 calls** — the sub-hash cache decomposition working as designed.
+
+---
+
 ## p01 · 2.2 novelty gate — `gate-smoke`, papers 6 and 585
 
 **FAILED, then passed on the second attempt.** Two problems, one of which no exception would

@@ -27,6 +27,9 @@ FineFilter is closely related.
 @pytest.mark.parametrize("text,kind,value", [
     ("https://arxiv.org/abs/2410.05229", "arxiv", "2410.05229"),
     ("https://arxiv.org/pdf/2404.06209v2", "arxiv", "2404.06209"),
+    # arXiv's HTML rendering, which is what a web search actually returns.
+    ("https://arxiv.org/html/2505.03019v1", "arxiv", "2505.03019"),
+    ("http://arxiv.org/html/2511.04228v1", "arxiv", "2511.04228"),
     ("http://arxiv.org/pdf/2311.04850.pdf", "arxiv", "2311.04850"),
     ("arXiv:1903.02380", "arxiv", "1903.02380"),
     ("arxiv.org/abs/cs/9901002", "arxiv", "cs/9901002"),

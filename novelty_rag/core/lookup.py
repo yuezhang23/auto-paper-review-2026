@@ -10,7 +10,8 @@ resolver:
 ``doi``          ``doi.org`` content negotiation, ``Accept: application/citeproc+json``
 ``acl``          ``aclanthology.org/<id>.bib``
 ``corpus``       Semantic Scholar — the one that does need a key
-``openreview``   **nothing.** Their API answers 403 to us; recorded as unresolvable.
+``openreview``   a Tavily search restricted to openreview.net, accepted only when the hit URL
+                 carries the exact forum id. Their own API answers 403 to us — see below.
 ===============  ==========================================================================
 
 All four working paths were probed live before this module was written. That matters because the
@@ -96,22 +97,55 @@ def _get(url: str, accept: str = "") -> bytes | None:
 
 # ── one resolver per identifier kind ──────────────────────────────────────────────
 
+#: arXiv's API asks for ~3s between requests and answers 429 to everything for a while once you
+#: ignore that. Measured the hard way: with ``delay_seconds=0.0`` and three worker threads, a
+#: single-id lookup was still being refused minutes later — and because a batch is one request,
+#: each 429 silently cost *every* candidate in it. This is the politeness that keeps the pool full.
+ARXIV_MIN_INTERVAL = 3.0
+_ARXIV_LOCK = threading.Lock()
+_ARXIV_LAST = 0.0
+
+
+def _throttle_arxiv() -> None:
+    global _ARXIV_LAST
+    with _ARXIV_LOCK:
+        wait = ARXIV_MIN_INTERVAL - (time.monotonic() - _ARXIV_LAST)
+        if wait > 0:
+            time.sleep(wait)
+        _ARXIV_LAST = time.monotonic()
+
+
 def by_arxiv(arxiv_ids: Sequence[str]) -> dict[str, dict]:
     """``{id: record}`` from arXiv itself. Free, keyless, and authoritative about arXiv."""
+    return by_arxiv_batch(arxiv_ids)[0]
+
+
+def by_arxiv_batch(arxiv_ids: Sequence[str]) -> tuple[dict[str, dict], str]:
+    """Like :func:`by_arxiv`, but says *why* an id is absent: ``(records, error)``.
+
+    The distinction is not pedantry. A batch is one HTTP request, so one 429 returns nothing for
+    every id in it — and a caller that cannot tell "arXiv has never heard of this id" from "arXiv
+    would not talk to us just then" will cache the transient failure as a permanent fact. That
+    happened: a poisoned run wrote 47 known-good papers into the metadata cache as misses, where
+    no later run would ever retry them. ``error`` is ``""`` only when the request actually
+    answered.
+    """
     wanted = [i for i in dict.fromkeys(arxiv_ids) if i]
     if not wanted:
-        return {}
+        return {}, ""
     try:
         import arxiv
     except ImportError:  # pragma: no cover
-        return {}
+        return {}, "arxiv package not installed"
     STATS.attempts += len(wanted)
+    _throttle_arxiv()
     try:
-        results = list(arxiv.Client(page_size=min(len(wanted), 50), delay_seconds=0.0,
-                                    num_retries=2).results(arxiv.Search(id_list=list(wanted))))
-    except Exception:  # noqa: BLE001
+        results = list(arxiv.Client(page_size=min(len(wanted), 50),
+                                    delay_seconds=ARXIV_MIN_INTERVAL,
+                                    num_retries=3).results(arxiv.Search(id_list=list(wanted))))
+    except Exception as exc:  # noqa: BLE001
         STATS.note("failures")
-        return {}
+        return {}, f"{type(exc).__name__}: {exc}"[:200]
 
     out: dict[str, dict] = {}
     for result in results:
@@ -134,7 +168,36 @@ def by_arxiv(arxiv_ids: Sequence[str]) -> dict[str, dict]:
     for missing in set(wanted) - set(out):
         STATS.note("misses")
         _ = missing
-    return out
+    return out, ""
+
+
+#: Every arXiv submission from 2022 on carries a DataCite DOI of exactly this shape. It is minted
+#: by arXiv itself, so it is the *same* authority — just reached through a different door.
+ARXIV_DOI_PREFIX = "10.48550/arXiv."
+
+
+def by_arxiv_via_doi(arxiv_id: str) -> dict | None:
+    """One arXiv id, resolved through ``doi.org`` instead of arXiv's own API.
+
+    This exists because arXiv's API is the single most rate-limited dependency in the package —
+    once it starts answering 429 it keeps doing so for a long while, and because a batch is one
+    request, that empties the whole candidate pool. Measured mid-run: 6 of 6 batched lookups
+    failed, while this path answered every one of them with a full abstract.
+
+    Not a downgrade. The record is arXiv's own metadata either way; ``doi.org`` content negotiation
+    is simply a far more generous front door. Old-style ids (``cs.CL/0123456``) predate the DOI
+    programme and return ``None`` here — for those, arXiv's API is the only authority.
+    """
+    bare = re.sub(r"v\d+$", "", (arxiv_id or "").strip())
+    if not bare or "/" in bare:
+        return None
+    record = by_doi(f"{ARXIV_DOI_PREFIX}{bare}")
+    if not record:
+        return None
+    # Present it as the arXiv paper it is, so `canonicalize` picks the arXiv identity and this
+    # record dedupes against one fetched the other way.
+    record.setdefault("externalIds", {})["ArXiv"] = bare
+    return record
 
 
 def by_doi(doi: str) -> dict | None:

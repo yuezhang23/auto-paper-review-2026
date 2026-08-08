@@ -195,6 +195,8 @@ def parse_args(argv=None) -> argparse.Namespace:
                         help="which half of the admitted papers to run (default dev)")
     parser.add_argument("--policy", type=Path, default=None)
     parser.add_argument("--vendor", default=None)
+    parser.add_argument("--search-backend", choices=list(search_mod.BACKENDS), default="auto",
+                        help="auto = Tavily when TAVILY_API_KEY is set, else Semantic Scholar")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--force", action="store_true")
@@ -248,7 +250,8 @@ def main(argv=None) -> int:
     )
     print(f"[{PREFIX}] run {manifest.run_id} → {manifest.path}")
 
-    service = search_mod.SearchService()
+    service = search_mod.SearchService(prefer=args.search_backend)
+    print(f"[{PREFIX}] search backend {service.backend.name} ({service.reason})")
     runs = run_corpus(corpus, policy, vendor=vendor, workers=args.workers, force=args.force,
                       service=service)
     graphs = [r["graph"] for r in runs.values() if "graph" in r]
