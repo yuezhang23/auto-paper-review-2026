@@ -3,7 +3,8 @@
 Three separations hold this design together, and every one of them is the kind that decays
 silently under ordinary maintenance:
 
-1. The package does not import ``experiments.*``.
+1. Nothing here imports ``experiments.*`` — **including the tests**. This package depends on
+   ``review_pipeline`` and nothing else first-party, so it can be lifted out of this repo whole.
 2. ``bench/`` does not import the thing it measures.
 3. ``bench/`` does not read the paper corpus's answer key by accident.
 
@@ -57,15 +58,57 @@ def test_the_package_never_imports_the_experiments_layer():
     assert not {k: v for k, v in offenders.items() if v}
 
 
-def test_the_tests_may_import_experiments_even_though_the_package_may_not():
-    """This asymmetry is the solution, not an oversight.
+def test_not_even_the_tests_import_the_experiments_layer():
+    """The stronger boundary: this package is **standalone**, test suite included.
 
-    It is what lets the vendored adjudication contract be diffed against its upstream source
-    without the shipped code taking the dependency.
+    An earlier version deliberately let the tests reach across, so the vendored adjudication
+    contract could be diffed against its upstream. That was a real dependency wearing a permission
+    slip — ``pytest novelty_rag/tests`` did not pass without ``experiments/`` on the path, so the
+    package could not be lifted out of this repo, and the two trees could not be released or
+    reviewed apart.
+
+    The drift check survives without the coupling: it names the upstream module as a *string* and
+    ``pytest.importorskip`` skips when it is absent (see
+    ``test_the_vendored_contract_has_not_drifted_from_its_source``). Optional neighbour, not
+    dependency — the guard still fires here, and nothing breaks anywhere else.
     """
-    import experiments.common.corpus as upstream  # noqa: F401  (importable from the test side)
+    offenders = {
+        str(p.relative_to(PACKAGE_DIR)): sorted(_imported_roots(p) & {"experiments"})
+        for p in _modules(include_tests=True)
+    }
+    assert not {k: v for k, v in offenders.items() if v}
 
-    assert "experiments" not in set().union(*(_imported_roots(p) for p in _modules()))
+
+def test_the_neighbouring_experiments_tree_does_not_import_this_package_either():
+    """Independence has to hold in *both* directions, or the trees still cannot move apart.
+
+    Checked from this side on purpose. The guard belongs to whichever package claims to be
+    separable, and putting it in ``experiments/tests/`` would have made ``experiments/`` mention
+    ``novelty_rag`` — creating the very reference it is asserting the absence of. Skips when the
+    neighbour is not there, so this stays a statement about us and not a dependency on them.
+    """
+    neighbour = PACKAGE_DIR.parent / "experiments"
+    if not neighbour.is_dir():
+        pytest.skip("no neighbouring experiments/ tree to check")
+    offenders = {
+        str(p.relative_to(neighbour)): sorted(_imported_roots(p) & {"novelty_rag"})
+        for p in sorted(neighbour.rglob("*.py"))
+        if "__pycache__" not in p.parts
+    }
+    assert not {k: v for k, v in offenders.items() if v}
+
+
+def test_the_only_first_party_dependency_is_review_pipeline():
+    """Pin the dependency *surface*, not just the one forbidden name.
+
+    Enumerating what may be depended on catches a new sibling package the day it appears, where a
+    denylist of ``{"experiments"}`` only ever catches yesterday's mistake.
+    """
+    first_party = {"novelty_rag", "review_pipeline", "experiments", "dashboard"}
+    used: set[str] = set()
+    for path in _modules(include_tests=True):
+        used |= _imported_roots(path) & first_party
+    assert used <= {"novelty_rag", "review_pipeline"}, f"unexpected first-party imports: {used}"
 
 
 def _bench_modules() -> list[Path]:

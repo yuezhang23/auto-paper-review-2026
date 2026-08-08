@@ -366,9 +366,11 @@ proving `bench/` never imports `system`.
 
 Four invariants worth knowing before editing:
 
-- **May import `review_pipeline.*`, never `experiments.*`** — AST-enforced. The *tests* may, which
-  is how the vendored p01_e2 contract is diffed against its source without the shipped code taking
-  the dependency.
+- **Standalone except for `review_pipeline`.** No `experiments.*` import anywhere, **tests
+  included** — AST-enforced in both directions, so the two trees can move apart. The vendored
+  p01_e2 contract is still diffed against its source, but by naming it as a string and
+  `importorskip`-ing it: an optional neighbour, not a dependency. It keeps its own
+  `novelty_rag/TRIALS.md` for the same reason.
 - **The gold set never reaches the system.** It reads only `goldset/public.json`, and every prompt
   is scanned for gold needles; a hit **quarantines the paper** rather than flagging it.
 - **The headline is `recall_absent_at_20`** — a macro mean over papers, restricted to gold works the
@@ -386,7 +388,7 @@ dependency here and fails per-batch, so a failed lookup is never cached as a mis
 fallback, because there a wrong resolution corrupts the oracle.
 
 Details, including how reviewer-written links are mined by regex rather than by the model, are in
-`novelty_rag/README.md`; the first paid run is in `experiments/TRIALS.md`.
+`novelty_rag/README.md`; its paid runs are logged in `novelty_rag/TRIALS.md`.
 
 ## Committing
 

@@ -86,9 +86,18 @@ def test_load_raises_rather_than_repairing_an_invalid_policy(tmp_path, base_poli
 # ── the vendored contract ─────────────────────────────────────────────────────────
 
 def test_the_vendored_contract_has_not_drifted_from_its_source():
-    """The tests may cross the boundary the package may not — that asymmetry is the design."""
-    from experiments.p01_e2_novelty_gate import gate as upstream_gate
-    from experiments.p01_e2_novelty_gate import schemas as upstream_schemas
+    """Diff the vendored contract against its upstream — **when that upstream is present**.
+
+    ``experiments/`` is an optional neighbour, not a dependency. It is reached by name at runtime
+    and this test *skips* when it is absent, so ``novelty_rag/`` can be lifted out of this repo and
+    its suite still passes in full. Inside this repo the guard still fires, which is the point: the
+    contract was generated mechanically from p01_e2 and silent drift would make it a fork.
+    """
+    upstream_gate = pytest.importorskip(
+        "experiments.p01_e2_novelty_gate.gate",
+        reason="experiments/ is an optional neighbour; nothing here depends on it",
+    )
+    upstream_schemas = pytest.importorskip("experiments.p01_e2_novelty_gate.schemas")
 
     assert contract.CLAIMS_SYSTEM == upstream_gate.CLAIMS_SYSTEM
     assert contract.ADJUDICATE_SYSTEM == upstream_gate.ADJUDICATE_SYSTEM

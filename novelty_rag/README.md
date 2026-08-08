@@ -30,10 +30,15 @@ Freezing the evaluator is not tidiness. Quoting autoresearch's own `program.md`,
 
 ## Three boundaries that are load-bearing
 
-1. **This package may import `review_pipeline.*`; it must not import `experiments.*`.** An AST
-   scan enforces it (`tests/test_boundaries.py`). The tests themselves *may* — that asymmetry is
-   what lets the vendored adjudication contract be diffed against its upstream source without the
-   shipped code taking the dependency.
+1. **This package depends on `review_pipeline` and nothing else first-party — `experiments/` least
+   of all, in either direction.** An AST scan enforces it (`tests/test_boundaries.py`), over the
+   **tests too**, so `novelty_rag/` can be lifted out of this repo whole and its suite still
+   passes: verified at 296 passed / 1 skipped with `experiments/` off the path. The one skip is the
+   check that diffs the vendored adjudication contract against its p01_e2 source — it names that
+   module as a *string* and `pytest.importorskip`s it, so upstream is an **optional neighbour, not
+   a dependency**: the guard still fires inside this repo and nothing breaks outside it. A third
+   test scans the neighbouring tree to confirm it does not import *us* either, run from this side
+   precisely so `experiments/` never has to mention `novelty_rag`.
 2. **`bench/` never imports the system it measures.** Otherwise the metric becomes a function of
    the thing being optimized, and a policy could influence its own score without anyone touching
    `bench/`.
@@ -147,7 +152,7 @@ paper's own words.
 
 **arXiv's API is the most rate-limited dependency in the package**, and it fails in the worst
 possible shape — a batch is one request, so one 429 returns nothing for every id in it. Two things
-follow, both learned the hard way (see `experiments/TRIALS.md`):
+follow, both learned the hard way (see `novelty_rag/TRIALS.md`):
 
 - A failed request is evidence about **nothing** and is never cached. It once was, and a poisoned
   run wrote 47 known-good papers into the metadata cache as permanent misses that no later run

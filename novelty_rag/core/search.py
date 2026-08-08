@@ -15,7 +15,7 @@ Three backends, and the choice is a trade-off rather than a ranking:
 
 Keyless S2, measured on paper 585: 24 searches, 24 rate-limited, 6 outright failures, and a pool
 of exactly zero candidates. The system completed cleanly and produced nothing — the failure mode
-``experiments/TRIALS.md`` warns about, where the run is green and the output is useless. That is
+``novelty_rag/TRIALS.md`` warns about, where the run is green and the output is useless. That is
 why the default is Tavily: a backend you can reach beats a better one you cannot.
 
 Fallback follows this repo's MinerU → ``pypdf`` pattern — it takes over when the preferred backend
