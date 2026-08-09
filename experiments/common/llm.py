@@ -70,7 +70,7 @@ def call_tool_json(
     **chat_kwargs: Any,
 ) -> dict:
     """One structured LLM turn, retried on unparseable output. Raises on final failure."""
-    from review_pipeline.infra.clients import get_tool_call
+    from paperlib.clients import get_tool_call
 
     last: Exception | None = None
     for attempt in range(1, max(1, retries) + 1):

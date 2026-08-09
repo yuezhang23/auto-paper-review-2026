@@ -235,7 +235,7 @@ def test_fusion_order_is_total_so_a_rerun_reproduces_it(base_policy):
 
 def test_work_published_after_the_cutoff_is_dropped_from_the_pool():
     """A system returning later work spends slots on candidates it cannot be credited for."""
-    from review_pipeline.modules.shared import cutoff as cutoff_mod
+    from paperlib import cutoff as cutoff_mod
 
     cut = cutoff_mod.resolve_cutoff(reference_arxiv_ids=["2301.00001"] * 10, venue="ICLR")
     keep, later = retrieve._apply_cutoff(

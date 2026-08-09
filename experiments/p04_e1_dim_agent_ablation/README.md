@@ -1,4 +1,4 @@
-# p04 · e1 — Stage 9b scoring ablation
+# p04 · e1 — scoring ablation
 
 Does scoring a paper with **one agent per dimension, each shown a tailored slice of the
 paper**, produce different scores than **one shared context answering all seven at once** —

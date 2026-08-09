@@ -1,7 +1,7 @@
 """Run the system over a corpus: claims → retrieve → adjudicate → graph.
 
     python -m novelty_rag.system.run --dry-run                 # 0 calls, prices the run
-    python -m novelty_rag.system.run --split dev --papers-dir review_pipeline/data/samples
+    python -m novelty_rag.system.run --split dev --papers-dir data/samples
 
 **What the system is allowed to know** is exactly ``goldset/public.json`` — stem, title, whether
 markdown exists, split — plus the paper's own markdown. It never opens a gold record, and the
@@ -63,9 +63,9 @@ def run_paper(paper: Paper, policy, *, vendor, service=None,
               on_prompt: Callable[[str, str, str], Any] | None = None,
               force: bool = False) -> dict:
     """One paper, end to end. Returns the graph plus the artifacts behind it."""
-    from review_pipeline.modules.literature import references as refs
-    from review_pipeline.modules.sections import extract_sections
-    from review_pipeline.modules.shared import cutoff as cutoff_mod
+    from paperlib import references as refs
+    from paperlib.sections import extract_sections
+    from paperlib import cutoff as cutoff_mod
 
     paper_md = paper.markdown()
     structure = extract_sections(paper_md)

@@ -103,10 +103,10 @@ def _verify_quote(quote: str, reviewer: Reviewer | None) -> tuple[bool, tuple[in
 
     ``textmatch.locate`` is the repo's shared primitive — it normalizes whitespace and OCR
     hyphenation but not wording, so a paraphrase still fails while a reflowed line still passes.
-    Imported lazily: ``review_pipeline.infra.config`` loads a tokenizer at import time and this
+    Imported lazily: ``paperlib.config`` loads a tokenizer at import time and this
     module must stay free to import.
     """
-    from review_pipeline.modules.shared import textmatch
+    from paperlib import textmatch
 
     if reviewer is None or not (quote or "").strip():
         return False, None

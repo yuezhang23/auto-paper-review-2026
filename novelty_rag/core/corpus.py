@@ -28,11 +28,11 @@ from typing import Iterator, Sequence
 
 from novelty_rag.core import ROOT
 
-METADATA_PATH = ROOT / "review_pipeline" / "data" / "metadata_300.json"
+METADATA_PATH = ROOT / "data" / "metadata_300.json"
 
 #: Papers whose markdown we have today. Not a default — a default pointing here would quietly
 #: cap the corpus at 8. Callers pass ``--papers-dir`` explicitly.
-SAMPLES_DIR = ROOT / "review_pipeline" / "data" / "samples"
+SAMPLES_DIR = ROOT / "data" / "samples"
 
 # ── the scales, as they actually are in this corpus ───────────────────────────────
 #
@@ -333,7 +333,7 @@ def load_corpus(
 def add_corpus_args(parser: argparse.ArgumentParser) -> None:
     g = parser.add_argument_group("corpus")
     g.add_argument("--metadata", type=Path, default=METADATA_PATH,
-                   help="metadata_300.json (default: review_pipeline/data/)")
+                   help="metadata_300.json (default: data/)")
     g.add_argument("--papers-dir", type=Path, default=None,
                    help="directory of <stem>.md paper markdown (recursive)")
     g.add_argument("--ids", nargs="+", default=None, metavar="STEM",

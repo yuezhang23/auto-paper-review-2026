@@ -1,17 +1,17 @@
-# Dimension scoring agents — the control plane for Stage 9b's `agents` backend
+# Dimension scoring agents — the control plane for the `agents` scoring backend
 
 One file per quality dimension. Each file **fully determines** how that dimension is
 scored: which model runs it, what context it is shown, which tools it may use, which hooks
 police those tools, and which skills carry its rules. The Python side
-(`review_pipeline/modules/understanding/agent_scorer.py`) is a dispatcher — it reads these
+(`paperlib/scoring/agent_scorer.py`) is a dispatcher — it reads these
 files and runs one Claude Agent SDK agent per requested dimension, concurrently. **Changing
 how a dimension is judged is a markdown edit, not a code change.** That is the point: it
 makes the context design an ablation variable rather than a hardcoded prompt.
 
-Stage 9b has two backends. `grounded`
+Dimension scoring has two backends. `grounded`
 (inline in `scorer.py`) is the **default** — all 7 dimensions in one context, one call,
 each citing a verified evidence ledger. `agents` is this one. See
-`review_pipeline/docs/scoring-redesign.md` for the measurement that made `grounded` the
+`docs/scoring-redesign.md` for the measurement that made `grounded` the
 default; this backend exists to be *measured against it*, and to make per-dimension context
 design ablatable.
 
@@ -46,7 +46,7 @@ effort: low                           # low | medium | high | xhigh | max
 context:
   paper_card: true                    # title/abstract + the complete section outline
   ledger: true                        # the shared verified evidence ledger
-  related_work: true                  # Module 4's related-paper summaries
+  related_work: true                  # the related-paper summaries
   sections:
     raw:  [abstract, intro, related, method, unknown]
     omit: []                          # DANGER: silently dropped, see below
@@ -104,7 +104,7 @@ need not be listed: `Skill` (to load the dimension's rules), `TodoWrite`, and th
 Filesystem and shell tools (`Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, …) are
 **always denied**, by the dispatcher and again by the `block_fs` hook. This is not
 tidiness: the ground-truth human reviews live in
-`review_pipeline/data/metadata_300.json`, so a scoring agent that can read the repo can
+`data/metadata_300.json`, so a scoring agent that can read the repo can
 read the answer key.
 
 Granting web access costs real money — web pages are large and the SDK re-bills accumulated

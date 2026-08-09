@@ -200,7 +200,7 @@ def render_paper(payload: dict) -> str:
             f"{pool.get('n_baselines', 0)} are baselines the paper runs against "
             f"({pool.get('n_baselines_found', 0)} of "
             f"{pool.get('n_baselines_sought', 0)} sought were located in the References)",
-            f"{pool.get('n_retrieved', 0)} from Module 3 retrieval, "
+            f"{pool.get('n_retrieved', 0)} from pipeline retrieval, "
             f"{pool.get('n_cited', 0)} from the paper's own citations",
             f"{pool.get('n_excluded_later', 0)} excluded as published after "
             f"{pool.get('cutoff', '?')}",
@@ -209,12 +209,14 @@ def render_paper(payload: dict) -> str:
     ])
 
 
-def write_all(gate: dict[str, dict]) -> list[Path]:
+def write_all(gate: dict[str, dict], out_dir: Path | None = None) -> list[Path]:
+    """Every paper's matrix. ``out_dir`` scopes them to a judge other than the default one —
+    ``ingest.py`` writes a DeepReviewer run's matrices beside, not over, the API judge's."""
     from experiments.common.envelope import write_text_atomic
 
     written = []
     for stem, payload in sorted(gate.items()):
-        path = MATRIX_DIR / f"{stem}.md"
+        path = (out_dir or MATRIX_DIR) / f"{stem}.md"
         write_text_atomic(path, render_paper(payload))
         written.append(path)
     return written

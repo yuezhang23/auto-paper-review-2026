@@ -1,13 +1,13 @@
-"""Parse a Stage-9a review back out of its rendered markdown.
+"""Parse a review back out of its rendered markdown.
 
-The baseline caches only the markdown string for stage ``review`` (``_TEXT_STAGES`` in
-``infra/cache.py``; ``understanding.TargetUnderstandingModule._run_review`` keeps ``[1]`` of
-the ``generate_review`` tuple and discards the dict). Rather than change the baseline, we
-parse the fixed skeleton that ``understanding.format_review_markdown`` emits.
+Review-generating arms cached only the rendered markdown, never the structured dict, so the
+only way back to fields is to parse the fixed ``## Summary`` / ``## Strengths`` / … skeleton
+they emit. The generator that wrote them is gone; this parser stays because the **artifacts**
+remain — ``experiments/results/`` holds review markdown that the dashboard still renders, and
+a reader of an old result should not need a deleted module to make sense of it.
 
-The parser is pinned by a round-trip test: ``parse(format_review_markdown(fixture))`` must
-reproduce the fixture. If the baseline ever changes its headings, that test fails loudly
-instead of the coverage numbers silently degrading.
+Returns ``None`` rather than a half-filled record when the skeleton is not recognizable, so a
+caller can tell "not a review" from "an empty review".
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from typing import Any, TypedDict
 
 
 class ILCRReviewLike(TypedDict, total=False):
-    """Mirrors ``review_pipeline.modules.understanding.summarize_and_review.ILCRReview``."""
+    """The review shape the archived markdown was rendered from."""
     summary: str
     strengths: list[str]
     weaknesses: list[str]
@@ -115,52 +115,3 @@ def parse_review_markdown(md: str) -> ILCRReviewLike | None:
         # format_review_markdown writes "Yes — flagged for ethics committee review" / "No".
         ethics_flag=ethics_txt.startswith("yes"),
     )
-
-
-def render_review_markdown(review: ILCRReviewLike, *, venue: str = "ICLR", year: int = 2026) -> str:
-    """Render through the baseline's own formatter, so every arm looks identical.
-
-    Imported lazily: ``review_pipeline.modules.understanding`` pulls in the API SDKs
-    (``anthropic``, ``claude_agent_sdk``, ``openai``, ``tavily``), which rendering never needs.
-    """
-    from review_pipeline.modules.understanding.summarize_and_review import format_review_markdown
-    return format_review_markdown(review, venue=venue, year=year)
-
-
-def review_text_for_judge(review: ILCRReviewLike) -> str:
-    """The critical content only — what the strict coverage protocol compares.
-
-    Rating/confidence boilerplate is excluded: it carries no concern and would only give
-    the judge surface text to latch onto.
-    """
-    parts: list[str] = []
-    if review.get("summary"):
-        parts.append("Summary:\n" + review["summary"].strip())
-    for key, title in (("weaknesses", "Weaknesses"), ("questions", "Questions")):
-        items = review.get(key) or []
-        if items:
-            body = "\n".join(f"- {i}" for i in items)
-            parts.append(f"{title}:\n{body}")
-    lim = (review.get("limitations_and_societal_impact") or "").strip()
-    if lim:
-        parts.append("Limitations and Societal Impact:\n" + lim)
-    return "\n\n".join(parts)
-
-
-def ai_concern_items(review: ILCRReviewLike) -> list[tuple[str, str]]:
-    """``[("A1", text), ...]`` — the AI's own concerns, for the reverse-direction judge."""
-    items: list[tuple[str, str]] = []
-    for text in (review.get("weaknesses") or []):
-        items.append((f"A{len(items) + 1}", text))
-    for text in (review.get("questions") or []):
-        items.append((f"A{len(items) + 1}", text))
-    return items
-
-
-def review_full_text(review: ILCRReviewLike) -> str:
-    """Everything except the scores — used for ROUGE/semantic similarity against humans."""
-    parts = [review.get("summary", "")]
-    for key in ("strengths", "weaknesses", "questions"):
-        parts.extend(review.get(key) or [])
-    parts.append(review.get("limitations_and_societal_impact", ""))
-    return "\n".join(p.strip() for p in parts if p and str(p).strip())

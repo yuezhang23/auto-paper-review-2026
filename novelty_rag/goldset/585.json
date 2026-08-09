@@ -1,0 +1,553 @@
+{
+  "stem": "585",
+  "paper_id": "vkTl53bXMs",
+  "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
+  "decision": "Reject",
+  "accepted": false,
+  "average_rating": 2.0,
+  "n_reviewers": 4,
+  "n_objecting": 3,
+  "n_praising": 0,
+  "stratum": "NEG_CONTRIBUTING",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 3,
+    "n_non_objecting": 1,
+    "mean_rating_objecting": 2.0,
+    "mean_rating_non_objecting": 2.0,
+    "gap": 0.0,
+    "rating_step": 2.0,
+    "tier": "contributing"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "2IglcnjDgp",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The idea of using perturbations to detect memorization has been explored in the literature: While the authors present the input perturbation sensitivity hypothesis as a main contribution, this idea is not new to the community, especially in the area of detecting dataset contamination. For example, [Oren et al. 2023](https://openreview.net/pdf?id=KS8mIvetg2) proposed a permutation test that not only detects dataset contamination, but statistically quantify the uncertainty. Similarly, [Mirzadeh et al. 2024](https://openreview.net/forum?id=AjXkRZIvjB) perturbed the GSM-8K to distinguish memorization from reasoning.",
+      "quote_verified": true,
+      "quote_offsets": [
+        810,
+        1431
+      ],
+      "explanation": "The reviewer argues that using perturbations to detect memorization/contamination is not a new idea, citing two prior works that have explored it.",
+      "target_ids": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "b4qP0MRGCL",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "I think the idea itself is not novel or new. Similar ideas have existed for a while (See [1] and [2] where similar ideas are used). The connection being used by the authors is that memorization leads to overfitting to a certain datapoint and hence the model will do much more poorly on nearby datapoints.",
+      "quote_verified": true,
+      "quote_offsets": [
+        861,
+        1165
+      ],
+      "explanation": "The reviewer states the core idea is not novel and cites two prior works that use similar approaches to detect overfitting via nearby data points.",
+      "target_ids": [
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "O0xucWy3F8",
+      "reviewer_label": "R4",
+      "polarity": "neutral_mention",
+      "concern_type": "lack_of_novelty",
+      "quote": "The idea of using input perturbations, while not novel, is good. It is worth studying this approach.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1040,
+        1140
+      ],
+      "explanation": "The reviewer acknowledges the perturbation idea is not novel but still considers it worth studying.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "O0xucWy3F8",
+      "reviewer_label": "R4",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The idea of using input perturbations to identify localized memorization and contamination in LLMs is not really novel. Variants of this idea have been explored in previous works. For example: 'GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models', https://arxiv.org/abs/2410.05229; 'Elephants Never Forget: Memorization and Learning of Tabular Data in Large Language Models', https://arxiv.org/pdf/2404.06209; 'Rethinking Benchmark and Contamination for Language Models with Rephrased Samples', https://arxiv.org/pdf/2311.04850; 'Data-Copying in Generative Models: A Formal Framework', https://arxiv.org/abs/2302.13181",
+      "quote_verified": false,
+      "quote_offsets": null,
+      "explanation": "The reviewer argues the perturbation-based idea is not novel and lists four prior works that have explored variants of it.",
+      "target_ids": [
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ]
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "bq0Tj2Rd1M",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "I suggest a comparison with [1], where memorization is clearly disentangled from generalization (or learning), and the subjectivity of choosing thresholds is avoided.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2220,
+        2386
+      ],
+      "explanation": "The reviewer argues the paper should compare against an existing work that avoids threshold subjectivity and better disentangles memorization from generalization.",
+      "target_ids": [
+        "G09"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "Oren et al. 2023",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": {
+        "kind": "openreview",
+        "value": "KS8mIvetg2",
+        "matched": "openreview.net/pdf?id=KS8mIvetg2"
+      },
+      "id_source": "markdown_link",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "s2:title-ac0c34c0320a36ad",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "Proving Test Set Contamination in Black-Box Language",
+        "published": "",
+        "abstract_head": "by Y Oren \u00b7 Cited by 274 \u2014 We propose a procedure for detecting test set contamination of language models with exact false positive guarantees and without access to pretraining data or",
+        "venue": "OpenReview",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked openreview:KS8mIvetg2",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "Mirzadeh et al. 2024",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": {
+        "kind": "openreview",
+        "value": "AjXkRZIvjB",
+        "matched": "openreview.net/forum?id=AjXkRZIvjB"
+      },
+      "id_source": "markdown_link",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "s2:title-45d7d92a1d225217",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "GSM-Symbolic: Understanding the Limitations of",
+        "published": "",
+        "abstract_head": "by SI Mirzadeh \u00b7 Cited by 1078 \u2014 GSM-Symbolic enables more controllable evaluations, providing key insights and more reliable metrics for measuring the reasoning capabilities of models.",
+        "venue": "OpenReview",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked openreview:AjXkRZIvjB",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "[1] Detecting Overfitting via Adversarial Examples",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "1903.02380",
+      "external_ref": {
+        "kind": "arxiv",
+        "value": "1903.02380",
+        "matched": "arxiv.org/abs/1903.02380"
+      },
+      "id_source": "reference_marker",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:1903.02380",
+        "arxiv_id": "1903.02380",
+        "s2_paper_id": "",
+        "title": "Detecting Overfitting via Adversarial Examples",
+        "published": "2019-03-06",
+        "abstract_head": "The repeated community-wide reuse of test sets in popular benchmark problems raises doubts about the credibility of reported test-error rates. Verifying whether a learned model is overfitted to a test set is challenging as independent test sets drawn from the same data distribution are usually unavailable, while other test sets may introduce a distribution shift. We propose a new hypothesis test that uses only the original test data to detect overfitting. It utilizes a new unbiased error estimate that is based on adversarial examples generated from the test data and importance weighting. Overf",
+        "venue": "Part of: Advances in Neural Information Processing Systems 32 (NIPS 2019) pre-proceedings",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked arxiv:1903.02380",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "[2] Model Validation Using Mutated Training Labels: An Exploratory Study",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "1905.10201",
+      "external_ref": {
+        "kind": "arxiv",
+        "value": "1905.10201",
+        "matched": "arxiv.org/abs/1905.10201"
+      },
+      "id_source": "reference_marker",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:1905.10201",
+        "arxiv_id": "1905.10201",
+        "s2_paper_id": "",
+        "title": "Model Validation Using Mutated Training Labels: An Exploratory Study",
+        "published": "2019-05-24",
+        "abstract_head": "We introduce an exploratory study on Mutation Validation (MV), a model validation method using mutated training labels for supervised learning. MV mutates training data labels, retrains the model against the mutated data, then uses the metamorphic relation that captures the consequent training performance changes to assess model fit. It does not use a validation set or test set. The intuition underpinning MV is that overfitting models tend to fit noise in the training data. We explore 8 different learning algorithms, 18 datasets, and 5 types of hyperparameter tuning tasks. Our results demonstr",
+        "venue": "arXiv",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked arxiv:1905.10201",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2410.05229",
+      "external_ref": null,
+      "id_source": "model",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "arxiv_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2410.05229",
+        "arxiv_id": "2410.05229",
+        "s2_paper_id": "05506581cade1a8ef6372616cec20b81a3d5c366",
+        "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+        "published": "2024-10-07",
+        "abstract_head": "Recent advancements in Large Language Models (LLMs) have sparked interest in their formal reasoning capabilities, particularly in mathematics. The GSM8K benchmark is widely used to assess the mathematical reasoning of models on grade-school-level questions. While the performance of LLMs on GSM8K has significantly improved in recent years, it remains unclear whether their mathematical reasoning capabilities have genuinely advanced, raising questions about the reliability of the reported metrics. To address these concerns, we conduct a large-scale study on several SOTA open and closed models. To",
+        "venue": "International Conference on Learning Representations",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "Elephants Never Forget: Memorization and Learning of Tabular Data in Large Language Models",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2404.06209",
+      "external_ref": null,
+      "id_source": "model",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "arxiv_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2404.06209",
+        "arxiv_id": "2404.06209",
+        "s2_paper_id": "a58112381efffe6f1b43f8b663a5d30a2ff27eef",
+        "title": "Elephants Never Forget: Memorization and Learning of Tabular Data in Large Language Models",
+        "published": "2024-04-09",
+        "abstract_head": "While many have shown how Large Language Models (LLMs) can be applied to a diverse set of tasks, the critical issues of data contamination and memorization are often glossed over. In this work, we address this concern for tabular data. Specifically, we introduce a variety of different techniques to assess whether a language model has seen a tabular dataset during training. This investigation reveals that LLMs have memorized many popular tabular datasets verbatim. We then compare the few-shot learning performance of LLMs on datasets that were seen during training to the performance on datasets ",
+        "venue": "arXiv.org",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2311.04850",
+      "external_ref": null,
+      "id_source": "model",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "arxiv_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2311.04850",
+        "arxiv_id": "2311.04850",
+        "s2_paper_id": "227b5f8206b64858edeef6723b96af14133077e3",
+        "title": "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+        "published": "2023-11-08",
+        "abstract_head": "Large language models are increasingly trained on all the data ever produced by humans. Many have raised concerns about the trustworthiness of public benchmarks due to potential contamination in pre-training or fine-tuning datasets. While most data decontamination efforts apply string matching (e.g., n-gram overlap) to remove benchmark data, we show that these methods are insufficient, and simple variations of test data (e.g., paraphrasing, translation) can easily bypass these decontamination measures. Furthermore, we demonstrate that if such variation of test data is not eliminated, a 13B mod",
+        "venue": "arXiv.org",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G08",
+      "raw_name": "Data-Copying in Generative Models: A Formal Framework",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2302.13181",
+      "external_ref": {
+        "kind": "arxiv",
+        "value": "2302.13181",
+        "matched": "arxiv.org/abs/2302.13181"
+      },
+      "id_source": "proximity",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2302.13181",
+        "arxiv_id": "2302.13181",
+        "s2_paper_id": "",
+        "title": "Data-Copying in Generative Models: A Formal Framework",
+        "published": "2023-02-25",
+        "abstract_head": "There has been some recent interest in detecting and addressing memorization of training data by deep neural networks. A formal framework for memorization in generative models, called \"data-copying,\" was proposed by Meehan et. al. (2020). We build upon their work to show that their framework may fail to detect certain kinds of blatant memorization. Motivated by this and the theory of non-parametric methods, we provide an alternative definition of data-copying that applies more locally. We provide a method to detect data-copying, and provably show that it works with high probability when enough",
+        "venue": "arXiv",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked arxiv:2302.13181",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G09",
+      "raw_name": "[1] Rethinking Memorization Measures in LLMs: Recollection vs. Counterfactual vs. Contextual Memorization",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "title_search",
+        "confidence": "high",
+        "canonical_key": "corpus:281511351",
+        "arxiv_id": "",
+        "s2_paper_id": "fe767810b3c07bdf6f7e08142bbeadfcebb4509e",
+        "title": "Rethinking Memorization Measures in LLMs: Recollection vs. Counterfactual vs. Contextual Memorization",
+        "published": "",
+        "abstract_head": "",
+        "venue": "",
+        "match_ratio": 1.0,
+        "candidates_considered": [
+          {
+            "title": "Rethinking Memorization Measures in LLMs: Recollection vs. Counterfactual vs. Contextual Memorization",
+            "year": null,
+            "paperId": "fe767810b3c07bdf6f7e08142bbeadfcebb4509e"
+          },
+          {
+            "title": "Rethinking Memorization Measures and their Implications in Large Language Models",
+            "year": 2025,
+            "paperId": "a6022035e11fc52c1faeeefbc2efa18c5a89d226"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A05"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [],
+  "matched_control": null,
+  "split": "dev",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "Three of four reviewers (R1, R2, R4) explicitly argued that the core idea of using input perturbations to detect memorization is not novel, collectively citing eight prior works that have explored similar approaches. R4 offered a tempered view that while not novel, the idea is still worth studying. R3 did not challenge novelty directly but requested a comparison with a prior paper that handles threshold subjectivity better.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 5,
+    "n_targets": 9,
+    "quote_verified_rate": 0.8,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "markdown_link": 2,
+      "model": 3,
+      "none": 1,
+      "proximity": 1,
+      "reference_marker": 2
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 6,
+    "n_scoop_targets": 6,
+    "excluded_targets": {
+      "temporal:unknown": 3
+    },
+    "drop_reason": ""
+  }
+}

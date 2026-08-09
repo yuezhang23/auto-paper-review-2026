@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import pytest
 
-from review_pipeline.modules.shared import baselines as B
-from review_pipeline.modules.shared import cutoff as C
-from review_pipeline.modules.shared import titlematch as T
+from paperlib import baselines as B
+from paperlib import cutoff as C
+from paperlib import titlematch as T
 
 
 # ── the cutoff resolver ───────────────────────────────────────────────────────────────

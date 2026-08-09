@@ -2,11 +2,11 @@
 
 This is the single join point for every experiment. The key is always
 ``Path(entry["pdf_name"]).stem`` — a bare integer string like ``"505"`` — matching what
-``review_pipeline/eval/*`` already uses. ``paper_id`` in the metadata is the OpenReview
+``data/metadata_300.json`` keys on. ``paper_id`` in the metadata is the OpenReview
 forum id and is *not* used as a key.
 
 ``--samples-dir`` is the scale knob: it currently points at the 22 papers in
-``review_pipeline/data/samples/``; pointing it at a 300-file directory changes nothing else.
+``data/samples/``; pointing it at a 300-file directory changes nothing else.
 
 Run ``python -m experiments.common.corpus --describe`` for a summary of what is loaded.
 """
@@ -22,12 +22,12 @@ from typing import Iterator, Sequence
 
 from experiments.common import REPO_ROOT
 
-SAMPLES_DIR = REPO_ROOT / "review_pipeline" / "data" / "samples"
-METADATA_PATH = REPO_ROOT / "review_pipeline" / "data" / "metadata_300.json"
-HUMAN_DS_PATH = REPO_ROOT / "review_pipeline" / "data" / "human_ds.json"
+SAMPLES_DIR = REPO_ROOT / "data" / "samples"
+METADATA_PATH = REPO_ROOT / "data" / "metadata_300.json"
+HUMAN_DS_PATH = REPO_ROOT / "data" / "human_ds.json"
 
 # The 7 quality dimensions, duplicated here as a plain literal rather than imported from
-# review_pipeline.infra.tools — importing infra pulls in config.py, which loads a
+# paperlib.tools — importing infra pulls in config.py, which loads a
 # HuggingFace tokenizer at import time. `dimensions()` below cross-checks the two lists
 # whenever the pipeline is available anyway, so drift cannot go unnoticed.
 DIMENSIONS: tuple[str, ...] = (
@@ -268,7 +268,7 @@ def load_corpus(
 
     ``human_dims_overlay`` lets an experiment supply freshly-computed human dimension
     scores (same ``{stem: {dim: {...}}}`` shape) that take precedence over the shipped
-    ``human_ds.json``, without mutating anything under ``review_pipeline/data/``.
+    ``human_ds.json``, without mutating anything under ``data/``.
     """
     samples_dir = Path(samples_dir)
     metadata_path = Path(metadata_path)

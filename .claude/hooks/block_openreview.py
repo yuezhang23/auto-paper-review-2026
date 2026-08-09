@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook — deny any WebSearch/WebFetch that targets OpenReview.
 
-Prevents the dimensional-scoring agents (review_pipeline/scorer.py, driven via the
+Prevents the dimensional-scoring agents (paperlib/scoring/scorer.py, driven via the
 Claude Agent SDK with setting_sources=["project"]) from probing the paper's human peer
 reviews. Registered in .claude/settings.json for the WebSearch|WebFetch matcher.
 

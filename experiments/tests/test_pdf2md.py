@@ -12,7 +12,7 @@ from io import BytesIO
 
 import pytest
 
-from review_pipeline.modules.shared import pdf2md
+from paperlib import pdf2md
 
 
 # ── heading promotion — what makes the local fallback usable at all ───────────────
@@ -42,7 +42,7 @@ def test_the_line_number_gutter_is_dropped():
 
 def test_a_literal_hash_in_the_text_cannot_become_a_heading():
     """A ``#`` that came from the paper's prose is indented so markdown ignores it."""
-    from review_pipeline.modules.sections import extract_sections
+    from paperlib.sections import extract_sections
 
     out = pdf2md.promote_headings("#1 ranked model")
     assert not out.startswith("#")          # the leading space is the guard
@@ -52,7 +52,7 @@ def test_a_literal_hash_in_the_text_cannot_become_a_heading():
 
 def test_promoted_headings_survive_the_module_2_splitter():
     """The contract that matters: promotion has to produce sections, not just ``##``."""
-    from review_pipeline.modules.sections import extract_sections
+    from paperlib.sections import extract_sections
 
     raw = "Paper Title\nAbstract\nWe study X.\n1 Introduction\nBackground.\n2 Related Work\nOthers did Y."
     sections = extract_sections(pdf2md.promote_headings(raw))["sections"]

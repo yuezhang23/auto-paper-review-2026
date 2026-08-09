@@ -3,7 +3,7 @@
 Reviewers write months after submission, and they sometimes name work that postdates the paper
 they are reviewing. Counting such a work as a retrieval target scores the system on returning
 something it is *correctly forbidden* to return — and the pipeline really does forbid it, since
-``review_pipeline/modules/shared/cutoff.py`` gates retrieval on the submission date.
+``paperlib/cutoff.py`` gates retrieval on the submission date.
 
 **Leakage in the oracle is worse than leakage in the pool**, because it is unfalsifiable from
 outside: a system that scored 0 on such a target would look broken rather than correct.
@@ -35,7 +35,7 @@ def resolve_for_paper(*, reference_arxiv_ids: Sequence[str] = (), venue: str = V
     ``published`` would move the cutoff forward and admit work the submission could not have
     known. The bibliography floor plus the venue deadline is the honest pair of bounds here.
     """
-    from review_pipeline.modules.shared import cutoff as cutoff_mod
+    from paperlib import cutoff as cutoff_mod
 
     return cutoff_mod.resolve_cutoff(
         reference_arxiv_ids=list(reference_arxiv_ids),

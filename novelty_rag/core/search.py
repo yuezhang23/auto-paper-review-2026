@@ -5,7 +5,7 @@ Three backends, and the choice is a trade-off rather than a ranking:
 ====================  =========================================================================
 ``tavily``            **the default.** A web search over paper hosts whose hits are then cashed
                       in for authoritative metadata. This repo already pays for a Tavily key and
-                      Module 3 already retrieves this way, so it costs nothing new — and it is
+                      the retired pipeline retrieved this way too, so it costs nothing new — and it is
                       the one backend that reliably answers at all.
 ``semantic_scholar``  The best *paper* index: a citation graph, and top-1 on the hard acronym
                       cases where arXiv returns nothing for ``ti:"FineFilter"`` and unrelated
@@ -165,7 +165,7 @@ def tavily_key() -> str:
     key = (os.environ.get("TAVILY_API_KEY") or "").strip()
     if key:
         return key
-    # `.env` is normally loaded by `review_pipeline.infra.config`, but importing that pulls in a
+    # `.env` is normally loaded by `paperlib.config`, but importing that pulls in a
     # HuggingFace tokenizer — far too much to pay just to answer "is there a key?".
     try:
         from dotenv import load_dotenv

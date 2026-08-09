@@ -1,4 +1,4 @@
-"""Sweep Stage 9b scoring configurations over the corpus and report what differs.
+"""Sweep scoring configurations over the corpus and report what differs.
 
     python -m experiments.p04_e1_dim_agent_ablation.run --dry-run          # 0 API calls
     python -m experiments.p04_e1_dim_agent_ablation.run --limit 2          # look before spending
@@ -34,11 +34,11 @@ from experiments.common.mdfmt import generated_banner, join_sections, md_table, 
 from experiments.p04_e1_dim_agent_ablation import EXPERIMENT, PROMPT_VERSIONS
 from experiments.p04_e1_dim_agent_ablation import arms as A
 from experiments.p04_e1_dim_agent_ablation import metrics as M
-from review_pipeline.infra import clients
-from review_pipeline.infra.tools import DIMENSIONS
-from review_pipeline.modules.sections.sections import extract_sections
-from review_pipeline.modules.shared.utils import load_cached_summaries
-from review_pipeline.modules.understanding import agent_scorer, ledger as ledger_mod, scorer
+from paperlib import clients
+from paperlib.tools import DIMENSIONS
+from paperlib.sections import extract_sections
+from paperlib.utils import load_cached_summaries
+from paperlib.scoring import agent_scorer, ledger as ledger_mod, scorer
 
 LEDGER_DIR = RESULTS_ROOT / EXPERIMENT / "ledger"
 SCORES_DIR = RESULTS_ROOT / EXPERIMENT / "scores"
@@ -119,7 +119,7 @@ def score_cell(
             raise RuntimeError(
                 f"arm {arm.arm_id!r} ablates related work, but no cached summaries exist for "
                 f"paper {paper.stem} — the arm would be a no-op and its delta meaningless. "
-                f"Run Module 4 for this paper first, or drop the arm from the sweep."
+                f"Run the related-work summaries for this paper first, or drop the arm from the sweep."
             )
         scores, judgments, used_ledger, run_info = scorer.score_paper_detailed(
             sections, summaries, vendor,
@@ -297,7 +297,7 @@ def build_report(env: E.RunEnvelope, selected: Sequence[A.ScoringArm],
 
     return join_sections([
         generated_banner(__name__),
-        "# Stage 9b scoring ablation — per-dimension agents vs one shared context\n",
+        "# scoring ablation — per-dimension agents vs one shared context\n",
         "## Arms\n" + definitions,
         "## Cost and groundedness\n" + overview,
         (

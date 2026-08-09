@@ -1,7 +1,7 @@
 """The contamination boundary: the gold set must never reach the system.
 
 The oracle is built from the paper's own peer reviews, which live on disk in
-``review_pipeline/data/metadata_300.json``. A system that reads them scores perfectly and means
+``data/metadata_300.json``. A system that reads them scores perfectly and means
 nothing. Three things could leak: a reviewer's quote, a gold work's title, or its arXiv id.
 
 So every prompt the system sends is registered here and scanned before any metric is emitted,

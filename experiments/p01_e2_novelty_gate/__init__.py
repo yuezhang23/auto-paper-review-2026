@@ -31,8 +31,17 @@ relationship: does a higher originality score correspond to claims that actually
 Plus two failure counts a human can act on — papers scored ≥8 on originality whose claims
 mostly did not survive, and the reverse.
 
+**The gate can also be run by DeepReviewer itself.** Steps 1-3 above are a reimplementation of
+the authors' contract on a general-purpose API model, which leaves one question the
+reimplementation cannot ask of itself: is it the contract that produces these verdicts, or the
+judge? ``bundle.py`` exports every prompt and the whole candidate pool into one file,
+``notebook/deepreviewer_novelty.ipynb`` runs the three steps through ``WestlakeNLP/DeepReviewer-*``
+on Colab, and ``ingest.py`` brings the raw generations back through *this package's* normalizers
+and repair policy — so the judge is the only variable. See ``notebook/README.md``. The
+notebook generates and nothing else; every judgement rule stays here, where it is tested.
+
 **The candidate pool's limitation is the honest headline.** It is built from the paper's own
-cited references, optionally widened with Module 3's retrieved neighbours where a cached run
+cited references, optionally widened with the retrieved neighbours where a cached run
 exists. A paper does not cite the work that scoops it, so this pool systematically finds
 *self-acknowledged* overlap and misses genuine blind spots. That makes ``anticipated`` a
 lower bound and the gate conservative in one specific, statable direction — which is worth

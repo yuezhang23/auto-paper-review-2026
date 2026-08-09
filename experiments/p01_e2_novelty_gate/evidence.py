@@ -7,7 +7,7 @@ Three sources, in the order they claim slots when the cap bites:
    table, which means the setting is matched *by construction* — the one thing the
    comparability gate is hardest to establish otherwise. :mod:`.setting` names them; we
    resolve those names against the References section here.
-2. **Module 3's retrieved neighbours**, when a cached ``ranked_papers`` exists. The only
+2. **the retrieved neighbours**, when a cached ``ranked_papers`` exists. The only
    source that can surface an overlap the authors did not already know about.
 3. **The rest of the paper's cited arXiv references.**
 
@@ -70,14 +70,14 @@ DEFAULT_VENUE = "ICLR2026"
 
 
 def _paper_structure(paper: PaperRecord) -> dict:
-    """Module 2's section split for this paper, or ``{}`` when it has no markdown to split.
+    """the section splitter's section split for this paper, or ``{}`` when it has no markdown to split.
 
     Tolerant on purpose. The cutoff resolver reads the bibliography out of this, and its whole
     contract is to fail open — a paper that cannot produce text contributes no date evidence and
     falls back to the venue floor, rather than taking the pool down with it.
     """
     try:
-        from review_pipeline.modules.sections.sections import extract_sections
+        from paperlib.sections import extract_sections
         return extract_sections(paper.markdown()) or {}
     except (AttributeError, OSError):
         return {}
@@ -86,7 +86,7 @@ def _paper_structure(paper: PaperRecord) -> dict:
 def cited_references(paper: PaperRecord) -> list[dict]:
     """Cited arXiv works with title, abstract and publication date."""
     try:
-        from review_pipeline.modules.literature.references import fetch_reference_metadata
+        from paperlib.references import fetch_reference_metadata
         metadata = fetch_reference_metadata(_paper_structure(paper))
     except Exception as exc:  # noqa: BLE001
         print(f"    [{paper.stem}] reference lookup failed: {type(exc).__name__}: {exc}")
@@ -97,21 +97,21 @@ def cited_references(paper: PaperRecord) -> list[dict]:
             for aid, meta in metadata.items() if (meta or {}).get("title")]
 
 
-#: Every place a Module 3 run may have left its ``ranked_papers``. Both roots are real and the
-#: distinction is invisible from here: ``main._PersistentStageCache`` mirrors a plain
-#: ``python -m review_pipeline.main`` run to **repo-root** ``step_outputs/``, while
+#: Every place a retrieval run may have left its ``ranked_papers``. Both roots are real and the
+#: distinction is invisible from here: the retired pipeline mirrored a plain run to **repo-root**
+#: ``step_outputs/``, while
 #: ``ArmStageCache`` mirrors an experiment run to ``experiments/step_outputs/``. Globbing only
 #: the second is why this function returned nothing for every paper — see the note in
 #: :func:`retrieved_neighbours`.
 _RANKED_ROOTS = (STEP_OUTPUTS_ROOT, REPO_ROOT / "step_outputs")
 
 #: ``eval/retrieval_overlap.py``'s accumulated output. Not a cache mirror — it is the eval's own
-#: artifact — but it holds real Module 3 output for 12 papers under
+#: artifact — but it holds real retrieval output for 12 papers under
 #: ``papers[stem]["ranked"]``, already carrying ``relevance_score``, ``relationship_type`` and
 #: the deterministic ``cited`` / ``match_method`` / section trace. It is the only retrieval
 #: record that currently exists on disk, so refusing to read it would keep the pool empty on
 #: principle.
-_RETRIEVAL_OVERLAP = REPO_ROOT / "review_pipeline" / "eval" / "out" / "retrieval_overlap.json"
+_RETRIEVAL_OVERLAP = REPO_ROOT / "data" / "legacy" / "eval_out" / "retrieval_overlap.json"
 
 
 def _ranked_from_step_outputs(stem: str) -> list[dict]:
@@ -138,7 +138,7 @@ def _ranked_from_eval(stem: str) -> list[dict]:
 
 
 def retrieved_neighbours(stem: str, *, hydrate: bool = True) -> list[dict]:
-    """Module 3's retrieved related work for this paper, from wherever a run left it.
+    """the retrieved related work for this paper, from wherever a run left it.
 
     **This function used to return nothing, for every paper.** It globbed only
     ``experiments/step_outputs``, and no ``ranked_papers.json`` has ever been written there — so
@@ -183,7 +183,7 @@ def _hydrate(candidates: list[dict]) -> None:
     if not need:
         return
     try:
-        from review_pipeline.modules.shared import arxiv_client
+        from paperlib import arxiv_client
         fetched = arxiv_client.fetch_metadata(need)
     except Exception as exc:  # noqa: BLE001
         print(f"    metadata hydration failed for {len(need)} candidate(s): "
@@ -206,10 +206,10 @@ def _as_list(payload: Any) -> list[dict]:
     return []
 
 
-# The acronym matcher moved to ``review_pipeline.modules.shared.baselines`` so Module 3 can
+# The acronym matcher moved to ``paperlib.baselines`` so retrieval can
 # order its candidate pool with the same predicate this pool promotes baselines with. Re-exported
 # here because ``build_pool`` and the tests refer to it by these names.
-from review_pipeline.modules.shared.baselines import (  # noqa: E402
+from paperlib.baselines import (  # noqa: E402
     mark_baselines, norm as _norm, title_acronyms,
 )
 
@@ -217,13 +217,13 @@ from review_pipeline.modules.shared.baselines import (  # noqa: E402
 def resolved_cutoff(paper: PaperRecord, venue: str = DEFAULT_VENUE):
     """This paper's submission cutoff, from the pipeline's resolver.
 
-    Delegated rather than reimplemented so the gate and Module 3 cannot disagree about when a
+    Delegated rather than reimplemented so the gate and retrieval cannot disagree about when a
     paper was written — if they did, retrieval would hand the pool candidates the pool then
     filters out, or worse, wouldn't. The resolver is pure, so identical inputs give identical
     answers on both sides without either having to coordinate.
     """
-    from review_pipeline.modules.literature.references import extract_reference_arxiv_ids
-    from review_pipeline.modules.shared.cutoff import resolve_cutoff
+    from paperlib.references import extract_reference_arxiv_ids
+    from paperlib.cutoff import resolve_cutoff
     return resolve_cutoff(
         reference_arxiv_ids=extract_reference_arxiv_ids(_paper_structure(paper)),
         venue=venue,

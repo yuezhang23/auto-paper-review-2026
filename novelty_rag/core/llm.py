@@ -131,7 +131,7 @@ def call_tool_json(
     **chat_kwargs: Any,
 ) -> dict:
     """One structured LLM turn, retried on unparseable output. Raises on final failure."""
-    from review_pipeline.infra.clients import get_tool_call
+    from paperlib.clients import get_tool_call
 
     led = ledger or LEDGER
     last: Exception | None = None
@@ -175,7 +175,7 @@ STAGE_ALIASES: dict[str, str] = {
 def vendor_for(stage: str, *, vendor: str | None = None):
     """The ``LLMVendor`` for one of *our* stages, optionally pinned to a named vendor.
 
-    Imports lazily: ``review_pipeline.infra.config`` loads a HuggingFace tokenizer at import
+    Imports lazily: ``paperlib.config`` loads a HuggingFace tokenizer at import
     time, so a module-level import would make even ``--dry-run`` and the offline tests pay for
     it — and the point of this package is that most loop iterations cost nothing at all.
 
@@ -185,7 +185,7 @@ def vendor_for(stage: str, *, vendor: str | None = None):
     that vendor has no key rather than falling back, because a sweep that silently ran on the
     default vendor would compare two arms that are not different.
     """
-    from review_pipeline.infra import clients
+    from paperlib import clients
 
     v0_stage = STAGE_ALIASES.get(stage, stage)
     if not vendor:

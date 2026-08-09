@@ -1,85 +1,60 @@
 # auto-paper-review-2026
 
-Automated, ICLR-style peer review and quality scoring for research papers.
-Feed it a machine-learning paper as markdown (or a PDF, which it converts) and
-it produces either a full prose review with a rating + confidence, or integer
-1–10 scores across 7 quality dimensions.
+Research code for one question: **when a machine judges a paper, can you tell whether the
+judgement is grounded?**
 
-The work lives in the top-level [`review_pipeline/`](review_pipeline/) package.
-See [`CLAUDE.md`](CLAUDE.md) for the full architecture reference.
+Two benchmarks answer versions of it, and one shared library holds what they both need.
 
-## What it does
+| directory | what it is |
+| --- | --- |
+| [`novelty_rag/`](novelty_rag/README.md) | Reviewers who called a paper unoriginal *named the work that anticipated it*. Does a retrieval system find that work on its own? A frozen oracle, a tunable system, and a loop that optimizes one against the other. |
+| [`experiments/`](experiments/README.md) | Techniques borrowed from prior work, each turned into a measurement over the same 22-paper corpus: a novelty gate on the originality score, and an ablation over how a scoring agent is given context. |
+| [`paperlib/`](paperlib/) | The shared primitives both depend on — section splitting, span and title matching, submission-date cutoffs, arXiv/bibliography metadata, API clients, and the dimension scorer. A library, with no entry point of its own. |
+| [`dashboard/`](dashboard/README.md) | A read-mostly browser view over `experiments/results/`. `python -m dashboard`. |
+| [`.claude/`](.claude/scoring-agents/README.md) | For the `agents` scoring backend this directory *is* the implementation: one markdown file per dimension. |
 
-`review_pipeline/main.py` orchestrates a fixed sequence of cached stages:
-
-1. **Markdown** — the paper as markdown. Supplying a `.md` file directly is the
-   normal path and costs nothing; a PDF or arXiv ID is converted first (see below).
-2. **Section parsing** — a deterministic, LLM-free split into major sections.
-3. **Query generation → search → metadata → relevance ranking** — find and rank
-   related arXiv papers (Tavily + the paper's own bibliography), gated on the
-   target's submission date so retrieval never returns work from the future.
-4. **Summarization** — per-paper related-work summaries.
-5. **Review or Score** — an ICLR-style prose review, *or* a 7-dimension quality
-   score built from a verified evidence ledger.
-
-## PDF → markdown
-
-Markdown is the pipeline's real input. When you hand it a PDF or an arXiv ID
-instead, `review_pipeline/modules/shared/pdf2md.py` converts it with one of two
-backends:
-
-- **[MinerU](https://mineru.net)** — a hosted document-parsing API. Set
-  `MINERU_API_TOKEN` in `.env` to use it. This is the good path, and the only one
-  that handles a scanned PDF.
-- **Local text layer** — `pypdf` plus heading-recognition-by-shape. No key, no
-  network, no cost, but it only works on digital-native PDFs and produces rougher
-  markdown.
-
-The local backend is a **fallback**: it takes over when MinerU has no token or a
-call fails, so a missing key degrades a run instead of ending it. Every fallback
-is logged and surfaced in the stage output. Set
-`MINERU_ALLOW_LOCAL_FALLBACK=0` to make those failures raise instead — worth
-doing for an experiment sweep, where a silently degraded paper would enter the
-results as though it were comparable.
+There is **no review-generating pipeline here any more.** An earlier version of this repo
+produced whole ICLR-style prose reviews and compared arms of that pipeline against each other;
+that machinery was removed once the interesting questions turned out to be about grounding
+rather than generation. `experiments/registry.py` keeps the retired slots declared, with the
+reason, so the record of what was tried outlives the code that tried it.
 
 ## Setup
 
-Python 3.12. Put secrets in `.env` at the repo root (git-ignored):
+Python 3.12. Secrets go in `.env` at the repo root (git-ignored):
 
 ```bash
-pip install -r review_pipeline/requirements.txt
+pip install -r paperlib/requirements.txt          # the shared library
+pip install -r experiments/requirements.txt       # + the experiment harness
+pip install -r dashboard/requirements.txt         # + the browser view
 ```
 
-Required: `TAVILY_API_KEY`, plus a key for the generation model
-(`DEEPSEEK_API_KEY` by default). `ANTHROPIC_API_KEY` is needed only for the
-Stage 9b `agents` scoring backend. `MINERU_API_TOKEN` is optional and only
-matters for PDF input. See `review_pipeline/infra/config.py` for every override.
+Required: `TAVILY_API_KEY` and `DEEPSEEK_API_KEY`. `ANTHROPIC_API_KEY` is needed only for the
+`agents` scoring backend, `MINERU_API_TOKEN` only for PDF input. Every override lives in
+`paperlib/config.py`.
+
+The corpus (`data/metadata_300.json`, `data/samples/`) is git-ignored — it is real reviewer
+data we did not create. Tests that need it skip when it is absent.
 
 ## Running
 
-All commands run from the repo root:
-
 ```bash
-# Single markdown file → one review
-python -m review_pipeline.main --markdown review_pipeline/test_files/505.md --output out/505.md
+# the novelty benchmark: build the oracle, run the system, score it
+python -m novelty_rag.bench.run build --papers-dir data/samples
+python -m novelty_rag.system.run --split dev
+python -m novelty_rag.loop.run --rounds 5
 
-# Batch: every .md under a dir, parallelized
-python -m review_pipeline.main --markdown-dir review_pipeline/data/mds_a --output-dir out/
+# the experiments
+python -m experiments.p01_e2_novelty_gate.run --help
+python -m experiments.p04_e1_dim_agent_ablation.run --help
+python -m experiments.registry                    # the prior-work × use matrix
 
-# 7-dimension quality scores instead of a prose review
-python -m review_pipeline.main --markdown-dir review_pipeline/data/mds_a --output-dir out/ --score-dimensions
+# the scoring control plane — free, no API call
+python -m paperlib.scoring --validate-agents
 
-# Single PDF (converted via MinerU, or the local text layer)
-python -m review_pipeline.main --pdf paper.pdf --output out/paper.md
+# the browser view
+python -m dashboard                               # http://127.0.0.1:8000
 ```
 
-Add `--force-rerun` when iterating on a stage — every stage is cached by paper
-ID, so a logic change alone will not invalidate old output.
-
-## Related directories
-
-- [`experiments/`](experiments/) — the arm-based experiment harness and its results.
-- [`dashboard/`](dashboard/) — a read-mostly browser view over the pipeline and
-  the experiment results (`python -m dashboard`).
-- [`.claude/`](.claude/scoring-agents/README.md) — for the Stage 9b `agents` backend this
-  directory *is* the implementation: one markdown file per scoring dimension.
+See [`CLAUDE.md`](CLAUDE.md) for the architecture reference, and each package's own README for
+the details that matter before editing it.

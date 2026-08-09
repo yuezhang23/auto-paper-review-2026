@@ -277,8 +277,7 @@ async function loadTabs() {
 
   const GROUP_LABEL = {
     overview: "overview",
-    generation: "produce reviews",
-    evaluation: "measure reviews",
+    evaluation: "measure a system",
     undeclared: "not in the registry",
   };
   // One row per group, each labelled on the left. What produces a review and what measures
@@ -330,8 +329,7 @@ async function renderTab() {
   const body = $("tab-body");
   body.replaceChildren(el("p", "muted", "Loading…"));
   try {
-    if (tab.kind === "arms") await renderArms(body);
-    else if (tab.kind === "compare") await renderCompare(body, tab);
+    if (tab.kind === "compare") await renderCompare(body, tab);
     else await renderExperiment(body, tab);
   } catch (err) {
     body.replaceChildren(el("p", "muted", err.message));
@@ -584,7 +582,6 @@ async function renderExperiment(body, tab) {
   const vendors = await vendorCompare(tab.package);
   if (vendors) body.append(vendors);
 
-  if (tab.arms && tab.arms.length) body.append(reviewBrowser(tab.arms));
   if (run && run.summary) {
     const d = el("details", "raw");
     d.append(el("summary", null, `run.json · summary${run.report ? "" : " — the artifact"}`));
@@ -910,122 +907,7 @@ async function showSideBySide(box, paper, vendors) {
   reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-/* ── reviews, charts, arms ────────────────────────────────────────── */
-
-/* Read the reviews an arm actually wrote: pick an arm, pick a paper, read it. */
-function reviewBrowser(armIds) {
-  const box = el("section", "reviews");
-  box.append(el("h3", "reviews-h", "Reviews produced"));
-
-  const picker = el("div", "rv-arms");
-  const list = el("ul", "rv-list");
-  const view = el("div", "rv-view");
-  view.append(el("p", "muted", "Pick a paper to read its review."));
-
-  const split = el("div", "rv-split");
-  split.append(list, view);
-  box.append(picker, split);
-
-  async function loadArm(armId, button) {
-    picker.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === button));
-    mark({ arm: armId });
-    list.replaceChildren(el("li", "muted", "Loading…"));
-    view.replaceChildren(el("p", "muted", "Pick a paper to read its review."));
-    let data;
-    try {
-      data = await api(`/api/arms/${encodeURIComponent(armId)}/reviews`);
-    } catch (err) {
-      return list.replaceChildren(el("li", "muted", err.message));
-    }
-    if (!data.papers.length) {
-      return list.replaceChildren(el("li", "muted", data.message || "No review files."));
-    }
-    list.replaceChildren();
-    const wanted = route().rev;
-    for (const p of data.papers) {
-      const li = el("li", null, p.stem);
-      li.append(el("span", "sec-size", `${p.size_kb} KB`));
-      li.addEventListener("click", () => select(li, armId, p));
-      list.append(li);
-      if (p.stem === wanted) setTimeout(() => select(li, armId, p), 0);
-    }
-  }
-
-  function select(li, armId, paper) {
-    list.querySelectorAll("li").forEach((x) => x.classList.remove("active"));
-    li.classList.add("active");
-    mark({ arm: armId, rev: paper.stem });
-    showReview(armId, paper, paper.default);
-  }
-
-  async function showReview(armId, paper, format) {
-    view.replaceChildren(el("p", "muted", "Loading…"));
-    const formats = Object.keys(paper.formats);
-    try {
-      const r = await api(
-        `/api/arms/${encodeURIComponent(armId)}/reviews/${encodeURIComponent(paper.formats[format])}`);
-      view.replaceChildren();
-      if (formats.length > 1) {
-        const toggle = el("div", "rv-formats");
-        for (const f of formats) {
-          const b = el("button", f === format ? "on" : null, f);
-          b.addEventListener("click", () => showReview(armId, paper, f));
-          toggle.append(b);
-        }
-        view.append(toggle);
-      }
-      view.append(renderReview(r));
-    } catch (err) {
-      view.replaceChildren(el("p", "muted", err.message));
-    }
-  }
-
-  const wanted = route().arm;
-  const start = armIds.includes(wanted) ? wanted : armIds[0];
-  armIds.forEach((armId) => {
-    const b = el("button", null, armId);
-    b.addEventListener("click", () => loadArm(armId, b));
-    picker.append(b);
-    if (armId === start) setTimeout(() => loadArm(armId, b), 0);
-  });
-
-  return box;
-}
-
-/* Structured reviews carry a rating and per-dimension scores; prose ones are markdown. */
-function renderReview(r) {
-  if (r.format === "markdown") {
-    const md = el("div", "md");
-    md.innerHTML = r.html;
-    return md;
-  }
-  if (r.format === "text") return el("pre", "review-raw", r.text);
-
-  const wrap = el("div");
-  const d = r.data || {};
-  const headline = [
-    ["rating", d.rating], ["confidence", d.confidence], ["decision", d.decision],
-  ].filter(([, v]) => v != null);
-  if (headline.length) {
-    const meta = el("div", "meta");
-    for (const [k, v] of headline) {
-      const s = el("span", "stat");
-      s.append(el("b", null, String(v)), " " + k);
-      meta.append(s);
-    }
-    wrap.append(meta);
-  }
-  for (const [key, value] of Object.entries(d)) {
-    if (value == null || headline.some(([k]) => k === key)) continue;
-    wrap.append(el("h4", "rv-key", key.replace(/_/g, " ")));
-    wrap.append(
-      typeof value === "string"
-        ? el("p", "rv-text", value)
-        : el("pre", "review-raw", JSON.stringify(value, null, 2))
-    );
-  }
-  return wrap;
-}
+/* ── charts ─────────────────────────────────────────────────────── */
 
 function chartGrid(charts) {
   const grid = el("div", "charts");
@@ -1049,52 +931,6 @@ function lightbox(src) {
   box.append(img);
   box.addEventListener("click", () => box.remove());
   document.body.append(box);
-}
-
-async function renderArms(body) {
-  const data = await api("/api/arms");
-  body.replaceChildren();
-
-  if (window.__matrix) body.append(el("pre", "matrix", window.__matrix));
-  if (window.__problems && window.__problems.length) {
-    const warn = el("div", "notes");
-    warn.append(...window.__problems.map((p) => el("p", null, p)));
-    body.append(warn);
-  }
-
-  const table = el("table", "arms");
-  const head = el("tr");
-  ["arm", "from", "slot", "reviews", "what it is"].forEach((h) => head.append(el("th", null, h)));
-  const thead = el("thead");
-  thead.append(head);
-  table.append(thead);
-
-  const tbody = el("tbody");
-  for (const a of data.arms) {
-    const tr = el("tr", a.available ? "" : "off");
-
-    const first = el("td");
-    first.append(el("div", null, a.label));
-    first.append(el("code", null, a.arm_id));
-    if (a.arm_id === data.base_arm) first.append(" ", el("span", "chip ref", "baseline"));
-    if (a.is_reference && a.arm_id !== data.base_arm) first.append(" ", el("span", "chip ref", "ceiling"));
-    tr.append(first);
-
-    tr.append(el("td", null, a.origin));
-    tr.append(el("td", null, a.is_reference ? "reference" : `${a.slot} ${a.slot_title}`));
-
-    const n = el("td", "n");
-    n.append(a.available ? String(a.n_reviews) : el("span", "chip warn", "not run"));
-    tr.append(n);
-
-    tr.append(el("td", "desc", a.description));
-    tbody.append(tr);
-  }
-  table.append(tbody);
-  body.append(table);
-
-  const readable = data.arms.filter((a) => a.available && a.n_reviews > 0).map((a) => a.arm_id);
-  if (readable.length) body.append(reviewBrowser(readable));
 }
 
 /* ── freshness: the results directory is written by something else ── */

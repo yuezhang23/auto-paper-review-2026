@@ -3,13 +3,10 @@
 *.pem
 *.key
 
-# Large data / generated output dirs (review_pipeline)
+# The corpus and every generated output. `data/` holds metadata_300.json, the sample papers
+# and the aligned human scores — inputs we did not create and do not redistribute.
+data/
 out/
-review_pipeline/out/
-review_pipeline/data/
-review_pipeline/test_files/
-review_pipeline/step_outputs/
-# main.py writes these relative to the cwd (repo root) at runtime
 step_outputs/
 related_pdfs/
 

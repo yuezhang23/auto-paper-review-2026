@@ -47,7 +47,7 @@ _ARXIV_IN_TEXT = re.compile(r"\b(\d{4}\.\d{4,5})(?:v\d+)?\b")
 
 def _alnum(text: str) -> str:
     """Lowercase alphanumerics only — absorbs OCR hyphenation and reflowed line breaks."""
-    from review_pipeline.modules.shared import titlematch
+    from paperlib import titlematch
 
     return titlematch.alnum(text)
 
@@ -59,8 +59,8 @@ def paper_parts(paper_md: str) -> dict:
     question — is the answer already in the input? ``references`` is the bibliography alone.
     Uses the repo's own deterministic splitter so "what counts as a section" has one definition.
     """
-    from review_pipeline.modules.literature import references as refs
-    from review_pipeline.modules.sections import extract_sections
+    from paperlib import references as refs
+    from paperlib.sections import extract_sections
 
     structure = extract_sections(paper_md)
     refs_block = refs.references_block(structure)

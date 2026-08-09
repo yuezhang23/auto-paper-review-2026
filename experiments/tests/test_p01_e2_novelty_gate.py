@@ -56,13 +56,13 @@ def test_supported_requires_comparable_work_to_have_been_examined():
     The original implementation repaired unsupported verdicts *toward* novel, which turned
     an empty pool into a novel paper and flattened the measure.
     """
-    out = G._validate(_raw([_v("C01", "supported", [])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "supported", [])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "unclear"
     assert out["repairs"]["downgraded_supported_no_evidence"] == 1
 
 
 def test_supported_stands_when_comparable_work_was_examined_and_does_not_cover():
-    out = G._validate(_raw([_v("C01", "supported", [_cmp(covers=False)])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "supported", [_cmp(covers=False)])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "supported"
     assert out["repairs"]["downgraded_supported_no_evidence"] == 0
 
@@ -91,27 +91,27 @@ def test_the_basis_records_whether_the_gate_was_fully_or_partly_confirmed():
 
 
 def test_a_verdict_carries_the_basis_of_its_strongest_evidence():
-    full = G._validate(_raw([_v("C01", "substantially_overlapped", [_cmp()])]),
+    full = G.validate_verdicts(_raw([_v("C01", "substantially_overlapped", [_cmp()])]),
                        CLAIMS, POOL, "1")
     assert full["verdicts"][0]["gate_basis"] == "full"
-    partial = G._validate(_raw([_v("C01", "substantially_overlapped",
+    partial = G.validate_verdicts(_raw([_v("C01", "substantially_overlapped",
                                    [_cmp(metric="unknown")])]), CLAIMS, POOL, "1")
     assert partial["verdicts"][0]["gate_basis"] == "partial"
 
 
 def test_supported_is_not_licensed_by_a_candidate_that_missed_the_gate():
-    out = G._validate(_raw([_v("C01", "supported", [_cmp(metric="no")])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "supported", [_cmp(metric="no")])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "unclear"
 
 
 def test_an_overlap_verdict_needs_a_comparable_candidate_that_covers_the_mechanism():
-    out = G._validate(_raw([_v("C01", "substantially_overlapped", [])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "substantially_overlapped", [])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "unclear"
     assert out["repairs"]["downgraded_unsupported_overlap"] == 1
 
 
 def test_an_overlap_verdict_stands_on_a_covering_comparable_candidate():
-    out = G._validate(_raw([_v("C01", "substantially_overlapped", [_cmp()])]),
+    out = G.validate_verdicts(_raw([_v("C01", "substantially_overlapped", [_cmp()])]),
                       CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "substantially_overlapped"
     assert out["verdicts"][0]["evidence_ids"] == ["P01"]
@@ -119,11 +119,11 @@ def test_an_overlap_verdict_stands_on_a_covering_comparable_candidate():
 
 def test_partially_overlapping_requires_a_named_residual_axis():
     """The tag is defined as 'explicit overlap + explicit residual novelty'."""
-    out = G._validate(_raw([_v("C01", "partially_overlapping", [_cmp()])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "partially_overlapping", [_cmp()])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "substantially_overlapped"
     assert out["repairs"]["downgraded_partial_no_residual"] == 1
 
-    ok = G._validate(_raw([_v("C01", "partially_overlapping", [_cmp()],
+    ok = G.validate_verdicts(_raw([_v("C01", "partially_overlapping", [_cmp()],
                               residual_novelty="works online")]), CLAIMS, POOL, "1")
     assert ok["verdicts"][0]["verdict"] == "partially_overlapping"
 
@@ -143,28 +143,28 @@ def test_no_input_without_comparable_evidence_can_produce_supported(claimed, com
     candidate was actually examined. This is the assertion the first implementation would
     have failed.
     """
-    out = G._validate(_raw([_v("C01", claimed, comparisons)]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", claimed, comparisons)]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] != "supported"
 
 
 # ── validation hygiene ────────────────────────────────────────────────────────────
 
 def test_a_missing_verdict_becomes_unclear_not_supported():
-    out = G._validate(_raw([_v("C01", "supported", [_cmp()])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "supported", [_cmp()])]), CLAIMS, POOL, "1")
     assert [v["claim_id"] for v in out["verdicts"]] == ["C01", "C02", "C03"]
     assert {v["verdict"] for v in out["verdicts"][1:]} == {"unclear"}
     assert out["repairs"]["missing"] == 2
 
 
 def test_a_hallucinated_candidate_is_dropped_and_cannot_carry_a_verdict():
-    out = G._validate(_raw([_v("C01", "substantially_overlapped", [_cmp("P99")])]),
+    out = G.validate_verdicts(_raw([_v("C01", "substantially_overlapped", [_cmp("P99")])]),
                       CLAIMS, POOL, "1")
     assert out["repairs"]["hallucinated_candidate"] == 1
     assert out["verdicts"][0]["verdict"] == "unclear"
 
 
 def test_unknown_and_duplicate_claim_ids_are_dropped_and_counted():
-    out = G._validate(_raw([
+    out = G.validate_verdicts(_raw([
         _v("C01", "supported", [_cmp(covers=False)]),
         _v("C01", "substantially_overlapped", [_cmp()]),
         _v("C99", "supported", [_cmp(covers=False)]),
@@ -175,13 +175,13 @@ def test_unknown_and_duplicate_claim_ids_are_dropped_and_counted():
 
 
 def test_an_invalid_verdict_becomes_unclear():
-    out = G._validate(_raw([_v("C01", "probably fine", [_cmp()])]), CLAIMS, POOL, "1")
+    out = G.validate_verdicts(_raw([_v("C01", "probably fine", [_cmp()])]), CLAIMS, POOL, "1")
     assert out["verdicts"][0]["verdict"] == "unclear"
     assert out["repairs"]["invalid_verdict"] == 1
 
 
 def test_background_only_entries_must_name_a_real_candidate():
-    out = G._validate(_raw([_v("C01", "supported", [_cmp(covers=False)])],
+    out = G.validate_verdicts(_raw([_v("C01", "supported", [_cmp(covers=False)])],
                            background=[{"candidate_id": "P02", "why_not_comparable": "x"},
                                        {"candidate_id": "P99", "why_not_comparable": "y"}]),
                       CLAIMS, POOL, "1")
@@ -192,7 +192,7 @@ def test_background_only_entries_must_name_a_real_candidate():
 
 def test_unclear_is_excluded_from_both_numerator_and_denominator():
     """It is a statement about our pool, not about the paper."""
-    verdicts = G._validate(_raw([
+    verdicts = G.validate_verdicts(_raw([
         _v("C01", "supported", [_cmp(covers=False)]),
         _v("C02", "substantially_overlapped", [_cmp()]),
         _v("C03", "unclear", []),
@@ -204,7 +204,7 @@ def test_unclear_is_excluded_from_both_numerator_and_denominator():
 
 
 def test_a_partially_overlapping_claim_counts_half():
-    verdicts = G._validate(_raw([
+    verdicts = G.validate_verdicts(_raw([
         _v("C01", "supported", [_cmp(covers=False)]),
         _v("C02", "partially_overlapping", [_cmp()], residual_novelty="online"),
         _v("C03", "substantially_overlapped", [_cmp()]),
@@ -216,7 +216,7 @@ def test_a_partially_overlapping_claim_counts_half():
 
 def test_a_paper_with_nothing_decided_has_no_support_value_and_is_not_assessable():
     """The degenerate case the first version scored 1.0."""
-    verdicts = G._validate(_raw([]), CLAIMS, POOL, "1")
+    verdicts = G.validate_verdicts(_raw([]), CLAIMS, POOL, "1")
     s = G.support(CLAIMS, verdicts)
     assert s["novelty_support"] is None
     assert s["assessable"] is False
@@ -337,7 +337,7 @@ def test_a_baseline_that_cannot_be_located_costs_only_its_priority_slot(monkeypa
 # ── the matrix ────────────────────────────────────────────────────────────────────
 
 def _payload():
-    verdicts = G._validate(_raw([
+    verdicts = G.validate_verdicts(_raw([
         _v("C01", "substantially_overlapped", [_cmp()]),
         _v("C02", "supported", [_cmp("P02", covers=False)]),
         _v("C03", "unclear", []),

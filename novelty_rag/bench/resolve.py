@@ -241,7 +241,7 @@ class Resolver:
 
     def _by_arxiv_hint(self, name: str, hint: str) -> dict | None:
         """A reviewer-written arXiv id, confirmed against the paper it actually points at."""
-        from review_pipeline.modules.shared import titlematch
+        from paperlib import titlematch
 
         arxiv_id = normalize_arxiv(hint)
         if not arxiv_id:
@@ -281,7 +281,7 @@ class Resolver:
 
     def _by_search(self, name: str) -> dict | None:
         """Title search, then acronym/name search — the two verified channels."""
-        from review_pipeline.modules.shared import baselines, titlematch
+        from paperlib import baselines, titlematch
 
         query = _strip_citation_furniture(name)
         if len(query) < MIN_NAME_CHARS:
@@ -345,7 +345,7 @@ class Resolver:
         stratum this benchmark cares *least* about — but a resolution is a resolution, and the
         citation split downstream will label it ``cited_only`` and keep it out of the headline.
         """
-        from review_pipeline.modules.shared import baselines, titlematch
+        from paperlib import baselines, titlematch
 
         query = _strip_citation_furniture(name)
         for entry in bibliography:

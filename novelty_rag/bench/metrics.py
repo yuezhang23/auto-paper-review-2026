@@ -53,7 +53,7 @@ def matches(target: GoldTarget, candidate: dict) -> str:
     legitimately find the same work under a different identity — the journal version rather than
     the preprint — and refusing to credit that would measure id plumbing rather than retrieval.
     """
-    from review_pipeline.modules.shared import titlematch
+    from paperlib import titlematch
 
     res = target.resolution
     if res.canonical_key and res.canonical_key == str(candidate.get("canonical_key") or ""):

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from review_pipeline.infra.tools import DIMENSIONS
+from paperlib.tools import DIMENSIONS
 
 #: The two dimensions the default agents grant web access to, and the only ones where
 #: prior-art lookup is the object of judgement rather than a convenience.
@@ -34,7 +34,6 @@ class ScoringArm:
     agent_vendor: str | None = None               # agents backend (None → $SCORE_AGENT_VENDOR)
     order: int = 0
     description: str = ""
-    #: Compared against this arm in the report. None for the reference arm itself.
     baseline: str | None = None
 
     @property

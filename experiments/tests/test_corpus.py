@@ -7,7 +7,7 @@ from experiments.common import corpus as C
 
 pytestmark = pytest.mark.skipif(
     not C.METADATA_PATH.exists() or not C.SAMPLES_DIR.is_dir(),
-    reason="local corpus (review_pipeline/data) is git-ignored and not present",
+    reason="local corpus (data) is git-ignored and not present",
 )
 
 

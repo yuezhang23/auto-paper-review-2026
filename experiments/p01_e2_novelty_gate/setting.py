@@ -72,7 +72,7 @@ Record this paper's experimental setting with the submit_experimental_setting to
 def experiments_context(paper: PaperRecord) -> str:
     """The paper's experimental sections, or the tail of the body if they cannot be found."""
     try:
-        from review_pipeline.modules.sections.sections import extract_sections
+        from paperlib.sections import extract_sections
         sections = (extract_sections(paper.markdown()) or {}).get("sections", [])
     except Exception:
         sections = []
@@ -93,19 +93,14 @@ def experiments_context(paper: PaperRecord) -> str:
     return text[:CONTEXT_CHARS]
 
 
-def extract_setting(paper: PaperRecord, vendor, *, max_tokens: int = 4500) -> dict:
-    """One call → ``{task, datasets, primary_metric, baselines, ...}``.
+def normalize(raw: dict) -> dict:
+    """A raw model answer → the stored setting record.
 
-    The budget is sized for a paper with a long comparison table: one corpus paper
-    truncated at 2500 tokens mid-baseline-list, and a truncated setting fails the
-    whole gate for that paper rather than degrading it.
+    Separate from :func:`extract_setting` because the answer does not always arrive from a
+    tool call. The DeepReviewer notebook (``bundle.py`` → ``notebook/runner.py`` → ``ingest``)
+    asks an open-weight model for the same object as plain JSON, and its record has to be the
+    same shape as the API judge's or the two are not comparable.
     """
-    raw = call_tool_json(
-        vendor, SETTING_TOOL, SYSTEM,
-        USER_TEMPLATE.format(title=paper.title or f"paper {paper.stem}",
-                             text=experiments_context(paper)),
-        max_tokens=max_tokens, label=f"setting[{paper.stem}]",
-    )
     baselines = [b for b in (raw.get("baselines") or []) if isinstance(b, dict) and b.get("name")]
     return {
         "task": (raw.get("task") or "").strip(),
@@ -118,6 +113,21 @@ def extract_setting(paper: PaperRecord, vendor, *, max_tokens: int = 4500) -> di
         "evidence_quote": (raw.get("evidence_quote") or "").strip(),
         "prompt_version": PROMPT_VERSION,
     }
+
+
+def extract_setting(paper: PaperRecord, vendor, *, max_tokens: int = 4500) -> dict:
+    """One call → ``{task, datasets, primary_metric, baselines, ...}``.
+
+    The budget is sized for a paper with a long comparison table: one corpus paper
+    truncated at 2500 tokens mid-baseline-list, and a truncated setting fails the
+    whole gate for that paper rather than degrading it.
+    """
+    return normalize(call_tool_json(
+        vendor, SETTING_TOOL, SYSTEM,
+        USER_TEMPLATE.format(title=paper.title or f"paper {paper.stem}",
+                             text=experiments_context(paper)),
+        max_tokens=max_tokens, label=f"setting[{paper.stem}]",
+    ))
 
 
 def format_setting(setting: dict) -> str:

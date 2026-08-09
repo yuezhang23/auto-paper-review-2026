@@ -4,7 +4,7 @@ Three separations hold this design together, and every one of them is the kind t
 silently under ordinary maintenance:
 
 1. Nothing here imports ``experiments.*`` — **including the tests**. This package depends on
-   ``review_pipeline`` and nothing else first-party, so it can be lifted out of this repo whole.
+   ``paperlib`` and nothing else first-party, so it can be lifted out of this repo whole.
 2. ``bench/`` does not import the thing it measures.
 3. ``bench/`` does not read the paper corpus's answer key by accident.
 
@@ -34,7 +34,7 @@ def _imported_roots(path: Path) -> set[str]:
     """Top-level module names imported by a file, including inside functions.
 
     Walks the whole tree rather than reading only module-level statements: several modules here
-    import ``review_pipeline`` lazily *inside* a function to avoid paying for a tokenizer load at
+    import ``paperlib`` lazily *inside* a function to avoid paying for a tokenizer load at
     import time, and a scan that missed those would also miss a lazily-imported violation.
     """
     roots: set[str] = set()
@@ -98,17 +98,17 @@ def test_the_neighbouring_experiments_tree_does_not_import_this_package_either()
     assert not {k: v for k, v in offenders.items() if v}
 
 
-def test_the_only_first_party_dependency_is_review_pipeline():
+def test_the_only_first_party_dependency_is_paperlib():
     """Pin the dependency *surface*, not just the one forbidden name.
 
     Enumerating what may be depended on catches a new sibling package the day it appears, where a
     denylist of ``{"experiments"}`` only ever catches yesterday's mistake.
     """
-    first_party = {"novelty_rag", "review_pipeline", "experiments", "dashboard"}
+    first_party = {"novelty_rag", "paperlib", "experiments", "dashboard"}
     used: set[str] = set()
     for path in _modules(include_tests=True):
         used |= _imported_roots(path) & first_party
-    assert used <= {"novelty_rag", "review_pipeline"}, f"unexpected first-party imports: {used}"
+    assert used <= {"novelty_rag", "paperlib"}, f"unexpected first-party imports: {used}"
 
 
 def _bench_modules() -> list[Path]:

@@ -54,18 +54,18 @@ def register_stage(key: str, filename: str, *, text: bool = False) -> None:
 
 def _baseline_tables() -> tuple[dict[str, str], set[str]]:
     """Imported lazily — ``infra.cache`` is cheap, but ``infra`` as a package is not."""
-    from review_pipeline.infra.cache import _STAGE_FILES, _TEXT_STAGES
+    from paperlib.cache import _STAGE_FILES, _TEXT_STAGES
     return _STAGE_FILES, _TEXT_STAGES
 
 
 def stage_filename(stage: str) -> str:
     """Filename for a stage key. A ``@variant`` suffix is folded into the stem.
 
-    Variants matter here for the same reason arms do: Stage 9b can be run with a different
+    Variants matter here for the same reason arms do: The scorer can be run with a different
     backend, dimension subset, or agent ablation on the same paper, and each must occupy its
     own file even inside one arm.
     """
-    from review_pipeline.infra.cache import split_stage
+    from paperlib.cache import split_stage
     base, variant = split_stage(stage)
     files, _ = _baseline_tables()
     if base in files:
@@ -84,7 +84,7 @@ def stage_filename(stage: str) -> str:
 
 
 def is_text_stage(stage: str) -> bool:
-    from review_pipeline.infra.cache import split_stage
+    from paperlib.cache import split_stage
     base = split_stage(stage)[0]
     _, text = _baseline_tables()
     return base in text or base in EXPERIMENT_TEXT_STAGES
@@ -185,7 +185,7 @@ class ArmStageCache:
         private list exists to prevent — and it would be invisible, because the value loaded
         would be a well-formed score from the wrong arm.
         """
-        from review_pipeline.infra.cache import split_stage
+        from paperlib.cache import split_stage
         return split_stage(stage)[0] in self.private_stages or stage in self.private_stages
 
     def _layer_for_write(self, stage: str) -> _Layer:

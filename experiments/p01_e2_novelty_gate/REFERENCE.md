@@ -108,6 +108,31 @@ adjudicates every paper twice and reports the agreement rate, because a rate com
 one pass is only meaningful next to how much it moves between passes. **Read no difference
 smaller than the disagreement rate as a finding.**
 
+### The contract is also runnable by the model that specified it
+
+Everything above is our reading of the authors' released prompt, executed by a
+general-purpose API model. `bundle.py` + `notebook/` + `ingest.py` run the same three steps
+through the authors' own weights (`WestlakeNLP/DeepReviewer-*`) on the same candidate pool,
+so the reading itself can be checked rather than only argued for. Two adaptations that
+version forces, neither of which changes the contract:
+
+- **The schema travels as text.** DeepReviewer is a fine-tuned reviewer with no
+  function-calling interface, so each tool schema is rendered into a field list plus a JSON
+  skeleton. The system prompts and user templates are copied verbatim; only the closing "use
+  the `submit_…` tool" sentence is replaced.
+- **That judge sees fewer candidates.** DeepReviewer-14B is Phi-4 based with a 16k context
+  and the adjudication prompt already carries the setting, the claims and the schema, so the
+  pool is trimmed to 20 and further at run time — from the tail, whole candidates only, since
+  the pool is ordered strongest-evidence first. Each record carries
+  `pool.n_withheld_for_context`, and the generated report states it. This is a genuine
+  asymmetry against the API judge, in the direction of *less* evidence, so it can only push
+  that judge further toward `unclear`.
+
+**No judgement runs on the GPU.** Id matching, dropping citations to candidates that were
+never shown, and the conservative downgrades all run locally through `gate.validate_verdicts`
+— the same function, the same counters. A second implementation of the rule this document
+exists to pin down would be a second chance to get it wrong.
+
 ### Two smaller additions, recorded in the run manifest
 
 - **Publication-date filter.** The paper does not mention one. A work published after the
@@ -116,6 +141,6 @@ smaller than the disagreement rate as a finding.**
   excluded.
 - **Citation-derived pool.** DeepReviewer retrieves with PASA, an agentic paper-search
   stack; DeepReviewer 1.0 used the Semantic Scholar API with a reranker to a top-10. We
-  build the pool from the target's own References plus any cached Module 3 retrieval,
+  build the pool from the target's own References plus any cached pipeline retrieval,
   because our corpus was generated with retrieval off. This is strictly weaker and it is the
   dominant limitation of this package — a paper does not cite the work that scoops it.

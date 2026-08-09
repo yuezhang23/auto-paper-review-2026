@@ -32,9 +32,32 @@ from experiments.p01_e2_novelty_gate import evidence as EV
 from experiments.p01_e2_novelty_gate import gate as G
 from experiments.p01_e2_novelty_gate import matrix as MX
 from experiments.p01_e2_novelty_gate import setting as S
-from experiments.registry import all_arms, arm_by_id
+from experiments.registry import scoring_arm_by_id, scoring_arms
 
 GATE_DIR = RESULTS_ROOT / EXPERIMENT / "gate"
+
+#: Where this run's per-paper matrices are written, and the link to them from the report.
+#: Both move with :func:`use_gate_dir` — a second judge's matrices must not overwrite the
+#: first's, and the report's links have to keep resolving to the ones it was built from.
+MATRIX_DIR = MX.MATRIX_DIR
+MATRIX_LINK = "../matrix"
+
+
+def use_gate_dir(name: str) -> None:
+    """Read a different judge's gate records — ``gate-<arm>``, written by ``ingest.py``.
+
+    A module global rather than a threaded parameter because three functions here read
+    ``GATE_DIR`` and the alternative is plumbing it through the whole report renderer for a
+    read-only flag. Rebuilding the report over an imported DeepReviewer run is the only use:
+    ``main`` refuses to combine this with a live gate, which would mix two judges' verdicts
+    into one directory.
+    """
+    global GATE_DIR, MATRIX_DIR, MATRIX_LINK
+    GATE_DIR = RESULTS_ROOT / EXPERIMENT / name
+    arm = name[len("gate-"):] if name.startswith("gate-") else name
+    suffix = "matrix" if arm == "gate" else f"matrix-{arm}"
+    MATRIX_DIR = RESULTS_ROOT / EXPERIMENT / suffix
+    MATRIX_LINK = f"../{suffix}"
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -53,6 +76,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                              "verdict changes (1 extra call per paper).")
     parser.add_argument("--check-only", action="store_true",
                         help="Skip the gate; check arms against whatever is already cached.")
+    parser.add_argument("--gate-dir", default=None, metavar="NAME",
+                        help="Read gate records from results/<experiment>/<NAME> instead of "
+                             "'gate' — e.g. gate-deepreviewer14b_novelty, written by "
+                             "`ingest`. Requires --check-only.")
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--dry-run", action="store_true")
@@ -241,7 +268,7 @@ _EXTRA_LABELS = {"human_committee": "Human committee (real reviewers, aligned)"}
 
 
 def _label(arm_id: str) -> str:
-    arm = arm_by_id(arm_id)
+    arm = scoring_arm_by_id(arm_id)
     return arm.label if arm else _EXTRA_LABELS.get(arm_id, arm_id)
 
 
@@ -384,7 +411,7 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         value = sup.get("novelty_support")
         pool = payload.get("pool") or {}
         gate_rows.append([
-            f"[{stem}](../matrix/{stem}.md)",
+            f"[{stem}]({MATRIX_LINK}/{stem}.md)",
             sup.get("n_claims", 0),
             f"{pool.get('n_kept', 0)} ({pool.get('n_baselines', 0)}b)",
             counts.get("supported", 0), counts.get("partially_overlapping", 0),
@@ -457,7 +484,7 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         f"> This is the conservative rule working as specified, not a failure: `unclear` is "
         f"mandatory when the evidence is insufficient, and on this pool it usually is. The "
         f"cause is the pool. It drew **{retrieved} retrieved candidates** corpus-wide "
-        f"against {n_cited} cited ones, because these reviews were generated with Module 3 "
+        f"against {n_cited} cited ones, because these reviews were generated with retrieval "
         f"retrieval switched off — so it is built from each paper's own citations, which are "
         f"the prior work its authors already positioned against, and abstracts rarely state "
         f"the benchmark the gate needs. Two fixes, neither needing a code change here: "
@@ -482,9 +509,26 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
                   + bullets(f"`{a}` (n={n}) — {why.get(a, 'no score recorded')}"
                             for a, n in sorted(short.items()))) if short else ""
 
+    # An imported run carries who judged it. Stated at the top rather than left in the JSON:
+    # a report over DeepReviewer's verdicts that looks like a report over DeepSeek's is the
+    # one confusion this whole path exists to make impossible.
+    judges = sorted({(p["judge"].get("model_id") or "?", p["judge"].get("claims_source") or "?")
+                     for p in gate.values() if p.get("judge")})
+    judge_note = ""
+    if judges:
+        judge_note = (
+            "> **These verdicts are not the API judge's.** They come from an imported "
+            "DeepReviewer notebook run — "
+            + "; ".join(f"`{model}` (claims from {source})" for model, source in judges)
+            + f" — adjudicated locally through the same repair policy. The gate records are "
+              f"in `{GATE_DIR.name}/`. That judge reads a **thinner candidate pool** than the "
+              f"API one: the pool is trimmed to fit a 16k context, per-paper counts are in "
+              f"each record's `pool.n_withheld_for_context`.")
+
     return join_sections([p for p in [
         generated_banner("experiments.p01_e2_novelty_gate.run"),
         f"# Novelty gate — run `{run_id}`",
+        judge_note,
         "**The question.** Our pipeline emits an `originality` score from 1 to 10 with a "
         "rationale and nothing else behind it. Is that score backed by anything?",
         "**The method,** taken from prior work **p01** (Weng et al., *DeepReviewer 2.0*, "
@@ -622,7 +666,7 @@ def render_report(gate: dict[str, dict], checks: dict[str, dict], gaps: dict[str
         gap_table,
         "## Caveats",
         "- **The candidate pool is built from the paper's own citations**, widened with "
-        "Module 3's retrieved neighbours only where a cached run exists — usually absent, "
+        "the retrieved neighbours only where a cached run exists — usually absent, "
         "since this corpus was generated with related work off. A paper does not cite the "
         "work that scoops it, so `anticipated` is a **lower bound** and the gate is "
         "conservative in one specific, statable direction.",
@@ -657,6 +701,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("No papers matched the corpus filters.", file=sys.stderr)
         return 1
 
+    if args.gate_dir:
+        if not args.check_only:
+            print("--gate-dir reads another judge's records; combine it with --check-only "
+                  "(running the gate would write this judge's verdicts into that directory).",
+                  file=sys.stderr)
+            return 1
+        use_gate_dir(args.gate_dir)
+        print(f"[p01/2.2 novelty gate] reading gate records from {GATE_DIR}")
+
     if args.dry_run:
         cached = len(load_gate(corpus))
         todo = len(corpus) - (0 if args.force else cached)
@@ -673,7 +726,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("Nothing cached — run without --check-only first.", file=sys.stderr)
             return 1
     else:
-        from review_pipeline.infra.clients import PipelineClients
+        from paperlib.clients import PipelineClients
         vendor = PipelineClients.build().vendor("review")
         vendors = {"claims + adjudication": vendor.describe()}
         print(f"\n[p01/2.2 novelty gate] {len(corpus)} papers · {vendor.describe()}")
@@ -692,7 +745,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     support = support_by_stem(gate)
     stems = sorted(gate)
 
-    arm_ids = list(args.arms) if args.arms else [a.arm_id for a in all_arms() if a.available]
+    # Every scoring arm; the loop below drops the ones with no scores on disk, so an arm
+    # that has not been run costs a glob rather than an error.
+    arm_ids = list(args.arms) if args.arms else [a.arm_id for a in scoring_arms()]
     human = human_originality(corpus)
     checks: dict[str, dict] = {}
     gaps: dict[str, dict] = {}
@@ -734,7 +789,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         render_report(gate, checks, gaps, corpus, run_id, env.config))
     # One matrix per paper: the aggregate table above is only auditable if the underlying
     # claim-vs-candidate confrontations are written out in full somewhere.
-    written = MX.write_all(gate)
+    written = MX.write_all(gate, out_dir=MATRIX_DIR)
 
     print(f"\n[p01/2.2 novelty gate] {len(gate)} papers gated, "
           f"{len(written)} matrices written")

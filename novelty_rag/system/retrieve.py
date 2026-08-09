@@ -257,7 +257,7 @@ def channel_method_terms(ctx: Context, n_queries: int) -> list[str]:
     the model-written channels — it can only find work that shares this paper's vocabulary, and
     the whole difficulty of scoop detection is that prior work usually does not.
     """
-    from review_pipeline.modules.sections import extract_sections
+    from paperlib.sections import extract_sections
 
     try:
         sections = (extract_sections(ctx.paper.markdown()) or {}).get("sections", [])

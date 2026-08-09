@@ -23,7 +23,7 @@ from novelty_rag.system import contract
 
 def claim_context(paper: Paper) -> str:
     """Title + abstract + introduction + conclusion — DeepReviewer's four claim sources."""
-    from review_pipeline.modules.sections import extract_sections
+    from paperlib.sections import extract_sections
 
     abstract = (paper.abstract() or "").strip()
     body = (paper.body_text() or "").strip()
@@ -49,7 +49,7 @@ def claim_context(paper: Paper) -> str:
 
 
 def _quote_verified(quote: str | None, paper_md: str) -> tuple[bool, tuple[int, int] | None]:
-    from review_pipeline.modules.shared import textmatch
+    from paperlib import textmatch
 
     if not (quote or "").strip():
         return False, None

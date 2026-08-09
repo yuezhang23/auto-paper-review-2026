@@ -1,0 +1,24 @@
+# paperlib dependencies.
+#
+# The dashboard and the experiments layer have their own requirements files, so installing
+# the library never pulls in FastAPI or the metric packages.
+
+anthropic>=0.40.0
+openai>=1.40.0          # the OpenAI-compatible path: DeepSeek, Kimi, Qwen, OpenRouter, …
+tavily-python>=0.5.0
+arxiv>=2.1.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+tenacity>=8.2.0
+
+# pdf2md — only reached when the input is a PDF or an arXiv ID; a .md file needs neither.
+httpx>=0.27              # the MinerU v4 API client
+pypdf>=5.0               # local text-layer fallback when MinerU is unconfigured or fails
+
+# paperlib.scoring, `agents` backend: multi-agent orchestration, and the YAML frontmatter of
+# the per-dimension agent definitions in .claude/scoring-agents/.
+claude-agent-sdk>=0.2.90
+PyYAML>=6.0
+
+# numeric support for the scoring paths and for anything reading their artifacts.
+numpy

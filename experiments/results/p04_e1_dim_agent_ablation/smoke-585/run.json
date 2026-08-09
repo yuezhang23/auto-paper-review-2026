@@ -1,0 +1,1521 @@
+{
+  "config": {
+    "run_id": "smoke-585",
+    "experiment": "p04_e1_dim_agent_ablation",
+    "arm": "sc_grounded+sc_agents",
+    "timestamp": "2026-08-05T17:03:11Z",
+    "git_sha": "b4324ad",
+    "git_dirty": true,
+    "corpus": {
+      "name": "samples",
+      "samples_dir": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/data/samples",
+      "metadata_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/data/metadata_300.json",
+      "human_ds_path": "/Users/zhangyue/Documents/04-RA-UCLA/auto-paper-review-2026/data/human_ds.json",
+      "n": 1,
+      "n_accept": 0,
+      "n_reject": 1,
+      "n_human_reviews": 4,
+      "n_with_human_dims": 1,
+      "n_missing_markdown": 0,
+      "stems": [
+        "585"
+      ]
+    },
+    "params": {
+      "prompt_versions": {
+        "ledger": "ledger.v1",
+        "agents": "agents.v2"
+      },
+      "arms": [
+        {
+          "arm_id": "sc_grounded",
+          "backend": "grounded",
+          "variant": "default",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "vendor": "deepseek",
+          "agent_vendor": null
+        },
+        {
+          "arm_id": "sc_agents",
+          "backend": "agents",
+          "variant": "default",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "vendor": "deepseek",
+          "agent_vendor": null
+        }
+      ],
+      "dimensions": [
+        "originality",
+        "importance_of_research_question",
+        "claims_well_supported",
+        "soundness_of_experiments",
+        "clarity_of_writing",
+        "value_to_research_community",
+        "contextualization_relative_to_prior_work"
+      ]
+    },
+    "vendors": {
+      "pass_a": "deepseek",
+      "agents": "$SCORE_AGENT_VENDOR"
+    },
+    "environment": {
+      "python": "3.12.0",
+      "platform": "macOS-14.2.1-arm64-arm-64bit",
+      "packages": {
+        "numpy": "2.0.1",
+        "pandas": "2.2.3",
+        "scipy": "1.15.2",
+        "sklearn": "present",
+        "spacy": "3.8.4",
+        "rouge_score": "0.1.2",
+        "textstat": "0.7.13",
+        "vaderSentiment": "3.3.2",
+        "sentence_transformers": null,
+        "bert_score": null
+      }
+    },
+    "finished_at": "2026-08-05T17:07:17Z"
+  },
+  "papers": {
+    "585": {
+      "sc_grounded": {
+        "paper_id": "585",
+        "arm_id": "sc_grounded",
+        "seconds": 47.9,
+        "scores": {
+          "originality": {
+            "rationale": "PEARL introduces the Input Perturbation Sensitivity Hypothesis (IPSH) [E023] and operationalizes it via Generalization Failure Density (GFD) [E025] — a genuinely new framing that links perturbation fragility to memorization. The idea of using input perturbations for black-box memorization detection [E024][E027] is a creative synthesis of adversarial robustness concepts with the memorization problem, filling a real gap where prior methods require training data [E029]. While the perturbation techniques themselves (bit-flips, synonym substitution) are standard, the framework as a whole represents a solid, non-obvious contribution rather than a mere delta on existing detection methods [E013][E014].",
+            "score": 7
+          },
+          "importance_of_research_question": {
+            "rationale": "Detecting memorization without access to training data or model internals [E029] is a pressing problem given the proliferation of black-box commercial APIs. The work directly addresses data contamination concerns that inflate benchmark metrics [E030] and has clear legal/privacy implications, as shown by the GPT-4o case studies on Bible, HumanEval, and NYT articles [E034][E047]. However, the question sits within the well-established memorization-detection subfield and represents an important but incremental advance rather than a field-reorienting breakthrough [E040][E041][E044].",
+            "score": 7
+          },
+          "claims_well_supported": {
+            "rationale": "The paper explicitly acknowledges theoretical limitations: the IPSH implication is not reversible [E021], false positives can arise from boundary-of-competence effects [E022], and the proximity constraint for bit-flip neighbors is only empirically validated, not guaranteed [E020]. However, several claims rest on thin evidence: the single GFD > 0.2 threshold [E006][E012] lacks a sensitivity analysis in §3 [E001], the synonym-substitution assumption relies on Firth's dictum without empirical verification [E005], and the memorization-advantage formalization [E008] is given without proof of practical estimability. The headline claims about PEARL's effectiveness are reasonably supported by the Pythia and GPT-4o experiments, but some reach beyond the evidence provided.",
+            "score": 6
+          },
+          "soundness_of_experiments": {
+            "rationale": "The experimental design is reasonable: controlled Pythia experiments with known training data [E015][E016] and GPT-4o case studies on datasets with varying memorization likelihood [E017]. Metrics (NCD, ROUGE-L) are appropriate for the tasks [E018]. However, significant gaps remain: no variance or error bars are reported despite 10 samples per perturbation [E019]; a single threshold (GFD > 0.2) is used across all tasks without a sensitivity analysis [E001][E006][E011][E012]; the bit-flip perturbation may produce invalid UTF-8 [E009], yet robustness to decode failures is unexamined; and the ACR comparison uses only one 100-sample dataset, limiting generalizability. GFD averaging over neighborhoods is weakly justified by adversarial-example susceptibility [E003].",
+            "score": 5
+          },
+          "clarity_of_writing": {
+            "rationale": "The paper is generally well-structured with a clear narrative arc from hypothesis through method to validation. However, there is a notable inconsistency in naming the core hypothesis: the figure caption uses 'IPSH' while body text elsewhere uses 'IPh' [E048], which could confuse readers. The bit-flip perturbation mechanism ('flipping k% of bits in the text's binary form and decoding back' [E009]) is underspecified — the encoding scheme, handling of invalid byte sequences, and exact decoding procedure are not detailed, making precise reimplementation challenging. These issues are not fatal but prevent the paper from being fully clear on a single pass.",
+            "score": 6
+          },
+          "value_to_research_community": {
+            "rationale": "The paper releases full source code via an anonymous repository [E031][E032], which enables direct reuse and reproducibility. PEARL's black-box nature [E013] makes it practically applicable to commercial models where training data and internals are inaccessible, offering real audit value for privacy and copyright compliance. The empirical findings on task-dependence and the membership-vs-memorization distinction have heuristic value for the community. However, no new dataset, benchmark, or pre-trained artifact is contributed, and the method requires calibration data known to be outside the training set, which partially limits plug-and-play adoption.",
+            "score": 6
+          },
+          "contextualization_relative_to_prior_work": {
+            "rationale": "The paper positions itself clearly against the memorization-detection literature, citing key prior findings on scaling [E028] and identifying the fundamental limitation that existing methods need training data [E029]. It frames data contamination as a metric-inflation problem [E030] and provides a direct empirical comparison with ACR (Schwarzschild et al., 2024) [E043], showing comparable detection with 50% overlap. The detailed related work appears in Appendix A.2 (not fully shown but summarized in the ledger), covering memorization vs. generalization, extraction attacks, and detection frameworks. The comparison is reasonably fair and positions PEARL as a black-box alternative, though only one white-box baseline (ACR) is directly compared against, leaving other recent black-box methods uncompared numerically.",
+            "score": 7
+          }
+        },
+        "judgments": {
+          "originality": {
+            "rationale": "PEARL introduces the Input Perturbation Sensitivity Hypothesis (IPSH) [E023] and operationalizes it via Generalization Failure Density (GFD) [E025] — a genuinely new framing that links perturbation fragility to memorization. The idea of using input perturbations for black-box memorization detection [E024][E027] is a creative synthesis of adversarial robustness concepts with the memorization problem, filling a real gap where prior methods require training data [E029]. While the perturbation techniques themselves (bit-flips, synonym substitution) are standard, the framework as a whole represents a solid, non-obvious contribution rather than a mere delta on existing detection methods [E013][E014].",
+            "score": 7,
+            "cited_record_ids": [
+              "E023",
+              "E024",
+              "E025",
+              "E027",
+              "E029",
+              "E013",
+              "E014"
+            ],
+            "resolved_ids": [
+              "E023",
+              "E024",
+              "E025",
+              "E027",
+              "E029",
+              "E013",
+              "E014"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "importance_of_research_question": {
+            "rationale": "Detecting memorization without access to training data or model internals [E029] is a pressing problem given the proliferation of black-box commercial APIs. The work directly addresses data contamination concerns that inflate benchmark metrics [E030] and has clear legal/privacy implications, as shown by the GPT-4o case studies on Bible, HumanEval, and NYT articles [E034][E047]. However, the question sits within the well-established memorization-detection subfield and represents an important but incremental advance rather than a field-reorienting breakthrough [E040][E041][E044].",
+            "score": 7,
+            "cited_record_ids": [
+              "E029",
+              "E030",
+              "E034",
+              "E047",
+              "E040",
+              "E041",
+              "E044"
+            ],
+            "resolved_ids": [
+              "E029",
+              "E030",
+              "E034",
+              "E047",
+              "E040",
+              "E041",
+              "E044"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "claims_well_supported": {
+            "rationale": "The paper explicitly acknowledges theoretical limitations: the IPSH implication is not reversible [E021], false positives can arise from boundary-of-competence effects [E022], and the proximity constraint for bit-flip neighbors is only empirically validated, not guaranteed [E020]. However, several claims rest on thin evidence: the single GFD > 0.2 threshold [E006][E012] lacks a sensitivity analysis in §3 [E001], the synonym-substitution assumption relies on Firth's dictum without empirical verification [E005], and the memorization-advantage formalization [E008] is given without proof of practical estimability. The headline claims about PEARL's effectiveness are reasonably supported by the Pythia and GPT-4o experiments, but some reach beyond the evidence provided.",
+            "score": 6,
+            "cited_record_ids": [
+              "E001",
+              "E006",
+              "E012",
+              "E020",
+              "E021",
+              "E022",
+              "E008",
+              "E005"
+            ],
+            "resolved_ids": [
+              "E001",
+              "E006",
+              "E012",
+              "E020",
+              "E021",
+              "E022",
+              "E008",
+              "E005"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "soundness_of_experiments": {
+            "rationale": "The experimental design is reasonable: controlled Pythia experiments with known training data [E015][E016] and GPT-4o case studies on datasets with varying memorization likelihood [E017]. Metrics (NCD, ROUGE-L) are appropriate for the tasks [E018]. However, significant gaps remain: no variance or error bars are reported despite 10 samples per perturbation [E019]; a single threshold (GFD > 0.2) is used across all tasks without a sensitivity analysis [E001][E006][E011][E012]; the bit-flip perturbation may produce invalid UTF-8 [E009], yet robustness to decode failures is unexamined; and the ACR comparison uses only one 100-sample dataset, limiting generalizability. GFD averaging over neighborhoods is weakly justified by adversarial-example susceptibility [E003].",
+            "score": 5,
+            "cited_record_ids": [
+              "E001",
+              "E006",
+              "E011",
+              "E012",
+              "E015",
+              "E016",
+              "E017",
+              "E018",
+              "E019",
+              "E003",
+              "E009",
+              "E010"
+            ],
+            "resolved_ids": [
+              "E001",
+              "E006",
+              "E011",
+              "E012",
+              "E015",
+              "E016",
+              "E017",
+              "E018",
+              "E019",
+              "E003",
+              "E009",
+              "E010"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "clarity_of_writing": {
+            "rationale": "The paper is generally well-structured with a clear narrative arc from hypothesis through method to validation. However, there is a notable inconsistency in naming the core hypothesis: the figure caption uses 'IPSH' while body text elsewhere uses 'IPh' [E048], which could confuse readers. The bit-flip perturbation mechanism ('flipping k% of bits in the text's binary form and decoding back' [E009]) is underspecified — the encoding scheme, handling of invalid byte sequences, and exact decoding procedure are not detailed, making precise reimplementation challenging. These issues are not fatal but prevent the paper from being fully clear on a single pass.",
+            "score": 6,
+            "cited_record_ids": [
+              "E048",
+              "E009"
+            ],
+            "resolved_ids": [
+              "E048",
+              "E009"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "value_to_research_community": {
+            "rationale": "The paper releases full source code via an anonymous repository [E031][E032], which enables direct reuse and reproducibility. PEARL's black-box nature [E013] makes it practically applicable to commercial models where training data and internals are inaccessible, offering real audit value for privacy and copyright compliance. The empirical findings on task-dependence and the membership-vs-memorization distinction have heuristic value for the community. However, no new dataset, benchmark, or pre-trained artifact is contributed, and the method requires calibration data known to be outside the training set, which partially limits plug-and-play adoption.",
+            "score": 6,
+            "cited_record_ids": [
+              "E031",
+              "E032",
+              "E013"
+            ],
+            "resolved_ids": [
+              "E031",
+              "E032",
+              "E013"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          },
+          "contextualization_relative_to_prior_work": {
+            "rationale": "The paper positions itself clearly against the memorization-detection literature, citing key prior findings on scaling [E028] and identifying the fundamental limitation that existing methods need training data [E029]. It frames data contamination as a metric-inflation problem [E030] and provides a direct empirical comparison with ACR (Schwarzschild et al., 2024) [E043], showing comparable detection with 50% overlap. The detailed related work appears in Appendix A.2 (not fully shown but summarized in the ledger), covering memorization vs. generalization, extraction attacks, and detection frameworks. The comparison is reasonably fair and positions PEARL as a black-box alternative, though only one white-box baseline (ACR) is directly compared against, leaving other recent black-box methods uncompared numerically.",
+            "score": 7,
+            "cited_record_ids": [
+              "E028",
+              "E029",
+              "E030",
+              "E043",
+              "E007"
+            ],
+            "resolved_ids": [
+              "E028",
+              "E029",
+              "E030",
+              "E043",
+              "E007"
+            ],
+            "invented_ids": [],
+            "grounded": true
+          }
+        },
+        "run_info": {
+          "backend": "grounded",
+          "prompt_version": "ledger.v1",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "vendor": "deepseek",
+          "model": "deepseek-v4-pro",
+          "total_context_chars": 81482,
+          "paper_chars": 72449,
+          "context_duplication_ratio": 1.12,
+          "n_grounded": 7,
+          "n_invented_ids": 0,
+          "ledger_stats": {
+            "n_records": 48,
+            "n_absence": 1,
+            "n_dropped_unverified": 0,
+            "quote_verified_rate": 0.8298,
+            "by_kind": {
+              "absence": 1,
+              "assumption": 5,
+              "claim": 8,
+              "dataset": 5,
+              "limitation": 3,
+              "novelty_statement": 5,
+              "prior_work_positioning": 3,
+              "resource": 2,
+              "result": 15,
+              "writing_issue": 1
+            },
+            "coverage_by_dimension": {
+              "originality": 13,
+              "importance_of_research_question": 7,
+              "claims_well_supported": 24,
+              "soundness_of_experiments": 27,
+              "clarity_of_writing": 2,
+              "value_to_research_community": 3,
+              "contextualization_relative_to_prior_work": 4
+            },
+            "shards": [
+              "framing",
+              "method",
+              "evidence",
+              "closing"
+            ]
+          }
+        },
+        "ledger_stats": {
+          "n_records": 48,
+          "n_absence": 1,
+          "n_dropped_unverified": 0,
+          "quote_verified_rate": 0.8298,
+          "by_kind": {
+            "absence": 1,
+            "assumption": 5,
+            "claim": 8,
+            "dataset": 5,
+            "limitation": 3,
+            "novelty_statement": 5,
+            "prior_work_positioning": 3,
+            "resource": 2,
+            "result": 15,
+            "writing_issue": 1
+          },
+          "coverage_by_dimension": {
+            "originality": 13,
+            "importance_of_research_question": 7,
+            "claims_well_supported": 24,
+            "soundness_of_experiments": 27,
+            "clarity_of_writing": 2,
+            "value_to_research_community": 3,
+            "contextualization_relative_to_prior_work": 4
+          },
+          "shards": [
+            "framing",
+            "method",
+            "evidence",
+            "closing"
+          ]
+        },
+        "error": null
+      },
+      "sc_agents": {
+        "paper_id": "585",
+        "arm_id": "sc_agents",
+        "seconds": 161.6,
+        "scores": {
+          "originality": {
+            "rationale": "The paper's core mechanism — the IPSH [E002, E004]: that memorized points are \"brittle,\" i.e., task performance drops sharply under input perturbation while interpolated points degrade gracefully — is not a mechanism the field lacked. Web search found it already operationalized in several near-contemporaneous lines: (1) LiMem (Xie et al., NeurIPS-W 2024), which measures consistency/accuracy drop under local perturbations to detect memorization in logical reasoning — essentially the same hypothesis under another name; (2) label-only membership inference (Choquette-Choo, Tramèr, Carlini, Papernot), which already uses perturbation robustness of predictions as a black-box learning/membership signal; (3) contamination detectors (ConStat NeurIPS 2024; Zero-CoT Probe), which flag memorized/non-generalizing performance by comparing behavior on original vs perturbed/paraphrased inputs. The additions here — the IPSH formalization [E023], the GFD metric [E025], binary bit-flip perturbation [E009] and synonym substitution [E010], and broad black-box application to Pythia and GPT-4o over Bible/HumanEval/NYT [E034] — are sensible combinations and extensions of these known parts rather than a new objective, architecture, or formulation. The work does not bridge fields non-obviously (it stays inside the memorization/contamination-detection space) nor challenge established folk wisdom (it reinforces an intuition already emerging independently in 2024–25 literature). The prior-art search was conclusive, not inconclusive: it located the closest mechanism (LiMem) directly. This fits the \"real but incremental step\" anchor (5–7); given the strong conceptual overlap with LiMem and perturbation-based MIA/contamination detectors, I place it at the lower end of that band.",
+            "score": 5
+          },
+          "importance_of_research_question": {
+            "rationale": "The research question — detecting LLM memorization in a fully black-box setting with no training-data or model-internals access — is a genuine, high-stakes problem, not a method looking for an application. It targets a real, cited bottleneck: existing techniques \"often depend on prompting the model with exact sequences from the training set\" [E029], which fails precisely in the commercial black-box setting where training corpora are undisclosed. The stakes are grounded concretely (ongoing legal proceedings, privacy, benchmark contamination [E030, E047]), and the utility is broad across content types (prose, code, news, canonical texts) and both open (Pythia 70M–13B) and commercial (GPT-4o) models [E015, E017, E034]. The counterfactual field-evolution test is positive but not transformative: if claims hold, the community gains a practical auditing tool with demonstrated separation [E038] and rough parity with a white-box baseline [E043] — a genuinely useful increment in an active subfield (membership inference, contamination, memorization auditing). It falls short of changing what others work on: the underlying hypothesis (memorization ⇒ perturbation fragility) is intuitive and adjacent to existing fragility-based ideas [E028], and the paper itself blurs memorization with membership inference/contamination, running its own membership-vs-memorization study [E045]. This is a real, important question within an active subfield — strong, but not field-defining. (Execution weaknesses — threshold sensitivity [E001/E011/E012], unguaranteed proximity [E020] — are answer-quality and excluded from this dimension.)",
+            "score": 7
+          },
+          "claims_well_supported": {
+            "rationale": "Headline claims: (1) black-box memorization detection via perturbation sensitivity; (2) controlled Pythia validation distinguishing memorized vs non-memorized; (3) larger models memorize more; (4) GPT-4o memorization of Bible/HumanEval/NYT with NYT-in-training evidence; (5) task dependence; (6) memorization≠membership; (7) parity with white-box ACR.\n\nThe central claim (1,2) is genuinely well supported: the experimental design matches the claim (1,000 fine-tuned Pile positives vs 1,000 disjoint RefinedWeb negatives [E015,E016]), yielding an order-of-magnitude separation (>20% vs ≤2% at epoch 10 [E038]) consistent across bit-flip and synonym perturbations. Claims 5 and 6 are supported by the completion→summarization collapse (only 6 samples survive [E042]) and the membership-vs-memorization asymmetry in Table 4/Fig 13 [E045]. Transparency is a genuine strength: explicit theoretical failure cases (boundary-of-competence false positives, robust-memorization false negatives) and the plain statement that IPSH is an implication, not an equivalence [E021,E022].\n\nHowever, several claims reach beyond the evidence. The abstract's NYT claim (\"evidence suggesting... likely included in training set\" [E047]) contradicts the body's own RQ2 answer of \"minimal memorization (≤5/100)\" [E041] — an abstract-overclaims/body-narrows mismatch, and one that conflates memorization with membership the paper itself argues against. ACR \"parity\" rests on one 100-sample dataset with only 50% overlap between the two methods' detections [E043] — too narrow to carry \"on par.\" The Bible/HumanEval findings are threshold-fragile (Bible 42→3→2 across τ=0.14/0.24/0.29; HumanEval 60→30→23, Table 3), and the \"single threshold worked\" assertion [E012] is contradicted by the paper's own per-dataset calibration [E037] with no systematic threshold-sensitivity analysis [E001]. Finally, no count anywhere carries an error bar or seed — the model-size scaling (110 vs 259 [E039]) and every comparative number are single un-variance points, so the comparative claims' strength is unestablished.\n\nOverall: the core is carried by a purpose-built controlled experiment with exemplary honest scoping, but multiple peripheral claims overreach (NYT training-inclusion, ACR parity, threshold robustness) and the systematic absence of variance weakens the comparative claims. Merits and reservations roughly balance — a borderline case above \"too little evidence\" but below the strong band.",
+            "score": 6
+          },
+          "soundness_of_experiments": {
+            "rationale": "The experimental design has real strengths but several first-order soundness gaps, and the balance lands on borderline.\n\nStrengths: (1) A genuinely controlled validation setup — 1,000 Pile samples fine-tuned over epochs to induce memorization vs. 1,000 RefinedWeb negatives known to be disjoint from training [E016], and the memorization fraction is ~10x higher on Pile at epoch 10 (>20% vs ≤2%) [E038]. (2) Model-size scaling is tested across Pythia 410M→6.9B and the effect holds (110→259 at τ_b=0.2) [E039] — the advantage does not vanish at scale. (3) A perturbation ablation exists (bit-flip vs. synonym substitution, Figure 4) showing convergent trends. (4) Results are reported at multiple thresholds (Tables 2–3), a partial sensitivity analysis. (5) Code is released [E031][E32], aiding reproducibility.\n\nGaps that could let a wrong answer hide: (1) No variance anywhere — no seeds, no error bars, no stated significance test on any headline number (the one \"statistically significant difference\" between HumanEval and NYT medians is asserted with no test or p-value). The central claim (>20% vs ≤2%) is a point estimate. [E001] explicitly flags the absence of a sensitivity/ablation analysis for the core GFD>0.2 threshold, and [E012] records the unsupported assertion \"a single threshold worked in our experiments.\" (2) The bit-flip perturbation has a construct-validity problem: Table 8 shows bit-flips at k≥2 producing semantically destroyed/garbled text (e.g. \"Inro end, we will remember not theMS of our enemies\"), and the authors themselves admit they \"cannot guarantee that the transformed instance is within τ_b\" [E009][E020]. A performance drop under near-gibberish input may reflect input destruction rather than memorization fragility — the very effect the metric claims to isolate. (3) Baseline integrity is thin: the only comparison is ACR, on a 100-sample FamousQuotes subset with tiny counts (16 vs 15, 50% overlap) [E043]; no comparison against other black-box detectors. (4) The metric NCD for completion is non-standard for this purpose and is constructed here without validation [E018]. (5) The GPT-4o \"positive/negative\" sets rest on unverifiable assumptions about what is in the training data, with LBPP doing double duty as both the assumed-negative set and the threshold-calibration set.\n\nBecause the controlled setup is well-designed, scaling holds, and a perturbation ablation exists, this is not a critical failure — but the total absence of variance on every headline claim, the thin baseline, and the perturbation construct-validity concern are substantive enough that the merits and flaws roughly balance. This is a borderline/mixed case.",
+            "score": 5
+          },
+          "clarity_of_writing": {
+            "rationale": "Macro-level clarity is strong: the contribution is graspable from Abstract, Figure 1 and the Conclusion; Section 5 is well-organized around explicit research questions with 'Answer to RQn' signposts; most figure captions state a takeaway (Figs 1, 4, 6, 13); a reproducibility statement and code URL are provided. However, the core GFD/neighborhood formalism has several genuine notation defects that force an implementer to re-read and guess. (1) The symbol k is used both as the neighbor count in the GFD sum (1/k Σ, Eq 3) and as the perturbation intensity percentage/word-count in §3 and Table 8. (2) Eq 2 restricts the neighborhood to inputs with |m_b(x)-m_b(x_i)| < τ_b, while Eq 3 counts neighbors whose performance drop exceeds τ_b — a condition that contradicts membership in N_b, so taken literally GFD is identically 0; the 'declarative' caveat (E020) does not resolve the inconsistency between the two written definitions. (3) τ_b is treated both as the internal GFD drop threshold (§5, E037) and as a GFD-level classification cutoff (§3: 'instances with GFD > 0.2 to be memorized', E011). (4) Section 5 contains a concrete numerical mismatch: 'most stringent threshold τ_b = 0.2... (110 vs. 32)' cites the τ_b = 0.25 column of Table 2, not the 0.2 column (259 vs 110). (5) The central hypothesis is named inconsistently — IPSH, 'IPh' in §3 (E048), and 'IPsH' in Appendix A.1. These are more than minor polish issues; the formalism does not typecheck as written and the same constants/roles blur across sections. The paper is readable and well-structured but requires non-trivial re-reading to recover an unambiguous method, placing it in the borderline band rather than the strong band.",
+            "score": 6
+          },
+          "value_to_research_community": {
+            "rationale": "This dimension is judged on what the next researcher can keep. The paper delivers a genuine (if anonymized) code release — a live anonymous.4open.science repository stated in both the abstract [E032] and the reproducibility statement [E031], which is materially stronger than a \"will be released\" promise. Its greater value, however, is transferable knowledge rather than artifact: it provides a clear membership-vs-memorization clarification (low perplexity is necessary but not sufficient for memorization, and this diverges between training and unknown data) [E045], concrete empirical lessons (memorization scales with model size [E039]; strong task dependence, with only 6/previous samples surviving completion→summarization [E042][E044]; an order-of-magnitude Pile-vs-RefinedWeb gap [E038]), a negative-but-informative GPT-4o result (≤5% NYT memorization [E041]), validation against the ACR baseline [E043], and a worked-out set of theoretical failure cases for perturbation-based detection [E021][E022]. These are findings others can build on tomorrow. The reasons it does not reach the top band: no new dataset or benchmark is contributed — all corpora are existing (Pile, RefinedWeb, HumanEval, LBPP, Bible, NYT [E015][E016][E017]), with no protocol-with-baselines established as a community resource; the code release is anonymized so license/usability are unverifiable; the hyperparameter appendix is thin; and the mild dual-use surface (identifying content in a commercial model's training data) is not proactively addressed. Net: a strong \"useful findings, limited reusable artifact\" profile.",
+            "score": 7
+          },
+          "contextualization_relative_to_prior_work": {
+            "rationale": "The paper is genuinely well-positioned in part: it names the core memorization-detection line (Carlini et al. 2021/2023, Zhang et al. 2023 counterfactual memorization, Zhou et al. 2024 repeated-prompt distributions, Golchin & Surdeanu 2024, Schwarzschild et al. 2024) [E028, E029], and — unusually — actually benchmarks against the most directly comparable white-box SOTA, ACR, with a fair head-to-head (16 vs 15 instances, 50% overlap) [E043]. It also explicitly separates memorization from membership inference via the MIA-vs-Memo analysis in Table 4, engaging Carlini et al. 2021 and reporting the low-perplexity-but-not-memorized asymmetry [E045]. However, there are two significant weaknesses on this dimension. First, the nearest hypothesis-level prior is uncited: LiMem (Xie et al., NeurIPS 2024 workshop, arXiv Oct 2024) operationalizes the same perturbation-fragility-as-memorization idea (interpolation accuracy × low perturbation robustness) that underpins PEARL's IPSH, predating PEARL (~May 2025) by ~7 months — a genuine missed citation, not concurrency. Second, of the ~5 detectors named in related work, only ACR appears in any comparison table; Zhou et al. 2023, Zhou et al. 2024, Zhang et al. 2023, and Golchin & Surdeanu 2024 are enumerated and characterized as limited but never empirically positioned against, and the paper offers no explanation for their absence from the results. (Appendix A.2, 29K chars, is not in context, so the LiMem/Xie omission is inferred from the intro enumeration and positioning records — noted as uncertainty.) Net: real merit (direct ACR comparison, careful membership treatment) balanced by a missed nearest-neighbour prior and a cited-but-never-compared pattern for the other detectors — the classic borderline \"cites the area but leaves nearest work uncompared\" profile.",
+            "score": 5
+          }
+        },
+        "judgments": {
+          "originality": {
+            "rationale": "The paper's core mechanism — the IPSH [E002, E004]: that memorized points are \"brittle,\" i.e., task performance drops sharply under input perturbation while interpolated points degrade gracefully — is not a mechanism the field lacked. Web search found it already operationalized in several near-contemporaneous lines: (1) LiMem (Xie et al., NeurIPS-W 2024), which measures consistency/accuracy drop under local perturbations to detect memorization in logical reasoning — essentially the same hypothesis under another name; (2) label-only membership inference (Choquette-Choo, Tramèr, Carlini, Papernot), which already uses perturbation robustness of predictions as a black-box learning/membership signal; (3) contamination detectors (ConStat NeurIPS 2024; Zero-CoT Probe), which flag memorized/non-generalizing performance by comparing behavior on original vs perturbed/paraphrased inputs. The additions here — the IPSH formalization [E023], the GFD metric [E025], binary bit-flip perturbation [E009] and synonym substitution [E010], and broad black-box application to Pythia and GPT-4o over Bible/HumanEval/NYT [E034] — are sensible combinations and extensions of these known parts rather than a new objective, architecture, or formulation. The work does not bridge fields non-obviously (it stays inside the memorization/contamination-detection space) nor challenge established folk wisdom (it reinforces an intuition already emerging independently in 2024–25 literature). The prior-art search was conclusive, not inconclusive: it located the closest mechanism (LiMem) directly. This fits the \"real but incremental step\" anchor (5–7); given the strong conceptual overlap with LiMem and perturbation-based MIA/contamination detectors, I place it at the lower end of that band.",
+            "score": 5,
+            "cited_record_ids": [
+              "E002",
+              "E004",
+              "E009",
+              "E010",
+              "E013",
+              "E014",
+              "E023",
+              "E024",
+              "E025",
+              "E027",
+              "E029"
+            ],
+            "resolved_ids": [
+              "E002",
+              "E004",
+              "E009",
+              "E010",
+              "E013",
+              "E014",
+              "E023",
+              "E024",
+              "E025",
+              "E027",
+              "E029"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "importance_of_research_question": {
+            "rationale": "The research question — detecting LLM memorization in a fully black-box setting with no training-data or model-internals access — is a genuine, high-stakes problem, not a method looking for an application. It targets a real, cited bottleneck: existing techniques \"often depend on prompting the model with exact sequences from the training set\" [E029], which fails precisely in the commercial black-box setting where training corpora are undisclosed. The stakes are grounded concretely (ongoing legal proceedings, privacy, benchmark contamination [E030, E047]), and the utility is broad across content types (prose, code, news, canonical texts) and both open (Pythia 70M–13B) and commercial (GPT-4o) models [E015, E017, E034]. The counterfactual field-evolution test is positive but not transformative: if claims hold, the community gains a practical auditing tool with demonstrated separation [E038] and rough parity with a white-box baseline [E043] — a genuinely useful increment in an active subfield (membership inference, contamination, memorization auditing). It falls short of changing what others work on: the underlying hypothesis (memorization ⇒ perturbation fragility) is intuitive and adjacent to existing fragility-based ideas [E028], and the paper itself blurs memorization with membership inference/contamination, running its own membership-vs-memorization study [E045]. This is a real, important question within an active subfield — strong, but not field-defining. (Execution weaknesses — threshold sensitivity [E001/E011/E012], unguaranteed proximity [E020] — are answer-quality and excluded from this dimension.)",
+            "score": 7,
+            "cited_record_ids": [
+              "E029",
+              "E030",
+              "E047",
+              "E017",
+              "E040",
+              "E015",
+              "E034",
+              "E038",
+              "E043",
+              "E028",
+              "E045"
+            ],
+            "resolved_ids": [
+              "E029",
+              "E030",
+              "E047",
+              "E017",
+              "E040",
+              "E015",
+              "E034",
+              "E038",
+              "E043",
+              "E028",
+              "E045"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "claims_well_supported": {
+            "rationale": "Headline claims: (1) black-box memorization detection via perturbation sensitivity; (2) controlled Pythia validation distinguishing memorized vs non-memorized; (3) larger models memorize more; (4) GPT-4o memorization of Bible/HumanEval/NYT with NYT-in-training evidence; (5) task dependence; (6) memorization≠membership; (7) parity with white-box ACR.\n\nThe central claim (1,2) is genuinely well supported: the experimental design matches the claim (1,000 fine-tuned Pile positives vs 1,000 disjoint RefinedWeb negatives [E015,E016]), yielding an order-of-magnitude separation (>20% vs ≤2% at epoch 10 [E038]) consistent across bit-flip and synonym perturbations. Claims 5 and 6 are supported by the completion→summarization collapse (only 6 samples survive [E042]) and the membership-vs-memorization asymmetry in Table 4/Fig 13 [E045]. Transparency is a genuine strength: explicit theoretical failure cases (boundary-of-competence false positives, robust-memorization false negatives) and the plain statement that IPSH is an implication, not an equivalence [E021,E022].\n\nHowever, several claims reach beyond the evidence. The abstract's NYT claim (\"evidence suggesting... likely included in training set\" [E047]) contradicts the body's own RQ2 answer of \"minimal memorization (≤5/100)\" [E041] — an abstract-overclaims/body-narrows mismatch, and one that conflates memorization with membership the paper itself argues against. ACR \"parity\" rests on one 100-sample dataset with only 50% overlap between the two methods' detections [E043] — too narrow to carry \"on par.\" The Bible/HumanEval findings are threshold-fragile (Bible 42→3→2 across τ=0.14/0.24/0.29; HumanEval 60→30→23, Table 3), and the \"single threshold worked\" assertion [E012] is contradicted by the paper's own per-dataset calibration [E037] with no systematic threshold-sensitivity analysis [E001]. Finally, no count anywhere carries an error bar or seed — the model-size scaling (110 vs 259 [E039]) and every comparative number are single un-variance points, so the comparative claims' strength is unestablished.\n\nOverall: the core is carried by a purpose-built controlled experiment with exemplary honest scoping, but multiple peripheral claims overreach (NYT training-inclusion, ACR parity, threshold robustness) and the systematic absence of variance weakens the comparative claims. Merits and reservations roughly balance — a borderline case above \"too little evidence\" but below the strong band.",
+            "score": 6,
+            "cited_record_ids": [
+              "E014",
+              "E024",
+              "E026",
+              "E033",
+              "E046",
+              "E015",
+              "E016",
+              "E038",
+              "E042",
+              "E044",
+              "E045",
+              "E021",
+              "E022",
+              "E047",
+              "E041",
+              "E043",
+              "E040",
+              "E012",
+              "E037",
+              "E039",
+              "E001"
+            ],
+            "resolved_ids": [
+              "E014",
+              "E024",
+              "E026",
+              "E033",
+              "E046",
+              "E015",
+              "E016",
+              "E038",
+              "E042",
+              "E044",
+              "E045",
+              "E021",
+              "E022",
+              "E047",
+              "E041",
+              "E043",
+              "E040",
+              "E012",
+              "E037",
+              "E039",
+              "E001"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "soundness_of_experiments": {
+            "rationale": "The experimental design has real strengths but several first-order soundness gaps, and the balance lands on borderline.\n\nStrengths: (1) A genuinely controlled validation setup — 1,000 Pile samples fine-tuned over epochs to induce memorization vs. 1,000 RefinedWeb negatives known to be disjoint from training [E016], and the memorization fraction is ~10x higher on Pile at epoch 10 (>20% vs ≤2%) [E038]. (2) Model-size scaling is tested across Pythia 410M→6.9B and the effect holds (110→259 at τ_b=0.2) [E039] — the advantage does not vanish at scale. (3) A perturbation ablation exists (bit-flip vs. synonym substitution, Figure 4) showing convergent trends. (4) Results are reported at multiple thresholds (Tables 2–3), a partial sensitivity analysis. (5) Code is released [E031][E32], aiding reproducibility.\n\nGaps that could let a wrong answer hide: (1) No variance anywhere — no seeds, no error bars, no stated significance test on any headline number (the one \"statistically significant difference\" between HumanEval and NYT medians is asserted with no test or p-value). The central claim (>20% vs ≤2%) is a point estimate. [E001] explicitly flags the absence of a sensitivity/ablation analysis for the core GFD>0.2 threshold, and [E012] records the unsupported assertion \"a single threshold worked in our experiments.\" (2) The bit-flip perturbation has a construct-validity problem: Table 8 shows bit-flips at k≥2 producing semantically destroyed/garbled text (e.g. \"Inro end, we will remember not theMS of our enemies\"), and the authors themselves admit they \"cannot guarantee that the transformed instance is within τ_b\" [E009][E020]. A performance drop under near-gibberish input may reflect input destruction rather than memorization fragility — the very effect the metric claims to isolate. (3) Baseline integrity is thin: the only comparison is ACR, on a 100-sample FamousQuotes subset with tiny counts (16 vs 15, 50% overlap) [E043]; no comparison against other black-box detectors. (4) The metric NCD for completion is non-standard for this purpose and is constructed here without validation [E018]. (5) The GPT-4o \"positive/negative\" sets rest on unverifiable assumptions about what is in the training data, with LBPP doing double duty as both the assumed-negative set and the threshold-calibration set.\n\nBecause the controlled setup is well-designed, scaling holds, and a perturbation ablation exists, this is not a critical failure — but the total absence of variance on every headline claim, the thin baseline, and the perturbation construct-validity concern are substantive enough that the merits and flaws roughly balance. This is a borderline/mixed case.",
+            "score": 5,
+            "cited_record_ids": [
+              "E001",
+              "E009",
+              "E011",
+              "E012",
+              "E016",
+              "E018",
+              "E019",
+              "E037",
+              "E038",
+              "E039",
+              "E043",
+              "E031",
+              "E032"
+            ],
+            "resolved_ids": [
+              "E001",
+              "E009",
+              "E011",
+              "E012",
+              "E016",
+              "E018",
+              "E019",
+              "E037",
+              "E038",
+              "E039",
+              "E043",
+              "E031",
+              "E032"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "clarity_of_writing": {
+            "rationale": "Macro-level clarity is strong: the contribution is graspable from Abstract, Figure 1 and the Conclusion; Section 5 is well-organized around explicit research questions with 'Answer to RQn' signposts; most figure captions state a takeaway (Figs 1, 4, 6, 13); a reproducibility statement and code URL are provided. However, the core GFD/neighborhood formalism has several genuine notation defects that force an implementer to re-read and guess. (1) The symbol k is used both as the neighbor count in the GFD sum (1/k Σ, Eq 3) and as the perturbation intensity percentage/word-count in §3 and Table 8. (2) Eq 2 restricts the neighborhood to inputs with |m_b(x)-m_b(x_i)| < τ_b, while Eq 3 counts neighbors whose performance drop exceeds τ_b — a condition that contradicts membership in N_b, so taken literally GFD is identically 0; the 'declarative' caveat (E020) does not resolve the inconsistency between the two written definitions. (3) τ_b is treated both as the internal GFD drop threshold (§5, E037) and as a GFD-level classification cutoff (§3: 'instances with GFD > 0.2 to be memorized', E011). (4) Section 5 contains a concrete numerical mismatch: 'most stringent threshold τ_b = 0.2... (110 vs. 32)' cites the τ_b = 0.25 column of Table 2, not the 0.2 column (259 vs 110). (5) The central hypothesis is named inconsistently — IPSH, 'IPh' in §3 (E048), and 'IPsH' in Appendix A.1. These are more than minor polish issues; the formalism does not typecheck as written and the same constants/roles blur across sections. The paper is readable and well-structured but requires non-trivial re-reading to recover an unambiguous method, placing it in the borderline band rather than the strong band.",
+            "score": 6,
+            "cited_record_ids": [
+              "E025",
+              "E036",
+              "E020",
+              "E011",
+              "E037",
+              "E048",
+              "E039"
+            ],
+            "resolved_ids": [
+              "E025",
+              "E036",
+              "E020",
+              "E011",
+              "E037",
+              "E048",
+              "E039"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "value_to_research_community": {
+            "rationale": "This dimension is judged on what the next researcher can keep. The paper delivers a genuine (if anonymized) code release — a live anonymous.4open.science repository stated in both the abstract [E032] and the reproducibility statement [E031], which is materially stronger than a \"will be released\" promise. Its greater value, however, is transferable knowledge rather than artifact: it provides a clear membership-vs-memorization clarification (low perplexity is necessary but not sufficient for memorization, and this diverges between training and unknown data) [E045], concrete empirical lessons (memorization scales with model size [E039]; strong task dependence, with only 6/previous samples surviving completion→summarization [E042][E044]; an order-of-magnitude Pile-vs-RefinedWeb gap [E038]), a negative-but-informative GPT-4o result (≤5% NYT memorization [E041]), validation against the ACR baseline [E043], and a worked-out set of theoretical failure cases for perturbation-based detection [E021][E022]. These are findings others can build on tomorrow. The reasons it does not reach the top band: no new dataset or benchmark is contributed — all corpora are existing (Pile, RefinedWeb, HumanEval, LBPP, Bible, NYT [E015][E016][E017]), with no protocol-with-baselines established as a community resource; the code release is anonymized so license/usability are unverifiable; the hyperparameter appendix is thin; and the mild dual-use surface (identifying content in a commercial model's training data) is not proactively addressed. Net: a strong \"useful findings, limited reusable artifact\" profile.",
+            "score": 7,
+            "cited_record_ids": [
+              "E031",
+              "E032",
+              "E043",
+              "E045",
+              "E038",
+              "E039",
+              "E042",
+              "E041",
+              "E021",
+              "E022",
+              "E015",
+              "E016",
+              "E017"
+            ],
+            "resolved_ids": [
+              "E031",
+              "E032",
+              "E043",
+              "E045",
+              "E038",
+              "E039",
+              "E042",
+              "E041",
+              "E021",
+              "E022",
+              "E015",
+              "E016",
+              "E017"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          },
+          "contextualization_relative_to_prior_work": {
+            "rationale": "The paper is genuinely well-positioned in part: it names the core memorization-detection line (Carlini et al. 2021/2023, Zhang et al. 2023 counterfactual memorization, Zhou et al. 2024 repeated-prompt distributions, Golchin & Surdeanu 2024, Schwarzschild et al. 2024) [E028, E029], and — unusually — actually benchmarks against the most directly comparable white-box SOTA, ACR, with a fair head-to-head (16 vs 15 instances, 50% overlap) [E043]. It also explicitly separates memorization from membership inference via the MIA-vs-Memo analysis in Table 4, engaging Carlini et al. 2021 and reporting the low-perplexity-but-not-memorized asymmetry [E045]. However, there are two significant weaknesses on this dimension. First, the nearest hypothesis-level prior is uncited: LiMem (Xie et al., NeurIPS 2024 workshop, arXiv Oct 2024) operationalizes the same perturbation-fragility-as-memorization idea (interpolation accuracy × low perturbation robustness) that underpins PEARL's IPSH, predating PEARL (~May 2025) by ~7 months — a genuine missed citation, not concurrency. Second, of the ~5 detectors named in related work, only ACR appears in any comparison table; Zhou et al. 2023, Zhou et al. 2024, Zhang et al. 2023, and Golchin & Surdeanu 2024 are enumerated and characterized as limited but never empirically positioned against, and the paper offers no explanation for their absence from the results. (Appendix A.2, 29K chars, is not in context, so the LiMem/Xie omission is inferred from the intro enumeration and positioning records — noted as uncertainty.) Net: real merit (direct ACR comparison, careful membership treatment) balanced by a missed nearest-neighbour prior and a cited-but-never-compared pattern for the other detectors — the classic borderline \"cites the area but leaves nearest work uncompared\" profile.",
+            "score": 5,
+            "cited_record_ids": [
+              "E028",
+              "E029",
+              "E043",
+              "E045"
+            ],
+            "resolved_ids": [
+              "E028",
+              "E029",
+              "E043",
+              "E045"
+            ],
+            "invented_ids": [],
+            "grounded": true,
+            "defaulted": false
+          }
+        },
+        "run_info": {
+          "backend": "agents",
+          "prompt_version": "agents.v2",
+          "variant": "default",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "agent_vendor": "deepseek",
+          "agent_model": "deepseek-chat",
+          "concurrency": 4,
+          "cost_basis": "anthropic-cli-estimate",
+          "total_cost_usd": 4.2556,
+          "total_billed_input_tokens": 1090143,
+          "total_output_tokens": 33241,
+          "total_context_chars": 398331,
+          "paper_chars": 72449,
+          "context_duplication_ratio": 5.5,
+          "n_defaulted": 0,
+          "n_grounded": 7,
+          "n_invented_ids": 0,
+          "ledger_stats": {
+            "n_records": 48,
+            "n_absence": 1,
+            "n_dropped_unverified": 0,
+            "quote_verified_rate": 0.8298,
+            "by_kind": {
+              "absence": 1,
+              "assumption": 5,
+              "claim": 8,
+              "dataset": 5,
+              "limitation": 3,
+              "novelty_statement": 5,
+              "prior_work_positioning": 3,
+              "resource": 2,
+              "result": 15,
+              "writing_issue": 1
+            },
+            "coverage_by_dimension": {
+              "originality": 13,
+              "importance_of_research_question": 7,
+              "claims_well_supported": 24,
+              "soundness_of_experiments": 27,
+              "clarity_of_writing": 2,
+              "value_to_research_community": 3,
+              "contextualization_relative_to_prior_work": 4
+            },
+            "shards": [
+              "framing",
+              "method",
+              "evidence",
+              "closing"
+            ]
+          },
+          "agents": {
+            "originality": {
+              "name": "score-originality",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [
+                "WebFetch",
+                "WebSearch"
+              ],
+              "hooks": [
+                "block_openreview",
+                "block_fs"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-originality"
+              ],
+              "max_turns": 10,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": true,
+              "sections_raw": [
+                "abstract",
+                "background",
+                "conclusion",
+                "front",
+                "intro",
+                "method",
+                "related",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1171
+            },
+            "importance_of_research_question": {
+              "name": "score-importance-of-research-question",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [],
+              "hooks": [
+                "block_openreview",
+                "block_fs",
+                "block_web"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-importance-of-research-question"
+              ],
+              "max_turns": 8,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": true,
+              "sections_raw": [
+                "abstract",
+                "background",
+                "conclusion",
+                "front",
+                "intro",
+                "limitations",
+                "related",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1161
+            },
+            "claims_well_supported": {
+              "name": "score-claims-well-supported",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [],
+              "hooks": [
+                "block_openreview",
+                "block_fs",
+                "block_web"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-claims-well-supported"
+              ],
+              "max_turns": 8,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": false,
+              "sections_raw": [
+                "ablation",
+                "abstract",
+                "appendix",
+                "conclusion",
+                "discussion",
+                "experiments",
+                "front",
+                "intro",
+                "limitations",
+                "method",
+                "results",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1372
+            },
+            "soundness_of_experiments": {
+              "name": "score-soundness-of-experiments",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [],
+              "hooks": [
+                "block_openreview",
+                "block_fs",
+                "block_web"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-soundness-of-experiments"
+              ],
+              "max_turns": 8,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": false,
+              "sections_raw": [
+                "ablation",
+                "abstract",
+                "appendix",
+                "background",
+                "experiments",
+                "limitations",
+                "method",
+                "results",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1431
+            },
+            "clarity_of_writing": {
+              "name": "score-clarity-of-writing",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [],
+              "hooks": [
+                "block_openreview",
+                "block_fs",
+                "block_web"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-clarity-of-writing"
+              ],
+              "max_turns": 8,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": false,
+              "sections_raw": [
+                "ablation",
+                "abstract",
+                "appendix",
+                "background",
+                "conclusion",
+                "discussion",
+                "experiments",
+                "front",
+                "intro",
+                "limitations",
+                "method",
+                "related",
+                "results",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1828
+            },
+            "value_to_research_community": {
+              "name": "score-value-to-research-community",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [],
+              "hooks": [
+                "block_openreview",
+                "block_fs",
+                "block_web"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-value-to-research-community"
+              ],
+              "max_turns": 8,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": false,
+              "sections_raw": [
+                "abstract",
+                "admin",
+                "appendix",
+                "conclusion",
+                "discussion",
+                "experiments",
+                "front",
+                "intro",
+                "limitations",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1766
+            },
+            "contextualization_relative_to_prior_work": {
+              "name": "score-contextualization-relative-to-prior-work",
+              "variant": "default",
+              "model": "inherit",
+              "tools": [
+                "WebFetch",
+                "WebSearch"
+              ],
+              "hooks": [
+                "block_openreview",
+                "block_fs"
+              ],
+              "skills": [
+                "paper-quality-rubric",
+                "score-contextualization-relative-to-prior-work"
+              ],
+              "max_turns": 10,
+              "effort": "low",
+              "paper_card": true,
+              "ledger": true,
+              "related_work": true,
+              "sections_raw": [
+                "abstract",
+                "background",
+                "front",
+                "intro",
+                "method",
+                "related",
+                "results",
+                "unknown"
+              ],
+              "sections_omit": [],
+              "prompt_chars": 1931
+            }
+          },
+          "section_disposition": {
+            "originality": {
+              "n_raw": 6,
+              "n_stub": 4,
+              "n_omit": 0,
+              "chars_raw": 14888,
+              "chars_withheld": 57561,
+              "stubbed_titles": [
+                "4 EXPERIMENTAL SETUP",
+                "5 EXPERIMENTAL RESULTS",
+                "REFERENCES",
+                "A APPENDIX"
+              ],
+              "omitted_titles": []
+            },
+            "importance_of_research_question": {
+              "n_raw": 5,
+              "n_stub": 5,
+              "n_omit": 0,
+              "chars_raw": 12717,
+              "chars_withheld": 59732,
+              "stubbed_titles": [
+                "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+                "4 EXPERIMENTAL SETUP",
+                "5 EXPERIMENTAL RESULTS",
+                "REFERENCES",
+                "A APPENDIX"
+              ],
+              "omitted_titles": []
+            },
+            "claims_well_supported": {
+              "n_raw": 9,
+              "n_stub": 1,
+              "n_omit": 0,
+              "chars_raw": 61507,
+              "chars_withheld": 10942,
+              "stubbed_titles": [
+                "REFERENCES"
+              ],
+              "omitted_titles": []
+            },
+            "soundness_of_experiments": {
+              "n_raw": 6,
+              "n_stub": 4,
+              "n_omit": 0,
+              "chars_raw": 55096,
+              "chars_withheld": 17353,
+              "stubbed_titles": [
+                "Front Matter",
+                "1 INTRODUCTION",
+                "6 CONCLUSION",
+                "REFERENCES"
+              ],
+              "omitted_titles": []
+            },
+            "clarity_of_writing": {
+              "n_raw": 9,
+              "n_stub": 1,
+              "n_omit": 0,
+              "chars_raw": 61507,
+              "chars_withheld": 10942,
+              "stubbed_titles": [
+                "REFERENCES"
+              ],
+              "omitted_titles": []
+            },
+            "value_to_research_community": {
+              "n_raw": 7,
+              "n_stub": 3,
+              "n_omit": 0,
+              "chars_raw": 45229,
+              "chars_withheld": 27220,
+              "stubbed_titles": [
+                "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+                "5 EXPERIMENTAL RESULTS",
+                "REFERENCES"
+              ],
+              "omitted_titles": []
+            },
+            "contextualization_relative_to_prior_work": {
+              "n_raw": 6,
+              "n_stub": 4,
+              "n_omit": 0,
+              "chars_raw": 27988,
+              "chars_withheld": 44461,
+              "stubbed_titles": [
+                "4 EXPERIMENTAL SETUP",
+                "6 CONCLUSION",
+                "REFERENCES",
+                "A APPENDIX"
+              ],
+              "omitted_titles": []
+            }
+          },
+          "telemetry": [
+            {
+              "dimension": "originality",
+              "agent": "score-originality",
+              "variant": "default",
+              "web": true,
+              "context_chars": 32165,
+              "cost_usd": 1.020166,
+              "num_turns": 8,
+              "duration_ms": 95815,
+              "error": null,
+              "input_tokens": 43841,
+              "cache_read_input_tokens": 162560,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 206401,
+              "output_tokens": 4423,
+              "submitted": true
+            },
+            {
+              "dimension": "importance_of_research_question",
+              "agent": "score-importance-of-research-question",
+              "variant": "default",
+              "web": false,
+              "context_chars": 30148,
+              "cost_usd": 0.34858900000000004,
+              "num_turns": 4,
+              "duration_ms": 31698,
+              "error": null,
+              "input_tokens": 37028,
+              "cache_read_input_tokens": 75008,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 112036,
+              "output_tokens": 2315,
+              "submitted": true
+            },
+            {
+              "dimension": "claims_well_supported",
+              "agent": "score-claims-well-supported",
+              "variant": "default",
+              "web": false,
+              "context_chars": 78237,
+              "cost_usd": 0.584373,
+              "num_turns": 4,
+              "duration_ms": 79386,
+              "error": null,
+              "input_tokens": 50001,
+              "cache_read_input_tokens": 103296,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 153297,
+              "output_tokens": 6782,
+              "submitted": true
+            },
+            {
+              "dimension": "soundness_of_experiments",
+              "agent": "score-soundness-of-experiments",
+              "variant": "default",
+              "web": false,
+              "context_chars": 72154,
+              "cost_usd": 0.5329710000000001,
+              "num_turns": 4,
+              "duration_ms": 40808,
+              "error": null,
+              "input_tokens": 48926,
+              "cache_read_input_tokens": 99072,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 147998,
+              "output_tokens": 3023,
+              "submitted": true
+            },
+            {
+              "dimension": "clarity_of_writing",
+              "agent": "score-clarity-of-writing",
+              "variant": "default",
+              "web": false,
+              "context_chars": 78171,
+              "cost_usd": 0.628966,
+              "num_turns": 4,
+              "duration_ms": 83378,
+              "error": null,
+              "input_tokens": 50043,
+              "cache_read_input_tokens": 106112,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 156155,
+              "output_tokens": 7508,
+              "submitted": true
+            },
+            {
+              "dimension": "value_to_research_community",
+              "agent": "score-value-to-research-community",
+              "variant": "default",
+              "web": false,
+              "context_chars": 62200,
+              "cost_usd": 0.471962,
+              "num_turns": 4,
+              "duration_ms": 48618,
+              "error": null,
+              "input_tokens": 46063,
+              "cache_read_input_tokens": 93184,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 139247,
+              "output_tokens": 4069,
+              "submitted": true
+            },
+            {
+              "dimension": "contextualization_relative_to_prior_work",
+              "agent": "score-contextualization-relative-to-prior-work",
+              "variant": "default",
+              "web": true,
+              "context_chars": 45256,
+              "cost_usd": 0.6685929999999999,
+              "num_turns": 6,
+              "duration_ms": 79444,
+              "error": null,
+              "input_tokens": 44193,
+              "cache_read_input_tokens": 130816,
+              "cache_creation_input_tokens": 0,
+              "billed_input_tokens": 175009,
+              "output_tokens": 5121,
+              "submitted": true
+            }
+          ]
+        },
+        "ledger_stats": {
+          "n_records": 48,
+          "n_absence": 1,
+          "n_dropped_unverified": 0,
+          "quote_verified_rate": 0.8298,
+          "by_kind": {
+            "absence": 1,
+            "assumption": 5,
+            "claim": 8,
+            "dataset": 5,
+            "limitation": 3,
+            "novelty_statement": 5,
+            "prior_work_positioning": 3,
+            "resource": 2,
+            "result": 15,
+            "writing_issue": 1
+          },
+          "coverage_by_dimension": {
+            "originality": 13,
+            "importance_of_research_question": 7,
+            "claims_well_supported": 24,
+            "soundness_of_experiments": 27,
+            "clarity_of_writing": 2,
+            "value_to_research_community": 3,
+            "contextualization_relative_to_prior_work": 4
+          },
+          "shards": [
+            "framing",
+            "method",
+            "evidence",
+            "closing"
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "summary": {
+    "arms": {
+      "sc_grounded": {
+        "arm_id": "sc_grounded",
+        "cost": {
+          "n_papers": 1,
+          "mean_context_duplication": 1.12,
+          "mean_context_chars": 81482,
+          "mean_billed_input_tokens": null,
+          "mean_output_tokens": null,
+          "mean_cost_usd_estimate": null,
+          "cost_basis": null
+        },
+        "groundedness": {
+          "n_judgments": 7,
+          "grounded_rate": 1.0,
+          "invented_ids": 0,
+          "defaulted": 0,
+          "mean_quote_verified_rate": 0.83
+        },
+        "scores": {
+          "per_dimension": {
+            "originality": {
+              "n": 1,
+              "mean": 7.0,
+              "stdev": null
+            },
+            "importance_of_research_question": {
+              "n": 1,
+              "mean": 7.0,
+              "stdev": null
+            },
+            "claims_well_supported": {
+              "n": 1,
+              "mean": 6.0,
+              "stdev": null
+            },
+            "soundness_of_experiments": {
+              "n": 1,
+              "mean": 5.0,
+              "stdev": null
+            },
+            "clarity_of_writing": {
+              "n": 1,
+              "mean": 6.0,
+              "stdev": null
+            },
+            "value_to_research_community": {
+              "n": 1,
+              "mean": 6.0,
+              "stdev": null
+            },
+            "contextualization_relative_to_prior_work": {
+              "n": 1,
+              "mean": 7.0,
+              "stdev": null
+            }
+          },
+          "overall_mean": 6.29,
+          "mid_band_rate": 0.571
+        },
+        "inter_dimension_correlation": {
+          "n_papers": 1,
+          "n_pairs": 0,
+          "mean_abs_correlation": null,
+          "note": "needs 5+ papers with all 7 dimensions; had 1"
+        },
+        "mean_seconds": 47.9,
+        "errors": [],
+        "vs_human": {
+          "n_papers_with_human": 1,
+          "per_dimension": {
+            "originality": {
+              "n": 1,
+              "mean_delta": 4.0,
+              "mean_abs_delta": 4.0
+            },
+            "importance_of_research_question": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0
+            },
+            "claims_well_supported": {
+              "n": 1,
+              "mean_delta": 4.0,
+              "mean_abs_delta": 4.0
+            },
+            "soundness_of_experiments": {
+              "n": 1,
+              "mean_delta": 3.0,
+              "mean_abs_delta": 3.0
+            },
+            "clarity_of_writing": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0
+            },
+            "value_to_research_community": {
+              "n": 1,
+              "mean_delta": 4.0,
+              "mean_abs_delta": 4.0
+            },
+            "contextualization_relative_to_prior_work": {
+              "n": 1,
+              "mean_delta": 4.0,
+              "mean_abs_delta": 4.0
+            }
+          },
+          "mean_abs_delta": 2.71,
+          "mean_signed_delta": 2.71
+        },
+        "label": "grounded · one context",
+        "config": {
+          "arm_id": "sc_grounded",
+          "backend": "grounded",
+          "variant": "default",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "vendor": "deepseek",
+          "agent_vendor": null
+        },
+        "baseline": null,
+        "n_failed": 0
+      },
+      "sc_agents": {
+        "arm_id": "sc_agents",
+        "cost": {
+          "n_papers": 1,
+          "mean_context_duplication": 5.5,
+          "mean_context_chars": 398331,
+          "mean_billed_input_tokens": 1090143,
+          "mean_output_tokens": 33241,
+          "mean_cost_usd_estimate": 4.2556,
+          "cost_basis": "anthropic-cli-estimate"
+        },
+        "groundedness": {
+          "n_judgments": 7,
+          "grounded_rate": 1.0,
+          "invented_ids": 0,
+          "defaulted": 0,
+          "mean_quote_verified_rate": 0.83
+        },
+        "scores": {
+          "per_dimension": {
+            "originality": {
+              "n": 1,
+              "mean": 5.0,
+              "stdev": null
+            },
+            "importance_of_research_question": {
+              "n": 1,
+              "mean": 7.0,
+              "stdev": null
+            },
+            "claims_well_supported": {
+              "n": 1,
+              "mean": 6.0,
+              "stdev": null
+            },
+            "soundness_of_experiments": {
+              "n": 1,
+              "mean": 5.0,
+              "stdev": null
+            },
+            "clarity_of_writing": {
+              "n": 1,
+              "mean": 6.0,
+              "stdev": null
+            },
+            "value_to_research_community": {
+              "n": 1,
+              "mean": 7.0,
+              "stdev": null
+            },
+            "contextualization_relative_to_prior_work": {
+              "n": 1,
+              "mean": 5.0,
+              "stdev": null
+            }
+          },
+          "overall_mean": 5.86,
+          "mid_band_rate": 0.714
+        },
+        "inter_dimension_correlation": {
+          "n_papers": 1,
+          "n_pairs": 0,
+          "mean_abs_correlation": null,
+          "note": "needs 5+ papers with all 7 dimensions; had 1"
+        },
+        "mean_seconds": 161.6,
+        "errors": [],
+        "vs_baseline": {
+          "per_dimension": {
+            "originality": {
+              "n": 1,
+              "mean_delta": -2.0,
+              "mean_abs_delta": 2.0,
+              "max_abs_delta": 2
+            },
+            "importance_of_research_question": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0,
+              "max_abs_delta": 0
+            },
+            "claims_well_supported": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0,
+              "max_abs_delta": 0
+            },
+            "soundness_of_experiments": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0,
+              "max_abs_delta": 0
+            },
+            "clarity_of_writing": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0,
+              "max_abs_delta": 0
+            },
+            "value_to_research_community": {
+              "n": 1,
+              "mean_delta": 1.0,
+              "mean_abs_delta": 1.0,
+              "max_abs_delta": 1
+            },
+            "contextualization_relative_to_prior_work": {
+              "n": 1,
+              "mean_delta": -2.0,
+              "mean_abs_delta": 2.0,
+              "max_abs_delta": 2
+            }
+          },
+          "n_paired": 7,
+          "mean_abs_delta": 0.71,
+          "mean_signed_delta": -0.43,
+          "within_one": 0.714,
+          "identical_rate": 0.571
+        },
+        "vs_human": {
+          "n_papers_with_human": 1,
+          "per_dimension": {
+            "originality": {
+              "n": 1,
+              "mean_delta": 2.0,
+              "mean_abs_delta": 2.0
+            },
+            "importance_of_research_question": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0
+            },
+            "claims_well_supported": {
+              "n": 1,
+              "mean_delta": 4.0,
+              "mean_abs_delta": 4.0
+            },
+            "soundness_of_experiments": {
+              "n": 1,
+              "mean_delta": 3.0,
+              "mean_abs_delta": 3.0
+            },
+            "clarity_of_writing": {
+              "n": 1,
+              "mean_delta": 0.0,
+              "mean_abs_delta": 0.0
+            },
+            "value_to_research_community": {
+              "n": 1,
+              "mean_delta": 5.0,
+              "mean_abs_delta": 5.0
+            },
+            "contextualization_relative_to_prior_work": {
+              "n": 1,
+              "mean_delta": 2.0,
+              "mean_abs_delta": 2.0
+            }
+          },
+          "mean_abs_delta": 2.29,
+          "mean_signed_delta": 2.29
+        },
+        "label": "agents · tailored context",
+        "config": {
+          "arm_id": "sc_agents",
+          "backend": "agents",
+          "variant": "default",
+          "dimensions": [
+            "originality",
+            "importance_of_research_question",
+            "claims_well_supported",
+            "soundness_of_experiments",
+            "clarity_of_writing",
+            "value_to_research_community",
+            "contextualization_relative_to_prior_work"
+          ],
+          "vendor": "deepseek",
+          "agent_vendor": null
+        },
+        "baseline": "sc_grounded",
+        "n_failed": 0
+      }
+    },
+    "n_papers": 1
+  }
+}

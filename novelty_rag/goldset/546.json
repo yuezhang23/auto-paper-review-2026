@@ -1,0 +1,493 @@
+{
+  "stem": "546",
+  "paper_id": "vycvHlBzGP",
+  "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-tuning LLMs",
+  "decision": "Reject",
+  "accepted": false,
+  "average_rating": 4.0,
+  "n_reviewers": 4,
+  "n_objecting": 4,
+  "n_praising": 1,
+  "stratum": "NEG_DECISIVE",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 4,
+    "n_non_objecting": 0,
+    "mean_rating_objecting": 4.0,
+    "mean_rating_non_objecting": null,
+    "gap": null,
+    "rating_step": 2.0,
+    "tier": "decisive"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "ZrAOUhGF3w",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "incremental_composition",
+      "quote": "The core method, while effective, appears to be a highly incremental extension of prior work. LoZO and Subzero already introduced the concept of low-rank decomposition for ZO. TeZO's contribution is to extend this from 2D (spatial) to 3D (temporal), which seems to be a straightforward modification.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2648,
+        2950
+      ],
+      "explanation": "The reviewer argues TeZO is a straightforward 2D-to-3D extension of existing low-rank ZO methods and therefore lacks significant novelty.",
+      "target_ids": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "ZrAOUhGF3w",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "One might argue that a method like LOZO, which periodically updates the subspace, is a more logical approach to handling temporal dynamics (i.e., subspace drift) than TeZO's fixed-subspace approach.",
+      "quote_verified": true,
+      "quote_offsets": [
+        3179,
+        3377
+      ],
+      "explanation": "The reviewer claims TeZO's fixed-subspace design is counterintuitive and that LOZO's periodic subspace updates handle temporal dynamics more logically.",
+      "target_ids": [
+        "G01"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "ZrAOUhGF3w",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "This motivation hinges on the assumption that stateful optimizers are necessary for strong ZO performance. This is not a settled issue. Prior literature (e.g., MeZO, ZO-Bench [1]) has often reported that Adam provides marginal or no benefit over well-tuned SGD in the ZO context.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1107,
+        1386
+      ],
+      "explanation": "The reviewer questions whether the paper's core motivation (enabling stateful optimizers in ZO) is well-founded, citing prior work that shows Adam offers little benefit in ZO.",
+      "target_ids": [
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "S4bcpNTDUr",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "In the MeZO paper, they claim MeZO with Adam, performance will not be significantly improved, which is different from the experiment results in this paper.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1399,
+        1554
+      ],
+      "explanation": "The reviewer points out a contradiction with MeZO's finding that Adam does not meaningfully improve ZO performance, questioning the significance of TeZO-Adam.",
+      "target_ids": [
+        "G03"
+      ]
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "ktTm4R5crA",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The role of the temporal dimension remains ambiguous. The authors introduce low-rankness across training steps but fail to justify why this is beneficial, especially compared to existing methods.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2136,
+        2331
+      ],
+      "explanation": "The reviewer argues the paper does not adequately justify why introducing low-rankness on the temporal dimension is beneficial relative to prior work.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A06",
+      "review_id": "ktTm4R5crA",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "Unlike other low-rank ZO methods (e.g., LoZO, SubZero) that update perturbation bases periodically, this work uses fixed feature vectors throughout training. The authors did not adequately explain why a static basis performs well, undermining the novelty and plausibility of the approach.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2336,
+        2624
+      ],
+      "explanation": "The reviewer claims TeZO's static basis design is inadequately justified compared to LoZO and SubZero, which update bases periodically, undermining the method's novelty.",
+      "target_ids": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A07",
+      "review_id": "Lfx22sUEYq",
+      "reviewer_label": "R4",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Proposes the first Zeroth-Order (ZO) fine-tuning framework that captures temporal low-rankness across training iterations via Canonical Polyadic Decomposition (CPD), extending previous gradient-only low-rank models (LOZO, SubZO).",
+      "quote_verified": true,
+      "quote_offsets": [
+        668,
+        897
+      ],
+      "explanation": "The reviewer praises TeZO as the first ZO framework to capture temporal low-rankness across iterations, extending prior spatial-only low-rank models.",
+      "target_ids": [
+        "G01",
+        "G05"
+      ]
+    },
+    {
+      "argument_id": "A08",
+      "review_id": "Lfx22sUEYq",
+      "reviewer_label": "R4",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The method assumes gradient subspaces remain stable across iterations. Gradient similarity maps (Fig. 6) show partial deviations; robustness under domain shift, curriculum, or non-stationary fine-tuning remains untested.",
+      "quote_verified": true,
+      "quote_offsets": [
+        3792,
+        4012
+      ],
+      "explanation": "The reviewer questions whether the core temporal low-rankness assumption holds in practice, noting that its robustness has not been demonstrated.",
+      "target_ids": []
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "LoZO",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "The \u201cLost\u201d Lozo Specimens: A Review of Type Material from Frank E. Lozo Jr.\u2019s 1944 Publication on Albian Foraminifera from North-Central Texas",
+            "year": 2025,
+            "paperId": "cc6ec53f676205ca22730e052b02708e63680030"
+          },
+          {
+            "title": "General commentary on \u201eContrasting motivational orientation and evaluative coding accounts: on the need to differentiate the effectors of approach/avoidance responses by Julia Kozlik, Roland Neumann, & Ljubica Lozo",
+            "year": 2016,
+            "paperId": "c958a5d2e2a8ec944013c846063990de7694e497"
+          },
+          {
+            "title": "Der Putsch gegen Gorbatschow und das Ende der Sowjetunion. By Ignaz Lozo. Cologne: B\u00f6hlau Verlag, 2014.501 pp. Appendix. Notes. Bibliography. Index. Photographs. \u20ac39.90, hard bound.",
+            "year": 2015,
+            "paperId": "d30f67cc2398345d47ca3fd9d7fcfb2d355e05cb"
+          },
+          {
+            "title": "Biological control of plant pathogens by Bacillus species.",
+            "year": 2018,
+            "paperId": "e05b71fda8c6dc17e3ff287aea1307eaec776120"
+          },
+          {
+            "title": "LOZO JR, VL. PETAR LOZO - Tvrtka - Ka\u0161tel Stari - CIIDU",
+            "year": 2012,
+            "paperId": "62d75030dddfe5a633e778d007d1ecc5cff946f3"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01",
+        "A02",
+        "A06",
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "Subzero",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "Strain-hardening Ultra-High-Performance Concrete (SH-UHPC) with hybrid steel and polyethylene fibers: Enhanced tensile ductility at subzero temperatures",
+            "year": 2025,
+            "paperId": "2c91e87b55721943283ece9580864db9975090f8"
+          },
+          {
+            "title": "Orienting Electron Fillings in d Orbitals of Cobalt Single Atoms for Effective Zinc\u2013Air Battery at a Subzero Temperature",
+            "year": 2024,
+            "paperId": "92f9b17deb75f2138bb09886026f76c8cb6a4a7e"
+          },
+          {
+            "title": "Monolithic Interphase Enables Fast Kinetics for High-Performance Sodium-Ion Batteries at Subzero Temperature.",
+            "year": 2024,
+            "paperId": "b1d8219805fabac7cf32b04b62959db1f7e91134"
+          },
+          {
+            "title": "Ultrarobust subzero healable materials enabled by polyphenol nano-assemblies",
+            "year": 2023,
+            "paperId": "51e966feb85a5d5e6d821d28bab2a2650e14fc7a"
+          },
+          {
+            "title": "In-situ Constructed Core-shell Catalyst Enabling Subzero Capacity Unlocking of Cost-effective and Long-life Vanadium Flow Batteries.",
+            "year": 2024,
+            "paperId": "446e829734b76eb2a2123a629e2e464b112318e9"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "cited_only",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "references",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01",
+        "A06"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "MeZO",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03",
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "ZO-Bench [1]",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "SubZO",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "name_search_verified",
+        "confidence": "high",
+        "canonical_key": "corpus:131259142",
+        "arxiv_id": "",
+        "s2_paper_id": "5fcf18fe309b1c0a52a62225a3915c0b58e95b51",
+        "title": "New aspects of calpionellid biochronology: proposal for a revised calpionellid zonal and subzonal division",
+        "published": "1997-01-01",
+        "abstract_head": "",
+        "venue": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "New aspects of calpionellid biochronology: proposal for a revised calpionellid zonal and subzonal division",
+            "year": 1997,
+            "paperId": "5fcf18fe309b1c0a52a62225a3915c0b58e95b51"
+          },
+          {
+            "title": "High Resolution Sequence Stratigraphy And Reservoir Characterization Of The Hartha Formation In Ahdab Oilfield",
+            "year": 2013,
+            "paperId": "bf5724e52b6eb7c871f8807d0d13a196be1e223e"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "published"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A07"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [
+    "multiple_golds_named_in_body"
+  ],
+  "matched_control": null,
+  "split": "test",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "The committee was divided on novelty. Reviewer R4 praised TeZO as the first ZO framework to capture temporal low-rankness via CPD, extending prior spatial-only models (LOZO, SubZO). However, R1 and R3 both argued the method is an incremental 2D-to-3D extension of existing low-rank ZO work, with R1 calling it a \"straightforward modification\" and R3 criticizing the unjustified static basis relative to LOZO and SubZero. R1 and R2 further questioned the significance of enabling Adam in ZO, citing MeZO and ZO-Bench findings that Adam offers marginal benefit over SGD.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 8,
+    "n_targets": 5,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 5
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": false,
+    "n_retrieval_targets": 0,
+    "n_scoop_targets": 0,
+    "excluded_targets": {
+      "citation:named_in_body": 1,
+      "unresolved:ambiguous_multiple": 2,
+      "unresolved:no_search_hit": 2
+    },
+    "drop_reason": "unresolved:ambiguous_multiple"
+  }
+}

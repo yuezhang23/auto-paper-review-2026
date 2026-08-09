@@ -1,8 +1,8 @@
 """The run-result envelope every experiment writes.
 
-Generalizes the ``{config, papers, summary}`` shape already used by
-``review_pipeline/eval/retrieval_overlap.py`` — the one artifact in the repo that records
-enough of its own configuration to be compared across runs. The additions are the
+Generalizes the ``{config, papers, summary}`` shape of the retrieval-overlap analysis that
+preceded it — the first artifact in the repo that recorded enough of its own configuration to
+be compared across runs. The additions are the
 provenance block (``run_id``, git SHA, corpus descriptor, vendor, arm params, probed
 environment) and the incremental atomic flush.
 
@@ -31,6 +31,10 @@ from experiments.common import RESULTS_ROOT, REPO_ROOT
 
 # Optional third-party packages an experiment may or may not have. Probed once and recorded
 # in the envelope, so a run on a machine missing one is still self-describing.
+#
+# The list is deliberately *not* trimmed to what the surviving experiments import: an envelope
+# recording "textstat: null" is what lets a new run be compared against an archived one that
+# had it, and a probe costs one import attempt.
 _PROBED_PACKAGES = (
     "numpy", "pandas", "scipy", "sklearn", "spacy", "rouge_score",
     "textstat", "vaderSentiment", "sentence_transformers", "bert_score",

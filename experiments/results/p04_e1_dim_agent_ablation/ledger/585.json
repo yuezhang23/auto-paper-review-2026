@@ -1,0 +1,740 @@
+{
+  "prompt_version": "ledger.v1",
+  "records": [
+    {
+      "kind": "absence",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "",
+      "note": "No sensitivity analysis or ablation for the GFD > 0.2 threshold is presented in this section.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "undercuts",
+      "quote_verified": null,
+      "id": "E001"
+    },
+    {
+      "kind": "assumption",
+      "section": "1 INTRODUCTION",
+      "quote": "For a given model, task, and data point, if the model has memorized the data point, then its task performance will be sensitive to perturbations of that data point.",
+      "note": "States the Input Perturbation Sensitivity Hypothesis (IPSH) that underpins PEARL.",
+      "dimensions": [
+        "originality",
+        "claims_well_supported"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 5565,
+      "char_end": 5729,
+      "id": "E002"
+    },
+    {
+      "kind": "assumption",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "GFD averages the neighborhood because even models that perfectly interpolate will be susceptible to adversarial examples in their neighborhood Szegedy et al. (2013).",
+      "note": "Justifies averaging over neighborhood to account for adversarial susceptibility.",
+      "dimensions": [
+        "claims_well_supported",
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 11558,
+      "char_end": 11723,
+      "id": "E003"
+    },
+    {
+      "kind": "assumption",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "We design PEARL as a novel framework that builds upon our IPh, which posits that a model's task performance is sensitive to perturbing memorized data points.",
+      "note": "States the core hypothesis underlying PEARL: memorized points are more sensitive to perturbation.",
+      "dimensions": [
+        "originality",
+        "claims_well_supported"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 11806,
+      "char_end": 11963,
+      "id": "E004"
+    },
+    {
+      "kind": "assumption",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "synonym substitution follows Firth's dictum, assuming that meaning — and thus performance — remains stable under synonym replacement for tasks like completion and summarization.",
+      "note": "Assumption that synonym substitution preserves meaning and task performance, justified by Firth's dictum (distributional semantics).",
+      "dimensions": [
+        "claims_well_supported"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13394,
+      "char_end": 13571,
+      "id": "E005"
+    },
+    {
+      "kind": "assumption",
+      "section": "A.3 HYPERPARAMETERS",
+      "quote": "By default \\(\\tau_{b} = 0.2\\).",
+      "note": "Default sensitivity threshold for classifying an instance as memorized is 0.2, though the value depends on model, task, and dataset.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "neutral",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E006"
+    },
+    {
+      "kind": "claim",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "LLMs are pretrained on massive datasets that include a significant portion of publicly available digital text up to their training cutoff date. As these models are continually updated, their training corpora are refreshed to include more recent content.",
+      "note": "States the premise that LLM training corpora include public text and are refreshed over time.",
+      "dimensions": [
+        "contextualization_relative_to_prior_work",
+        "originality"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 6778,
+      "char_end": 7031,
+      "id": "E007"
+    },
+    {
+      "kind": "claim",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "The memorization advantage of \\(\\theta^{\\star}\\) over \\(\\theta^{\\circ}\\) is defined as \\(\\Delta(b, m_{b}) = m_{b}(\\theta^{\\star}, \\mathcal{D}_{\\mathrm{test}}) - m_{b}(\\theta^{\\star}, \\mathcal{D}_{\\mathrm{test}}^{\\prime})\\).",
+      "note": "Provides a formal definition of memorization advantage as the performance gap between contaminated and fresh test data.",
+      "dimensions": [
+        "claims_well_supported",
+        "originality"
+      ],
+      "polarity": "neutral",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E008"
+    },
+    {
+      "kind": "claim",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "flipping \\(k\\%\\) of bits in the text's binary form and decoding back",
+      "note": "First perturbation method: bit-level corruption of encoded text, then decoding. The decoding of random binary may produce invalid UTF-8 or nonsensical output.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "clarity_of_writing"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13037,
+      "char_end": 13105,
+      "id": "E009"
+    },
+    {
+      "kind": "claim",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "replacing \\(k\\) words with synonyms from a predefined dictionary",
+      "note": "Second perturbation method: dictionary-based synonym substitution at k percent of words.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13116,
+      "char_end": 13180,
+      "id": "E010"
+    },
+    {
+      "kind": "claim",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "instances with \\(\\mathrm{GFD} > 0.2\\) to be memorized",
+      "note": "Single fixed threshold of 0.2 on GFD is used across tasks to classify memorized instances.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13844,
+      "char_end": 13897,
+      "id": "E011"
+    },
+    {
+      "kind": "claim",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "a single threshold worked in our experiments",
+      "note": "Authors assert that a single GFD threshold sufficed across all experiments, but no evidence or sensitivity analysis for this threshold is provided in this excerpt.",
+      "dimensions": [
+        "claims_well_supported",
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13766,
+      "char_end": 13810,
+      "id": "E012"
+    },
+    {
+      "kind": "claim",
+      "section": "6 CONCLUSION",
+      "quote": "without requiring access to training data or model internals",
+      "note": "Claims practical advantage of PEARL: it operates in fully black-box settings with no training-data or internal-model access.",
+      "dimensions": [
+        "value_to_research_community",
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 6196,
+      "char_end": 6256,
+      "id": "E013"
+    },
+    {
+      "kind": "claim",
+      "section": "ABSTRACT",
+      "quote": "PEARL assesses the sensitivity of an LLM's performance to input perturbations, enabling detection of memorization in a black- box setting without requiring access to the model's internal parameters or architecture.",
+      "note": "Defines the core mechanism of PEARL (perturbation sensitivity) and states it works black-box without internal access.",
+      "dimensions": [
+        "originality",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 601,
+      "char_end": 815,
+      "id": "E014"
+    },
+    {
+      "kind": "dataset",
+      "section": "4 EXPERIMENTAL SETUP",
+      "quote": "For open models, we consider the Pythia suite (Biderman et al., 2023), which includes models ranging from 70M to 13B parameters. We focus on versions trained on the deduplicated variant of it training dataset, Pile (Gao et al., 2020)",
+      "note": "Open-source models used: Pythia suite (70M–13B) on deduplicated Pile.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 14424,
+      "char_end": 14657,
+      "id": "E015"
+    },
+    {
+      "kind": "dataset",
+      "section": "4 EXPERIMENTAL SETUP",
+      "quote": "a positive set of 1,000 samples from The Pile (Gao et al., 2020), fine-tuned over multiple epochs to induce memorization, and a negative set of 1,000 samples from RefinedWeb (Penedo et al., 2023), disjoint from The Pile to favor generalization.",
+      "note": "Pythia evaluation uses 1,000 positive Pile samples and 1,000 negative RefinedWeb samples.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 15540,
+      "char_end": 15785,
+      "id": "E016"
+    },
+    {
+      "kind": "dataset",
+      "section": "4 EXPERIMENTAL SETUP",
+      "quote": "For GPT-4o, we use four 100-sample sets: HumanEval (Chen et al., 2021), often suspected in training (Dong et al., 2024); LBPP, released post-training (Matton et al., 2024); Bible passages, likely memorized; and New York Times articles, given legal scrutiny (Grynbaum & Mac, 2023).",
+      "note": "GPT-4o evaluation uses four 100-sample datasets with varying expected memorization likelihood.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 15786,
+      "char_end": 16069,
+      "id": "E017"
+    },
+    {
+      "kind": "dataset",
+      "section": "4 EXPERIMENTAL SETUP",
+      "quote": "For code/text completion, we rely on the Normalized Compression Distance (NCD). For code/text summarization, we use ROUGE-L (Lin, 2004).",
+      "note": "Performance metrics: NCD for completion tasks, ROUGE-L for summarization tasks.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 16600,
+      "char_end": 16737,
+      "id": "E018"
+    },
+    {
+      "kind": "dataset",
+      "section": "4 EXPERIMENTAL SETUP",
+      "quote": "we sample the model i = 10 times for each perturbation intensity k and use the average performance to compute task-level metrics.",
+      "note": "Uses 10 samples per perturbation intensity with averaging.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E019"
+    },
+    {
+      "kind": "limitation",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "We cannot guarantee that the transformed instance is within \\(\\tau_{b}\\) of a transformed instance, but empirically we have not observed violations of this constraint.",
+      "note": "Admits that the proximity constraint of Equation (2) is not theoretically guaranteed for bit-flip neighbors; only empirical non-violation is claimed.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "undercuts",
+      "quote_verified": true,
+      "char_start": 12727,
+      "char_end": 12894,
+      "id": "E020"
+    },
+    {
+      "kind": "limitation",
+      "section": "A.1.3 THEORETICAL FAILURE CASES AND LIMITATIONS",
+      "quote": "The converse of the IPSH is not always true \\((S_{M}(x,b) > \\tau_{b}\\neq x\\) is memorized).",
+      "note": "Authors explicitly state the IPSH implication is not reversible; high sensitivity can occur without memorization.",
+      "dimensions": [
+        "claims_well_supported",
+        "soundness_of_experiments"
+      ],
+      "polarity": "undercuts",
+      "quote_verified": true,
+      "char_start": 46267,
+      "char_end": 46358,
+      "id": "E021"
+    },
+    {
+      "kind": "limitation",
+      "section": "A.1.3 THEORETICAL FAILURE CASES AND LIMITATIONS",
+      "quote": "Failure Case 1 (Boundary of Competence): A model may have learned a robust but highly local pattern. If the perturbation \\(x_{i}\\) falls outside the model's region of competence for that pattern, performance drops. This is a form of incomplete generalization, not memorization, but would yield a high GFD score, causing a false positive.",
+      "note": "Describes a known false-positive mode: high GFD can arise from out-of-distribution perturbation rather than genuine memorization.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "undercuts",
+      "quote_verified": true,
+      "char_start": 46442,
+      "char_end": 46779,
+      "id": "E022"
+    },
+    {
+      "kind": "novelty_statement",
+      "section": "1 INTRODUCTION",
+      "quote": "We introduce and motivate the IPSH, establishing its connection to memorization in LLMs.",
+      "note": "First listed contribution: introducing the IPSH hypothesis.",
+      "dimensions": [
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 6008,
+      "char_end": 6096,
+      "id": "E023"
+    },
+    {
+      "kind": "novelty_statement",
+      "section": "1 INTRODUCTION",
+      "quote": "We propose PEARL, a practical black- box framework that leverages IPSH to detect memorization without requiring access to training data or model internals.",
+      "note": "Second listed contribution: the PEARL framework itself.",
+      "dimensions": [
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 6102,
+      "char_end": 6257,
+      "id": "E024"
+    },
+    {
+      "kind": "novelty_statement",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "\\[\\mathrm{GFD}(M,x,m_{b},N_{b}) = \\frac{1}{k}\\sum_{y_{i}\\in N_{b}(x)}\\mathbf{1}\\left[m_{b}(M(x)) - m_{b}(M(y_{i})) > \\tau_{b}\\right]\\]",
+      "note": "Defines Generalization Failure Density (GFD) as the operational measure of memorization via performance fragility.",
+      "dimensions": [
+        "originality",
+        "claims_well_supported"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 10446,
+      "char_end": 10578,
+      "id": "E025"
+    },
+    {
+      "kind": "novelty_statement",
+      "section": "6 CONCLUSION",
+      "quote": "PEARL, a black-box framework that operationalizes the input perturbation sensitivity hypothesis (IPSH) for detecting memorization in LLMs",
+      "note": "States the main contribution: a black-box memorization-detection framework named PEARL based on IPSH.",
+      "dimensions": [
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 31067,
+      "char_end": 31205,
+      "id": "E026"
+    },
+    {
+      "kind": "novelty_statement",
+      "section": "ABSTRACT",
+      "quote": "This paper introduces PEARL, a novel approach for detecting memorization in LLMs.",
+      "note": "Claims novelty for the PEARL method as a whole.",
+      "dimensions": [
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 519,
+      "char_end": 600,
+      "id": "E027"
+    },
+    {
+      "kind": "prior_work_positioning",
+      "section": "1 INTRODUCTION",
+      "quote": "memorization in LLMs is not only common but also scales with model size, data duplication, and prompt length (Carlini et al., 2023; Zhang et al., 2023; Schwarzschild et al., 2024).",
+      "note": "Positions the work within prior findings that memorization scales with model size, data duplication, and prompt length.",
+      "dimensions": [
+        "contextualization_relative_to_prior_work"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 2045,
+      "char_end": 2225,
+      "id": "E028"
+    },
+    {
+      "kind": "prior_work_positioning",
+      "section": "1 INTRODUCTION",
+      "quote": "current memorization detection techniques face fundamental limitations when the training data is unknown, since they often depend on prompting the model with exact sequences from the training set to reveal memorized content.",
+      "note": "Identifies a key gap: existing methods need training data, which is often unavailable.",
+      "dimensions": [
+        "contextualization_relative_to_prior_work",
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 2382,
+      "char_end": 2606,
+      "id": "E029"
+    },
+    {
+      "kind": "prior_work_positioning",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "the risk of data contamination (Zhu et al., 2024; Dong et al., 2024), where test benchmarks overlap with the training data. When such overlap occurs, models can achieve high performance by recalling memorized examples rather than by demonstrating robust generalization, thereby inflating standard performance metrics.",
+      "note": "Frames data contamination as inflating metrics through memorization rather than generalization.",
+      "dimensions": [
+        "importance_of_research_question",
+        "contextualization_relative_to_prior_work"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 7104,
+      "char_end": 7421,
+      "id": "E030"
+    },
+    {
+      "kind": "resource",
+      "section": "6 CONCLUSION",
+      "quote": "To facilitate reproducibility, we provide the full source code for our experiments at https://anonymous.4open.science/r/PEARL-2E13/",
+      "note": "Authors release full source code via an anonymous repository, supporting reproducibility.",
+      "dimensions": [
+        "value_to_research_community",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 31894,
+      "char_end": 32026,
+      "id": "E031"
+    },
+    {
+      "kind": "resource",
+      "section": "ABSTRACT",
+      "quote": "Our anonymized code is available: https://anonymous.4open.science/r/PEARL- 2E13/",
+      "note": "Anonymized code is released, facilitating reproducibility.",
+      "dimensions": [
+        "value_to_research_community"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 1390,
+      "char_end": 1470,
+      "id": "E032"
+    },
+    {
+      "kind": "result",
+      "section": "1 INTRODUCTION",
+      "quote": "We empirically validate PEARL on the open- source Pythia model suite, demonstrating its efficacy in detecting memorization using only input- output behavior.",
+      "note": "Third contribution: empirical validation on Pythia models using only black-box I/O.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 6264,
+      "char_end": 6421,
+      "id": "E033"
+    },
+    {
+      "kind": "result",
+      "section": "1 INTRODUCTION",
+      "quote": "We apply PEARL on the commercial model GPT- 4o, uncovering instances of memorization across diverse domain, including canonical texts (e.g., the Bible), benchmark code (e.g., HumanEval), and proprietary content (e.g., New York Times articles), illustrating its practical utility in real- world settings.",
+      "note": "Fourth contribution: application to GPT-4o across Bible, HumanEval, and NYT articles.",
+      "dimensions": [
+        "importance_of_research_question",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 6427,
+      "char_end": 6730,
+      "id": "E034"
+    },
+    {
+      "kind": "result",
+      "section": "2 THE MEMORIZATION ADVANTAGE AND IPSH",
+      "quote": "The memorized Shakespeare poem shows a significant performance drop at \\(2\\%\\) perturbation, while the non-memorized BBC article degrades gradually.",
+      "note": "Reports a motivating observation: memorized content degrades sharply under 2% bit-flip perturbation vs. gradual degradation for non-memorized.",
+      "dimensions": [
+        "claims_well_supported",
+        "soundness_of_experiments"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 9018,
+      "char_end": 9166,
+      "id": "E035"
+    },
+    {
+      "kind": "result",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "We set \\(k \\in \\{0, \\ldots , 5\\}\\) to create similar inputs while preserving semantics.",
+      "note": "Perturbation intensity range is 0 to 5 percent for both bit-flip and synonym-replacement transformations.",
+      "dimensions": [
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 13182,
+      "char_end": 13269,
+      "id": "E036"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "We calibrate this threshold on the RefinedWeb dataset, which is known to be excluded from Pythia's training data. We observed that false positive rates decreased steadily with increasing \\(\\tau_{b}\\), exhibiting a noticeable inflection point around 0.2.",
+      "note": "Threshold τ_b = 0.2 calibrated on RefinedWeb (non-training data) at an inflection point of false positive rate.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E037"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "PEARL identifies an order of magnitude more memorized samples in the Pile (\\(>20\\%\\) at epoch #10) than in RefinedWeb (\\(\\leq 2\\%\\) at epoch #10).",
+      "note": "At epoch 10, PEARL finds >20% memorized in Pile vs ≤2% in RefinedWeb — an order-of-magnitude difference.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E038"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "at a sensitivity threshold of \\(\\tau_{b} = 0.2\\), PEARL identifies 110 memorized instances in the 410M model, but 259 in the 6.9B model (a 135% increase).",
+      "note": "Larger models show more memorization: 110 vs 259 instances from 410M to 6.9B at τ_b=0.2.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "importance_of_research_question"
+      ],
+      "polarity": "supports",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E039"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "PEARL identifies a high proportion of memorized instances in the HumanEval code benchmark (60/100 at \\(\\tau_{b} = 0.14\\)), indicating extensive memorization of canonical programming problems.",
+      "note": "GPT-4o shows 60% memorization on HumanEval at τ_b=0.14.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "importance_of_research_question"
+      ],
+      "polarity": "supports",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E040"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "PEARL detects minimal memorization of New York Times articles (\\(\\leq 5 / 100\\) across all thresholds).",
+      "note": "GPT-4o shows ≤5% memorization of NYT articles across all thresholds.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "importance_of_research_question"
+      ],
+      "polarity": "supports",
+      "quote_verified": false,
+      "char_start": null,
+      "char_end": null,
+      "id": "E041"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "only 6 of the previously identified memorized samples were still detected as memorized",
+      "note": "When switching from completion to summarization, only 6 samples remain detected as memorized, showing strong task dependence.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 24801,
+      "char_end": 24887,
+      "id": "E042"
+    },
+    {
+      "kind": "result",
+      "section": "5 EXPERIMENTAL RESULTS",
+      "quote": "PEARL detects 16 memorized instances, which is comparable to the 15 instances detected by ACR. Furthermore, as shown in Figure 7, there is a \\(50\\%\\) overlap between the memorization instances identified by both methods.",
+      "note": "PEARL (black-box) detects 16 vs ACR (white-box) 15 instances, with 50% overlap on FamousQuotes dataset.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "originality"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 29272,
+      "char_end": 29492,
+      "id": "E043"
+    },
+    {
+      "kind": "result",
+      "section": "6 CONCLUSION",
+      "quote": "memorization patterns are strongly task-dependent and more prevalent in unique or distinctive content",
+      "note": "Reports a key empirical finding: memorization varies by task type and content distinctiveness.",
+      "dimensions": [
+        "claims_well_supported",
+        "importance_of_research_question"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 31503,
+      "char_end": 31605,
+      "id": "E044"
+    },
+    {
+      "kind": "result",
+      "section": "A.10 COMPARISON MEMBERSHIP VS MEMORIZATION",
+      "quote": "while memorized samples (high drop values) consistently exhibit low perplexity, many low-perplexity data points are not necessarily memorized",
+      "note": "Empirical finding from the membership-vs-memorization study: low perplexity is necessary but not sufficient for IPSH-detected memorization.",
+      "dimensions": [
+        "claims_well_supported",
+        "soundness_of_experiments"
+      ],
+      "polarity": "neutral",
+      "quote_verified": true,
+      "char_start": 68441,
+      "char_end": 68583,
+      "id": "E045"
+    },
+    {
+      "kind": "result",
+      "section": "ABSTRACT",
+      "quote": "Extensive experiments on Pythia models demonstrate that our framework robustly identifies cases where models regurgitate learned information.",
+      "note": "Claims experimental validation on Pythia models; no metric or dataset size is specified in the abstract.",
+      "dimensions": [
+        "soundness_of_experiments",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 968,
+      "char_end": 1109,
+      "id": "E046"
+    },
+    {
+      "kind": "result",
+      "section": "ABSTRACT",
+      "quote": "Applied to GPT- 4o, PEARL not only detected memorization of classic texts (e.g., the Bible) and common code snippets from HumanEval but also provided evidence suggesting that certain data sources, such as New York Times articles, were likely included in the model's training set.",
+      "note": "Reports that PEARL found memorization of the Bible, HumanEval code, and NYT articles in GPT-4o, implying training-data inclusion for the NYT.",
+      "dimensions": [
+        "importance_of_research_question",
+        "claims_well_supported"
+      ],
+      "polarity": "supports",
+      "quote_verified": true,
+      "char_start": 1110,
+      "char_end": 1389,
+      "id": "E047"
+    },
+    {
+      "kind": "writing_issue",
+      "section": "3 PEARL: PERTURBATION ANALYSIS FOR REVEALING LANGUAGE MODEL MEMORIZATION",
+      "quote": "Figure 2: Overview of the PEARL framework for identifying memorization in LLMs based on IPSH.",
+      "note": "Figure caption uses acronym 'IPSH' while the body text uses 'IPh' — inconsistent naming of the core hypothesis.",
+      "dimensions": [
+        "clarity_of_writing"
+      ],
+      "polarity": "undercuts",
+      "quote_verified": true,
+      "char_start": 12579,
+      "char_end": 12672,
+      "id": "E048"
+    }
+  ],
+  "stats": {
+    "n_records": 48,
+    "n_absence": 1,
+    "n_dropped_unverified": 0,
+    "quote_verified_rate": 0.8298,
+    "by_kind": {
+      "absence": 1,
+      "assumption": 5,
+      "claim": 8,
+      "dataset": 5,
+      "limitation": 3,
+      "novelty_statement": 5,
+      "prior_work_positioning": 3,
+      "resource": 2,
+      "result": 15,
+      "writing_issue": 1
+    },
+    "coverage_by_dimension": {
+      "originality": 13,
+      "importance_of_research_question": 7,
+      "claims_well_supported": 24,
+      "soundness_of_experiments": 27,
+      "clarity_of_writing": 2,
+      "value_to_research_community": 3,
+      "contextualization_relative_to_prior_work": 4
+    },
+    "shards": [
+      "framing",
+      "method",
+      "evidence",
+      "closing"
+    ]
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "stem": "505",
+  "paper_id": "wIflv5cQiU",
+  "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+  "decision": "Reject",
+  "accepted": false,
+  "average_rating": 4.4,
+  "n_reviewers": 5,
+  "n_objecting": 3,
+  "n_praising": 2,
+  "stratum": "NEG_CONTRIBUTING",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 3,
+    "n_non_objecting": 2,
+    "mean_rating_objecting": 4.0,
+    "mean_rating_non_objecting": 5.0,
+    "gap": -1.0,
+    "rating_step": 2.0,
+    "tier": "contributing"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "v4OoTD4Js4",
+      "reviewer_label": "R1",
+      "polarity": "neutral_mention",
+      "concern_type": "missing_comparison",
+      "quote": "The used extractor models are restricted to instruction-based models. The commonly used extractors, like BERT and its variants, and BM25-based methods are not covered.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1804,
+        1971
+      ],
+      "explanation": "Notes that the paper omits widely-used extractor models, implicitly questioning whether the approach is validated against standard baselines in the field.",
+      "target_ids": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "D7RARH9arl",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "While the proposed FRAG method improves the RAG performances of LLMs in vanilla RAG, the comparison with other context-condensing approaches should be comprehensively analyzed in addition to the statements in B5. In this work, no empirical results with RankRAG are shown, and the results of RankGPT were based on a different LLM (old Llama-7B). Without the comparison with these real baseline models, the benefit of the proposed method is still unclear.",
+      "quote_verified": true,
+      "quote_offsets": [
+        768,
+        1221
+      ],
+      "explanation": "Objects that the paper lacks empirical comparisons with RankRAG and RankGPT, making the claimed benefits over existing context-condensing methods unclear.",
+      "target_ids": [
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "D7RARH9arl",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "B.5 compares FRAG with reranking methods conceptionally. Can you provide empirical comparisons with those reranking methods?",
+      "quote_verified": true,
+      "quote_offsets": [
+        1357,
+        1481
+      ],
+      "explanation": "Requests empirical comparisons with reranking methods rather than only conceptual discussion, implying the novelty claims are not yet sufficiently substantiated.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "UXAtZQkx8T",
+      "reviewer_label": "R3",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Snippet-level relevance filtering is a meaningful advance over existing sentenct level approaches.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1694,
+        1792
+      ],
+      "explanation": "Praises snippet-level filtering as a meaningful advance beyond prior sentence-level methods.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "UXAtZQkx8T",
+      "reviewer_label": "R3",
+      "polarity": "neutral_mention",
+      "concern_type": "incremental_composition",
+      "quote": "The move to snippet-level sorting  seems like a natural next step",
+      "quote_verified": true,
+      "quote_offsets": [
+        1364,
+        1429
+      ],
+      "explanation": "Characterises the core idea as a natural progression, neither strongly praising nor dismissing its originality.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A06",
+      "review_id": "UXAtZQkx8T",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "I think the core concept (snippet-level filtering in RAG and multi-hop self-awareness) isn\u2019t fully original. major ideas are also present in FineFilter, SCMRAG, SIM-RAG, and related literature. Authors need to cite these works, clarify their unique contributions, and openly discuss overlap.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2502,
+        2793
+      ],
+      "explanation": "Directly challenges novelty: states the core ideas already appear in FineFilter, SCMRAG, SIM-RAG and demands explicit differentiation.",
+      "target_ids": [
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "argument_id": "A07",
+      "review_id": "UXAtZQkx8T",
+      "reviewer_label": "R3",
+      "polarity": "neutral_mention",
+      "concern_type": "missing_comparison",
+      "quote": "i can see it is bit different but it would be good if you could explicitly explain whats actually new in your approach versus FineFilter and SCMRAG?",
+      "quote_verified": true,
+      "quote_offsets": [
+        3291,
+        3439
+      ],
+      "explanation": "Asks the authors to explicitly clarify novelty relative to FineFilter and SCMRAG, acknowledging some difference but seeking explicit articulation.",
+      "target_ids": [
+        "G05",
+        "G06"
+      ]
+    },
+    {
+      "argument_id": "A08",
+      "review_id": "TsEJG4kzXm",
+      "reviewer_label": "R5",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "The core contribution is FRAG, a novel framework that introduces two key innovations: 1) snippet-level query relevance to effectively filter noise, and 2) Self-Recognition to preserve inference-based knowledge for complex, multi-hop tasks.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1154,
+        1393
+      ],
+      "explanation": "Explicitly praises FRAG as a novel framework with two key innovations.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A09",
+      "review_id": "TsEJG4kzXm",
+      "reviewer_label": "R5",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "The discussion of related work appears to overlook recent and relevant studies on noise filtering and robustness in RAG (e.g., [1][2]). Situating FRAG in relation to these contemporary methods would provide a more complete picture of its novel contributions to the field.",
+      "quote_verified": true,
+      "quote_offsets": [
+        3248,
+        3519
+      ],
+      "explanation": "Argues that the paper overlooks recent prior work on RAG noise filtering, and that situating FRAG against them is needed to clarify its novel contributions.",
+      "target_ids": [
+        "G08",
+        "G09"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "BERT",
+      "referent_type": "model_or_toolkit",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "BM25",
+      "referent_type": "model_or_toolkit",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "RankRAG",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "RankGPT",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "RankLLM: A Python Package for Reranking with LLMs",
+            "year": 2025,
+            "paperId": "ccc32e354ec5abba42e7504ab7fae64f0d16e15f"
+          },
+          {
+            "title": "Leveraging Passage Embeddings for Efficient Listwise Reranking with Large Language Models",
+            "year": 2024,
+            "paperId": "e030fe3a67d91e85f7da6a599b7fde7289062a25"
+          },
+          {
+            "title": "Do Large Language Models Rank Fairly? An Empirical Study on the Fairness of LLMs as Rankers",
+            "year": 2024,
+            "paperId": "d170eb391abaa1675bde709a9aaba692090616a0"
+          },
+          {
+            "title": "Engineering of a High-Precision Job Matching Engine using Dual Encoders and Graph-based Neural Models",
+            "year": 2025,
+            "paperId": "0d69e622f94faa002ac135facc4cb64f90359dca"
+          },
+          {
+            "title": "Regulatory Question-Answering using Generative AI",
+            "year": 2025,
+            "paperId": "c38e59b523c7821a6da5fb274234b4013553752c"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "FineFilter",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "name_search_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2502.11811",
+        "arxiv_id": "2502.11811",
+        "s2_paper_id": "ad2c97703bad8bb996a311d3b8a19f99ba21073e",
+        "title": "FineFilter: A Fine-grained Noise Filtering Mechanism for Retrieval-Augmented Large Language Models",
+        "published": "2025-01-01",
+        "abstract_head": "",
+        "venue": "arXiv.org",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "FineFilter: A Fine-grained Noise Filtering Mechanism for Retrieval-Augmented Large Language Models",
+            "year": 2025,
+            "paperId": "ad2c97703bad8bb996a311d3b8a19f99ba21073e"
+          },
+          {
+            "title": "Method for preparing calcium bromide solution used for oil drilling",
+            "year": 2009,
+            "paperId": "2b6108043233ef6f26d2f060cc0f520ff52a9eb2"
+          },
+          {
+            "title": "PLANNING METHODS FOR ECOREGIONAL TARGETS : TERRESTRIAL ECOSYSTEMS AND COMMUNITIES",
+            "year": 2003,
+            "paperId": "0bf9a2b7e8a558053db6c4a25e5d069aaeaf24a2"
+          },
+          {
+            "title": "PLANNING METHODS FOR ECOREGIONAL TARGETS: TERRESTRIAL ECOSYSTEMS AND COMMUNITIES",
+            "year": 2003,
+            "paperId": "9af75d8f7054fd3d655e40a02c98b618231bee6f"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A06",
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "SCMRAG",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "SCMRAG: Self-Corrective Multihop Retrieval Augmented Generation System for LLM Agents",
+            "year": 2025,
+            "paperId": "8698bdecb6d3f5bfc4c9ba762863089b0883ffa8"
+          },
+          {
+            "title": "SCMRAG 2.0: Efficient and Scalable Multi-hop Graph RAG with Multimodal Knowledge-Graphs and Agentic Self-Correction",
+            "year": 2026,
+            "paperId": "d2425455d0a07624fa358abf2a9b7fd2b5dc9afd"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A06",
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "SIM-RAG",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A06"
+      ]
+    },
+    {
+      "target_id": "G08",
+      "raw_name": "Wang, Fei, et al. \"Astute rag: Overcoming imperfect retrieval augmentation and knowledge conflicts for large language models.\" arXiv preprint arXiv:2410.07176 (2024).",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2410.07176",
+      "external_ref": {
+        "kind": "arxiv",
+        "value": "2410.07176",
+        "matched": "arXiv:2410.07176"
+      },
+      "id_source": "in_name",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2410.07176",
+        "arxiv_id": "2410.07176",
+        "s2_paper_id": "",
+        "title": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models",
+        "published": "2024-10-09",
+        "abstract_head": "Retrieval augmented generation (RAG), while effectively integrating external knowledge to address the inherent limitations of large language models (LLMs), can be hindered by imperfect retrieval that contain irrelevant, misleading, or even malicious information. Previous studies have rarely connected the behavior of RAG through joint analysis, particularly regarding error propagation coming from imperfect retrieval and potential conflicts between LLMs' internal knowledge and external sources. Through comprehensive and controlled analyses under realistic conditions, we find that imperfect retri",
+        "venue": "arXiv",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked arxiv:2410.07176",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A09"
+      ]
+    },
+    {
+      "target_id": "G09",
+      "raw_name": "Xiang, Chong, et al. \"Certifiably robust rag against retrieval corruption.\" arXiv preprint arXiv:2405.15556 (2024).",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "2405.15556",
+      "external_ref": {
+        "kind": "arxiv",
+        "value": "2405.15556",
+        "matched": "arXiv:2405.15556"
+      },
+      "id_source": "in_name",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "url_id_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2405.15556",
+        "arxiv_id": "2405.15556",
+        "s2_paper_id": "",
+        "title": "Certifiably Robust RAG against Retrieval Corruption",
+        "published": "2024-05-24",
+        "abstract_head": "Retrieval-augmented generation (RAG) is susceptible to retrieval corruption attacks, where malicious passages injected into retrieval results can lead to inaccurate model responses. We propose RobustRAG, the first defense framework with certifiable robustness against retrieval corruption attacks. The key insight of RobustRAG is an isolate-then-aggregate strategy: we isolate passages into disjoint groups, generate LLM responses based on the concatenated passages from each isolated group, and then securely aggregate these responses for a robust output. To instantiate RobustRAG, we design keyword",
+        "venue": "arXiv",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "reviewer linked arxiv:2405.15556",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A09"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [
+    "multiple_golds_named_in_body"
+  ],
+  "matched_control": null,
+  "split": "test",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "The reviewers were divided on novelty. R5 praised FRAG as a novel framework with two key innovations. R3 objected that the core concept (snippet-level filtering and multi-hop self-awareness) is not fully original, overlapping with FineFilter, SCMRAG, and SIM-RAG, though acknowledged the specific pipeline adds value. R3 also called snippet-level filtering a meaningful advance while noting it is a \"natural next step.\" R2 and R5 both flagged missing empirical comparisons with prior work (RankRAG, RankGPT, Astute RAG, Certifiably robust RAG) that would be needed to substantiate novelty claims. R1 noted the omission of standard extractor baselines like BERT and BM25.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 9,
+    "n_targets": 9,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "in_name": 2,
+      "none": 7
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 2,
+    "n_scoop_targets": 2,
+    "excluded_targets": {
+      "citation:named_in_body": 1,
+      "not_a_paper:context_only": 2,
+      "unresolved:ambiguous_multiple": 2,
+      "unresolved:no_search_hit": 2
+    },
+    "drop_reason": ""
+  }
+}

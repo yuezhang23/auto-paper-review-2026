@@ -23,7 +23,7 @@ from __future__ import annotations
 import statistics
 from typing import Any, Iterable, Sequence
 
-from review_pipeline.infra.tools import DIMENSIONS
+from paperlib.tools import DIMENSIONS
 
 #: Below this many papers a correlation is noise dressed as a number. Reported as None instead.
 MIN_N_FOR_CORRELATION = 5

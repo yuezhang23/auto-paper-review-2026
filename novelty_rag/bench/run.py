@@ -1,7 +1,7 @@
 """Build the oracle. ``python -m novelty_rag.bench.run build --dry-run`` costs nothing.
 
     python -m novelty_rag.bench.run build --dry-run                     # 0 calls, prints the plan
-    python -m novelty_rag.bench.run build --papers-dir review_pipeline/data/samples
+    python -m novelty_rag.bench.run build --papers-dir data/samples
     python -m novelty_rag.bench.run build --ids 505 532 546 558 585
     python -m novelty_rag.bench.run report                              # 0 calls, re-renders
 

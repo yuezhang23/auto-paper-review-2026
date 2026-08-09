@@ -30,7 +30,7 @@ def test_renamed_stage_still_answers_to_its_old_key():
     The alias is what stops a rename from orphaning every cached paper on disk and
     silently re-spending its API calls, so both spellings must resolve to one file.
     """
-    from review_pipeline.infra.cache import canonical_stage
+    from paperlib.cache import canonical_stage
 
     assert canonical_stage("ocr") == "paper_md"
     assert C.stage_filename("ocr") == C.stage_filename("paper_md")

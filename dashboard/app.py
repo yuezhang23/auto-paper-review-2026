@@ -4,8 +4,8 @@ Backend for the paper analytics dashboard — three windows, one thin HTTP layer
 The dashboard does not run the review pipeline. It does exactly two cheap things and
 otherwise reads what is already on disk:
 
-* **parse** an uploaded paper with Module 2's deterministic splitter
-  (:func:`review_pipeline.modules.sections.extract_sections`) — no LLM call, no API key, no
+* **parse** an uploaded paper with the deterministic section splitter
+  (:func:`paperlib.sections.extract_sections`) — no LLM call, no API key, no
   cost. A PDF is read through its text layer only; a scanned PDF needs the pipeline's MinerU
   conversion stage and is reported as such rather than silently mis-parsed.
 * **accept a prior-work PDF** into ``prior_work/``, and show which of the four registry slots
@@ -37,8 +37,8 @@ from fastapi.staticfiles import StaticFiles
 from dashboard import results
 from experiments import registry
 from experiments.common import REPO_ROOT, RESULTS_ROOT
-from review_pipeline.modules.sections import extract_sections
-from review_pipeline.modules.shared.pdf2md import parse_pdf_locally
+from paperlib.sections import extract_sections
+from paperlib.pdf2md import parse_pdf_locally
 
 STATIC_DIR = Path(__file__).parent / "static"
 PRIOR_WORK_DIR = REPO_ROOT / "prior_work"
@@ -56,8 +56,8 @@ def _pdf_to_markdownish_text(data: bytes) -> str:
     """The PDF's text layer, with its section headings promoted to markdown.
 
     This is the pipeline's own local fallback backend
-    (:func:`review_pipeline.modules.shared.pdf2md.parse_pdf_locally`), not a second
-    implementation — the dashboard's job is to preview what Module 2 would see, which it can
+    (:func:`paperlib.pdf2md.parse_pdf_locally`), not a second
+    implementation — the dashboard's job is to preview what the section splitter would see, which it can
     only do honestly by running the same code. Deliberately *not* the MinerU path: that
     spends API credit, and this window promises to be free.
     """
@@ -70,7 +70,7 @@ def _headingless(text: str) -> bool:
 
 @app.post("/api/parse")
 async def parse_paper(file: UploadFile = File(...)) -> JSONResponse:
-    """Upload → major-section structure. Same splitter Module 2 uses in the real pipeline."""
+    """Upload → major-section structure. Same splitter the section splitter uses in the real pipeline."""
     raw = await file.read()
     if not raw:
         raise HTTPException(400, "The uploaded file is empty.")
@@ -89,9 +89,9 @@ async def parse_paper(file: UploadFile = File(...)) -> JSONResponse:
         if len(text.strip()) < 500:
             raise HTTPException(
                 422,
-                "This PDF has no usable text layer — it looks scanned. The pipeline handles "
-                "that case with the MinerU conversion stage; convert it with "
-                "`python -m review_pipeline.main --pdf …` and upload the markdown here.",
+                "This PDF has no usable text layer — it looks scanned. Convert it with the "
+                "MinerU backend (`paperlib.pdf2md.convert_pdf_to_markdown`, needs "
+                "`MINERU_API_TOKEN`) and upload the markdown here.",
             )
         notes.append(
             "Read from the PDF text layer, with headings recognized by shape. Expect it to "
@@ -225,25 +225,10 @@ async def upload_prior_work(file: UploadFile = File(...)) -> JSONResponse:
     )
 
 
-# ── window 3: baselines and ablations ─────────────────────────────────────────────
-
-def _gen_packages() -> list[tuple[registry.PriorWork, registry.Use]]:
-    """Every built use-case-1 package — the external baselines and the hybrid ablations.
-
-    ``registry.eval_packages()`` deliberately covers only the measuring harnesses, so the
-    systems being measured need their own pass.
-    """
-    return [
-        (work, use)
-        for slot in (registry.Slot.EXTERNAL_BASELINE, registry.Slot.HYBRID_STAGE)
-        for work in registry.PRIOR_WORK
-        for use in [work.use(slot)]
-        if use and use.built
-    ]
-
+# ── window 3: experiment results ──────────────────────────────────────────────────
 
 def _tabs() -> list[dict]:
-    """Cross-experiment comparison, then the arms that produce reviews, then what measures them.
+    """The cross-experiment roll-up, then one tab per measuring harness.
 
     The registry drives the order and the wording, but the *last* pass is over the directory
     itself: a package that has written results without being declared yet still gets a tab,
@@ -256,35 +241,11 @@ def _tabs() -> list[dict]:
             "label": "Comparison",
             "kind": "compare",
             "group": "overview",
-            "subtitle": "Every arm and every experiment side by side, against v0 and the human ceiling.",
+            "subtitle": "Every scoring arm and every experiment side by side, against the "
+                        "shipped default and the human committee.",
             "package": "compare",
         },
-        {
-            "id": "v0_pipeline",
-            "label": "v0 · baseline",
-            "kind": "generation",
-            "group": "generation",
-            "subtitle": "review_pipeline unmodified — what every other arm is measured against.",
-            "package": "v0_pipeline",
-            "arms": [registry.BASE_ARM],
-        },
     ]
-
-    for work, use in _gen_packages():
-        tabs.append(
-            {
-                "id": use.package,
-                "label": f"{work.index} · {use.info.number} {use.info.title}",
-                "kind": "generation",
-                "group": "generation",
-                "subtitle": use.summary,
-                "question": use.info.question,
-                "package": use.package,
-                "status": use.status.value,
-                "reason": use.reason,
-                "arms": list(use.arms),
-            }
-        )
 
     for work, use in registry.eval_packages():
         tabs.append(
@@ -317,16 +278,6 @@ def _tabs() -> list[dict]:
             }
         )
 
-    tabs.append(
-        {
-            "id": "arms",
-            "label": "All arms",
-            "kind": "arms",
-            "group": "overview",
-            "subtitle": "Every system producing reviews, and whether its run is on disk.",
-            "package": None,
-        }
-    )
     return tabs
 
 
@@ -394,95 +345,6 @@ def review(path: str) -> dict:
 def version() -> dict:
     """A fingerprint of experiments/results/, so an open page can notice a new run."""
     return results.data_version()
-
-
-@app.get("/api/arms")
-def list_arms() -> dict:
-    """Baselines and ablations, with whether their reviews are actually on disk."""
-    arms = []
-    for arm in registry.all_arms():
-        reviews = arm.reviews_dir
-        n_reviews = len(_reviews_by_paper(reviews)) if reviews and reviews.exists() else 0
-        arms.append(
-            {
-                "arm_id": arm.arm_id,
-                "label": arm.label,
-                "origin": arm.origin,
-                "slot": arm.slot.value if arm.slot else None,
-                "slot_title": registry.SLOTS[arm.slot].title if arm.slot else "reference",
-                "kind": arm.kind,
-                "description": arm.description,
-                "available": arm.available,
-                "is_reference": arm.is_reference,
-                "n_reviews": n_reviews,
-                "reviews_dir": str(reviews.relative_to(REPO_ROOT)) if reviews else None,
-            }
-        )
-    return {"arms": arms, "base_arm": registry.BASE_ARM}
-
-
-def _stem_key(stem: str) -> tuple[int, str]:
-    """Paper ids are numeric strings — sort them as numbers, not as text."""
-    return (int(stem), "") if stem.isdigit() else (10**9, stem)
-
-
-def _reviews_by_paper(reviews_dir: Path) -> list[dict]:
-    """One entry per *paper*, not per file.
-
-    The structured arms write ``<stem>.md`` and ``<stem>.json`` side by side — the prose and
-    the machine-readable form of the same review. Counting files would double every arm's
-    output, so they are grouped and offered as two formats of one review.
-    """
-    papers: dict[str, dict] = {}
-    for path in reviews_dir.iterdir():
-        if path.suffix not in (".md", ".json"):
-            continue
-        entry = papers.setdefault(path.stem, {"stem": path.stem, "formats": {}, "size_kb": 0.0})
-        entry["formats"][path.suffix.lstrip(".")] = path.name
-        entry["size_kb"] = round(entry["size_kb"] + path.stat().st_size / 1024, 1)
-
-    for entry in papers.values():
-        entry["default"] = "md" if "md" in entry["formats"] else next(iter(entry["formats"]))
-    return sorted(papers.values(), key=lambda e: _stem_key(e["stem"]))
-
-
-@app.get("/api/arms/{arm_id}/reviews")
-def arm_reviews(arm_id: str) -> dict:
-    """The review files one arm actually produced."""
-    arm = registry.arm_by_id(arm_id)
-    if arm is None:
-        raise HTTPException(404, f"No arm '{arm_id}'.")
-    if arm.reviews_dir is None:
-        return {
-            "arm_id": arm_id,
-            "papers": [],
-            "message": "The human ceiling is reconstructed from the corpus, not stored as files.",
-        }
-    if not arm.reviews_dir.exists():
-        return {"arm_id": arm_id, "papers": [], "message": "This run has not happened yet."}
-
-    return {"arm_id": arm_id, "label": arm.label, "papers": _reviews_by_paper(arm.reviews_dir)}
-
-
-@app.get("/api/arms/{arm_id}/reviews/{name}")
-def arm_review(arm_id: str, name: str) -> dict:
-    """One review, rendered — markdown as HTML, structured JSON as fields plus raw."""
-    arm = registry.arm_by_id(arm_id)
-    if arm is None or arm.reviews_dir is None:
-        raise HTTPException(404, f"No reviews for arm '{arm_id}'.")
-
-    target = (arm.reviews_dir / name).resolve()
-    if not target.is_relative_to(arm.reviews_dir.resolve()) or not target.is_file():
-        raise HTTPException(404, "No such review.")
-
-    text = target.read_text(errors="replace")
-    if target.suffix == ".json":
-        try:
-            payload = json.loads(text)
-        except json.JSONDecodeError:
-            return {"name": name, "format": "text", "text": text}
-        return {"name": name, "format": "json", "data": payload}
-    return {"name": name, "format": "markdown", "html": results.render_markdown(text)}
 
 
 @app.get("/api/asset")

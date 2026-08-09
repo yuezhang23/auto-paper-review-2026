@@ -1,0 +1,528 @@
+{
+  "stem": "558",
+  "paper_id": "vslAHwTxzP",
+  "title": "SFdiff : Diffusion Model with Self-Generation for Probabilistic Forecasting",
+  "decision": "Reject",
+  "accepted": false,
+  "average_rating": 3.5,
+  "n_reviewers": 4,
+  "n_objecting": 2,
+  "n_praising": 1,
+  "stratum": "NEG_CONTRIBUTING",
+  "consensus_tier": "plural",
+  "decisiveness": {
+    "n_objecting": 2,
+    "n_non_objecting": 2,
+    "mean_rating_objecting": 3.0,
+    "mean_rating_non_objecting": 4.0,
+    "gap": -1.0,
+    "rating_step": 2.0,
+    "tier": "contributing"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "KGlMs2jFFK",
+      "reviewer_label": "R1",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "This paper investigates from the perspective that reducing influence of anomalies within look back window by treating them in part of the generation target, which is interesting.",
+      "quote_verified": true,
+      "quote_offsets": [
+        800,
+        978
+      ],
+      "explanation": "The reviewer praises the core idea \u2014 treating historical anomalies as part of the generation target \u2014 as interesting and novel.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "KGlMs2jFFK",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "Baselines are old. The authors should consider newer diffusion-based generation models like TimeDiff, TSDiff, MG-TSD, TMDM, NsDiff, etc.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1322,
+        1458
+      ],
+      "explanation": "The reviewer argues that the paper's empirical comparisons omit several newer diffusion-based forecasting models, weakening the evidence that SFdiff advances the state of the art.",
+      "target_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "KGlMs2jFFK",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "The author should discuss more on the difference and connection between the proposed method and TSDiff, which employs a similar technique named observation self-guidance.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1462,
+        1632
+      ],
+      "explanation": "The reviewer flags TSDiff's observation self-guidance as a similar technique and asks the authors to clarify what distinguishes SFdiff from it.",
+      "target_ids": [
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "OAlPzB2w7Z",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "incremental_composition",
+      "quote": "The related-work discussion acknowledges earlier full-sequence diffusion approaches such as TSDiff, yet the manuscript never spells out how SFdiff differs in architecture, loss design, or sampling; despite the \u03b3-sweep and prediction/self-generation comparisons, the incremental novelty over these predecessors remains vague.",
+      "quote_verified": true,
+      "quote_offsets": [
+        585,
+        909
+      ],
+      "explanation": "The reviewer argues that SFdiff's differences from prior full-sequence diffusion work (especially TSDiff) are not articulated, making the incremental contribution unclear.",
+      "target_ids": [
+        "G02",
+        "G06"
+      ]
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "OAlPzB2w7Z",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "incremental_composition",
+      "quote": "What tangible distinctions separate SFdiff from TSDiff and other total-sequence diffusion models, and can ablations quantify the incremental benefit of \u03b3-weighting and self-generation?",
+      "quote_verified": true,
+      "quote_offsets": [
+        1552,
+        1736
+      ],
+      "explanation": "The reviewer reiterates the novelty concern and asks for ablations that could isolate and quantify the specific contributions of \u03b3-weighting and self-generation.",
+      "target_ids": [
+        "G02",
+        "G07"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "TimeDiff",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "TSDiff",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting",
+            "year": 2023,
+            "paperId": "7d9fcc512c425c2deb9c24be25518cfd3dfe0491"
+          },
+          {
+            "title": "Diffusion-based generative AI for exploring transition states from 2D molecular graphs",
+            "year": 2023,
+            "paperId": "6d367738e5ae6056b069ea512f79ff8bacb00d26"
+          },
+          {
+            "title": "A 2D Graph-Based Generative Approach For Exploring Transition States Using Diffusion Model",
+            "year": 2023,
+            "paperId": "d16ec05a788fb9016edb60f2de5cf2d6907599d7"
+          },
+          {
+            "title": "Good to Excellent Functional Short-Term Outcome and Low Revision Rates Following Primary Anterior Cruciate Ligament Repair Using Suture Augmentation",
+            "year": 2020,
+            "paperId": "3e1334a6628dad70f41fbfbafbc760a2b26b3ffc"
+          },
+          {
+            "title": "Time Series Package (TSPACK)",
+            "year": 1985,
+            "paperId": "fff5d71a7dc063d0299532348053dac8739fae61"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "MG-TSD",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "MG-TSD: Multi-Granularity Time Series Diffusion Models with Guided Learning Process",
+            "year": 2024,
+            "paperId": "b4c14d2eb0f6b4b26d0a61a76ed2201b1ac9f8c8"
+          },
+          {
+            "title": "Quantitative Determination of Four Potential Genotoxic Impurities in the Active Pharmaceutical Ingredients in TSD-1 Using UPLC-MS/MS",
+            "year": 2022,
+            "paperId": "2d958ab55d72378c87f94c14ef3ff0e5de9b6b7d"
+          },
+          {
+            "title": "Screw dislocation that converts p-type GaN to n-type: Microscopic study on Mg condensation and leakage current in p\u2013n diodes",
+            "year": 2020,
+            "paperId": "35bb89f851c365a9c70b2ae23da068d19f12e881"
+          },
+          {
+            "title": "Diagnostic Analysis of Electrolytes (NA+, k+, CL-, MG+2 and PO-34) in Cadaveric Synovial Fluid from Knee Joint to Estimate Postmortem Interval",
+            "year": 2022,
+            "paperId": "3356d346d416b0d8331e6bbbd19b0ae17dc9d623"
+          },
+          {
+            "title": "An overview of national and international long chain omega-3 polyunsaturated fatty acid intake recommendations for healthy populations",
+            "year": 2025,
+            "paperId": "dedb6d2bc2b4839984a1358c51323169bfa17cdf"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "TMDM",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "\ud074\ub77c\uc6b0\ub4dc \ud658\uacbd\uc5d0\uc11c \ub370\uc774\ud130 \ud1b5\ud569 \uad00\ub9ac\ub97c \uc704\ud55c TMDM",
+            "year": 2012,
+            "paperId": "ba1a73602264cd4dbda47d247d6bb1d078158531"
+          },
+          {
+            "title": "Synthesis and reactivity of N, N, N', N'-tetramethyldiaminomethane complexes of tricarbonylrhenium(I). X-ray molecular structures of [ReBr(CO)3(TMDM)] and [{Re(bipy)(CO)3}2(\u03bc-OH)][SbF6]",
+            "year": 2003,
+            "paperId": "9c760024f6edd873ac439545542a8ab844951829"
+          },
+          {
+            "title": "Mapping between the Dublin Core Abstract Model DCAM and the TMDM",
+            "year": 2008,
+            "paperId": "8a9944955959583081f36eb2eddfc37f98429442"
+          },
+          {
+            "title": "A TMDM Disclosure Using T+",
+            "year": 2005,
+            "paperId": "4f83a68c51df4e4fbf88f7a842b4474b4b97975c"
+          },
+          {
+            "title": "Clinical Efficacy of Acupuncture Combined With Manual Therapy in the Treatment of Temporomandibular Disorders Myalgia and Observation of the Changes in the Lateral Pterygoid Muscle: A Randomised Clinical Trial.",
+            "year": 2025,
+            "paperId": "a5943b91dc72340abaf2deb189cade4335fcda5b"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "NsDiff",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "earlier full-sequence diffusion approaches",
+      "referent_type": "research_area",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "other total-sequence diffusion models",
+      "referent_type": "research_area",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-10-08 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A05"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [
+    "multiple_golds_named_in_body"
+  ],
+  "matched_control": null,
+  "split": "dev",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "Two reviewers (R1, R2) directly engaged with novelty: R1 praised the core idea of treating anomalies as generation targets but objected that baselines are outdated and that the connection to TSDiff's observation self-guidance is underexplored. R2 argued that the incremental novelty over TSDiff and other full-sequence diffusion models is vague, with no clear articulation of architectural or design differences. Reviewers R3 and R4 did not raise novelty concerns.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 5,
+    "n_targets": 7,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 7
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": false,
+    "n_retrieval_targets": 0,
+    "n_scoop_targets": 0,
+    "excluded_targets": {
+      "not_a_paper:context_only": 2,
+      "unresolved:ambiguous_multiple": 3,
+      "unresolved:no_search_hit": 2
+    },
+    "drop_reason": "unresolved:ambiguous_multiple"
+  }
+}

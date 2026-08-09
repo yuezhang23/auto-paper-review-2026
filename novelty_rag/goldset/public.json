@@ -1,0 +1,41 @@
+{
+  "gold_version": "gold.v1",
+  "papers": [
+    {
+      "stem": "32",
+      "title": "Attention Is All You Need for KV Cache in Diffusion LLMs",
+      "has_markdown": true,
+      "split": "test"
+    },
+    {
+      "stem": "505",
+      "title": "FRAG: Filtering Noise Using Snippet-Level Query Relevance",
+      "has_markdown": true,
+      "split": "test"
+    },
+    {
+      "stem": "532",
+      "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity",
+      "has_markdown": true,
+      "split": "test"
+    },
+    {
+      "stem": "585",
+      "title": "Memorization or Interpolation? Detecting LLM Memorization through Input Perturbation Analysis",
+      "has_markdown": true,
+      "split": "dev"
+    },
+    {
+      "stem": "6",
+      "title": "Teaching VLMs to Admit Uncertainty in OCR from Lossy Visual Inputs",
+      "has_markdown": true,
+      "split": "dev"
+    },
+    {
+      "stem": "9",
+      "title": "Segment Any Events with Language",
+      "has_markdown": true,
+      "split": "dev"
+    }
+  ]
+}

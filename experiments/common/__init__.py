@@ -1,6 +1,6 @@
 """Shared spine for every experiment instance.
 
-Nothing in here imports ``review_pipeline.infra`` at module level — see the note in
+Nothing in here imports ``paperlib`` at module level — see the note in
 :mod:`experiments`.
 """
 from pathlib import Path

@@ -1,0 +1,520 @@
+{
+  "stem": "9",
+  "paper_id": "zxito57J6x",
+  "title": "Segment Any Events with Language",
+  "decision": "Accept (Poster)",
+  "accepted": true,
+  "average_rating": 6.0,
+  "n_reviewers": 4,
+  "n_objecting": 3,
+  "n_praising": 2,
+  "stratum": "NEG_OVERRULED",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 3,
+    "n_non_objecting": 1,
+    "mean_rating_objecting": 5.333,
+    "mean_rating_non_objecting": 8.0,
+    "gap": -2.667,
+    "rating_step": 2.0,
+    "tier": "overruled"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "wdBZdA1yPf",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "incremental_composition",
+      "quote": "Limited novelty: the method is essentially a merger of several pretrained foundation models and their data in a clever way.",
+      "quote_verified": true,
+      "quote_offsets": [
+        987,
+        1110
+      ],
+      "explanation": "Reviewer argues the method lacks novelty because it only cleverly combines existing pretrained foundation models rather than introducing genuinely new ideas.",
+      "target_ids": [
+        "G01"
+      ]
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "XVwrQ4T4nd",
+      "reviewer_label": "R2",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "unlike prior methods, this work's two-stage mask feature enhancement and spatial encoding overcome the 'dead mask' issue, where small-event region masks are mapped to zero vectors",
+      "quote_verified": true,
+      "quote_offsets": [
+        929,
+        1108
+      ],
+      "explanation": "Reviewer praises the two-stage mask feature enhancement and spatial encoding as a novel contribution that prior methods lacked, solving the dead-mask problem.",
+      "target_ids": [
+        "G02"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "HUNwQ2KQTq",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "it appears that the method is transferring concepts from open-vocabulary image segmentation techniques, such as OpenSeg, MaskCLIP, MaskCLIP++, and OVSeg to the event modality.",
+      "quote_verified": true,
+      "quote_offsets": [
+        714,
+        889
+      ],
+      "explanation": "Reviewer questions whether the method offers novelty beyond adapting existing open-vocabulary image segmentation techniques to the event modality.",
+      "target_ids": [
+        "G03",
+        "G04",
+        "G04",
+        "G05"
+      ]
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "zngDpmT4xB",
+      "reviewer_label": "R4",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Proposes SEAL, the first open-vocabulary instance segmentation framework for event streams, achieving effective instance-level segmentation.",
+      "quote_verified": true,
+      "quote_offsets": [
+        223,
+        363
+      ],
+      "explanation": "Reviewer frames the paper as pioneering \u2014 the first framework of its kind for event streams \u2014 which is a positive novelty claim.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "zngDpmT4xB",
+      "reviewer_label": "R4",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "fail to include analyses of event-based vision MLLMs such as EventGPT and EventVL, which also fall within this domain.",
+      "quote_verified": true,
+      "quote_offsets": [
+        813,
+        931
+      ],
+      "explanation": "Reviewer argues the related-work analysis is incomplete because it omits EventGPT and EventVL, two relevant prior models.",
+      "target_ids": [
+        "G06",
+        "G07"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "several pretrained foundation models",
+      "referent_type": "none",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "prior methods",
+      "referent_type": "none",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "OpenSeg",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "MaskCLIP",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "MaskCLIP: Masked Self-Distillation Advances Contrastive Language-Image Pretraining",
+            "year": 2022,
+            "paperId": "1114863be2a713a14771ccacb5c9436fb4a375e2"
+          },
+          {
+            "title": "MaskClip: Detachable Clip-on Piezoelectric Sensing of Mask Surface Vibrations for Real-time Noise-Robust Speech Input",
+            "year": 2025,
+            "paperId": "7c76ae7fd3ce31a0b6cf2591868cc50cc2fed153"
+          },
+          {
+            "title": "Open-Vocabulary Universal Image Segmentation with MaskCLIP",
+            "year": 2022,
+            "paperId": "930e17321a3ad3721339c6dc4bd0b624d90ee695"
+          },
+          {
+            "title": "Open-Vocabulary Panoptic Segmentation with MaskCLIP",
+            "year": 2022,
+            "paperId": "42254a2361f8a1380f3593fbc56ece21da806103"
+          },
+          {
+            "title": "MaskCLIP++: A Mask-Based CLIP Fine-tuning Framework for Open-Vocabulary Image Segmentation",
+            "year": 2024,
+            "paperId": "3c0954d9d4ecc33ee45bc0314fc51e754fa65304"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03",
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "OVSeg",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "MM-OVSeg:Multimodal Optical-SAR Fusion for Open-Vocabulary Segmentation in Remote Sensing",
+            "year": 2026,
+            "paperId": "556d4ba7bd42c025041ee2641117d360f7d2ffcf"
+          },
+          {
+            "title": "Identifying ovarian cancer with AI analysis of abdominal CT scans.",
+            "year": 2026,
+            "paperId": "94288c8c0be43ed466100854134509c6652213b4"
+          },
+          {
+            "title": "Unified UAV Open-Vocabulary Semantic Segmentation: Benchmark Construction and LLM-Guided Text\u2013Visual Enhancement",
+            "year": 2026,
+            "paperId": "85764228c297ff0e515ea0d8f3fe5d83be27c8b1"
+          },
+          {
+            "title": "Electrospun polyacrylonitrile-glycopolymer nanofibrous membranes for enzyme immobilization",
+            "year": 2012,
+            "paperId": "8bbe4da69a1ec43021a44b8340b37a2c3cccaaa9"
+          },
+          {
+            "title": "Fabrication of glycopolymer/MWCNTs composite nanofibers and its enzyme immobilization applications.",
+            "year": 2014,
+            "paperId": "38ae902068817af83826b7627510745d3f55c62a"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "EventGPT",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "cited_only",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "references",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A05"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "EventVL",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "name_search_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2501.13707",
+        "arxiv_id": "2501.13707",
+        "s2_paper_id": "444458f4da914d1a828236dd38a9bb5b1c325c09",
+        "title": "EventVL: Understand Event Streams via Multimodal Large Language Model",
+        "published": "2025-01-23",
+        "abstract_head": "The event-based Vision-Language Model (VLM) recently has made good progress for practical vision tasks. However, most of these works just utilize CLIP for focusing on traditional perception tasks, which obstruct model understanding explicitly the sufficient semantics and context from event streams. To address the deficiency, we propose EventVL, the first generative event-based MLLM (Multimodal Large Language Model) framework for explicit semantic understanding. Specifically, to bridge the data gap for connecting different modalities semantics, we first annotate a large event-image/video-text d",
+        "venue": "arXiv.org",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "EventVL: Understand Event Streams via Multimodal Large Language Model",
+            "year": 2025,
+            "paperId": "444458f4da914d1a828236dd38a9bb5b1c325c09"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "cited_only",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "references",
+            "matched_by": "arxiv_id"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A05"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [
+    "multiple_golds_named_in_body"
+  ],
+  "matched_control": null,
+  "split": "dev",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "R1 objects that the method has limited novelty, calling it a clever merger of pretrained foundation models. R2 praises the two-stage mask feature enhancement and spatial encoding as unlike prior methods. R3 questions whether the approach merely transfers concepts from image segmentation (OpenSeg, MaskCLIP, MaskCLIP++, OVSeg) to the event modality. R4 calls SEAL the first open-vocabulary instance segmentation framework for event streams but faults the paper for omitting EventGPT and EventVL from the related-work analysis.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 5,
+    "n_targets": 7,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 7
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 1,
+    "n_scoop_targets": 0,
+    "excluded_targets": {
+      "not_a_paper:context_only": 2,
+      "unresolved:ambiguous_multiple": 2,
+      "unresolved:no_search_hit": 2
+    },
+    "drop_reason": ""
+  }
+}

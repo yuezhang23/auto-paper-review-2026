@@ -558,7 +558,7 @@ def _paired_cells(block: dict, arm_ids: set[str]) -> dict[str, dict]:
         if not isinstance(metrics, dict):
             continue
         match = _VS.match(key)
-        arm, base = (match.group("arm"), match.group("base")) if match else (key, registry.BASE_ARM)
+        arm, base = (match.group("arm"), match.group("base")) if match else (key, BASE_ARM)
         if arm not in arm_ids:
             continue
         cells = {re.sub(r"^delta_", "", name): cell for name, cell in _metric_cells(metrics).items()}
@@ -595,7 +595,7 @@ def _matrix_group(package: str, run: dict, arm_ids: set[str]) -> list[dict]:
             if arm in arm_ids and isinstance(metrics, dict)
         }
         metric_names: list[str] = []
-        for arm in sorted(per_arm, key=lambda a: a != registry.BASE_ARM):
+        for arm in sorted(per_arm, key=lambda a: a != BASE_ARM):
             for metric in per_arm[arm]:
                 if metric not in metric_names:
                     metric_names.append(metric)
@@ -652,20 +652,34 @@ def _unmatched(paired: dict[str, dict], known: list[str]) -> list[str]:
     return names
 
 
-#: Groups shown before the rest — the cross-experiment roll-up leads.
-_GROUP_ORDER = ("compare",)
+#: The arm every paired comparison is taken against — the shipped default scoring
+#: configuration. Named here rather than in the registry because it is a fact about how the
+#: *table* is read, not about which arms exist.
+BASE_ARM = "sc_grounded"
+
+#: Arm-keyed rows that are not scoring arms. The novelty gate reports the real reviewers'
+#: aligned dimension scores under this key, and it is the control the whole table leans on, so
+#: dropping it for not being in the registry would remove the only row with ground truth in it.
+_EXTRA_ARMS = {
+    "human_committee": "Human committee (real reviewers, aligned)",
+}
+
+#: Groups shown before the rest.
+_GROUP_ORDER = ()
 
 
 def compare_matrix() -> dict:
     """Every arm-keyed metric any experiment recorded, in one table.
 
-    One column per arm, with the two reference arms first: v0 is what every intervention is
-    measured against, and the held-out human reviewer is what makes an absolute number mean
-    anything. Every group names the package, run and block it was read from, so any cell can
-    be traced back to the file that produced it.
+    One column per arm, the base arm first: `sc_grounded` is the shipped configuration every
+    other one is measured against. Every group names the package, run and block it was read
+    from, so any cell can be traced back to the file that produced it.
     """
-    arms = registry.all_arms()
-    arm_ids = {a.arm_id for a in arms}
+    try:
+        arms = list(registry.scoring_arms())
+    except ImportError:
+        arms = []
+    arm_ids = {a.arm_id for a in arms} | set(_EXTRA_ARMS)
 
     groups: list[dict] = []
     for package in packages():
@@ -682,14 +696,19 @@ def compare_matrix() -> dict:
         {
             "arm_id": a.arm_id,
             "label": a.label,
-            "origin": a.origin,
-            "is_reference": a.is_reference,
-            "available": a.available,
+            "origin": "scoring",
+            "is_reference": a.arm_id == BASE_ARM,
+            "available": True,
         }
         for a in arms
-        if a.arm_id in used or a.is_reference
+        if a.arm_id in used or a.arm_id == BASE_ARM
     ]
-    return {"columns": columns, "groups": groups, "base_arm": registry.BASE_ARM}
+    columns += [
+        {"arm_id": i, "label": label, "origin": "control",
+         "is_reference": True, "available": True}
+        for i, label in _EXTRA_ARMS.items() if i in used
+    ]
+    return {"columns": columns, "groups": groups, "base_arm": BASE_ARM}
 
 
 # ── freshness ─────────────────────────────────────────────────────────────────────

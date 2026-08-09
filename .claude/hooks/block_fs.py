@@ -2,7 +2,7 @@
 """PreToolUse hook — deny filesystem and shell tools to scoring agents.
 
 This is the answer-key guard. The ground-truth human reviews for every paper in the corpus
-sit in `review_pipeline/data/metadata_300.json`, and the agents run with `cwd` set to the
+sit in `data/metadata_300.json`, and the agents run with `cwd` set to the
 repo so they can discover their skills. A scoring agent that can read the repo can read the
 scores it is supposed to be predicting — and a contaminated score is worse than no score,
 because nothing downstream can detect it.

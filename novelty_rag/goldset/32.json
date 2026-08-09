@@ -1,0 +1,482 @@
+{
+  "stem": "32",
+  "paper_id": "zkUbhdAiFJ",
+  "title": "Attention Is All You Need for KV Cache in Diffusion LLMs",
+  "decision": "Accept (Poster)",
+  "accepted": true,
+  "average_rating": 5.0,
+  "n_reviewers": 4,
+  "n_objecting": 3,
+  "n_praising": 2,
+  "stratum": "NEG_OVERRULED",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 3,
+    "n_non_objecting": 1,
+    "mean_rating_objecting": 5.333,
+    "mean_rating_non_objecting": 4.0,
+    "gap": 1.333,
+    "rating_step": 2.0,
+    "tier": "overruled"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "0TKQSigOKy",
+      "reviewer_label": "R1",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Principled design: The use of attention-weight drift on the most-attended token as a low-overhead trigger is well-motivated and novel for DLMs.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1128,
+        1271
+      ],
+      "explanation": "Reviewer explicitly praises the attention-drift trigger as novel for diffusion LLMs.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "0TKQSigOKy",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "Baseline scope: Comparisons focus on Fast-dLLM and dKV-Cache; broader context with other diffusion acceleration methods (e.g., consistency models) is sparse.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1804,
+        1961
+      ],
+      "explanation": "Reviewer argues the paper lacks comparisons to other diffusion acceleration methods such as consistency models.",
+      "target_ids": [
+        "G01"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "AUBOjoNOMs",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "While Fast\u2011dLLM and related works are discussed, it\u2019s unclear if comparisons include recent adaptive policies (e.g., learned thresholds) under identical hardware/token budgets and for very long masks; more head\u2011to\u2011head with dKV\u2011Cache/DeepCache over a shared protocol would improve fairness.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1925,
+        2215
+      ],
+      "explanation": "Reviewer argues the paper is missing fair head-to-head comparisons with dKV\u2011Cache and DeepCache.",
+      "target_ids": [
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "k8mr2rlCcu",
+      "reviewer_label": "R3",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "The idea is novel and well-motivated. The core idea is built upon a key observation: significant redundancy exists in DLLM's KV cache computation across denoising steps and layers, a majority of the KV cache can be reused. Similar phenomena have been discussed in KV cache acceleration for LLMs (Duoattention, Razorattention, CateKV, etc.)",
+      "quote_verified": true,
+      "quote_offsets": [
+        379,
+        718
+      ],
+      "explanation": "Reviewer praises the idea as novel while acknowledging related phenomena in prior KV-cache work.",
+      "target_ids": [
+        "G04",
+        "G05",
+        "G06"
+      ]
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "k8mr2rlCcu",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "The author claims that Elastic-Cache architecture-agnostic. I suggest adding experiments on other DLLMs like Dream to prove it.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1231,
+        1358
+      ],
+      "explanation": "Reviewer argues experiments on Dream are needed to substantiate the architecture-agnostic claim.",
+      "target_ids": [
+        "G07"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "consistency models",
+      "referent_type": "research_area",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "dKV\u2011Cache",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "DeepCache",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "DeepCache: Accelerating Diffusion Models for Free",
+            "year": 2023,
+            "paperId": "1f454157062dd48b6065e75cd3fc97d4cd906a04"
+          },
+          {
+            "title": "DeepCache: Revisiting Cache Side-Channel Attacks in Deep Neural Networks Executables",
+            "year": 2024,
+            "paperId": "1ed4e363c0d1caa38139b11bfbdf57ff7c3305b4"
+          },
+          {
+            "title": "DeepCache: Principled Cache for Mobile Deep Vision",
+            "year": 2017,
+            "paperId": "49a038852b9e51af658405231045559d728e0970"
+          },
+          {
+            "title": "DeepCache: A Deep Learning Based Framework For Content Caching",
+            "year": 2018,
+            "paperId": "ab597efe02021070092fc99b4fae0f88fa8778d7"
+          },
+          {
+            "title": "Making content caching policies 'smart' using the deepcache framework",
+            "year": 2019,
+            "paperId": "512cb18a29109c386bf94d2c7a974422d54cc6f0"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "Duoattention",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "name_search_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2410.10819",
+        "arxiv_id": "2410.10819",
+        "s2_paper_id": "8f3d959238e67bf6b9bc9818025d0d2e403e478f",
+        "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+        "published": "2024-10-14",
+        "abstract_head": "Deploying long-context large language models (LLMs) is essential but poses significant computational and memory challenges. Caching all Key and Value (KV) states across all attention heads consumes substantial memory. Existing KV cache pruning methods either damage the long-context capabilities of LLMs or offer only limited efficiency improvements. In this paper, we identify that only a fraction of attention heads, a.k.a, Retrieval Heads, are critical for processing long contexts and require full attention across all tokens. In contrast, all other heads, which primarily focus on recent tokens ",
+        "venue": "International Conference on Learning Representations",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+            "year": 2024,
+            "paperId": "8f3d959238e67bf6b9bc9818025d0d2e403e478f"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "Razorattention",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "CateKV",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A04"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "Dream",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_search_hit",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-12-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A05"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [
+    "multiple_golds_named_in_body"
+  ],
+  "matched_control": null,
+  "split": "test",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "Reviewers praised the paper's core idea as novel (R1: attention-drift trigger \"novel for DLMs\"; R3: \"The idea is novel and well-motivated\"), though R3 noted similar phenomena in prior KV-cache work (Duoattention, Razorattention, CateKV). Several reviewers faulted the paper for missing comparisons: R1 wanted broader context with consistency models, R2 requested head-to-head with dKV-Cache/DeepCache, and R3 asked for experiments on Dream to prove architecture-agnostic claims.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 5,
+    "n_targets": 7,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 7
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 1,
+    "n_scoop_targets": 1,
+    "excluded_targets": {
+      "not_a_paper:context_only": 1,
+      "unresolved:ambiguous_multiple": 1,
+      "unresolved:no_search_hit": 4
+    },
+    "drop_reason": ""
+  }
+}

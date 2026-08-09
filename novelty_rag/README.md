@@ -4,12 +4,12 @@
 named the work that anticipated it, does a retrieval system independently surface that work — and
 does a judge, given it, reach the reviewer's conclusion?
 
-`review_pipeline/` already has the judgment machinery, and
+`paperlib/` already has the judgment machinery, and
 `experiments/p01_e2_novelty_gate/` implements it to a published contract (DeepReviewer 2.0: ≤3
 quote-verified claims, a tri-state matched-setting comparability gate, four conservative verdict
 tags). What was missing is any way to know whether it works. Its own `REFERENCE.md` names why:
 
-> We build the pool from the target's own References plus any cached Module 3 retrieval… This is
+> We build the pool from the target's own References plus any cached pipeline retrieval… This is
 > strictly weaker and it is **the dominant limitation of this package** — a paper does not cite
 > the work that scoops it.
 
@@ -30,7 +30,7 @@ Freezing the evaluator is not tidiness. Quoting autoresearch's own `program.md`,
 
 ## Three boundaries that are load-bearing
 
-1. **This package depends on `review_pipeline` and nothing else first-party — `experiments/` least
+1. **This package depends on `paperlib` and nothing else first-party — `experiments/` least
    of all, in either direction.** An AST scan enforces it (`tests/test_boundaries.py`), over the
    **tests too**, so `novelty_rag/` can be lifted out of this repo whole and its suite still
    passes: verified at 296 passed / 1 skipped with `experiments/` off the path. The one skip is the
@@ -96,8 +96,8 @@ loop/     ledger propose scorecard run                          the driver
 ```bash
 python -m pytest novelty_rag/tests -q                              # 0 API calls
 python -m novelty_rag.bench.run build --dry-run                    # 0 API calls, prices it
-python -m novelty_rag.bench.run build --papers-dir review_pipeline/data/samples
-python -m novelty_rag.loop.run --iterations 3 --split dev --papers-dir review_pipeline/data/samples
+python -m novelty_rag.bench.run build --papers-dir data/samples
+python -m novelty_rag.loop.run --iterations 3 --split dev --papers-dir data/samples
 python -m novelty_rag.bench.FROZEN                                 # is the test still intact?
 ```
 
@@ -134,7 +134,7 @@ key, so one backend is never served out of another's cache.
 
 | | |
 | --- | --- |
-| **`tavily`** | **the default.** Web search over paper hosts. This repo already pays for the key and Module 3 already retrieves this way. |
+| **`tavily`** | **the default.** Web search over paper hosts. This repo already pays for the key and the retired pipeline retrieved this way too. |
 | `s2` | the best *paper* index — a citation graph, and top-1 on the hard acronym cases. Needs `SEMANTIC_SCHOLAR_API_KEY`; **keyless it does not work.** |
 | `arxiv` | last resort. arXiv only, word matching. |
 

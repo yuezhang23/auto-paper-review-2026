@@ -1,0 +1,421 @@
+{
+  "stem": "6",
+  "paper_id": "zyCjizqOxB",
+  "title": "Teaching VLMs to Admit Uncertainty in OCR from Lossy Visual Inputs",
+  "decision": "Accept (Poster)",
+  "accepted": true,
+  "average_rating": 6.0,
+  "n_reviewers": 4,
+  "n_objecting": 4,
+  "n_praising": 3,
+  "stratum": "NEG_OVERRULED",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 4,
+    "n_non_objecting": 0,
+    "mean_rating_objecting": 6.0,
+    "mean_rating_non_objecting": null,
+    "gap": null,
+    "rating_step": 2.0,
+    "tier": "overruled"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "t8HKmO2kml",
+      "reviewer_label": "R1",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Introducing uncertainty-aware generation in OCR to mark unclear spans has practical value.",
+      "quote_verified": true,
+      "quote_offsets": [
+        412,
+        502
+      ],
+      "explanation": "The reviewer praises the idea of uncertainty-aware OCR generation as a valuable contribution.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "t8HKmO2kml",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "Although admitting uncertainty in OCR has some practical value, on the other hand, the broader significance is also limited since the work focuses on a specific application setting.",
+      "quote_verified": true,
+      "quote_offsets": [
+        644,
+        825
+      ],
+      "explanation": "The reviewer argues that the work's broader significance is limited because it is confined to a narrow application setting.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "fEOgVROtRk",
+      "reviewer_label": "R2",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Uncertainty estimation has been a long studies problem but this work studies it in the context of OCR which is an important problem and the technique of using RL to is interesting.",
+      "quote_verified": true,
+      "quote_offsets": [
+        574,
+        754
+      ],
+      "explanation": "The reviewer acknowledges uncertainty estimation is well-studied but praises the novel application to OCR with RL.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "fEOgVROtRk",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "Can the authors compare their method to some baselines used in the uncertainty literature like softmax probabilities, entropy etc?",
+      "quote_verified": true,
+      "quote_offsets": [
+        1652,
+        1782
+      ],
+      "explanation": "The reviewer requests comparison against standard uncertainty baselines like softmax probabilities and entropy.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "Jk3dGxkOJZ",
+      "reviewer_label": "R3",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "OCR hallucination is a realistic and underexplored setting for uncertainty estimation.",
+      "quote_verified": true,
+      "quote_offsets": [
+        949,
+        1035
+      ],
+      "explanation": "The reviewer praises the paper for tackling an underexplored problem setting.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A06",
+      "review_id": "Jk3dGxkOJZ",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "Comparison baselines are relatively narrow \u2014 no direct comparison with alternative uncertainty modeling approaches such as entropy-based rejection or calibration.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1723,
+        1885
+      ],
+      "explanation": "The reviewer notes missing comparisons against entropy-based rejection and calibration approaches.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A07",
+      "review_id": "SJjGbrxrVZ",
+      "reviewer_label": "R4",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "The evaluation is restricted to a single synthetic benchmark (Blur-OCR). The paper does not evaluate on: - Established document understanding benchmarks like OmniDocBench [1], which provides diverse real-world PDF documents with comprehensive annotations - More general OCR benchmarks beyond the two mentioned in Related Work (OCRBench/OCRBench v2) - Recent document parsing systems like MinerU [2] or MinerU2.5 [3], which represent state-of-the-art in document content extraction",
+      "quote_verified": false,
+      "quote_offsets": null,
+      "explanation": "The reviewer argues the paper is missing evaluations on OmniDocBench, OCRBench/OCRBench v2, and comparisons with MinerU systems.",
+      "target_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "argument_id": "A08",
+      "review_id": "SJjGbrxrVZ",
+      "reviewer_label": "R4",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "The paper misses critical recent work on OCR uncertainty estimation. Notably, it does not cite or compare with methods that provide quantitative uncertainty measures. For instance, recent work on consensus entropy for multi-VLM agreement [4] provides token-level uncertainty scores that can be directly compared with the proposed tagging approach.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2152,
+        2499
+      ],
+      "explanation": "The reviewer argues the paper fails to cite or compare against consensus entropy and other quantitative uncertainty methods.",
+      "target_ids": [
+        "G05"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "OmniDocBench [1]",
+      "referent_type": "dataset_or_benchmark",
+      "role": "comparability_input",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2026-01-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "OCRBench/OCRBench v2",
+      "referent_type": "dataset_or_benchmark",
+      "role": "comparability_input",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2026-01-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "MinerU [2]",
+      "referent_type": "model_or_toolkit",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2026-01-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "MinerU2.5 [3]",
+      "referent_type": "model_or_toolkit",
+      "role": "context_only",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2026-01-31 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A07"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "consensus entropy for multi-VLM agreement [4]",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "title_search",
+        "confidence": "medium",
+        "canonical_key": "arxiv:2504.11101",
+        "arxiv_id": "2504.11101",
+        "s2_paper_id": "be104f214a78f704a93e33e0430c9ea84eb8b130",
+        "title": "Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR",
+        "published": "2025-04-15",
+        "abstract_head": "Optical Character Recognition (OCR) is fundamental to Vision-Language Models (VLMs) and high-quality data generation for LLM training. Yet, despite progress in average OCR accuracy, state-of-the-art VLMs still struggle with detecting sample-level errors and lack effective unsupervised quality control. We introduce Consensus Entropy (CE), a training-free, model-agnostic metric that estimates output reliability by measuring inter-model agreement entropy. The core insight is that correct predictions converge in output space, while errors diverge. Based on CE, we develop CE-OCR, a lightweight mult",
+        "venue": "arXiv.org",
+        "match_ratio": 0.8,
+        "candidates_considered": [
+          {
+            "title": "Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR",
+            "year": 2025,
+            "paperId": "be104f214a78f704a93e33e0430c9ea84eb8b130"
+          },
+          {
+            "title": "Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR",
+            "year": null,
+            "paperId": "b6a6cf6a9faa83e116708df9c31c47f178045e9c"
+          },
+          {
+            "title": "Consensus Entropy: Harnessing Multi-VLM Agreement for Self-Verifying and Self-Improving OCR",
+            "year": null,
+            "paperId": "6928e045f75947e516aaa37fc85fe269ccfbb453"
+          },
+          {
+            "title": "Beyond Agreement: Standardizing Crowdsourced Synapse Annotations through Proofreading in EM Connectomics",
+            "year": 2026,
+            "paperId": "84d0b3edee2f5fb718d93ec93c251f1b85eb82ff"
+          },
+          {
+            "title": "Stakeholder group consensus based on multi-aspect hydrology decision making / Skupinov\u00fd konsensus zainteresovan\u00fdch subjekt\u016f zalo\u017een\u00fd na multikriteri\u00e1ln\u00ed metod\u011b rozhodov\u00e1n\u00ed. j. hydrol. hydromech., 60, 2012, 4; 22 lit, 6 obr., 8 tab.",
+            "year": 2012,
+            "paperId": "d54b9334852d2c1a74684c9bf5b535275ae56172"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "cited_only",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "references",
+            "matched_by": "arxiv_id"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2026-01-31 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A08"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [],
+  "matched_control": null,
+  "split": "dev",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "Reviewers generally praised the idea of uncertainty-aware OCR as addressing an underexplored and practically valuable problem, with R2 highlighting the RL-based approach as interesting. However, multiple reviewers objected that the broader significance is limited (R1), that standard uncertainty baselines like entropy and softmax probabilities are missing (R2, R3), and that key benchmarks (OmniDocBench) and systems (MinerU) as well as consensus-entropy methods are not compared against (R4).",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 8,
+    "n_targets": 5,
+    "quote_verified_rate": 0.875,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 5
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 1,
+    "n_scoop_targets": 0,
+    "excluded_targets": {
+      "not_a_paper:comparability_input": 2,
+      "not_a_paper:context_only": 2
+    },
+    "drop_reason": ""
+  }
+}

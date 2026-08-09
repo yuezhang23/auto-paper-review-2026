@@ -1,0 +1,299 @@
+{
+  "schema": "novelty-gate-run/1",
+  "config": {
+    "arm": "deepreviewer14b_novelty",
+    "model_id": "WestlakeNLP/DeepReviewer-14B",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "max_model_len": 16384,
+    "max_input_tokens": 11000,
+    "max_output_tokens": 4000,
+    "temperature": 0.3,
+    "top_p": 0.95,
+    "seed": 0,
+    "bundle_version": "novelty-bundle/1",
+    "prompt_versions": {
+      "setting": "setting_v1",
+      "claims": "claims_v2",
+      "adjudicate": "adjudicate_v2"
+    },
+    "pool_version": "pool_v2",
+    "claims_source": "model",
+    "max_candidates": 20,
+    "corpus": {
+      "n": 2,
+      "stems": [
+        "505",
+        "6"
+      ],
+      "markdown_sha256": {
+        "505": "a048268eb10850e1a8b5db4ed700fbfcb5f0df19d8c32368b00772f788cf7ad3",
+        "6": "19dc0b1d9e943ac47edc1dad8ebb6bcdf98e938c2632247979fc0f72b35c901d"
+      }
+    },
+    "env": {
+      "gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB"
+    },
+    "runner_version": "1",
+    "started_at": "2026-08-05T09:00:00Z",
+    "finished_at": "2026-08-05T09:41:12Z"
+  },
+  "papers": {
+    "505": {
+      "stem": "505",
+      "status": "ok",
+      "candidate_ids_shown": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20"
+      ],
+      "stages": {
+        "setting": {
+          "status": "ok",
+          "attempts": 1,
+          "input_tokens": 4000,
+          "output_tokens": 700,
+          "input_truncated": false,
+          "raw_text": "{\n  \"task\": \"Open-domain question answering with retrieval-augmented generation: a question goes in, an answer grounded in retrieved snippets comes out.\",\n  \"datasets\": [\n    \"NaturalQuestions\",\n    \"HotpotQA\"\n  ],\n  \"primary_metric\": \"Exact Match\",\n  \"other_metrics\": [\n    \"F1\"\n  ],\n  \"baselines\": [\n    {\n      \"name\": \"RQ-RAG\",\n      \"citation\": \"(Chan et al., 2024)\",\n      \"role\": \"compared_against\"\n    },\n    {\n      \"name\": \"Search-o1\",\n      \"citation\": \"(Li et al., 2025)\",\n      \"role\": \"compared_against\"\n    },\n    {\n      \"name\": \"ours w/o filter\",\n      \"citation\": \"\",\n      \"role\": \"ablation_of_ours\"\n    }\n  ],\n  \"evidence_quote\": \"We evaluate on NaturalQuestions and HotpotQA, reporting Exact Match.\"\n}",
+          "parsed": {
+            "task": "Open-domain question answering with retrieval-augmented generation: a question goes in, an answer grounded in retrieved snippets comes out.",
+            "datasets": [
+              "NaturalQuestions",
+              "HotpotQA"
+            ],
+            "primary_metric": "Exact Match",
+            "other_metrics": [
+              "F1"
+            ],
+            "baselines": [
+              {
+                "name": "RQ-RAG",
+                "citation": "(Chan et al., 2024)",
+                "role": "compared_against"
+              },
+              {
+                "name": "Search-o1",
+                "citation": "(Li et al., 2025)",
+                "role": "compared_against"
+              },
+              {
+                "name": "ours w/o filter",
+                "citation": "",
+                "role": "ablation_of_ours"
+              }
+            ],
+            "evidence_quote": "We evaluate on NaturalQuestions and HotpotQA, reporting Exact Match."
+          }
+        },
+        "claims": {
+          "status": "ok",
+          "attempts": 1,
+          "input_tokens": 4000,
+          "output_tokens": 700,
+          "input_truncated": false,
+          "raw_text": "```json\n{\n  \"claims\": [\n    {\n      \"quote\": \"Retrieval- Augmented Generation (RAG) augments large language model\",\n      \"source_hint\": \"Abstract\",\n      \"claim\": \"Filtering retrieved passages at snippet granularity by query relevance, rather than at passage granularity, improves grounded answer quality.\",\n      \"core_mechanism\": \"scores each snippet inside a retrieved passage against the query and drops the snippets below a learned threshold before the generator reads the passage\",\n      \"claimed_gain\": \"less distraction from irrelevant text in an otherwise relevant passage\",\n      \"claim_type\": \"method\",\n      \"strength\": \"first\",\n      \"setting\": \"open-domain QA, frozen generator, top-k dense retrieval\"\n    },\n    {\n      \"quote\": \"We further show the filter transfers across retrievers without retraining.\",\n      \"source_hint\": \"Conclusion\",\n      \"claim\": \"The snippet filter transfers across retrievers with no retraining.\",\n      \"core_mechanism\": \"a retriever-agnostic relevance scorer trained once on snippet query pairs\",\n      \"claimed_gain\": \"one filter serves any retriever\",\n      \"claim_type\": \"analysis\",\n      \"strength\": \"improvement\",\n      \"setting\": \"open-domain QA, two dense retrievers and one sparse\"\n    }\n  ],\n  \"excluded_performance_only\": [\n    \"We improve Exact Match by 3.1 points over the strongest baseline.\"\n  ],\n  \"claims_nothing_new\": false\n}\n```",
+          "parsed": {
+            "claims": [
+              {
+                "quote": "Retrieval- Augmented Generation (RAG) augments large language model",
+                "source_hint": "Abstract",
+                "claim": "Filtering retrieved passages at snippet granularity by query relevance, rather than at passage granularity, improves grounded answer quality.",
+                "core_mechanism": "scores each snippet inside a retrieved passage against the query and drops the snippets below a learned threshold before the generator reads the passage",
+                "claimed_gain": "less distraction from irrelevant text in an otherwise relevant passage",
+                "claim_type": "method",
+                "strength": "first",
+                "setting": "open-domain QA, frozen generator, top-k dense retrieval"
+              },
+              {
+                "quote": "We further show the filter transfers across retrievers without retraining.",
+                "source_hint": "Conclusion",
+                "claim": "The snippet filter transfers across retrievers with no retraining.",
+                "core_mechanism": "a retriever-agnostic relevance scorer trained once on snippet query pairs",
+                "claimed_gain": "one filter serves any retriever",
+                "claim_type": "analysis",
+                "strength": "improvement",
+                "setting": "open-domain QA, two dense retrievers and one sparse"
+              }
+            ],
+            "excluded_performance_only": [
+              "We improve Exact Match by 3.1 points over the strongest baseline."
+            ],
+            "claims_nothing_new": false
+          }
+        },
+        "adjudicate": {
+          "status": "ok",
+          "attempts": 2,
+          "input_tokens": 10480,
+          "output_tokens": 1900,
+          "input_truncated": true,
+          "raw_text": "Here is my assessment.\n\n<review>\n{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C01\",\n      \"comparisons\": [\n        {\n          \"candidate_id\": \"P01\",\n          \"candidate_quote\": \"We learn to refine queries for retrieval augmented generation.\",\n          \"does_what\": \"rewrites the query before retrieval\",\n          \"task_match\": \"yes\",\n          \"dataset_match\": \"yes\",\n          \"metric_match\": \"yes\",\n          \"covers_core_mechanism\": false\n        },\n        {\n          \"candidate_id\": \"P02\",\n          \"candidate_quote\": \"We learn to refine queries for retrieval augmented generation.\",\n          \"does_what\": \"rewrites the query before retrieval\",\n          \"task_match\": \"yes\",\n          \"dataset_match\": \"yes\",\n          \"metric_match\": \"unknown\",\n          \"covers_core_mechanism\": false\n        }\n      ],\n      \"reasoning\": \"P01 refines the query, not the retrieved text; P02 interleaves search with reasoning. Neither filters inside a passage.\",\n      \"verdict\": \"supported\",\n      \"residual_novelty\": \"\",\n      \"confidence\": \"medium\",\n      \"required_repositioning\": \"\"\n    },\n    {\n      \"claim_id\": \"C02\",\n      \"comparisons\": [\n        {\n          \"candidate_id\": \"P99\",\n          \"candidate_quote\": \"We learn to refine queries for retrieval augmented generation.\",\n          \"does_what\": \"rewrites the query before retrieval\",\n          \"task_match\": \"yes\",\n          \"dataset_match\": \"yes\",\n          \"metric_match\": \"yes\",\n          \"covers_core_mechanism\": true\n        }\n      ],\n      \"reasoning\": \"P99 already reports retriever-agnostic transfer.\",\n      \"verdict\": \"substantially_overlapped\",\n      \"residual_novelty\": \"\",\n      \"confidence\": \"high\",\n      \"required_repositioning\": \"Bound the transfer claim to dense retrievers.\"\n    }\n  ],\n  \"background_only\": [\n    {\n      \"candidate_id\": \"P03\",\n      \"why_not_comparable\": \"a general LLM report, not a QA system\"\n    }\n  ],\n  \"pool_adequacy\": \"thin\"\n}\n</review>",
+          "parsed": {
+            "verdicts": [
+              {
+                "claim_id": "C01",
+                "comparisons": [
+                  {
+                    "candidate_id": "P01",
+                    "candidate_quote": "We learn to refine queries for retrieval augmented generation.",
+                    "does_what": "rewrites the query before retrieval",
+                    "task_match": "yes",
+                    "dataset_match": "yes",
+                    "metric_match": "yes",
+                    "covers_core_mechanism": false
+                  },
+                  {
+                    "candidate_id": "P02",
+                    "candidate_quote": "We learn to refine queries for retrieval augmented generation.",
+                    "does_what": "rewrites the query before retrieval",
+                    "task_match": "yes",
+                    "dataset_match": "yes",
+                    "metric_match": "unknown",
+                    "covers_core_mechanism": false
+                  }
+                ],
+                "reasoning": "P01 refines the query, not the retrieved text; P02 interleaves search with reasoning. Neither filters inside a passage.",
+                "verdict": "supported",
+                "residual_novelty": "",
+                "confidence": "medium",
+                "required_repositioning": ""
+              },
+              {
+                "claim_id": "C02",
+                "comparisons": [
+                  {
+                    "candidate_id": "P99",
+                    "candidate_quote": "We learn to refine queries for retrieval augmented generation.",
+                    "does_what": "rewrites the query before retrieval",
+                    "task_match": "yes",
+                    "dataset_match": "yes",
+                    "metric_match": "yes",
+                    "covers_core_mechanism": true
+                  }
+                ],
+                "reasoning": "P99 already reports retriever-agnostic transfer.",
+                "verdict": "substantially_overlapped",
+                "residual_novelty": "",
+                "confidence": "high",
+                "required_repositioning": "Bound the transfer claim to dense retrievers."
+              }
+            ],
+            "background_only": [
+              {
+                "candidate_id": "P03",
+                "why_not_comparable": "a general LLM report, not a QA system"
+              }
+            ],
+            "pool_adequacy": "thin"
+          }
+        }
+      }
+    },
+    "6": {
+      "stem": "6",
+      "status": "partial",
+      "candidate_ids_shown": null,
+      "stages": {
+        "setting": {
+          "status": "ok",
+          "attempts": 1,
+          "input_tokens": 4000,
+          "output_tokens": 700,
+          "input_truncated": false,
+          "raw_text": "{\"task\": \"Conformal outlier detection under contaminated reference data.\", \"datasets\": [\"synthetic Gaussian mixtures\"], \"primary_metric\": \"FDR\", \"other_metrics\": [\"power\"], \"baselines\": [], \"evidence_quote\": \"We report FDR and power on synthetic mixtures.\"}",
+          "parsed": {
+            "task": "Conformal outlier detection under contaminated reference data.",
+            "datasets": [
+              "synthetic Gaussian mixtures"
+            ],
+            "primary_metric": "FDR",
+            "other_metrics": [
+              "power"
+            ],
+            "baselines": [],
+            "evidence_quote": "We report FDR and power on synthetic mixtures."
+          }
+        },
+        "claims": {
+          "status": "ok",
+          "attempts": 1,
+          "input_tokens": 4000,
+          "output_tokens": 700,
+          "input_truncated": false,
+          "raw_text": "{\"claims\": [{\"quote\": \"We give the first finite-sample FDR guarantee under contamination.\", \"source_hint\": \"Abstract\", \"claim\": \"A finite-sample FDR guarantee that holds when the reference set is contaminated.\", \"core_mechanism\": \"a contamination-aware calibration set correction\", \"claimed_gain\": \"validity without a clean reference set\", \"claim_type\": \"theory\", \"strength\": \"first\", \"setting\": \"conformal outlier detection, contaminated reference\"}], \"excluded_performance_only\": [], \"claims_nothing_new\": false}",
+          "parsed": {
+            "claims": [
+              {
+                "quote": "We give the first finite-sample FDR guarantee under contamination.",
+                "source_hint": "Abstract",
+                "claim": "A finite-sample FDR guarantee that holds when the reference set is contaminated.",
+                "core_mechanism": "a contamination-aware calibration set correction",
+                "claimed_gain": "validity without a clean reference set",
+                "claim_type": "theory",
+                "strength": "first",
+                "setting": "conformal outlier detection, contaminated reference"
+              }
+            ],
+            "excluded_performance_only": [],
+            "claims_nothing_new": false
+          }
+        },
+        "adjudicate": {
+          "status": "unparseable",
+          "attempts": 2,
+          "input_tokens": 10900,
+          "output_tokens": 4000,
+          "input_truncated": false,
+          "raw_text": "{\"verdicts\": [{\"claim_id\": \"C01\", \"comparisons\": [{\"cand",
+          "parsed": null
+        }
+      }
+    }
+  },
+  "summary": {
+    "n_papers": 2,
+    "n_ok": 1,
+    "n_partial": 1,
+    "n_oom": 0,
+    "per_stage": {
+      "setting": {
+        "ok": 2,
+        "unparseable": 0,
+        "empty": 0,
+        "skipped": 0
+      },
+      "claims": {
+        "ok": 2,
+        "unparseable": 0,
+        "empty": 0,
+        "skipped": 0
+      },
+      "adjudicate": {
+        "ok": 1,
+        "unparseable": 1,
+        "empty": 0,
+        "skipped": 0
+      }
+    },
+    "n_retried": 2,
+    "n_candidates_dropped": 1,
+    "total_runtime_s": 2472.0
+  }
+}

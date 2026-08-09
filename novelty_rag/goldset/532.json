@@ -1,0 +1,766 @@
+{
+  "stem": "532",
+  "paper_id": "w4WaG9dpEb",
+  "title": "CoDiEmb: A Collaborative yet Distinct Framework for Unified Representation Learning in Information Retrieval and Semantic Textual Similarity",
+  "decision": "Reject",
+  "accepted": false,
+  "average_rating": 3.5,
+  "n_reviewers": 4,
+  "n_objecting": 3,
+  "n_praising": 2,
+  "stratum": "NEG_DECISIVE",
+  "consensus_tier": "majority",
+  "decisiveness": {
+    "n_objecting": 3,
+    "n_non_objecting": 1,
+    "mean_rating_objecting": 2.667,
+    "mean_rating_non_objecting": 6.0,
+    "gap": -3.333,
+    "rating_step": 2.0,
+    "tier": "decisive"
+  },
+  "arguments": [
+    {
+      "argument_id": "A01",
+      "review_id": "Conaw1GpkV",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "similar_to_existing",
+      "quote": "Limited novelty relative to listwise LTR. The proposed LRankKL is extremely close to classical listwise losses (ListNet/ListMLE/RocketQA). The paper should explicitly connect to that literature and temper novelty claims around the STS loss.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2427,
+        2667
+      ],
+      "explanation": "The reviewer argues the LRankKL loss is essentially a known listwise ranking loss and the paper overstates its novelty.",
+      "target_ids": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "argument_id": "A02",
+      "review_id": "Conaw1GpkV",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "missing_comparison",
+      "quote": "Missing are strong generalist comparators such as NV\u2011Embed and Jina\u2011v3/Task\u2011LoRA, which directly address multi\u2011task IR+STS. Even frozen\u2011backbone adaptions would help calibrate effect size.",
+      "quote_verified": true,
+      "quote_offsets": [
+        2774,
+        2962
+      ],
+      "explanation": "The reviewer says the paper lacks comparisons to two strong prior methods that tackle the same multi-task IR+STS problem.",
+      "target_ids": [
+        "G04",
+        "G05"
+      ]
+    },
+    {
+      "argument_id": "A03",
+      "review_id": "Conaw1GpkV",
+      "reviewer_label": "R1",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "Unified format & task\u2011conditioned batching framed as contributions. These are standard practice in instruction\u2011tuned and LLM\u2011backbone embedding training; keep them as implementation notes, cite precedent (INSTRUCTOR; LLM2Vec), and avoid implying novelty.",
+      "quote_verified": true,
+      "quote_offsets": [
+        3487,
+        3741
+      ],
+      "explanation": "The reviewer argues the unified data format and task-conditioned batching are not novel and already standard in the cited prior work.",
+      "target_ids": [
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "argument_id": "A04",
+      "review_id": "n67mHJ8IQS",
+      "reviewer_label": "R2",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The paper calls this a \"unified framework\", but it functions more like a task switcher. It doesn't use a single, unified loss function to model both tasks. Instead, it calls two completely different processing logics. While this is from an engineering perspective, in an academic context, like a decoupled framework, which might be more accurate than a \"unified framework.\"",
+      "quote_verified": true,
+      "quote_offsets": [
+        1872,
+        2245
+      ],
+      "explanation": "The reviewer challenges the paper's claim of being a 'unified framework', arguing it is more accurately described as a decoupled task-switcher.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A05",
+      "review_id": "n67mHJ8IQS",
+      "reviewer_label": "R2",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "The dynamic single-source sampler is a clever and highly practical contribution.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1191,
+        1271
+      ],
+      "explanation": "The reviewer praises the dynamic single-source sampler as a clever and practical contribution.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A06",
+      "review_id": "n67mHJ8IQS",
+      "reviewer_label": "R2",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "Each objective is explicitly chosen to align with the task's primary evaluation metric, representing a more principled approach than naive multi-task learning.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1030,
+        1189
+      ],
+      "explanation": "The reviewer praises the principled design of task-specific losses aligned with evaluation metrics as an advance over naive multi-task learning.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A07",
+      "review_id": "ZmySXuTiZE",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "incremental_composition",
+      "quote": "Limited novelty: the proposed methods such as extended InfoNCE, rank-normalized losses, and task-specific sampling, are largely incremental adaptations of existing techniques.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1125,
+        1300
+      ],
+      "explanation": "The reviewer argues the individual components are largely incremental adaptations rather than fundamentally new ideas.",
+      "target_ids": []
+    },
+    {
+      "argument_id": "A08",
+      "review_id": "ZmySXuTiZE",
+      "reviewer_label": "R3",
+      "polarity": "objection",
+      "concern_type": "lack_of_novelty",
+      "quote": "The scope of joint optimization is narrow. Recent IR work (e.g., BEIR, MTEB) already treats multi-task or zero-shot generalization as standard, so balancing only IR and STS tasks represents a subset of a broader, already-explored challenge.",
+      "quote_verified": true,
+      "quote_offsets": [
+        1303,
+        1543
+      ],
+      "explanation": "The reviewer argues the paper's two-task scope is a narrow subset of what benchmarks like BEIR and MTEB already address as standard.",
+      "target_ids": [
+        "G08",
+        "G09"
+      ]
+    },
+    {
+      "argument_id": "A09",
+      "review_id": "CDgD7X1Pbb",
+      "reviewer_label": "R4",
+      "polarity": "strength",
+      "concern_type": "novelty_praised",
+      "quote": "CoDiEmb presents a unique approach to joint IR and STS representation learning by systematically decoupling the tasks at both design and training levels.",
+      "quote_verified": true,
+      "quote_offsets": [
+        536,
+        689
+      ],
+      "explanation": "The reviewer praises CoDiEmb as a unique, novel approach for systematically decoupling IR and STS tasks.",
+      "target_ids": []
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "G01",
+      "raw_name": "ListNet",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "A ListNet-based Combination of Lexical and Semantic Features to Homogenize Folksonomies in Online Social Networks",
+            "year": 2023,
+            "paperId": "a24f7bdaade39943eed128224087b9f02e5b1ed9"
+          },
+          {
+            "title": "Video Summarization Based on ListNet Scoring Mechanism",
+            "year": 2020,
+            "paperId": "345ca4cfe472eb0bd314df1230839587578525c3"
+          },
+          {
+            "title": "ListNet-based object proposals ranking",
+            "year": 2017,
+            "paperId": "add80957faa3cc64f293f239c01752dcf022ebe7"
+          },
+          {
+            "title": "Accelerating Position-Aware Top-k ListNet for Ranking Under Custom Precision Regimes",
+            "year": 2019,
+            "paperId": "cd2bd4b1497b59f591452208e5a69f2266e5f16f"
+          },
+          {
+            "title": "Accelerating Top-k ListNet Training for Ranking Using FPGA",
+            "year": 2018,
+            "paperId": "5d38f0a37b777d5c8defa329b8387db86a721507"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G02",
+      "raw_name": "ListMLE",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "Top-Two ListMLE Reinforcement Learning Based UGVs Formation Control with Changeable Pattern",
+            "year": 2025,
+            "paperId": "c7eba80a377dc4edd2933b13dd75626536029fd1"
+          },
+          {
+            "title": "Logit Inflation in ListMLE: Theoretical Analysis and Mitigation Strategies",
+            "year": 2026,
+            "paperId": "514644e9be1dc74d269efc9e9ceb0488cba5d4a4"
+          },
+          {
+            "title": "ListMLE-based personalized teaching resources recommendation for online-to-offline hybrid course under smart education environment",
+            "year": 2022,
+            "paperId": "1bb47ef96d1575167e59600af3f6cc67641fd3e1"
+          },
+          {
+            "title": "Cost-Sensitive ListMLE Ranking Approach Based on Sparse Representation",
+            "year": 2019,
+            "paperId": "aff5ff417a9ed42d8ba9eadedfdb3171ea7481b5"
+          },
+          {
+            "title": "Optimizing Automatic Evaluation of Machine Translation with the ListMLE Approach",
+            "year": 2018,
+            "paperId": "43f35bfe3fd67610ab04d0ce07404dd9ea082aa4"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G03",
+      "raw_name": "RocketQA",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering",
+            "year": 2020,
+            "paperId": "f2c1ab4e850ad89bd6b6b9908e12a4151d152070"
+          },
+          {
+            "title": "Research and Design of a Question-Answering Robot System Based on RocketQA and ChatGLM Model",
+            "year": 2024,
+            "paperId": "f8b0c16dd762e162a7164a8385a98566b41f9d58"
+          },
+          {
+            "title": "Unsupervised Corpus Aware Language Model Pre-training for Dense Passage Retrieval",
+            "year": 2021,
+            "paperId": "29a3c6968888d8078d21ff5b7d9e6d78c470fdb0"
+          },
+          {
+            "title": "RocketQAv2: A Joint Training Method for Dense Passage Retrieval and Passage Re-ranking",
+            "year": 2021,
+            "paperId": "1cef73714d8ad89e442a9635fcd3061c61067638"
+          },
+          {
+            "title": "R&C: Design and Implementation of an Intelligent Document Question-Answering System with Integrated Multiple Training Models",
+            "year": 2024,
+            "paperId": "5ff09ca41f6a744a922a60b3043e43697f38dd1e"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A01"
+      ]
+    },
+    {
+      "target_id": "G04",
+      "raw_name": "NV\u2011Embed",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models",
+            "year": 2024,
+            "paperId": "cde48b24264e44355abb0e548a2cf7c70bb072b4"
+          },
+          {
+            "title": "Scalability of the NV-tree: Three Experiments",
+            "year": 2018,
+            "paperId": "7710759e7c51d492bee7204b98bb4532cdbaf128"
+          },
+          {
+            "title": "Exploiting Instruction-Following Retrievers for Malicious Information Retrieval",
+            "year": 2025,
+            "paperId": "f09f0b82ae4b600c518bb4814e771e0658d11192"
+          },
+          {
+            "title": "Specializing General-purpose LLM Embeddings for Implicit Hate Speech Detection across Datasets",
+            "year": 2025,
+            "paperId": "3f7c380a5b2009be1002aab0af2f10052deade13"
+          },
+          {
+            "title": "UWBa at SemEval-2025 Task 7: Multilingual and Crosslingual Fact-Checked Claim Retrieval",
+            "year": 2025,
+            "paperId": "3061de19f24e83659775199f9d3e1e4f5bc31a4e"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G05",
+      "raw_name": "Jina\u2011v3/Task\u2011LoRA",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "resolved",
+        "method": "name_search_verified",
+        "confidence": "high",
+        "canonical_key": "arxiv:2409.10173",
+        "arxiv_id": "2409.10173",
+        "s2_paper_id": "0c684d1843bdaa05e034ccc0b0bb35f4a09c5465",
+        "title": "jina-embeddings-v3: Multilingual Embeddings With Task LoRA",
+        "published": "2024-09-16",
+        "abstract_head": "We introduce jina-embeddings-v3, a novel text embedding model with 570 million parameters, achieves state-of-the-art performance on multilingual data and long-context retrieval tasks, supporting context lengths of up to 8192 tokens. The model includes a set of task-specific Low-Rank Adaptation (LoRA) adapters to generate high-quality embeddings for query-document retrieval, clustering, classification, and text matching. Evaluation on the MTEB benchmark shows that jina-embeddings-v3 outperforms the latest proprietary embeddings from OpenAI and Cohere on English tasks, while achieving superior p",
+        "venue": "arXiv.org",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "jina-embeddings-v3: Multilingual Embeddings With Task LoRA",
+            "year": 2024,
+            "paperId": "0c684d1843bdaa05e034ccc0b0bb35f4a09c5465"
+          },
+          {
+            "title": "jina-reranker-v3: Last but Not Late Interaction for Listwise Document Reranking",
+            "year": 2025,
+            "paperId": "1102a741dd0d43d347cb2d584e5c450bfe612eec"
+          },
+          {
+            "title": "Disentangling Task Conflicts in Multi-Task LoRA via Orthogonal Gradient Projection",
+            "year": 2026,
+            "paperId": "0e5ce903482f1333ed1ec85f3dc03332cf917cd3"
+          },
+          {
+            "title": "Jina Embeddings V3: Multilingual Text Encoder with Low-Rank Adaptations",
+            "year": 2025,
+            "paperId": "70e9b14db3de8e3cc726e3096c921af1b4a5a55f"
+          },
+          {
+            "title": "Label-Free Cross-Task LoRA Merging with Null-Space Compression",
+            "year": 2026,
+            "paperId": "199c9b61e5abb1e8c33f3682669265752af6959e"
+          }
+        ],
+        "reason": "",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "cited_only",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "references",
+            "matched_by": "arxiv_id"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "arxiv_id"
+        }
+      },
+      "temporal": "eligible",
+      "source_arguments": [
+        "A02"
+      ]
+    },
+    {
+      "target_id": "G06",
+      "raw_name": "INSTRUCTOR",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "Assessing student perceptions and use of instructor versus AI-generated feedback",
+            "year": 2024,
+            "paperId": "7cf54601b380a67240dc455c3d3840e16c1f0655"
+          },
+          {
+            "title": "The impact of artificial intelligence on learner\u2013instructor interaction in online learning",
+            "year": 2021,
+            "paperId": "a25e4e4f1534e9d7ec2c15edbec3c18bfc4d92fe"
+          },
+          {
+            "title": "Perceived credibility of an AI instructor in online education: The role of social presence and voice features",
+            "year": 2022,
+            "paperId": "9e93935bce59e2cd1aa6d7603177559b87ff6cf1"
+          },
+          {
+            "title": "Instructor strategies to aid implementation of active learning: a systematic literature review",
+            "year": 2021,
+            "paperId": "c927b623515f71b2bc431ae0fe830a1f6cef883d"
+          },
+          {
+            "title": "Five Strategies for Optimizing Instructional Materials: Instructor- and Learner-Managed Cognitive Load",
+            "year": 2021,
+            "paperId": "b1bbaa4232b43912da7c954a3c5efd583a5b4721"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G07",
+      "raw_name": "LLM2Vec",
+      "referent_type": "prior_paper",
+      "role": "retrieval_target",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "ambiguous",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [
+          {
+            "title": "LLM2Vec: Large Language Models Are Secretly Powerful Text Encoders",
+            "year": 2024,
+            "paperId": "18594d3f15b39385bace39657d14f0c8c7479db1"
+          },
+          {
+            "title": "New Encoders for German Trained from Scratch: Comparing ModernGBERT with Converted LLM2Vec Models",
+            "year": 2025,
+            "paperId": "db0dfa60a2b07e772b42a1de038a3afda1c18fd6"
+          },
+          {
+            "title": "BERT vs. LLM2Vec: A Comparative Study of Embedding Models for Semantic Information Retrieval",
+            "year": 2025,
+            "paperId": "7fbd051bf33da07acd56a3d4ad91d15d7507abad"
+          },
+          {
+            "title": "LLM2Vec Sentence Embeddings Analysis in Sentiment Classification",
+            "year": 2024,
+            "paperId": "dfaeba450c51e6f6fac6fde18f9b430a088fcdb8"
+          },
+          {
+            "title": "LLM2Vec-Gen: Generative Embeddings from Large Language Models",
+            "year": 2026,
+            "paperId": "84c22507c78347da72739a36747dc8781d5b894e"
+          }
+        ],
+        "reason": "ambiguous_multiple",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A03"
+      ]
+    },
+    {
+      "target_id": "G08",
+      "raw_name": "BEIR",
+      "referent_type": "dataset_or_benchmark",
+      "role": "comparability_input",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "absent",
+      "citation_evidence": {
+        "probes": [],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A08"
+      ]
+    },
+    {
+      "target_id": "G09",
+      "raw_name": "MTEB",
+      "referent_type": "dataset_or_benchmark",
+      "role": "comparability_input",
+      "composition_group": null,
+      "arxiv_id_hint": "",
+      "external_ref": null,
+      "id_source": "none",
+      "id_conflict": "",
+      "resolution": {
+        "status": "unresolved",
+        "method": "none",
+        "confidence": "none",
+        "canonical_key": "",
+        "arxiv_id": "",
+        "s2_paper_id": "",
+        "title": "",
+        "published": "",
+        "abstract_head": "",
+        "match_ratio": null,
+        "candidates_considered": [],
+        "reason": "no_referent",
+        "resolver_version": "resolve.v2",
+        "human_verdict": null
+      },
+      "citation_status": "named_in_body",
+      "citation_evidence": {
+        "probes": [
+          {
+            "region": "body",
+            "matched_by": "name"
+          }
+        ],
+        "reference_quality": "good",
+        "temporal": {
+          "cutoff": "2025-11-30 (from bibliography+venue, medium confidence)",
+          "probe": "no_date"
+        }
+      },
+      "temporal": "unknown",
+      "source_arguments": [
+        "A08"
+      ]
+    }
+  ],
+  "reference_quality": "good",
+  "revision_flags": [],
+  "matched_control": null,
+  "split": "test",
+  "slice": "corpus",
+  "mine_version": "mine.v2",
+  "resolve_version": "resolve.v2",
+  "summary": "The committee was split on novelty. Two reviewers (R1, R3) raised clear objections: R1 argued the STS loss is close to known listwise LTR methods, the unified format and task-conditioned batching are standard practice in prior work like INSTRUCTOR and LLM2Vec, and strong comparators like NV-Embed and Jina-v3 are missing; R3 called the methods incremental adaptations and the two-task scope narrow given existing multi-task benchmarks like BEIR and MTEB. R2 challenged the \"unified\" framing as misleading but also praised the dynamic sampler and metric-aligned loss design. R4 alone praised the approach as novel and unique.",
+  "gold_version": "gold.v1",
+  "has_markdown": true,
+  "validation": {
+    "dropped": {
+      "bad_review_id": 0,
+      "empty_quote": 0,
+      "bad_polarity": 0,
+      "bad_concern_type": 0,
+      "invented_referent_type": 0,
+      "no_name": 0
+    },
+    "n_arguments": 9,
+    "n_targets": 9,
+    "quote_verified_rate": 1.0,
+    "singleton_composition_groups": [],
+    "id_sources": {
+      "none": 9
+    },
+    "id_conflicts": [],
+    "reviews_truncated": false
+  },
+  "admissibility": {
+    "admitted": true,
+    "n_retrieval_targets": 1,
+    "n_scoop_targets": 0,
+    "excluded_targets": {
+      "not_a_paper:comparability_input": 2,
+      "unresolved:ambiguous_multiple": 6
+    },
+    "drop_reason": ""
+  }
+}

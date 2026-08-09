@@ -15,8 +15,13 @@ Our first implementation inverted it. Every unsupported verdict was repaired *to
 `novel` — described in the code as "the conservative direction: claim survives" — which
 reads as caution and is the opposite of it: absence of evidence became evidence of novelty.
 On thin candidate pools it drove 14 of 22 papers to maximum novelty support and flattened
-the measure into noise. :func:`_validate` now enforces the real rule, and every downgrade is
-counted so the rate is visible rather than silent.
+the measure into noise. :func:`validate_verdicts` now enforces the real rule, and every
+downgrade is counted so the rate is visible rather than silent.
+
+That function is also what keeps a **second judge** honest: ``bundle.py`` ships these same
+prompts to an open-weight DeepReviewer run on Colab, and ``ingest.py`` puts its raw
+generations through this module's normalizers and this repair policy. The judge is the
+variable; the contract is not.
 """
 from __future__ import annotations
 
@@ -138,7 +143,7 @@ def claim_context(paper: PaperRecord) -> str:
 
     conclusion = ""
     try:
-        from review_pipeline.modules.sections.sections import extract_sections
+        from paperlib.sections import extract_sections
         for section in (extract_sections(paper.markdown()) or {}).get("sections", []):
             title = (section.get("title") or "").lower()
             if "conclusion" in title or "discussion" in title:
@@ -157,12 +162,23 @@ def claim_context(paper: PaperRecord) -> str:
 
 def extract_claims(paper: PaperRecord, vendor, *, max_tokens: int = 4000) -> dict:
     """One call → at most three novelty claims, with ids assigned here."""
-    raw = call_tool_json(
+    return normalize_claims(call_tool_json(
         vendor, CLAIMS_TOOL, CLAIMS_SYSTEM,
         CLAIMS_USER.format(title=paper.title or f"paper {paper.stem}",
                            text=claim_context(paper)),
         max_tokens=max_tokens, label=f"claims[{paper.stem}]",
-    )
+    ), paper)
+
+
+def normalize_claims(raw: dict, paper: PaperRecord) -> dict:
+    """A raw model answer → the stored claims record, with ids assigned by us.
+
+    Split out of :func:`extract_claims` because the answer does not always arrive from a tool
+    call: the DeepReviewer notebook asks an open-weight model for the same object as plain
+    JSON. Both judges must produce the same record shape, or their gates are not comparable —
+    and in particular the ``C01…`` ids must be assigned *here* in both paths, since every
+    later step matches verdicts against them.
+    """
     claims = []
     for i, item in enumerate(raw.get("claims") or [], start=1):
         if not isinstance(item, dict) or not (item.get("claim") or "").strip():
@@ -194,10 +210,10 @@ def extract_claims(paper: PaperRecord, vendor, *, max_tokens: int = 4000) -> dic
 
 
 def _quote_verified(quote: str | None, paper: PaperRecord) -> bool:
-    """Is the quote really in the paper? Same tolerance as the p01 coverage protocol."""
+    """Is the quote really in the paper? Same tolerance the evidence ledger verifies with."""
     if not quote or not quote.strip():
         return False
-    from experiments.p01_e1_issue_coverage.textmatch import contains
+    from paperlib.textmatch import contains
     return contains(quote, paper.markdown())
 
 
@@ -233,7 +249,7 @@ def adjudicate(paper: PaperRecord, claims: dict, pool: dict, setting: dict, vend
                                candidates=format_candidates(pool)),
         max_tokens=max_tokens, label=f"novelty[{paper.stem}]",
     )
-    return _validate(raw, claims, pool, paper.stem)
+    return validate_verdicts(raw, claims, pool, paper.stem)
 
 
 def _comparable(comparison: dict) -> bool:
@@ -263,11 +279,15 @@ def gate_basis(comparison: dict) -> str:
     return "partial"
 
 
-def _validate(raw: dict, claims: dict, pool: dict, stem: str) -> dict:
+def validate_verdicts(raw: dict, claims: dict, pool: dict, stem: str) -> dict:
     """Repair the verdict set against the ids we issued, enforcing the conservative rule.
 
     Every repair moves in the direction DeepReviewer specifies — *away* from `supported`,
     never toward it — and is counted, so a judge that starts drifting shows up as a number.
+
+    Public because the DeepReviewer notebook's ``ingest`` runs its raw generations through
+    this exact function. The repair policy *is* the contract, so a second judge that skipped
+    it would produce verdicts that look like the first judge's and are not.
     """
     expected = [c["claim_id"] for c in claims["claims"]]
     known = candidate_ids(pool)

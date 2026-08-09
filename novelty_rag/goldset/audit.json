@@ -1,0 +1,689 @@
+{
+  "n_papers": 8,
+  "n_admitted": 6,
+  "n_dropped": 2,
+  "dropped": {
+    "546": {
+      "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-tuning LLMs",
+      "drop_reason": "unresolved:ambiguous_multiple",
+      "excluded_targets": {
+        "citation:named_in_body": 1,
+        "unresolved:ambiguous_multiple": 2,
+        "unresolved:no_search_hit": 2
+      },
+      "names": [
+        "LoZO",
+        "Subzero",
+        "MeZO",
+        "ZO-Bench [1]",
+        "SubZO"
+      ]
+    },
+    "558": {
+      "title": "SFdiff : Diffusion Model with Self-Generation for Probabilistic Forecasting",
+      "drop_reason": "unresolved:ambiguous_multiple",
+      "excluded_targets": {
+        "not_a_paper:context_only": 2,
+        "unresolved:ambiguous_multiple": 3,
+        "unresolved:no_search_hit": 2
+      },
+      "names": [
+        "TimeDiff",
+        "TSDiff",
+        "MG-TSD",
+        "TMDM",
+        "NsDiff",
+        "earlier full-sequence diffusion approaches",
+        "other total-sequence diffusion models"
+      ]
+    }
+  },
+  "unresolved_names": [
+    {
+      "stem": "32",
+      "target_id": "G02",
+      "raw_name": "dKV\u2011Cache",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "32",
+      "target_id": "G03",
+      "raw_name": "DeepCache",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "DeepCache: Accelerating Diffusion Models for Free",
+          "year": 2023,
+          "paperId": "1f454157062dd48b6065e75cd3fc97d4cd906a04"
+        },
+        {
+          "title": "DeepCache: Revisiting Cache Side-Channel Attacks in Deep Neural Networks Executables",
+          "year": 2024,
+          "paperId": "1ed4e363c0d1caa38139b11bfbdf57ff7c3305b4"
+        },
+        {
+          "title": "DeepCache: Principled Cache for Mobile Deep Vision",
+          "year": 2017,
+          "paperId": "49a038852b9e51af658405231045559d728e0970"
+        },
+        {
+          "title": "DeepCache: A Deep Learning Based Framework For Content Caching",
+          "year": 2018,
+          "paperId": "ab597efe02021070092fc99b4fae0f88fa8778d7"
+        },
+        {
+          "title": "Making content caching policies 'smart' using the deepcache framework",
+          "year": 2019,
+          "paperId": "512cb18a29109c386bf94d2c7a974422d54cc6f0"
+        }
+      ]
+    },
+    {
+      "stem": "32",
+      "target_id": "G05",
+      "raw_name": "Razorattention",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "32",
+      "target_id": "G06",
+      "raw_name": "CateKV",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "32",
+      "target_id": "G07",
+      "raw_name": "Dream",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "505",
+      "target_id": "G03",
+      "raw_name": "RankRAG",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "505",
+      "target_id": "G04",
+      "raw_name": "RankGPT",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "RankLLM: A Python Package for Reranking with LLMs",
+          "year": 2025,
+          "paperId": "ccc32e354ec5abba42e7504ab7fae64f0d16e15f"
+        },
+        {
+          "title": "Leveraging Passage Embeddings for Efficient Listwise Reranking with Large Language Models",
+          "year": 2024,
+          "paperId": "e030fe3a67d91e85f7da6a599b7fde7289062a25"
+        },
+        {
+          "title": "Do Large Language Models Rank Fairly? An Empirical Study on the Fairness of LLMs as Rankers",
+          "year": 2024,
+          "paperId": "d170eb391abaa1675bde709a9aaba692090616a0"
+        },
+        {
+          "title": "Engineering of a High-Precision Job Matching Engine using Dual Encoders and Graph-based Neural Models",
+          "year": 2025,
+          "paperId": "0d69e622f94faa002ac135facc4cb64f90359dca"
+        },
+        {
+          "title": "Regulatory Question-Answering using Generative AI",
+          "year": 2025,
+          "paperId": "c38e59b523c7821a6da5fb274234b4013553752c"
+        }
+      ]
+    },
+    {
+      "stem": "505",
+      "target_id": "G06",
+      "raw_name": "SCMRAG",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "SCMRAG: Self-Corrective Multihop Retrieval Augmented Generation System for LLM Agents",
+          "year": 2025,
+          "paperId": "8698bdecb6d3f5bfc4c9ba762863089b0883ffa8"
+        },
+        {
+          "title": "SCMRAG 2.0: Efficient and Scalable Multi-hop Graph RAG with Multimodal Knowledge-Graphs and Agentic Self-Correction",
+          "year": 2026,
+          "paperId": "d2425455d0a07624fa358abf2a9b7fd2b5dc9afd"
+        }
+      ]
+    },
+    {
+      "stem": "505",
+      "target_id": "G07",
+      "raw_name": "SIM-RAG",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "532",
+      "target_id": "G01",
+      "raw_name": "ListNet",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "A ListNet-based Combination of Lexical and Semantic Features to Homogenize Folksonomies in Online Social Networks",
+          "year": 2023,
+          "paperId": "a24f7bdaade39943eed128224087b9f02e5b1ed9"
+        },
+        {
+          "title": "Video Summarization Based on ListNet Scoring Mechanism",
+          "year": 2020,
+          "paperId": "345ca4cfe472eb0bd314df1230839587578525c3"
+        },
+        {
+          "title": "ListNet-based object proposals ranking",
+          "year": 2017,
+          "paperId": "add80957faa3cc64f293f239c01752dcf022ebe7"
+        },
+        {
+          "title": "Accelerating Position-Aware Top-k ListNet for Ranking Under Custom Precision Regimes",
+          "year": 2019,
+          "paperId": "cd2bd4b1497b59f591452208e5a69f2266e5f16f"
+        },
+        {
+          "title": "Accelerating Top-k ListNet Training for Ranking Using FPGA",
+          "year": 2018,
+          "paperId": "5d38f0a37b777d5c8defa329b8387db86a721507"
+        }
+      ]
+    },
+    {
+      "stem": "532",
+      "target_id": "G02",
+      "raw_name": "ListMLE",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "Top-Two ListMLE Reinforcement Learning Based UGVs Formation Control with Changeable Pattern",
+          "year": 2025,
+          "paperId": "c7eba80a377dc4edd2933b13dd75626536029fd1"
+        },
+        {
+          "title": "Logit Inflation in ListMLE: Theoretical Analysis and Mitigation Strategies",
+          "year": 2026,
+          "paperId": "514644e9be1dc74d269efc9e9ceb0488cba5d4a4"
+        },
+        {
+          "title": "ListMLE-based personalized teaching resources recommendation for online-to-offline hybrid course under smart education environment",
+          "year": 2022,
+          "paperId": "1bb47ef96d1575167e59600af3f6cc67641fd3e1"
+        },
+        {
+          "title": "Cost-Sensitive ListMLE Ranking Approach Based on Sparse Representation",
+          "year": 2019,
+          "paperId": "aff5ff417a9ed42d8ba9eadedfdb3171ea7481b5"
+        },
+        {
+          "title": "Optimizing Automatic Evaluation of Machine Translation with the ListMLE Approach",
+          "year": 2018,
+          "paperId": "43f35bfe3fd67610ab04d0ce07404dd9ea082aa4"
+        }
+      ]
+    },
+    {
+      "stem": "532",
+      "target_id": "G03",
+      "raw_name": "RocketQA",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "RocketQA: An Optimized Training Approach to Dense Passage Retrieval for Open-Domain Question Answering",
+          "year": 2020,
+          "paperId": "f2c1ab4e850ad89bd6b6b9908e12a4151d152070"
+        },
+        {
+          "title": "Research and Design of a Question-Answering Robot System Based on RocketQA and ChatGLM Model",
+          "year": 2024,
+          "paperId": "f8b0c16dd762e162a7164a8385a98566b41f9d58"
+        },
+        {
+          "title": "Unsupervised Corpus Aware Language Model Pre-training for Dense Passage Retrieval",
+          "year": 2021,
+          "paperId": "29a3c6968888d8078d21ff5b7d9e6d78c470fdb0"
+        },
+        {
+          "title": "RocketQAv2: A Joint Training Method for Dense Passage Retrieval and Passage Re-ranking",
+          "year": 2021,
+          "paperId": "1cef73714d8ad89e442a9635fcd3061c61067638"
+        },
+        {
+          "title": "R&C: Design and Implementation of an Intelligent Document Question-Answering System with Integrated Multiple Training Models",
+          "year": 2024,
+          "paperId": "5ff09ca41f6a744a922a60b3043e43697f38dd1e"
+        }
+      ]
+    },
+    {
+      "stem": "532",
+      "target_id": "G04",
+      "raw_name": "NV\u2011Embed",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "NV-Embed: Improved Techniques for Training LLMs as Generalist Embedding Models",
+          "year": 2024,
+          "paperId": "cde48b24264e44355abb0e548a2cf7c70bb072b4"
+        },
+        {
+          "title": "Scalability of the NV-tree: Three Experiments",
+          "year": 2018,
+          "paperId": "7710759e7c51d492bee7204b98bb4532cdbaf128"
+        },
+        {
+          "title": "Exploiting Instruction-Following Retrievers for Malicious Information Retrieval",
+          "year": 2025,
+          "paperId": "f09f0b82ae4b600c518bb4814e771e0658d11192"
+        },
+        {
+          "title": "Specializing General-purpose LLM Embeddings for Implicit Hate Speech Detection across Datasets",
+          "year": 2025,
+          "paperId": "3f7c380a5b2009be1002aab0af2f10052deade13"
+        },
+        {
+          "title": "UWBa at SemEval-2025 Task 7: Multilingual and Crosslingual Fact-Checked Claim Retrieval",
+          "year": 2025,
+          "paperId": "3061de19f24e83659775199f9d3e1e4f5bc31a4e"
+        }
+      ]
+    },
+    {
+      "stem": "532",
+      "target_id": "G06",
+      "raw_name": "INSTRUCTOR",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "Assessing student perceptions and use of instructor versus AI-generated feedback",
+          "year": 2024,
+          "paperId": "7cf54601b380a67240dc455c3d3840e16c1f0655"
+        },
+        {
+          "title": "The impact of artificial intelligence on learner\u2013instructor interaction in online learning",
+          "year": 2021,
+          "paperId": "a25e4e4f1534e9d7ec2c15edbec3c18bfc4d92fe"
+        },
+        {
+          "title": "Perceived credibility of an AI instructor in online education: The role of social presence and voice features",
+          "year": 2022,
+          "paperId": "9e93935bce59e2cd1aa6d7603177559b87ff6cf1"
+        },
+        {
+          "title": "Instructor strategies to aid implementation of active learning: a systematic literature review",
+          "year": 2021,
+          "paperId": "c927b623515f71b2bc431ae0fe830a1f6cef883d"
+        },
+        {
+          "title": "Five Strategies for Optimizing Instructional Materials: Instructor- and Learner-Managed Cognitive Load",
+          "year": 2021,
+          "paperId": "b1bbaa4232b43912da7c954a3c5efd583a5b4721"
+        }
+      ]
+    },
+    {
+      "stem": "532",
+      "target_id": "G07",
+      "raw_name": "LLM2Vec",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "LLM2Vec: Large Language Models Are Secretly Powerful Text Encoders",
+          "year": 2024,
+          "paperId": "18594d3f15b39385bace39657d14f0c8c7479db1"
+        },
+        {
+          "title": "New Encoders for German Trained from Scratch: Comparing ModernGBERT with Converted LLM2Vec Models",
+          "year": 2025,
+          "paperId": "db0dfa60a2b07e772b42a1de038a3afda1c18fd6"
+        },
+        {
+          "title": "BERT vs. LLM2Vec: A Comparative Study of Embedding Models for Semantic Information Retrieval",
+          "year": 2025,
+          "paperId": "7fbd051bf33da07acd56a3d4ad91d15d7507abad"
+        },
+        {
+          "title": "LLM2Vec Sentence Embeddings Analysis in Sentiment Classification",
+          "year": 2024,
+          "paperId": "dfaeba450c51e6f6fac6fde18f9b430a088fcdb8"
+        },
+        {
+          "title": "LLM2Vec-Gen: Generative Embeddings from Large Language Models",
+          "year": 2026,
+          "paperId": "84c22507c78347da72739a36747dc8781d5b894e"
+        }
+      ]
+    },
+    {
+      "stem": "546",
+      "target_id": "G01",
+      "raw_name": "LoZO",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "The \u201cLost\u201d Lozo Specimens: A Review of Type Material from Frank E. Lozo Jr.\u2019s 1944 Publication on Albian Foraminifera from North-Central Texas",
+          "year": 2025,
+          "paperId": "cc6ec53f676205ca22730e052b02708e63680030"
+        },
+        {
+          "title": "General commentary on \u201eContrasting motivational orientation and evaluative coding accounts: on the need to differentiate the effectors of approach/avoidance responses by Julia Kozlik, Roland Neumann, & Ljubica Lozo",
+          "year": 2016,
+          "paperId": "c958a5d2e2a8ec944013c846063990de7694e497"
+        },
+        {
+          "title": "Der Putsch gegen Gorbatschow und das Ende der Sowjetunion. By Ignaz Lozo. Cologne: B\u00f6hlau Verlag, 2014.501 pp. Appendix. Notes. Bibliography. Index. Photographs. \u20ac39.90, hard bound.",
+          "year": 2015,
+          "paperId": "d30f67cc2398345d47ca3fd9d7fcfb2d355e05cb"
+        },
+        {
+          "title": "Biological control of plant pathogens by Bacillus species.",
+          "year": 2018,
+          "paperId": "e05b71fda8c6dc17e3ff287aea1307eaec776120"
+        },
+        {
+          "title": "LOZO JR, VL. PETAR LOZO - Tvrtka - Ka\u0161tel Stari - CIIDU",
+          "year": 2012,
+          "paperId": "62d75030dddfe5a633e778d007d1ecc5cff946f3"
+        }
+      ]
+    },
+    {
+      "stem": "546",
+      "target_id": "G02",
+      "raw_name": "Subzero",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "Strain-hardening Ultra-High-Performance Concrete (SH-UHPC) with hybrid steel and polyethylene fibers: Enhanced tensile ductility at subzero temperatures",
+          "year": 2025,
+          "paperId": "2c91e87b55721943283ece9580864db9975090f8"
+        },
+        {
+          "title": "Orienting Electron Fillings in d Orbitals of Cobalt Single Atoms for Effective Zinc\u2013Air Battery at a Subzero Temperature",
+          "year": 2024,
+          "paperId": "92f9b17deb75f2138bb09886026f76c8cb6a4a7e"
+        },
+        {
+          "title": "Monolithic Interphase Enables Fast Kinetics for High-Performance Sodium-Ion Batteries at Subzero Temperature.",
+          "year": 2024,
+          "paperId": "b1d8219805fabac7cf32b04b62959db1f7e91134"
+        },
+        {
+          "title": "Ultrarobust subzero healable materials enabled by polyphenol nano-assemblies",
+          "year": 2023,
+          "paperId": "51e966feb85a5d5e6d821d28bab2a2650e14fc7a"
+        },
+        {
+          "title": "In-situ Constructed Core-shell Catalyst Enabling Subzero Capacity Unlocking of Cost-effective and Long-life Vanadium Flow Batteries.",
+          "year": 2024,
+          "paperId": "446e829734b76eb2a2123a629e2e464b112318e9"
+        }
+      ]
+    },
+    {
+      "stem": "546",
+      "target_id": "G03",
+      "raw_name": "MeZO",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "546",
+      "target_id": "G04",
+      "raw_name": "ZO-Bench [1]",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "558",
+      "target_id": "G01",
+      "raw_name": "TimeDiff",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "558",
+      "target_id": "G02",
+      "raw_name": "TSDiff",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting",
+          "year": 2023,
+          "paperId": "7d9fcc512c425c2deb9c24be25518cfd3dfe0491"
+        },
+        {
+          "title": "Diffusion-based generative AI for exploring transition states from 2D molecular graphs",
+          "year": 2023,
+          "paperId": "6d367738e5ae6056b069ea512f79ff8bacb00d26"
+        },
+        {
+          "title": "A 2D Graph-Based Generative Approach For Exploring Transition States Using Diffusion Model",
+          "year": 2023,
+          "paperId": "d16ec05a788fb9016edb60f2de5cf2d6907599d7"
+        },
+        {
+          "title": "Good to Excellent Functional Short-Term Outcome and Low Revision Rates Following Primary Anterior Cruciate Ligament Repair Using Suture Augmentation",
+          "year": 2020,
+          "paperId": "3e1334a6628dad70f41fbfbafbc760a2b26b3ffc"
+        },
+        {
+          "title": "Time Series Package (TSPACK)",
+          "year": 1985,
+          "paperId": "fff5d71a7dc063d0299532348053dac8739fae61"
+        }
+      ]
+    },
+    {
+      "stem": "558",
+      "target_id": "G03",
+      "raw_name": "MG-TSD",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "MG-TSD: Multi-Granularity Time Series Diffusion Models with Guided Learning Process",
+          "year": 2024,
+          "paperId": "b4c14d2eb0f6b4b26d0a61a76ed2201b1ac9f8c8"
+        },
+        {
+          "title": "Quantitative Determination of Four Potential Genotoxic Impurities in the Active Pharmaceutical Ingredients in TSD-1 Using UPLC-MS/MS",
+          "year": 2022,
+          "paperId": "2d958ab55d72378c87f94c14ef3ff0e5de9b6b7d"
+        },
+        {
+          "title": "Screw dislocation that converts p-type GaN to n-type: Microscopic study on Mg condensation and leakage current in p\u2013n diodes",
+          "year": 2020,
+          "paperId": "35bb89f851c365a9c70b2ae23da068d19f12e881"
+        },
+        {
+          "title": "Diagnostic Analysis of Electrolytes (NA+, k+, CL-, MG+2 and PO-34) in Cadaveric Synovial Fluid from Knee Joint to Estimate Postmortem Interval",
+          "year": 2022,
+          "paperId": "3356d346d416b0d8331e6bbbd19b0ae17dc9d623"
+        },
+        {
+          "title": "An overview of national and international long chain omega-3 polyunsaturated fatty acid intake recommendations for healthy populations",
+          "year": 2025,
+          "paperId": "dedb6d2bc2b4839984a1358c51323169bfa17cdf"
+        }
+      ]
+    },
+    {
+      "stem": "558",
+      "target_id": "G04",
+      "raw_name": "TMDM",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "\ud074\ub77c\uc6b0\ub4dc \ud658\uacbd\uc5d0\uc11c \ub370\uc774\ud130 \ud1b5\ud569 \uad00\ub9ac\ub97c \uc704\ud55c TMDM",
+          "year": 2012,
+          "paperId": "ba1a73602264cd4dbda47d247d6bb1d078158531"
+        },
+        {
+          "title": "Synthesis and reactivity of N, N, N', N'-tetramethyldiaminomethane complexes of tricarbonylrhenium(I). X-ray molecular structures of [ReBr(CO)3(TMDM)] and [{Re(bipy)(CO)3}2(\u03bc-OH)][SbF6]",
+          "year": 2003,
+          "paperId": "9c760024f6edd873ac439545542a8ab844951829"
+        },
+        {
+          "title": "Mapping between the Dublin Core Abstract Model DCAM and the TMDM",
+          "year": 2008,
+          "paperId": "8a9944955959583081f36eb2eddfc37f98429442"
+        },
+        {
+          "title": "A TMDM Disclosure Using T+",
+          "year": 2005,
+          "paperId": "4f83a68c51df4e4fbf88f7a842b4474b4b97975c"
+        },
+        {
+          "title": "Clinical Efficacy of Acupuncture Combined With Manual Therapy in the Treatment of Temporomandibular Disorders Myalgia and Observation of the Changes in the Lateral Pterygoid Muscle: A Randomised Clinical Trial.",
+          "year": 2025,
+          "paperId": "a5943b91dc72340abaf2deb189cade4335fcda5b"
+        }
+      ]
+    },
+    {
+      "stem": "558",
+      "target_id": "G05",
+      "raw_name": "NsDiff",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "9",
+      "target_id": "G03",
+      "raw_name": "OpenSeg",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    },
+    {
+      "stem": "9",
+      "target_id": "G04",
+      "raw_name": "MaskCLIP",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "MaskCLIP: Masked Self-Distillation Advances Contrastive Language-Image Pretraining",
+          "year": 2022,
+          "paperId": "1114863be2a713a14771ccacb5c9436fb4a375e2"
+        },
+        {
+          "title": "MaskClip: Detachable Clip-on Piezoelectric Sensing of Mask Surface Vibrations for Real-time Noise-Robust Speech Input",
+          "year": 2025,
+          "paperId": "7c76ae7fd3ce31a0b6cf2591868cc50cc2fed153"
+        },
+        {
+          "title": "Open-Vocabulary Universal Image Segmentation with MaskCLIP",
+          "year": 2022,
+          "paperId": "930e17321a3ad3721339c6dc4bd0b624d90ee695"
+        },
+        {
+          "title": "Open-Vocabulary Panoptic Segmentation with MaskCLIP",
+          "year": 2022,
+          "paperId": "42254a2361f8a1380f3593fbc56ece21da806103"
+        },
+        {
+          "title": "MaskCLIP++: A Mask-Based CLIP Fine-tuning Framework for Open-Vocabulary Image Segmentation",
+          "year": 2024,
+          "paperId": "3c0954d9d4ecc33ee45bc0314fc51e754fa65304"
+        }
+      ]
+    },
+    {
+      "stem": "9",
+      "target_id": "G05",
+      "raw_name": "OVSeg",
+      "referent_type": "prior_paper",
+      "reason": "ambiguous_multiple",
+      "candidates_considered": [
+        {
+          "title": "MM-OVSeg:Multimodal Optical-SAR Fusion for Open-Vocabulary Segmentation in Remote Sensing",
+          "year": 2026,
+          "paperId": "556d4ba7bd42c025041ee2641117d360f7d2ffcf"
+        },
+        {
+          "title": "Identifying ovarian cancer with AI analysis of abdominal CT scans.",
+          "year": 2026,
+          "paperId": "94288c8c0be43ed466100854134509c6652213b4"
+        },
+        {
+          "title": "Unified UAV Open-Vocabulary Semantic Segmentation: Benchmark Construction and LLM-Guided Text\u2013Visual Enhancement",
+          "year": 2026,
+          "paperId": "85764228c297ff0e515ea0d8f3fe5d83be27c8b1"
+        },
+        {
+          "title": "Electrospun polyacrylonitrile-glycopolymer nanofibrous membranes for enzyme immobilization",
+          "year": 2012,
+          "paperId": "8bbe4da69a1ec43021a44b8340b37a2c3cccaaa9"
+        },
+        {
+          "title": "Fabrication of glycopolymer/MWCNTs composite nanofibers and its enzyme immobilization applications.",
+          "year": 2014,
+          "paperId": "38ae902068817af83826b7627510745d3f55c62a"
+        }
+      ]
+    },
+    {
+      "stem": "9",
+      "target_id": "G06",
+      "raw_name": "EventGPT",
+      "referent_type": "prior_paper",
+      "reason": "no_search_hit",
+      "candidates_considered": []
+    }
+  ],
+  "resolution": {
+    "n_targets": 45,
+    "n_resolved": 17,
+    "resolution_rate": 0.37777777777777777,
+    "by_status": {
+      "ambiguous": 16,
+      "resolved": 17,
+      "unresolved": 12
+    },
+    "by_method": {
+      "arxiv_id_verified": 3,
+      "name_search_verified": 5,
+      "none": 28,
+      "title_search": 2,
+      "url_id_verified": 7
+    },
+    "unresolved_reasons": {
+      "ambiguous_multiple": 16,
+      "no_search_hit": 12
+    }
+  }
+}

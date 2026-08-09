@@ -11,12 +11,16 @@ paper to experiment is readable off a directory listing.
 | slot | use case | question |
 |---|---|---|
 | `g1` | **1.1** external baseline | Can the paper's own model write our reviews? Then it is an arm in its own right. |
-| `g2` | **1.2** hybrid stage | Does replacing a v0 stage with the paper's method produce better reviews? |
+| `g2` | **1.2** hybrid stage | Does replacing one of our stages with the paper's method produce better reviews? |
 | `e1` | **2.1** review metric | Does the paper give a better way to measure review quality? |
 | `e2` | **2.2** score check | Does the paper give a way to verify a dimension score rather than trust it? |
 
-`v0` is the unmodified `review_pipeline`; it is not prior work, it is what prior work is
-measured against.
+**Use case 1 is retired.** The review-generating pipeline those slots plugged into was removed
+from this repo, so every 1.1 and 1.2 package went with it, along with the two review metrics
+that scored a review's prose. The rows below keep them listed as *retired* rather than
+deleting them: what a paper was used for is part of this index's job, and "we built it and
+dropped it" is a different fact from "we never looked". `experiments/registry.py` carries the
+same statuses in code.
 
 ## p01 — DeepReviewer 2.0
 
@@ -26,9 +30,9 @@ code: [`ResearAI/DeepReviewer-v2`](https://github.com/ResearAI/DeepReviewer-v2)
 
 | slot | status | what we take | package |
 |---|---|---|---|
-| 1.1 | **held** | The open-weight DeepReviewer-7B/14B models as arms of their own. Needs a GPU; the Colab notebook is generated and waiting for a session. | `experiments/p01_g1_deepreviewer_model/` |
-| 1.2 | *deferred* | The traceable claim–evidence–risk ledger replacing Stage 9a. Its ledger anchors every claim to a page and paragraph, and our converted markdown carries no such anchors — reproducing it would measure our imitation rather than their method. | — |
-| 2.1 | **shipped** | Strict issue coverage: a canonical issue list per paper, then a binary coverage judge. This is how every arm in the project is scored. | `experiments/p01_e1_issue_coverage/` |
+| 1.1 | *retired* | The open-weight DeepReviewer-7B/14B models as arms of their own. The model itself is still in use: the same notebook pattern now runs DeepReviewer on the *novelty* task. | see 2.2 |
+| 1.2 | *deferred* | The traceable claim–evidence–risk ledger replacing review generation. Its ledger anchors every claim to a page and paragraph, and our converted markdown carries no such anchors — reproducing it would measure our imitation rather than their method. | — |
+| 2.1 | *retired* | Strict issue coverage: a canonical issue list per paper, then a binary coverage judge. It measures a review, and no review is produced here now. | — |
 | 2.2 | **shipped** | The matched-setting novelty gate, rebuilt as a check on the `originality` dimension. | `experiments/p01_e2_novelty_gate/` |
 
 ## p02 — Co-RevieweR
@@ -39,9 +43,9 @@ Scientometrics (2026), [doi:10.1007/s11192-026-05557-6](https://doi.org/10.1007/
 | slot | status | what we take | package |
 |---|---|---|---|
 | 1.1 | *n/a* | A prompting architecture over a commercial API, not a downloadable model. | — |
-| 1.2 | **shipped** | Generate → critique → flag → refine, replacing single-pass Stage 9a. Arms are chain truncations. | `experiments/p02_g2_coreviewer_chain/` |
-| 2.1 | **shipped** | Informativeness `R_info`, conviction, hedging, sentiment–rating coupling, leniency — applied to every arm, not only to the chain that motivated them. | `experiments/p02_e1_review_quality/` |
-| 2.2 | **shipped** | Score–critique consistency, made operational: a judge reconstructs the scores from the review with every numeral removed. | `experiments/p02_e2_score_recovery/` |
+| 1.2 | *retired* | Generate → critique → flag → refine, replacing single-pass review generation. Arms are chain truncations. | — |
+| 2.1 | *retired* | Informativeness `R_info`, conviction, hedging, sentiment–rating coupling, leniency — applied to every arm, not only to the chain that motivated them. | — |
+| 2.2 | *retired* | Score–critique consistency, made operational: a judge reconstructs the scores from the review with every numeral removed. | — |
 
 ## p03 — LLM-REVal
 
@@ -51,9 +55,9 @@ submission
 | slot | status | what we take | package |
 |---|---|---|---|
 | 1.1 | *n/a* | Its reviewer is a stock commercial model behind a prompt — not a distinct system. | — |
-| 1.2 | **shipped** | The audit's findings as an intervention: Stage 9a plus a fairness clause. | `experiments/p03_g2_debias_prompt/` |
+| 1.2 | *retired* | The audit's findings as an intervention: review generation plus a fairness clause. | — |
 | 2.1 | *n/a* | Its features (length, lexical diversity, reading level) are measured on the *submission*, so they say nothing about whether a review is good. They belong in the score check. | — |
-| 2.2 | **shipped** | Whether a dimension score is explained by writing style rather than merit, with the human score as control and a fold-safe residualization. | `experiments/p03_e2_style_bias_check/` |
+| 2.2 | *retired* | Whether a dimension score is explained by writing style rather than merit, with the human score as control and a fold-safe residualization. | — |
 
 `python -m experiments.registry` prints this mapping live, together with which arms each
 paper currently has on disk.
@@ -86,7 +90,7 @@ paper currently has on disk.
 ## Licensing note
 
 The DeepReviewer and CycleReviewer model weights used in
-`experiments/p01_g1_deepreviewer_model/` carry custom licenses that **forbid use for official
+`experiments/p01_e2_novelty_gate/notebook/` carry custom licenses that **forbid use for official
 peer review in any capacity**. They are used here only as an offline research baseline on
 submissions whose decisions are already public; no output is submitted to a venue or shown
 to an author.

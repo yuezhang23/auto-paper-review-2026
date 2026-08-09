@@ -1,6 +1,6 @@
 """``novelty_rag`` — a reviewer-grounded novelty tester.
 
-Real ICLR reviewers, arguing about the 300 papers in ``review_pipeline/data/metadata_300.json``,
+Real ICLR reviewers, arguing about the 300 papers in ``data/metadata_300.json``,
 *named the prior work* they believed anticipated each one. That turns their reviews into a
 **held-out retrieval oracle**: an answer key for what a novelty retriever should have found.
 
@@ -18,7 +18,7 @@ append-only ledger.
 
 Two boundaries are load-bearing:
 
-1. **This package may import ``review_pipeline.*``; it must not import ``experiments.*``.**
+1. **This package may import ``paperlib.*``; it must not import ``experiments.*``.**
    An AST scan in the tests enforces it. The one exception is the tests themselves, which
    import ``experiments.p01_e2_novelty_gate`` to prove the vendored adjudicator has not
    drifted from its source — the test may reach across the boundary precisely so the package
@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-#: Repo root — ``novelty_rag/`` sits directly beneath it, beside ``review_pipeline/``.
+#: Repo root — ``novelty_rag/`` sits directly beneath it, beside ``paperlib/``.
 ROOT = Path(__file__).resolve().parents[1]
 
 PACKAGE_ROOT = Path(__file__).resolve().parent

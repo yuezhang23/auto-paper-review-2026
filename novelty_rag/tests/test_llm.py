@@ -106,7 +106,7 @@ def test_our_stage_names_map_onto_the_fixed_set_v0_actually_knows():
     routing a no-op for that stage — so a per-stage vendor override would appear to work and do
     nothing.
     """
-    from review_pipeline.infra import config
+    from paperlib import config
 
     for ours, theirs in L.STAGE_ALIASES.items():
         assert theirs in config.LLM_STAGES, f"{ours} maps to unknown v0 stage {theirs}"
