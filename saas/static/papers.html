@@ -41,9 +41,9 @@ async function refresh() {
       <td>${p.title || "(untitled)"} <span class="muted">${p.id.slice(0,8)}</span></td>
       <td><span class="badge">${p.status}</span></td>
       <td>
-        <a href="presubmission.html?paper_id=${p.id}">Pre-submission</a> ·
-        <a href="review.html?paper_id=${p.id}">Review</a> ·
-        <a href="novelty.html?paper_id=${p.id}">Novelty</a>
+        <a href="app.html?paper_id=${p.id}&action=presubmission">Pre-submission</a> ·
+        <a href="app.html?paper_id=${p.id}&action=review">Review</a> ·
+        <a href="app.html?paper_id=${p.id}&action=novelty">Novelty</a>
       </td>
     </tr>`).join("");
 }

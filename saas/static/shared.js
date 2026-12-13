@@ -47,12 +47,8 @@ function requireAuth() {
 
 function nav(active) {
   const links = [
-    ["index.html", "Home"],
+    ["app.html", "Assistant"],
     ["papers.html", "Papers"],
-    ["presubmission.html", "Pre-submission"],
-    ["review.html", "Review"],
-    ["novelty.html", "Novelty (premium)"],
-    ["chat.html", "Chat"],
     ["usage.html", "Usage"],
     ["billing.html", "Billing"],
   ];

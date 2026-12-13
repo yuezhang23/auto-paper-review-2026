@@ -29,14 +29,14 @@ async function go(endpoint) {
   try {
     const { access_token } = await api(`/api/auth/${endpoint}`, { method: "POST", body: { email, password } });
     setToken(access_token);
-    window.location.href = "papers.html";
+    window.location.href = "app.html";
   } catch (e) {
     document.getElementById("msg").textContent = e.message;
   }
 }
 document.getElementById("login").onclick = () => go("login");
 document.getElementById("signup").onclick = () => go("signup");
-if (getToken()) window.location.href = "papers.html";
+if (getToken()) window.location.href = "app.html";
 </script>
 </body>
 </html>

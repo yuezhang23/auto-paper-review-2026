@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Paper Review Assistant</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body">
+<div class="topbar">
+  <div class="brand">Paper Review Assistant</div>
+  <select id="paperSelect"><option value="">(no paper selected)</option></select>
+  <button id="addPaperBtn" class="secondary" title="Add a paper">+ Paper</button>
+  <div class="quick-actions">
+    <button data-action="presubmission" title="Catch common problems before a full review">Pre-submission</button>
+    <select id="reviewTemplate" title="Review template"></select>
+    <button data-action="review" title="Generate a full peer review">Review</button>
+    <button data-action="novelty" title="Premium: retrieval-grounded originality check">Novelty ⭐</button>
+  </div>
+  <div class="topbar-right">
+    <span id="vendorBadge" class="badge"></span>
+    <a href="usage.html">Usage</a>
+    <a href="billing.html">Billing</a>
+    <a href="papers.html">Papers</a>
+    <button id="maximizeBtn" class="icon-btn" title="Toggle report panel size">⤢</button>
+    <button id="logoutBtn" class="icon-btn" title="Log out">⏻</button>
+  </div>
+</div>
+
+<div id="addPaperPopover" class="popover" style="display:none;">
+  <strong>Add a paper</strong>
+  <p class="muted" style="margin:0.3rem 0;">Paste markdown — arXiv/PDF ingestion needs a GPU-backed
+    OCR backend not provisioned in local dev (see docker-compose.yml).</p>
+  <input id="newPaperTitle" placeholder="title (optional)" style="width:100%;margin-bottom:0.4rem;" />
+  <textarea id="newPaperMarkdown" placeholder="# Paper markdown..."></textarea>
+  <div class="row">
+    <button id="submitNewPaper">Add paper</button>
+    <button id="cancelNewPaper" class="secondary">Cancel</button>
+  </div>
+  <p id="addPaperMsg" class="error"></p>
+</div>
+
+<div class="workspace" id="workspace">
+  <section class="chat-col" id="chatCol">
+    <div id="log" class="chat-log"></div>
+    <div class="chat-input-row">
+      <input id="msg" placeholder='Ask the assistant — e.g. "run a pre-submission check on this paper"' />
+      <button id="send">Send</button>
+    </div>
+  </section>
+  <div class="splitter" id="splitter" title="Drag to resize, click to collapse/expand"><span>⋮</span></div>
+  <section class="canvas-col" id="canvasCol">
+    <div class="canvas-tabs" id="canvasTabs">
+      <div class="canvas-tabs-actions">
+        <button class="icon-btn" id="collapseCanvasBtn" title="Collapse panel">⏵</button>
+      </div>
+    </div>
+    <div class="canvas-body" id="canvasBody">
+      <div class="canvas-empty">Reports open here — run a pre-submission check, a review, or the
+        novelty checker from the chat or the buttons above.</div>
+    </div>
+  </section>
+</div>
+
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

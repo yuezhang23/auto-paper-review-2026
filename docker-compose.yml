@@ -14,7 +14,7 @@ services:
       POSTGRES_USER: saas
       POSTGRES_PASSWORD: saas
       POSTGRES_DB: saas
-    ports: ["5432:5432"]
+    ports: ["5433:5432"]
     volumes: ["saas_postgres_data:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U saas"]
@@ -47,6 +47,7 @@ services:
     environment:
       SAAS_DATABASE_URL: postgresql+psycopg://saas:saas@postgres:5432/saas
       SAAS_REDIS_URL: redis://redis:6379/0
+    volumes: ["saas_paper_cache:/tmp/paper_reviewer_cache"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -59,6 +60,12 @@ services:
     environment:
       SAAS_DATABASE_URL: postgresql+psycopg://saas:saas@postgres:5432/saas
       SAAS_REDIS_URL: redis://redis:6379/0
+    # Shares app's paper_md cache (paperlib.cache.StageCache, keyed by content hash) — the
+    # app writes a paper's markdown here on ingest; a job on this container (review/novelty)
+    # only gets the content hash, not the markdown itself, and reads it back from here. Without
+    # this shared volume the two containers have unrelated filesystems and every job 404s on
+    # a file the app already wrote.
+    volumes: ["saas_paper_cache:/tmp/paper_reviewer_cache"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -66,3 +73,4 @@ services:
 
 volumes:
   saas_postgres_data:
+  saas_paper_cache:

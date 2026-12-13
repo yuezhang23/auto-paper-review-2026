@@ -9,6 +9,7 @@ redis>=5.0
 arq>=0.26
 pyjwt>=2.9
 bcrypt>=4.2
+email-validator>=2.1   # pydantic's EmailStr (saas/auth/router.py)
 stripe>=11.0
 anyio>=4.0
 numpy>=1.26
