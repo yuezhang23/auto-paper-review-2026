@@ -18,6 +18,10 @@ class MessageIn(BaseModel):
     message: str
     session_id: str | None = None
     paper_id: str | None = None
+    #: ``data:image/...;base64,...`` URLs — what a browser's FileReader.readAsDataURL
+    #: produces. Presence of any entry here is what makes this turn switch to a
+    #: vision-capable model for the image-description step (saas/llm/gateway.py).
+    images: list[str] | None = None
 
 
 class MessageOut(BaseModel):
@@ -25,6 +29,7 @@ class MessageOut(BaseModel):
     reply: str
     tools_offered: list[str]
     tools_used: list[dict]
+    vision_model: str | None = None
 
 
 @router.post("/message", response_model=MessageOut)
@@ -36,7 +41,7 @@ async def send(body: MessageIn, user: User = Depends(get_current_user), db: Sess
             headers={"Retry-After": str(retry_after)},
         )
     session = service.get_or_create_session(db, user, body.session_id, body.paper_id)
-    result = await service.send_message(db, user, session, body.message)
+    result = await service.send_message(db, user, session, body.message, images=body.images)
     return MessageOut(session_id=session.id, **result)
 
 

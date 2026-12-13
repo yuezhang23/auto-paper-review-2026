@@ -9,12 +9,23 @@ let papersById = {};
 let tabs = []; // {key, kind, title, status, data, pollHandle}
 let activeTabKey = null;
 let canvasCollapsed = true;
+let pendingImage = null; // {dataUrl, name}
 
 // ---------------------------------------------------------------- bootstrap
 
 async function loadMe() {
   const me = await api("/api/auth/me");
   document.getElementById("vendorBadge").textContent = `${me.tier} · ${me.preferred_vendor}`;
+}
+
+async function loadModels() {
+  try {
+    const m = await api("/api/llm/models");
+    document.getElementById("modelsBadge").textContent =
+      `${m.text_models.length} text · ${m.vision_models.length} vision`;
+    document.getElementById("modelsBadge").title =
+      `text: ${m.text_models.join(", ")}\nvision: ${m.vision_models.join(", ")}`;
+  } catch { /* gateway not configured — badge just stays empty */ }
 }
 
 async function loadTemplates() {
@@ -46,6 +57,30 @@ document.getElementById("paperSelect").onchange = (e) => {
 };
 
 document.getElementById("logoutBtn").onclick = () => { clearToken(); window.location.href = "index.html"; };
+
+// ---------------------------------------------------------------- image attach (vision switch)
+
+document.getElementById("attachImageBtn").onclick = () => document.getElementById("imageInput").click();
+document.getElementById("imageInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingImage = { dataUrl: reader.result, name: file.name };
+    renderImagePreview();
+  };
+  reader.readAsDataURL(file);
+};
+
+function renderImagePreview() {
+  const row = document.getElementById("imagePreviewRow");
+  if (!pendingImage) { row.style.display = "none"; row.innerHTML = ""; return; }
+  row.style.display = "flex";
+  row.innerHTML = `<img src="${pendingImage.dataUrl}" style="height:48px;border-radius:6px;" />
+    <span class="muted">${escapeHtml(pendingImage.name)} — will switch to a vision model for this turn</span>
+    <button class="icon-btn" id="removeImageBtn">×</button>`;
+  document.getElementById("removeImageBtn").onclick = () => { pendingImage = null; renderImagePreview(); };
+}
 
 // ---------------------------------------------------------------- add-paper popover
 
@@ -111,16 +146,25 @@ function parseToolResult(raw) {
 
 async function sendMessage(rawMessage) {
   const message = rawMessage.trim();
-  if (!message) return;
+  const image = pendingImage;
+  if (!message && !image) return;
   const context = activePaperId && papersById[activePaperId]
     ? `(active paper: ${activePaperId} — "${papersById[activePaperId].title || "untitled"}")\n`
     : "";
-  append("user", message);
+  append("user", (image ? `📎 ${escapeHtml(image.name)}<br>` : "") + escapeHtml(message || "(describe this image)"), { isHtml: true });
+  pendingImage = null;
+  renderImagePreview();
   try {
     const result = await api("/api/chat/message", {
-      method: "POST", body: { message: context + message, session_id: chatSessionId, paper_id: activePaperId || null },
+      method: "POST",
+      body: {
+        message: context + (message || "Describe this image."),
+        session_id: chatSessionId, paper_id: activePaperId || null,
+        images: image ? [image.dataUrl] : null,
+      },
     });
     chatSessionId = result.session_id;
+    if (result.vision_model) append("tool-chip", `👁 switched to vision model <span class="tool-name">${escapeHtml(result.vision_model)}</span> for this turn`, { isHtml: true });
     append("assistant", result.reply);
     for (const used of result.tools_used || []) {
       const data = parseToolResult(used.result);
@@ -492,7 +536,7 @@ async function handleDeepLink() {
 // ---------------------------------------------------------------- init
 
 (async function init() {
-  await Promise.all([loadMe(), loadTemplates(), loadPapers()]);
+  await Promise.all([loadMe(), loadModels(), loadTemplates(), loadPapers()]);
   await handleDeepLink();
   append("assistant",
     "Hi — I can run a pre-submission check, generate or revise a review, run the premium " +

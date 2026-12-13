@@ -78,8 +78,11 @@ TOOLRAG_TOP_K: int = _int("SAAS_TOOLRAG_TOP_K", 6)
 
 # ── model switching (per-user LLM preference) ────────────────────────────────────
 #: Vendors a user may switch their review/chat generation to — the same preset keys
-#: `review_pipeline.infra.clients` / `paperlib.clients` already resolve.
-AVAILABLE_VENDORS: tuple[str, ...] = ("deepseek", "openai", "anthropic")
+#: `review_pipeline.infra.clients` / `paperlib.clients` already resolve, plus "auto": routes
+#: plain completion calls (presubmission/review/novelty, not the chat agent itself — see
+#: saas/llm/gateway.py's docstring) through saas.llm's LiteLLM Router, which fails over across
+#: every vendor with a configured key instead of pinning one.
+AVAILABLE_VENDORS: tuple[str, ...] = ("auto", "deepseek", "openai", "anthropic")
 DEFAULT_VENDOR: str = os.getenv("SAAS_DEFAULT_VENDOR", "deepseek")
 
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")

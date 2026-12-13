@@ -11,12 +11,24 @@ from __future__ import annotations
 from paperlib.clients import _VENDOR_PRESETS, LLMVendor, agent_sdk_target, resolve_vendor, vendor_key
 
 from saas import settings
+from saas.llm.gateway import LiteLLMChatClient, model_group_for
 
 
 def vendor_for(preferred_vendor: str | None, stage: str) -> LLMVendor:
     """``stage`` is one of ``paperlib.config.LLM_STAGES`` ("score", "review", ...); used only
-    as the fallback when the preferred vendor can't be resolved, via ``LLMVendor.for_stage``."""
+    as the fallback when the preferred vendor can't be resolved, via ``LLMVendor.for_stage``.
+
+    ``preferred_vendor == "auto"`` routes through ``saas.llm.gateway``'s LiteLLM Router
+    instead of one pinned vendor: every call site below this function is unaware of the
+    difference, since what travels is still a plain ``LLMVendor`` — only its ``_client`` is a
+    multi-vendor shim instead of one vendor's raw OpenAI client.
+    """
     name = preferred_vendor or settings.DEFAULT_VENDOR
+    group = model_group_for(name)
+    if group is not None:
+        vendor = LLMVendor(provider="auto", model=group, base_url="", api_key="")
+        vendor._client = LiteLLMChatClient(model_name=group)
+        return vendor
     try:
         key = resolve_vendor(name)
     except ValueError:

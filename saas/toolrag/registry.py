@@ -47,6 +47,7 @@ def _lazy_register_all() -> None:
     would make ``toolrag`` depend on every feature, inverting the dependency the plan is
     built around — so the features register themselves, and this module only stores them."""
     from saas.billing import tools as _billing_tools  # noqa: F401
+    from saas.llm import tools as _llm_tools  # noqa: F401
     from saas.novelty import tools as _novelty_tools  # noqa: F401
     from saas.presubmission import tools as _presubmission_tools  # noqa: F401
     from saas.review import tools as _review_tools  # noqa: F401

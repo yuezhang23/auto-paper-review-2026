@@ -17,7 +17,8 @@
     <button data-action="novelty" title="Premium: retrieval-grounded originality check">Novelty ⭐</button>
   </div>
   <div class="topbar-right">
-    <span id="vendorBadge" class="badge"></span>
+    <span id="vendorBadge" class="badge" title="Model preference — set on usage.html"></span>
+    <span id="modelsBadge" class="badge" title="Vendors the gateway can fail over across"></span>
     <a href="usage.html">Usage</a>
     <a href="billing.html">Billing</a>
     <a href="papers.html">Papers</a>
@@ -42,7 +43,10 @@
 <div class="workspace" id="workspace">
   <section class="chat-col" id="chatCol">
     <div id="log" class="chat-log"></div>
+    <div id="imagePreviewRow" class="row" style="display:none;padding:0 1.25rem;"></div>
     <div class="chat-input-row">
+      <input type="file" id="imageInput" accept="image/*" style="display:none;" />
+      <button id="attachImageBtn" class="icon-btn" title="Attach an image (switches to a vision model for this turn)">📎</button>
       <input id="msg" placeholder='Ask the assistant — e.g. "run a pre-submission check on this paper"' />
       <button id="send">Send</button>
     </div>

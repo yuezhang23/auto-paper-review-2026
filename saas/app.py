@@ -15,6 +15,7 @@ from saas import settings
 from saas.auth.router import router as auth_router
 from saas.billing.router import router as billing_router
 from saas.chat.router import router as chat_router
+from saas.llm.http import router as llm_router
 from saas.novelty.router import router as novelty_router
 from saas.papers_router import router as papers_router
 from saas.presubmission.router import router as presubmission_router
@@ -25,7 +26,7 @@ app = FastAPI(title="Paper review SaaS")
 
 for router in (
     auth_router, papers_router, presubmission_router, review_router,
-    novelty_router, billing_router, chat_router, usage_router,
+    novelty_router, billing_router, chat_router, usage_router, llm_router,
 ):
     app.include_router(router)
 

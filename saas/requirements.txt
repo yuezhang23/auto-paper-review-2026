@@ -15,4 +15,5 @@ anyio>=4.0
 numpy>=1.26
 openai>=1.0            # Tool-RAG embeddings (text-embedding-3-small) and model-switch to OpenAI
 claude-agent-sdk>=0.1   # the chatbot agent
+litellm>=1.81          # saas/llm/ — the model-agnostic gateway (auto vendor failover + vision)
 braintrust>=0.0.100     # optional: only used when BRAINTRUST_API_KEY is set

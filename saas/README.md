@@ -26,7 +26,9 @@ auth/               email+password, JWT
 cache.py            Redis: rate limiting, per-paper content-hash locks, hot metadata cache
 jobs.py             arq job queue: enqueue/status/backpressure, progress pub/sub
 usage.py            per-call token/cost logging (UsageEvent) + optional Braintrust tracing
-vendor.py           per-user model-switch resolution, without mutating process-wide env vars
+vendor.py           per-user model-switch resolution ("auto" routes through llm/; a pinned
+                    vendor bypasses it entirely), without mutating process-wide env vars
+llm/                the model-agnostic gateway — see "Model gateway" below
 papers.py           paper ingestion (arXiv/PDF/markdown) + the content-hash cache, shared by
                     presubmission/review/novelty
 papers_router.py    HTTP surface for the above
@@ -40,8 +42,44 @@ novelty/            the premium novelty checker (arq job; wraps novelty_rag/syst
 usage_ui/           token-usage aggregation, model-switch endpoint, job-progress SSE
 app.py              mounts every router + the static frontend
 worker.py            the arq worker process (run_review_job, run_novelty_job)
-static/              vanilla HTML/CSS/JS, one page per feature
+static/              app.html+app.js: the chat + collapsible report-canvas shell every feature
+                    opens into; papers/billing/usage.html are satellite settings pages
 ```
+
+## Model gateway (`saas/llm/`)
+
+Model-agnostic and auto-switching, in two unrelated senses that got conflated in the ask until
+they were pulled apart:
+
+- **Vendor auto-failover**, for plain completions (presubmission, review, novelty, revise —
+  anywhere a feature calls `saas.vendor.vendor_for(...)`). `registry.py` lists every text vendor
+  with a configured key as a LiteLLM deployment under one group, `"text-default"`; `gateway.py`
+  wraps a `litellm.Router` over that group behind the exact `client.chat.completions.create`
+  shape `paperlib.clients.LLMVendor.chat` already calls, so **no call site outside `saas/`
+  changed** — `vendor_for(preferred_vendor, stage)` only swaps in this shim when
+  `preferred_vendor == "auto"` (now in `settings.AVAILABLE_VENDORS`); a pinned vendor
+  (`"deepseek"`, `"openai"`, `"anthropic"`) is unchanged, untouched, zero new risk to it. When
+  one deployment in the group errors or rate-limits, the Router cools it down and tries the
+  next on the next call — this is the actual "auto switch between models."
+- **Vision capability-switching**, for chat image attachments only. This repo strips image
+  bytes out of every paper before any model sees it (CLAUDE.md's markdown convention), so there
+  is no existing path where a *paper's* content needs a vision model. There is now one new
+  path: a user attaches an image in the chat widget (📎 button, `app.js`); `chat/service.py`
+  detects it and calls `gateway.describe_image()` against the `"vision-default"` group
+  *before* the turn reaches the text agent (the Claude Agent SDK's CLI-backed agent cannot see
+  an image passed through its string prompt), folding the vision model's description into the
+  text the agent actually reasons over. One turn, two models, chosen by content rather than by
+  vendor health.
+- **MCP.** The gateway registers one more chat tool the same way every feature already does —
+  `list_available_models` (`saas/llm/tools.py`), so the agent can answer "what models can you
+  use" by calling a tool instead of the registry being baked into its system prompt. Verified
+  live: asking the chat this dispatches `mcp__saas__list_available_models` and answers from the
+  real registry.
+- **What this does not change.** The chat agent's own underlying model (the thing orchestrating
+  tool calls) is still chosen by `vendor.agent_sdk_target_for()`, unchanged — the Claude Agent
+  SDK shells out to the Claude Code CLI, which only speaks the Anthropic Messages API, so it
+  cannot be put behind a cross-provider LiteLLM router the way a plain completion call can.
+  `"auto"` there still falls back to the platform default, as it always did.
 
 ## The 8 infra problems, and where each one actually lives
 
@@ -95,22 +133,35 @@ does not provision. For local dev without a GPU, use `POST /api/papers/markdown`
 
 ## Verification done so far
 
-- Every `saas/` module `py_compile`s and the SQLAlchemy models import cleanly
-  (`python -m saas.db.models` style check — 10 tables, matching the migration).
-- `saas/db/migrations/versions/0001_init.py` was verified against SQLite (`alembic upgrade
-  head` then `downgrade base`, both clean) and its resulting table set diffed against
-  `Base.metadata.tables` — identical. It has **not** yet been run against a live Postgres
-  (Docker was unavailable in the build environment at the time); do that before trusting it
-  in anger — `docker compose up -d postgres && python -m alembic -c saas/alembic.ini upgrade head`.
-- The FastAPI app was smoke-tested end to end with `TestClient` against SQLite + `fakeredis`
-  (signup → `/me` → add a paper via markdown → papers list → billing status → vendors list →
-  vendor switch → usage → review templates → root/static → novelty check correctly 402s
-  pre-subscription) — all passed. This is **not** a substitute for a live Postgres/Redis run:
-  do that next — `docker compose up -d`, run the migration, start `uvicorn` and `arq`, and walk
-  through signup → add a paper → pre-submission check → full review (job queue + progress SSE)
-  → chat (tool dispatch) → billing checkout (test card `4242 4242 4242 4242`) → novelty check.
-  The job bodies (presubmission/review/novelty LLM calls, the chat agent) need real vendor
-  credentials and haven't been exercised against a live model yet.
+The full stack has been run live — `docker compose up -d --build` (Postgres on host port 5433,
+since 5432 was already taken by an unrelated native Postgres on the build machine; Redis;
+`app`; `worker`) — and exercised with real vendor credentials, not mocks:
+
+- The Alembic migration runs clean against the live Postgres container (not just the earlier
+  SQLite check): `migrate` exits 0 before `app`/`worker` are allowed to start
+  (`depends_on: condition: service_completed_successfully`).
+- Signup → add a paper via markdown → a real pre-submission check (DeepSeek call through the
+  full evidence ledger) → a full review queued through `/api/review/generate`, picked up by
+  the `worker` container, and polled to `status: done` (~18s wall clock) — all against the
+  running stack. This caught and fixed two real bugs: a missing `email-validator` dependency
+  (pydantic's `EmailStr` needs it; the app container was crash-looping on import) and a missing
+  shared volume between `app` and `worker` (two separate container filesystems — a job only
+  gets a paper's content hash, not its markdown, and 404'd reading back a file `app` had
+  written to its own container; fixed with the `saas_paper_cache` volume in
+  `docker-compose.yml`).
+- `saas/llm/`'s gateway: `vendor_for("auto", ...)` through `paperlib.utils.call_tool_json`
+  (function calling, not just plain completion) against the live `"text-default"` group;
+  `switch to "auto"` via `PATCH /api/me/vendor` then a real presubmission check under it;
+  `describe_image()` against a real 1×1 PNG through both vision deployments; a live chat
+  message with an attached image correctly switching to a vision model and answering from it;
+  and a live chat message asking "what models are available" correctly dispatching
+  `mcp__saas__list_available_models` and answering from the real registry.
+- The static frontend (`app.html`/`app.js`) was checked byte-for-byte against what the running
+  container serves (matching checksums), confirming no stale build.
+
+Not yet exercised live: the Stripe checkout/webhook flow (needs real test-mode keys configured
+and a `stripe listen` tunnel) and the novelty checker's full job path (needs Tavily + a longer
+run; the 402 paywall path alone has been verified).
 
 ## What's deliberately out of scope here
 
