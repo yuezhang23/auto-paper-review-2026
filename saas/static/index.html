@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Paper Review SaaS</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main>
+  <div class="panel" style="max-width:380px;margin:4rem auto;">
+    <h1 style="margin-top:0;">Paper Review SaaS</h1>
+    <p class="muted">Sign in, or create an account.</p>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:0.5rem;">
+      <input id="email" type="email" placeholder="email" />
+      <input id="password" type="password" placeholder="password" />
+      <div class="row">
+        <button id="login">Log in</button>
+        <button id="signup" class="secondary">Sign up</button>
+      </div>
+      <p id="msg" class="error"></p>
+    </div>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+async function go(endpoint) {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  try {
+    const { access_token } = await api(`/api/auth/${endpoint}`, { method: "POST", body: { email, password } });
+    setToken(access_token);
+    window.location.href = "papers.html";
+  } catch (e) {
+    document.getElementById("msg").textContent = e.message;
+  }
+}
+document.getElementById("login").onclick = () => go("login");
+document.getElementById("signup").onclick = () => go("signup");
+if (getToken()) window.location.href = "papers.html";
+</script>
+</body>
+</html>

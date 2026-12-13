@@ -125,3 +125,62 @@ register(ToolSpec(
     },
     handler=_handle_revise_section,
 ))
+
+
+async def _handle_list_reviews(user: User, payload: dict) -> dict:
+    def _run() -> dict:
+        db = session_scope()
+        try:
+            q = db.query(Review).join(Paper, Review.paper_id == Paper.id).filter(Paper.user_id == user.id)
+            if payload.get("paper_id"):
+                q = q.filter(Review.paper_id == payload["paper_id"])
+            rows = q.order_by(Review.created_at.desc()).limit(10).all()
+            return {"reviews": [
+                {"id": r.id, "paper_id": r.paper_id, "mode": r.mode, "status": r.status,
+                 "created_at": r.created_at.isoformat()}
+                for r in rows
+            ]}
+        finally:
+            db.close()
+
+    return await anyio.to_thread.run_sync(_run)
+
+
+async def _handle_get_paper_status(user: User, payload: dict) -> dict:
+    def _run() -> dict:
+        db = session_scope()
+        try:
+            paper = db.get(Paper, payload.get("paper_id"))
+            if paper is None or paper.user_id != user.id:
+                return {"error": "paper not found"}
+            latest = (
+                db.query(Review).filter(Review.paper_id == paper.id)
+                .order_by(Review.created_at.desc()).first()
+            )
+            return {
+                "paper_id": paper.id, "title": paper.title, "status": paper.status,
+                "latest_review": {"id": latest.id, "status": latest.status} if latest else None,
+            }
+        finally:
+            db.close()
+
+    return await anyio.to_thread.run_sync(_run)
+
+
+register(ToolSpec(
+    name="list_reviews",
+    description="List the user's recent reviews, optionally filtered to one paper.",
+    input_schema={"type": "object", "properties": {"paper_id": {"type": "string"}}},
+    handler=_handle_list_reviews,
+))
+
+register(ToolSpec(
+    name="get_paper_status",
+    description="Look up a paper's ingestion/processing status and its latest review's status.",
+    input_schema={
+        "type": "object",
+        "required": ["paper_id"],
+        "properties": {"paper_id": {"type": "string"}},
+    },
+    handler=_handle_get_paper_status,
+))

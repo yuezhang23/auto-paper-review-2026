@@ -1,0 +1,17 @@
+# saas/ only — paperlib, review_pipeline and novelty_rag have their own requirements files;
+# install all of them (see saas/README.md's Setup section).
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+alembic>=1.13
+redis>=5.0
+arq>=0.26
+pyjwt>=2.9
+bcrypt>=4.2
+stripe>=11.0
+anyio>=4.0
+numpy>=1.26
+openai>=1.0            # Tool-RAG embeddings (text-embedding-3-small) and model-switch to OpenAI
+claude-agent-sdk>=0.1   # the chatbot agent
+braintrust>=0.0.100     # optional: only used when BRAINTRUST_API_KEY is set

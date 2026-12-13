@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Usage</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header><h1>Paper Review SaaS</h1><nav id="nav"></nav></header>
+<main>
+  <div class="panel">
+    <h2 style="margin-top:0;">Model</h2>
+    <p class="muted">Which vendor your reviews, pre-submission checks and chat turns run on.</p>
+    <div class="row">
+      <select id="vendor"></select>
+      <button id="save">Save</button>
+      <span id="saved" class="ok"></span>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;">Token usage</h2>
+    <p class="muted" id="costBasis"></p>
+    <table id="table">
+      <thead><tr><th>Feature</th><th>Vendor</th><th>Model</th><th>Calls</th><th>Tokens in</th><th>Tokens out</th><th>Avg latency</th><th>Est. cost</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+requireAuth();
+document.getElementById("nav").innerHTML = nav("usage.html");
+
+async function loadVendor() {
+  const { available } = await api("/api/vendors");
+  const me = await api("/api/auth/me");
+  document.getElementById("vendor").innerHTML = available.map(v =>
+    `<option value="${v}" ${v === me.preferred_vendor ? "selected" : ""}>${v}</option>`
+  ).join("");
+}
+document.getElementById("save").onclick = async () => {
+  const vendor = document.getElementById("vendor").value;
+  await api("/api/me/vendor", { method: "PATCH", body: { vendor } });
+  document.getElementById("saved").textContent = "saved";
+  setTimeout(() => document.getElementById("saved").textContent = "", 1500);
+};
+
+async function loadUsage() {
+  const { rows, cost_basis } = await api("/api/usage");
+  document.getElementById("costBasis").textContent = `cost basis: ${cost_basis}`;
+  document.querySelector("#table tbody").innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.feature}</td><td>${r.vendor}</td><td>${r.model}</td><td>${r.n_calls}</td>
+      <td>${r.tokens_in}</td><td>${r.tokens_out}</td><td>${r.avg_latency_ms}ms</td>
+      <td>$${r.cost_usd_estimate}</td>
+    </tr>`).join("");
+}
+
+loadVendor();
+loadUsage();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Billing</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header><h1>Paper Review SaaS</h1><nav id="nav"></nav></header>
+<main>
+  <div class="panel">
+    <h2 style="margin-top:0;">Subscription</h2>
+    <p id="status" class="muted">loading...</p>
+    <button id="upgrade">Upgrade to premium (Stripe test mode)</button>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+requireAuth();
+document.getElementById("nav").innerHTML = nav("billing.html");
+
+const params = new URLSearchParams(location.search);
+if (params.get("status")) {
+  document.getElementById("status").textContent = `Checkout ${params.get("status")}. Refreshing...`;
+}
+
+async function refresh() {
+  const s = await api("/api/billing/status");
+  document.getElementById("status").innerHTML =
+    `Tier: <strong>${s.tier}</strong> — status: <strong>${s.status}</strong>` +
+    (s.current_period_end ? ` (renews ${s.current_period_end})` : "");
+}
+
+document.getElementById("upgrade").onclick = async () => {
+  try {
+    const { checkout_url } = await api("/api/billing/checkout-session", { method: "POST" });
+    window.location.href = checkout_url;
+  } catch (e) {
+    document.getElementById("status").textContent = e.message;
+  }
+};
+
+refresh();
+</script>
+</body>
+</html>

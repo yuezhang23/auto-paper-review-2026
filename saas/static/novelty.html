@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Novelty checker</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header><h1>Paper Review SaaS</h1><nav id="nav"></nav></header>
+<main>
+  <div class="panel">
+    <h2 style="margin-top:0;">Novelty checker <span class="badge">premium</span></h2>
+    <p class="muted">Retrieval-grounded originality verification — enhanced beyond what the
+      originality dimension alone checks. Requires an active premium subscription.</p>
+    <div class="row">
+      <input id="paperId" placeholder="paper id" />
+      <button id="run">Run novelty check</button>
+    </div>
+    <p id="status"></p>
+  </div>
+  <div id="graph" class="panel" style="display:none;"></div>
+</main>
+<script src="shared.js"></script>
+<script>
+requireAuth();
+document.getElementById("nav").innerHTML = nav("novelty.html");
+const params = new URLSearchParams(location.search);
+if (params.get("paper_id")) document.getElementById("paperId").value = params.get("paper_id");
+
+function renderGraph(check) {
+  const box = document.getElementById("graph");
+  box.style.display = "block";
+  if (check.status === "error") {
+    box.innerHTML = `<p class="error">Check failed: ${check.error}</p>`;
+    return;
+  }
+  if (check.status !== "done") {
+    box.innerHTML = `<p class="muted">Status: ${check.status}...</p>`;
+    return;
+  }
+  const g = check.graph || {};
+  const claims = (g.nodes || []).filter(n => n.kind === "claim");
+  box.innerHTML = `<h3>Novelty graph</h3><pre style="white-space:pre-wrap;">${JSON.stringify(g, null, 2)}</pre>`;
+}
+
+async function poll(checkId) {
+  const check = await api(`/api/novelty/${checkId}`);
+  renderGraph(check);
+  if (check.status === "queued" || check.status === "running") setTimeout(() => poll(checkId), 4000);
+}
+
+document.getElementById("run").onclick = async () => {
+  const paper_id = document.getElementById("paperId").value.trim();
+  document.getElementById("status").textContent = "Queuing...";
+  try {
+    const check = await api("/api/novelty/check", { method: "POST", body: { paper_id } });
+    document.getElementById("status").textContent = `Job ${check.job_id || "?"} queued.`;
+    poll(check.id);
+  } catch (e) {
+    if (e.status === 402) {
+      document.getElementById("status").innerHTML =
+        `Premium required. <a href="billing.html">Upgrade</a>`;
+    } else {
+      document.getElementById("status").textContent = e.message;
+    }
+  }
+};
+</script>
+</body>
+</html>

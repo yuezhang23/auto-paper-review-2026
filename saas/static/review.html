@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Review</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header><h1>Paper Review SaaS</h1><nav id="nav"></nav></header>
+<main>
+  <div class="panel">
+    <h2 style="margin-top:0;">Generate a review</h2>
+    <div class="row">
+      <input id="paperId" placeholder="paper id" />
+      <select id="template"></select>
+      <button id="generate">Generate</button>
+    </div>
+    <p class="muted">Queued as a background job; should finish well under 5 minutes.</p>
+    <p id="status"></p>
+  </div>
+  <div id="review" class="panel review-card" style="display:none;"></div>
+</main>
+<script src="shared.js"></script>
+<script>
+requireAuth();
+document.getElementById("nav").innerHTML = nav("review.html");
+const params = new URLSearchParams(location.search);
+if (params.get("paper_id")) document.getElementById("paperId").value = params.get("paper_id");
+
+api("/api/review/templates").then(({ templates }) => {
+  document.getElementById("template").innerHTML = templates.map(t => `<option value="${t}">${t}</option>`).join("");
+});
+
+function renderReview(review) {
+  const box = document.getElementById("review");
+  box.style.display = "block";
+  if (review.status === "error") {
+    box.innerHTML = `<p class="error">Review failed: ${review.error}</p>`;
+    return;
+  }
+  if (review.status !== "done") {
+    box.innerHTML = `<p class="muted">Status: ${review.status}...</p>`;
+    return;
+  }
+  const s = review.structured || {};
+  box.innerHTML = `
+    <h2>Review ${review.id.slice(0,8)} ${review.wall_clock_seconds ? `<span class="muted">(${review.wall_clock_seconds.toFixed(0)}s)</span>` : ""}</h2>
+    <h3>Summary</h3><p>${s.summary || ""}</p>
+    <h3>Strengths</h3><ul>${(s.strengths || []).map(x => `<li>${x}</li>`).join("")}</ul>
+    <h3>Weaknesses</h3><ul>${(s.weaknesses || []).map(x => `<li>${x}</li>`).join("")}</ul>
+    <h3>Questions for authors</h3><ol>${(s.questions || []).map(x => `<li>${x}</li>`).join("")}</ol>
+    <h3>Rating</h3><p><strong>${s.rating}/10</strong></p>
+    <h3>Confidence</h3><p><strong>${s.confidence}/5</strong></p>
+  `;
+}
+
+async function poll(reviewId) {
+  const review = await api(`/api/review/${reviewId}`);
+  renderReview(review);
+  if (review.status === "queued" || review.status === "running") {
+    setTimeout(() => poll(reviewId), 4000);
+  }
+}
+
+document.getElementById("generate").onclick = async () => {
+  const paper_id = document.getElementById("paperId").value.trim();
+  const template = document.getElementById("template").value;
+  document.getElementById("status").textContent = "Queuing...";
+  try {
+    const review = await api("/api/review/generate", { method: "POST", body: { paper_id, template } });
+    document.getElementById("status").textContent = `Job ${review.job_id || "?"} queued.`;
+    poll(review.id);
+  } catch (e) { document.getElementById("status").textContent = e.message; }
+};
+</script>
+</body>
+</html>

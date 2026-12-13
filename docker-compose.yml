@@ -1,0 +1,68 @@
+# Local dev stack for saas/ — see saas/README.md. Not a deployment target: this is Postgres +
+# Redis + the app + its worker, all on one machine, matching the rest of this repo's
+# "runs on a laptop" posture (CLAUDE.md's dashboard/ note says the same about that service).
+#
+# Known gap: paper ingestion by arXiv id or PDF upload (saas/papers.py) calls
+# review_pipeline's DeepSeek-OCR backend, which needs vLLM + a GPU — not something this
+# compose file provisions. Until an OCR backend is wired in here, use
+# POST /api/papers/markdown (paste markdown directly) for local dev; arXiv/PDF ingestion is
+# meant for a GPU-backed deployment (Colab, or a GPU box), same as review_pipeline's own CLI.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: saas
+      POSTGRES_PASSWORD: saas
+      POSTGRES_DB: saas
+    ports: ["5432:5432"]
+    volumes: ["saas_postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: { context: ., dockerfile: saas/Dockerfile }
+    command: ["alembic", "-c", "saas/alembic.ini", "upgrade", "head"]
+    env_file: [.env]
+    environment:
+      SAAS_DATABASE_URL: postgresql+psycopg://saas:saas@postgres:5432/saas
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  app:
+    build: { context: ., dockerfile: saas/Dockerfile }
+    ports: ["8000:8000"]
+    env_file: [.env]
+    environment:
+      SAAS_DATABASE_URL: postgresql+psycopg://saas:saas@postgres:5432/saas
+      SAAS_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., dockerfile: saas/Dockerfile }
+    command: ["arq", "saas.worker.WorkerSettings"]
+    env_file: [.env]
+    environment:
+      SAAS_DATABASE_URL: postgresql+psycopg://saas:saas@postgres:5432/saas
+      SAAS_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  saas_postgres_data:

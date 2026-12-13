@@ -14,6 +14,7 @@ authoritative and this file only says enough to route you there:
 | shared scoring conduct + evidence rules | `.claude/skills/paper-quality-rubric/SKILL.md` |
 | why `grounded` is the default scoring backend | `docs/scoring-redesign.md` |
 | the browser view | `dashboard/README.md` |
+| the multi-user product (accounts, billing, chatbot, review/novelty-check jobs) | `saas/README.md` |
 
 ## What this repo is
 
@@ -23,20 +24,30 @@ judgement is grounded?**
 Two benchmarks answer versions of it, over a shared library of primitives:
 
 ```
-novelty_rag/   does retrieval find the work a reviewer said anticipated this paper?
-experiments/   do techniques from prior work let us check a dimension score?
-paperlib/      what both need: paper text, matching, metadata, clients, the scorer
-dashboard/     a read-mostly browser view over experiments/results/
-data/          the corpus (git-ignored): metadata_300.json, samples/, human_ds.json
-docs/          design proposals: scoring-redesign.md, llm-routing.md
-prior_work/    the papers experiments/ borrows from (PDFs git-ignored, index tracked)
+novelty_rag/     does retrieval find the work a reviewer said anticipated this paper?
+experiments/     do techniques from prior work let us check a dimension score?
+paperlib/        what both need: paper text, matching, metadata, clients, the scorer
+dashboard/       a read-mostly browser view over experiments/results/
+review_pipeline/ the CLI batch tool: markdown/PDF in, ICLR-style review or dimension scores out
+saas/            the multi-user product built on top of the above — see saas/README.md
+data/            the corpus (git-ignored): metadata_300.json, samples/, human_ds.json
+docs/            design proposals: scoring-redesign.md, llm-routing.md
+prior_work/      the papers experiments/ borrows from (PDFs git-ignored, index tracked)
 ```
 
-**There is no review-generating pipeline here.** This repo used to be one: markdown or PDF in,
-ICLR-style prose review out, with experiment arms swapping its stages. That was removed. What
-survives is what the two benchmarks actually use.
+**The review-generating pipeline was removed, then restored as `review_pipeline/`.** The two
+benchmarks (`novelty_rag/`, `experiments/`) never used it and still don't — they're built on
+`paperlib/`, the newer, better-grounded primitives that were extracted from the pipeline when
+it was removed (quote-verified evidence ledger, Claude-Agent-SDK dimension scorers). What came
+back is the CLI batch tool itself — markdown or PDF in, ICLR-style prose review or dimension
+scores out, with its own `infra/`, `modules/` and `eval/` — pulled from `origin/main` verbatim
+at the user's request so `saas/` has something to wrap for review generation and OCR. It
+duplicates some paperlib logic under older names (`review_pipeline/modules/shared/textmatch.py`
+vs. `paperlib/textmatch.py`, `modules/sections/sections.py` vs. `paperlib/sections.py`) — the
+duplication is deliberate, not an oversight: it is a separate, frozen-at-restore copy, and nothing
+in `novelty_rag/` or `experiments/` depends on it.
 
-Three consequences worth knowing before you trust an artifact:
+Three consequences worth knowing before you trust an artifact from the two benchmarks:
 
 - **Stage numbering is retired.** "Stage 9b", "Module 3" and the rest referred to boxes in a
   flowchart that no longer exists. Prose says what a thing *is* now — *dimension scoring*, *the
@@ -64,6 +75,8 @@ cache dir, worker counts, retrieval caps — is read from the same file; see `co
 pip install -r paperlib/requirements.txt
 pip install -r experiments/requirements.txt
 pip install -r dashboard/requirements.txt
+pip install -r review_pipeline/requirements.txt   # only if running the restored CLI pipeline or saas/
+pip install -r saas/requirements.txt              # only for the saas/ product layer
 ```
 
 The corpus in `data/` is git-ignored real reviewer data. Tests that need it skip when absent —

@@ -8,7 +8,7 @@ global state. Building the ``LLMVendor`` directly from the preset table sidestep
 """
 from __future__ import annotations
 
-from paperlib.clients import _VENDOR_PRESETS, LLMVendor, resolve_vendor, vendor_key
+from paperlib.clients import _VENDOR_PRESETS, LLMVendor, agent_sdk_target, resolve_vendor, vendor_key
 
 from saas import settings
 
@@ -34,3 +34,19 @@ def vendor_for(preferred_vendor: str | None, stage: str) -> LLMVendor:
         max_tokens=int(preset.get("max_tokens") or 0),
         timeout=float(preset.get("timeout") or 0),
     )
+
+
+def agent_sdk_target_for(preferred_vendor: str | None) -> tuple[str, dict[str, str]]:
+    """``(model, env)`` for the Claude Agent SDK's underlying CLI, honoring a user's model
+    preference where the Agent SDK can actually reach it.
+
+    ``paperlib.clients.agent_sdk_target`` only knows ``"deepseek"`` and ``"anthropic"`` — the
+    Agent SDK's CLI speaks the Anthropic Messages API, so a plain OpenAI preference (which has
+    no Anthropic-compatible endpoint) falls back to the platform default agent vendor rather
+    than failing the whole chat turn over an orthogonal model choice.
+    """
+    name = preferred_vendor or settings.DEFAULT_VENDOR
+    try:
+        return agent_sdk_target(name)
+    except ValueError:
+        return agent_sdk_target(settings.DEFAULT_VENDOR)

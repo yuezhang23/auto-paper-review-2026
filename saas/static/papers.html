@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Papers</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header><h1>Paper Review SaaS</h1><nav id="nav"></nav></header>
+<main>
+  <div class="panel">
+    <h2 style="margin-top:0;">Add a paper</h2>
+    <p class="muted">Paste markdown directly for local dev — arXiv/PDF ingestion needs the
+      GPU-backed OCR backend (see docker-compose.yml's note).</p>
+    <div class="row" style="flex-direction:column;align-items:stretch;">
+      <input id="title" placeholder="title (optional)" />
+      <textarea id="markdown" placeholder="# Paper markdown..."></textarea>
+      <div class="row">
+        <button id="addMarkdown">Add from markdown</button>
+        <input id="arxivId" placeholder="arXiv id, e.g. 2405.18881" style="flex:1" />
+        <button id="addArxiv" class="secondary">Fetch + OCR from arXiv</button>
+      </div>
+      <p id="msg"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;">Your papers</h2>
+    <table id="table"><thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+requireAuth();
+document.getElementById("nav").innerHTML = nav("papers.html");
+
+async function refresh() {
+  const papers = await api("/api/papers");
+  const tbody = document.querySelector("#table tbody");
+  tbody.innerHTML = papers.map(p => `
+    <tr>
+      <td>${p.title || "(untitled)"} <span class="muted">${p.id.slice(0,8)}</span></td>
+      <td><span class="badge">${p.status}</span></td>
+      <td>
+        <a href="presubmission.html?paper_id=${p.id}">Pre-submission</a> ·
+        <a href="review.html?paper_id=${p.id}">Review</a> ·
+        <a href="novelty.html?paper_id=${p.id}">Novelty</a>
+      </td>
+    </tr>`).join("");
+}
+
+document.getElementById("addMarkdown").onclick = async () => {
+  const markdown = document.getElementById("markdown").value;
+  const title = document.getElementById("title").value || null;
+  try {
+    await api("/api/papers/markdown", { method: "POST", body: { markdown, title } });
+    document.getElementById("markdown").value = "";
+    refresh();
+  } catch (e) { document.getElementById("msg").textContent = e.message; }
+};
+
+document.getElementById("addArxiv").onclick = async () => {
+  const arxiv_id = document.getElementById("arxivId").value.trim();
+  document.getElementById("msg").textContent = "Fetching + OCRing — this can take a while...";
+  try {
+    await api("/api/papers/arxiv", { method: "POST", body: { arxiv_id } });
+    document.getElementById("msg").textContent = "";
+    refresh();
+  } catch (e) { document.getElementById("msg").textContent = e.message; }
+};
+
+refresh();
+</script>
+</body>
+</html>
