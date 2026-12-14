@@ -61,9 +61,9 @@ def record_paper(
 
 
 def ingest_arxiv(db: Session, user_id: str, arxiv_id: str) -> Paper:
-    """Fetch metadata + PDF from arXiv and OCR it, via review_pipeline's existing backend —
+    """Fetch metadata + PDF from arXiv and OCR it, via the review pipeline's existing backend —
     this is infra problem #1's upstream half (OCR), not re-derived here."""
-    from review_pipeline.modules.shared import arxiv_client, ocr
+    from saas.review.pipeline.modules.shared import arxiv_client, ocr
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -79,7 +79,7 @@ def ingest_arxiv(db: Session, user_id: str, arxiv_id: str) -> Paper:
 
 
 def ingest_pdf(db: Session, user_id: str, pdf_bytes: bytes, filename: str) -> Paper:
-    from review_pipeline.modules.shared import ocr
+    from saas.review.pipeline.modules.shared import ocr
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)

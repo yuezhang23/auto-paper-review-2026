@@ -1,15 +1,16 @@
 # `saas/` — the multi-user product
 
 **What this is.** A FastAPI backend (plus a dependency-free static frontend) that turns the
-research primitives in `paperlib/`, `review_pipeline/` and `novelty_rag/` into a product four
-people could actually use: a customer-service chatbot, a pre-submission triage gate, full
-peer-review generation, and a premium retrieval-grounded novelty checker. It is new as of this
-build and is not yet exercised end to end against live Postgres/Redis — see Verification below
-for exactly what has and hasn't been run.
+research primitives in `paperlib/` (top-level, shared with `research/`) and `research/
+novelty_rag/` into a product four people could actually use: a customer-service chatbot, a
+pre-submission triage gate, full peer-review generation, and a premium retrieval-grounded
+novelty checker. Its own restored CLI review pipeline is vendored inside it at
+`saas/review/pipeline/`. It is new as of this build and is not yet exercised end to end against
+live Postgres/Redis — see Verification below for exactly what has and hasn't been run.
 
-**What this is not.** It is not `dashboard/` (a read-only, single-user, no-DB viewer over
-`experiments/results/`) and it does not replace `review_pipeline/`'s CLI batch tool — it wraps
-pieces of it. It does not touch `novelty_rag/bench/`, the frozen evaluator; the novelty
+**What this is not.** It is not `research/dashboard/` (a read-only, single-user, no-DB viewer
+over `research/experiments/results/`) and it does not replace `saas/review/pipeline/`'s CLI batch tool —
+it wraps pieces of it. It does not touch `novelty_rag/bench/`, the frozen evaluator; the novelty
 checker calls only `novelty_rag/system/`.
 
 ## Architecture
@@ -37,7 +38,9 @@ toolrag/            the chatbot's tool registry + top-K embedding retrieval
 chat/               the customer-service agent (Claude Agent SDK) + its persistence
 presubmission/      the five-check triage gate (synchronous, no job queue — meant to answer
                     in well under a minute)
-review/             full review generation (arq job; long-paper compaction; watchdog timeouts)
+review/             full review generation (arq job; long-paper compaction; watchdog timeouts).
+                    review/pipeline/ is the vendored CLI batch tool (restored from origin/main)
+                    that service.py/tasks.py wrap — see its own section below
 novelty/            the premium novelty checker (arq job; wraps novelty_rag/system/)
 usage_ui/           token-usage aggregation, model-switch endpoint, job-progress SSE
 app.py              mounts every router + the static frontend
@@ -88,7 +91,7 @@ they were pulled apart:
    `paperlib.scoring.ledger` evidence ledger, instead of raw markdown. Same map-reduce the
    7-dimension scorer already pays for.
 2. **<5 minute reviews.** No related-work search in the fast path (the single biggest latency
-   risk — a deliberate scope cut from `review_pipeline`'s CLI shape, see `review/service.py`'s
+   risk — a deliberate scope cut from `review/pipeline`'s CLI shape, see `review/service.py`'s
    docstring), plus per-stage watchdog timeouts in `review/tasks.py`.
 3. **Latency control under traffic spikes.** Every paper-processing request is an arq job, not
    inline in the request (`jobs.py`); `check_backpressure` returns `429` past
@@ -108,9 +111,16 @@ they were pulled apart:
 
 ## Setup
 
+All commands run from the repo root. `paperlib/`, `saas/` and `saas/review/pipeline/` (via its
+fully qualified `saas.review.pipeline.*` imports) all resolve with nothing beyond the repo root
+on `sys.path`. The one exception is the novelty checker (`saas/novelty/`), which imports
+`novelty_rag` (unqualified, under `research/`) lazily inside its functions — set
+`PYTHONPATH=research` before starting `app`/`worker` if you exercise that feature outside
+Docker (the image's `Dockerfile` already sets it).
+
 ```bash
 pip install -r paperlib/requirements.txt
-pip install -r review_pipeline/requirements.txt
+pip install -r saas/review/pipeline/requirements.txt
 pip install -r saas/requirements.txt
 docker compose up -d postgres redis
 python -m alembic -c saas/alembic.ini upgrade head
@@ -126,10 +136,10 @@ without it).
 
 For the Stripe webhook locally: `stripe listen --forward-to localhost:8000/api/billing/webhook`.
 
-**Known gap:** arXiv/PDF ingestion (`papers.py:ingest_arxiv/ingest_pdf`) calls
-`review_pipeline`'s DeepSeek-OCR backend, which needs vLLM + a GPU that `docker-compose.yml`
-does not provision. For local dev without a GPU, use `POST /api/papers/markdown` (the
-`papers.html` page's "Add from markdown" form) instead.
+**Known gap:** arXiv/PDF ingestion (`papers.py:ingest_arxiv/ingest_pdf`) calls the review
+pipeline's DeepSeek-OCR backend (`saas/review/pipeline/modules/shared/ocr.py`), which needs
+vLLM + a GPU that `docker-compose.yml` does not provision. For local dev without a GPU, use
+`POST /api/papers/markdown` (the `papers.html` page's "Add from markdown" form) instead.
 
 ## Verification done so far
 
@@ -166,6 +176,6 @@ run; the 402 paywall path alone has been verified).
 ## What's deliberately out of scope here
 
 A real deployment target (this is a `docker-compose` dev stack, same "runs on a laptop" posture
-as `dashboard/`), OAuth, and a second agent/observability framework (LangGraph/LangSmith) —
+as `research/dashboard/`), OAuth, and a second agent/observability framework (LangGraph/LangSmith) —
 all decided with the user before this was built. See the approved plan at
 `~/.claude/plans/pasted-content-id-36ae-provided-exisitn-agile-heron.md` for the full rationale.

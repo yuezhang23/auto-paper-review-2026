@@ -84,7 +84,7 @@ class LiteLLMChatClient:
     group instead of a single vendor's raw endpoint. Assigning an instance of this to an
     ``LLMVendor``'s private ``_client`` field (see ``saas/vendor.py``) makes every existing
     call site's auto-fallback-free single-vendor call into a multi-vendor one, with zero
-    changes to paperlib, review_pipeline or novelty_rag.
+    changes to paperlib, saas.review.pipeline or novelty_rag.
     """
     model_name: str
     chat: _Chat = field(init=False)

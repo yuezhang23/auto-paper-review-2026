@@ -26,6 +26,7 @@ parent via a dotted-number guard + an enumerator/keyword check, so the granulari
 canonical rows in ``selection_strategy.md`` — a typical paper yields ~10-20 sections, not one
 per heading.
 """
+
 from __future__ import annotations
 
 import re

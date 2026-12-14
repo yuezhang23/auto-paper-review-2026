@@ -85,8 +85,10 @@ PROMPT_VERSION = "agents.v2"
 # plane plus the runner. Nothing below decides how a dimension is scored; that is a
 # markdown edit. See `.claude/scoring-agents/README.md` for the frontmatter schema.
 
-#: Repo root — ``modules/understanding/agent_scorer.py`` → four parents up. The control plane is
-#: at ``<repo>/.claude/``, alongside the skills the Agent SDK discovers via
+#: True repo root — ``paperlib/scoring/agent_scorer.py`` → two parents up. ``paperlib/`` is a
+#: top-level package, sibling to ``research/`` and ``saas/`` (both reference it), so this lands
+#: directly on the repo root without crossing into either half. The control plane is at
+#: ``<repo>/.claude/``, alongside the skills the Agent SDK discovers via
 #: ``setting_sources=["project"]``.
 REPO_ROOT = Path(__file__).resolve().parents[2]
 

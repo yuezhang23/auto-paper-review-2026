@@ -1,4 +1,4 @@
-"""Full paper review — wraps ``review_pipeline``'s Stage 9a (``generate_review``) rather than
+"""Full paper review — wraps the review pipeline's Stage 9a (``generate_review``) rather than
 the whole ``ReviewPipeline`` orchestrator, because the SaaS fast path needs a different shape
 than the CLI batch tool: no related-work search (the single biggest latency risk — see
 ``saas/settings.py``'s stage timeouts), a long-paper compaction step the CLI pipeline doesn't
@@ -24,7 +24,7 @@ from paperlib.clients import LLMVendor
 from paperlib.scoring import context as ctx_mod
 from paperlib.scoring import ledger as ledger_mod
 from paperlib.sections import extract_sections
-from review_pipeline.modules.understanding.understanding import format_review_markdown, generate_review
+from saas.review.pipeline.modules.understanding.understanding import format_review_markdown, generate_review
 
 from saas import usage
 

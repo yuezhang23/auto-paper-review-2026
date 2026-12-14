@@ -94,10 +94,12 @@ def loads_tool_arguments(arguments: str) -> dict:
 
 #: Every root a a related-work run may have mirrored ``summaries.json`` to.
 #: The pipeline that wrote the first is gone; ``experiments.common.cache.ArmStageCache``
-#: writes the second. Both are read-only history now.
+#: writes the second. Both are read-only history now. ``paperlib/`` is a top-level package
+#: (sibling to ``research/``, which holds both), so these reach into ``research/`` explicitly
+#: rather than via a parent of ``__file__``.
 _STEP_OUTPUT_ROOTS = (
-    Path(__file__).resolve().parents[1] / "step_outputs",
-    Path(__file__).resolve().parents[1] / "experiments" / "step_outputs",
+    Path(__file__).resolve().parents[1] / "research" / "step_outputs",
+    Path(__file__).resolve().parents[1] / "research" / "experiments" / "step_outputs",
 )
 
 

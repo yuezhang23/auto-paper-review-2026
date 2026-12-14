@@ -19,6 +19,7 @@ This module was extracted from ``eval/retrieval_overlap.py`` so the pipeline can
 direction matters: ``eval`` importing ``modules`` is fine, the reverse is not, so the code had
 to move rather than be imported in place. The eval's output shape is unchanged.
 """
+
 from __future__ import annotations
 
 import re

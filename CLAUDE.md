@@ -7,13 +7,14 @@ authoritative and this file only says enough to route you there:
 
 | subsystem | authoritative doc |
 | --- | --- |
-| the novelty benchmark | `novelty_rag/README.md` |
-| experiment packages, arms, and the conventions they hold to | `experiments/README.md`, `experiments/TRIALS.md` |
+| the research half as a whole (novelty benchmark, experiments, dashboard) | `research/README.md` |
+| the novelty benchmark | `research/novelty_rag/README.md` |
+| experiment packages, arms, and the conventions they hold to | `research/experiments/README.md`, `research/experiments/TRIALS.md` |
 | the `agents` scoring control plane (schema, context recipes, tool policy, hooks) | `.claude/scoring-agents/README.md` |
 | what a dimension's reviewer is told to look for | `.claude/skills/score-<dim>/SKILL.md` |
 | shared scoring conduct + evidence rules | `.claude/skills/paper-quality-rubric/SKILL.md` |
-| why `grounded` is the default scoring backend | `docs/scoring-redesign.md` |
-| the browser view | `dashboard/README.md` |
+| why `grounded` is the default scoring backend | `research/docs/scoring-redesign.md` |
+| the browser view | `research/dashboard/README.md` |
 | the multi-user product (accounts, billing, chatbot, review/novelty-check jobs) | `saas/README.md` |
 
 ## What this repo is
@@ -21,31 +22,46 @@ authoritative and this file only says enough to route you there:
 Research code for one question: **when a machine judges a paper, can you tell whether the
 judgement is grounded?**
 
-Two benchmarks answer versions of it, over a shared library of primitives:
+Two benchmarks answer versions of it, over a shared library of primitives. The repo splits into
+three top-level pieces:
 
 ```
-novelty_rag/     does retrieval find the work a reviewer said anticipated this paper?
-experiments/     do techniques from prior work let us check a dimension score?
-paperlib/        what both need: paper text, matching, metadata, clients, the scorer
-dashboard/       a read-mostly browser view over experiments/results/
-review_pipeline/ the CLI batch tool: markdown/PDF in, ICLR-style review or dimension scores out
+paperlib/        what everything needs: paper text, matching, metadata, clients, the scorer
+research/        the two benchmarks — see research/README.md
+  novelty_rag/     does retrieval find the work a reviewer said anticipated this paper?
+  experiments/     do techniques from prior work let us check a dimension score?
+  dashboard/       a read-mostly browser view over experiments/results/
+  docs/            design proposals: scoring-redesign.md, llm-routing.md
+  prior_work/      the papers experiments/ borrows from (PDFs git-ignored, index tracked)
+  data/            the corpus (git-ignored): metadata_300.json, samples/, human_ds.json
 saas/            the multi-user product built on top of the above — see saas/README.md
-data/            the corpus (git-ignored): metadata_300.json, samples/, human_ds.json
-docs/            design proposals: scoring-redesign.md, llm-routing.md
-prior_work/      the papers experiments/ borrows from (PDFs git-ignored, index tracked)
+  review/pipeline/ the restored CLI batch tool, vendored here: markdown/PDF in, ICLR-style
+                    review or dimension scores out — see below
+.claude/         the scoring control plane both backends read
 ```
 
-**The review-generating pipeline was removed, then restored as `review_pipeline/`.** The two
-benchmarks (`novelty_rag/`, `experiments/`) never used it and still don't — they're built on
-`paperlib/`, the newer, better-grounded primitives that were extracted from the pipeline when
+**`paperlib/` sits at the true top level, not inside `research/`,** because `saas/` depends on
+it too (6 call sites) — nesting it under `research/` would have made a product dependency reach
+across a directory boundary meant to separate the two halves. `research/`'s three packages
+(`novelty_rag`, `experiments`, `dashboard`) stay nested there because nothing outside `research/`
+imports them.
+
+**The review-generating pipeline was removed, then restored, then merged into `saas/review/`.**
+The two benchmarks (`novelty_rag/`, `experiments/`) never used it and still don't — they're built
+on `paperlib/`, the newer, better-grounded primitives that were extracted from the pipeline when
 it was removed (quote-verified evidence ledger, Claude-Agent-SDK dimension scorers). What came
 back is the CLI batch tool itself — markdown or PDF in, ICLR-style prose review or dimension
-scores out, with its own `infra/`, `modules/` and `eval/` — pulled from `origin/main` verbatim
-at the user's request so `saas/` has something to wrap for review generation and OCR. It
-duplicates some paperlib logic under older names (`review_pipeline/modules/shared/textmatch.py`
-vs. `paperlib/textmatch.py`, `modules/sections/sections.py` vs. `paperlib/sections.py`) — the
-duplication is deliberate, not an oversight: it is a separate, frozen-at-restore copy, and nothing
-in `novelty_rag/` or `experiments/` depends on it.
+scores out, with its own `infra/`, `modules/` and `eval/` — pulled from `origin/main` verbatim at
+the user's request so `saas/` has something to wrap for review generation and OCR, and it now
+lives at `saas/review/pipeline/`, alongside `saas/review/`'s own `service.py`/`tasks.py`/
+`router.py` that wrap it for the product's fast path — one `review/` directory instead of two
+places named for the same thing. Its internal imports are fully qualified
+(`saas.review.pipeline.modules.X`), so it needs nothing beyond the repo root on `sys.path` the
+way the rest of `saas/` already does. It duplicates some paperlib logic under older names
+(`saas/review/pipeline/modules/shared/textmatch.py` vs. `paperlib/textmatch.py`,
+`modules/sections/sections.py` vs. `paperlib/sections.py`) — the duplication is deliberate, not
+an oversight: it is a separate, frozen-at-restore copy, and nothing in `novelty_rag/` or
+`experiments/` depends on it.
 
 Three consequences worth knowing before you trust an artifact from the two benchmarks:
 
@@ -54,12 +70,14 @@ Three consequences worth knowing before you trust an artifact from the two bench
   section splitter*. Old **data keys** were deliberately not renamed (`dimension_scores`,
   `paper_structure`, `ranked_papers`), because renaming them would orphan every cached artifact
   on disk.
-- **Some caches can be read but no longer written.** `experiments/step_outputs/` and repo-root
-  `step_outputs/` hold `ranked_papers`, `summaries` and `paper_md` from pipeline runs.
+- **Some caches can be read but no longer written.** `research/experiments/step_outputs/` and
+  `research/step_outputs/` hold `ranked_papers`, `summaries` and `paper_md` from pipeline runs.
   `p01_e2_novelty_gate` reads the first as an optional enrichment (it builds its own pool from
   the paper's bibliography either way), and `paperlib.utils.load_cached_summaries` reads the
   second. Neither can be regenerated. Treat them as frozen history: **if a paper is not in
   them, the code must degrade rather than fail**, which is how both callers already behave.
+  (`paperlib/` sits outside `research/`, so `utils.py` reaches into `research/step_outputs` and
+  `research/experiments/step_outputs` explicitly rather than via a parent of its own path.)
 - **`experiments/registry.py` records the removal.** The retired slots stay declared with
   `Status.RETIRED` and a reason. Do not "tidy" them away — the file exists to distinguish "we
   looked and there was nothing there" from "we built it and dropped it".
@@ -73,15 +91,24 @@ cache dir, worker counts, retrieval caps — is read from the same file; see `co
 
 ```bash
 pip install -r paperlib/requirements.txt
-pip install -r experiments/requirements.txt
-pip install -r dashboard/requirements.txt
-pip install -r review_pipeline/requirements.txt   # only if running the restored CLI pipeline or saas/
-pip install -r saas/requirements.txt              # only for the saas/ product layer
+pip install -r research/experiments/requirements.txt
+pip install -r research/dashboard/requirements.txt
+pip install -r saas/review/pipeline/requirements.txt   # only if running the restored CLI pipeline or saas/
+pip install -r saas/requirements.txt                   # only for the saas/ product layer
 ```
 
-The corpus in `data/` is git-ignored real reviewer data. Tests that need it skip when absent —
-`experiments/tests/test_corpus.py` asserts a 22-paper sample set, so it fails rather than skips
-on a *partial* local corpus.
+`paperlib/` is a top-level package that both `research/` and `saas/` import unqualified
+(`paperlib.X`) — no extra `PYTHONPATH` entry needed for it, since the repo root is already on
+`sys.path` for any invocation run from there. `research/`'s own packages (`novelty_rag.X`,
+`experiments.X`, `dashboard.X`) are imported unqualified too, so anything that isn't `pytest`
+(which reads `pythonpath = ["research"]` from `pyproject.toml` automatically) needs
+`export PYTHONPATH=research` before running a bare `python -m ...` command. `saas/`'s vendored
+review pipeline is imported fully qualified (`saas.review.pipeline.X`), so it needs nothing
+beyond the repo root itself being on the path.
+
+The corpus in `research/data/` is git-ignored real reviewer data. Tests that need it skip when
+absent — `research/experiments/tests/test_corpus.py` asserts a 22-paper sample set, so it fails
+rather than skips on a *partial* local corpus.
 
 ### Markdown input format (images)
 
@@ -238,7 +265,8 @@ Four invariants worth knowing before editing:
 - **Standalone except for `paperlib`.** No `experiments.*` import anywhere, **tests included** —
   AST-enforced in both directions, so the two trees can move apart. The vendored p01_e2 contract
   is diffed against its source by naming it as a string and `importorskip`-ing it: an optional
-  neighbour, not a dependency. It keeps its own `novelty_rag/TRIALS.md` for the same reason.
+  neighbour, not a dependency. It keeps its own `research/novelty_rag/TRIALS.md` for the same
+  reason.
 - **The gold set never reaches the system.** It reads only `goldset/public.json`, and every
   prompt is scanned for gold needles; a hit **quarantines the paper** rather than flagging it.
 - **The headline is `recall_absent_at_20`** — a macro mean over papers, restricted to gold works
@@ -267,7 +295,7 @@ originality score) and `p04_e1_dim_agent_ablation` (the scoring-configuration sw
 are what `registry.scoring_arms()` returns). `common/` holds the corpus join, the run envelope,
 the per-arm cache and the statistics; `registry.py` is the matrix as code.
 
-Read `experiments/README.md` for the conventions that are load-bearing — paired comparisons,
+Read `research/experiments/README.md` for the conventions that are load-bearing — paired comparisons,
 bootstrapping over papers rather than items, no bare point estimates, caches keyed by paper and
 run directories disposable, and **trial first, then the corpus**.
 
@@ -299,8 +327,9 @@ half-finished edit, or a run you are about to redo.
   in the next commits an empty index and can discard unstaged work.
 - **Leave the tree green.** Run the affected tests first; if they fail, fix them or say so in the
   commit body.
-- **Never commit secrets or data.** `.env`, `data/`, `out/`, `step_outputs/`,
-  `novelty_rag/{cache,runs}/` are git-ignored — check `git status` before `-A`.
+- **Never commit secrets or data.** `.env`, `research/data/`, `research/out/`,
+  `research/step_outputs/`, `research/novelty_rag/{cache,runs}/` are git-ignored — check
+  `git status` before `-A`.
 - **Say what changed and why**, not what files moved. End with the `Co-Authored-By:` trailer.
 
 Anything hard to reverse — force-push, rebasing shared history, a tag, a release, opening a PR —
@@ -320,4 +349,7 @@ is still a stop-and-ask.
 - DeepSeek is the workhorse (cheap, function-calling) for every LLM call except the scoring
   agents, which run on the Claude Agent SDK. Model names come from `config`.
 - Imports are absolute (`paperlib.<module>`, `experiments.<pkg>.<module>`). Resource files live
-  next to their consumer so `Path(__file__).parent` lookups resolve without path juggling.
+  next to their consumer so `Path(__file__).parent` lookups resolve without path juggling. The one
+  exception is `saas/review/pipeline/`, which imports itself fully qualified
+  (`saas.review.pipeline.<module>`) since it is nested two levels inside `saas/` rather than
+  sitting at the top level.

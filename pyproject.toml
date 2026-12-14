@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+# The repo splits into research/ (novelty_rag, experiments, dashboard — see research/README.md)
+# and saas/ (the product; its own review pipeline is vendored inside it at
+# saas/review/pipeline/, imported fully qualified as `saas.review.pipeline.X`). `paperlib/` is
+# a third, top-level package that both sides import unqualified (`paperlib.X`) — it needs no
+# entry here since the repo root (where this file lives) is already on sys.path. research/'s
+# packages are imported unqualified too (`novelty_rag.X`, `experiments.X`), so research/ alone
+# needs adding. Running a plain `python -m ...` script (not through pytest) needs the same
+# entry on `PYTHONPATH` — see CLAUDE.md's Setup section.
+pythonpath = ["research"]
