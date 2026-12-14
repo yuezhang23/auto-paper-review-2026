@@ -78,7 +78,7 @@ TOOLRAG_TOP_K: int = _int("SAAS_TOOLRAG_TOP_K", 6)
 
 # ── model switching (per-user LLM preference) ────────────────────────────────────
 #: Vendors a user may switch their review/chat generation to — the same preset keys
-#: `saas.review.pipeline.infra.clients` / `paperlib.clients` already resolve, plus "auto": routes
+#: `paperlib.clients` (shared by `saas.review.pipeline`) already resolve, plus "auto": routes
 #: plain completion calls (presubmission/review/novelty, not the chat agent itself — see
 #: saas/llm/gateway.py's docstring) through saas.llm's LiteLLM Router, which fails over across
 #: every vendor with a configured key instead of pinning one.

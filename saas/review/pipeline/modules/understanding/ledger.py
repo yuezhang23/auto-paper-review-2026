@@ -5,7 +5,7 @@ each return prose. Nothing about that was checkable: a rationale citing "Section
 verified, and every consumer downstream discards the prose anyway.
 
 Here one pass produces *records*, each pinning a reviewable fact to a verbatim span. The span
-is then located in the paper by :mod:`saas.review.pipeline.modules.shared.textmatch` — the same
+is then located in the paper by :mod:`paperlib.textmatch` — the same
 matcher the novelty gate already trusts for claim quotes — so a hallucinated quote is caught
 before any judgment reads it. Pass B cites record ids, which makes a score traceable to
 characters in the paper.
@@ -29,14 +29,14 @@ import logging
 import re
 from typing import Any, TypedDict
 
-from saas.review.pipeline.infra.tools import DIMENSIONS, EVIDENCE_LEDGER_TOOL
-from saas.review.pipeline.modules.shared import textmatch
-from saas.review.pipeline.modules.shared.utils import call_tool_json
-from saas.review.pipeline.modules.understanding.rubric import (
+from paperlib import textmatch
+from paperlib.scoring.rubric import (
     SHARDS,
     STUB_ROLES,
     section_role,
 )
+from saas.review.pipeline.infra.tools import DIMENSIONS, EVIDENCE_LEDGER_TOOL
+from saas.review.pipeline.modules.shared.utils import call_tool_json
 
 logger = logging.getLogger(__name__)
 

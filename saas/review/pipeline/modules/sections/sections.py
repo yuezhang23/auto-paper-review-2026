@@ -5,8 +5,8 @@ Turns the paper markdown (``paper_md`` from Module 1) into a JSON representation
 **major sections**, so the structure is available early on the pipeline blackboard and as a
 cached artifact (stage ``paper_structure``) for any downstream module to consume.
 
-The heavy lifting is the deterministic splitter that lives alongside this module in
-``paper_prep.py`` (``_split_major_sections``): it extracts major sections by the markdown header
+The heavy lifting is the deterministic splitter in ``paperlib.paper_prep``
+(``_split_major_sections``, shared with the research benchmarks): it extracts major sections by the markdown header
 identifier (``##`` by the DeepSeek-OCR convention), with paper-oriented titles cleaned from the
 headers and the paper-specific handling of appendix letters, dotted subsections, ``#``-title
 front matter and heading-less papers. Each section also carries a ``subheadings`` list — its
@@ -23,8 +23,8 @@ from __future__ import annotations
 
 import re
 
+from paperlib.paper_prep import _split_major_sections
 from saas.review.pipeline.modules.base import PipelineContext, PipelineModule
-from saas.review.pipeline.modules.sections.paper_prep import _split_major_sections
 
 
 def extract_sections(paper_md: str) -> dict:

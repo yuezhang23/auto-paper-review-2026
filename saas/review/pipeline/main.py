@@ -313,8 +313,8 @@ def run_pipeline(
     """Execute all pipeline stages with per-stage caching. Returns output file path."""
     sys.path.insert(0, str(Path(__file__).parent.parent))
 
+    from paperlib.clients import PipelineClients
     from saas.review.pipeline.infra import config
-    from saas.review.pipeline.infra.clients import PipelineClients
     from saas.review.pipeline.modules import PipelineContext, ReviewPipeline
 
     config.apply_llm_overrides(

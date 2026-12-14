@@ -12,7 +12,7 @@ import json
 import re
 from typing import Any
 
-from saas.review.pipeline.infra.clients import LLMVendor, get_tool_call
+from paperlib.clients import LLMVendor, get_tool_call
 
 
 def call_tool_json(

@@ -24,14 +24,14 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from saas.review.pipeline.infra import config
-from saas.review.pipeline.infra.clients import (
+from paperlib.clients import (
     build_anthropic_client,
     build_llm_client,
     get_tool_call,
     llm_chat,
     setup_analysis_client,
 )
+from saas.review.pipeline.infra import config
 from saas.review.pipeline.modules.understanding.scorer import DIMENSION_LABELS, DimensionScores
 from saas.review.pipeline.infra.tools import DIMENSIONS, SCORE_TOOL as _SCORE_TOOL
 

@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from saas.review.pipeline.infra import clients
+from paperlib import clients
 from saas.review.pipeline.infra.tools import DIMENSIONS
 from saas.review.pipeline.modules.sections.sections import extract_sections
 from saas.review.pipeline.modules.understanding import scorer_grounded

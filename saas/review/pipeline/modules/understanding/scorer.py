@@ -103,10 +103,10 @@ class DimensionScores(TypedDict):
 
 # ─── Tunables ──────────────────────────────────────────────────────────────────
 # Vendor that powers the agents. The orchestration stays on the Claude Agent SDK; only
-# the model behind it changes. DeepSeek is the default (routed through clients.py to its
+# the model behind it changes. DeepSeek is the default (routed through paperlib.clients to its
 # Anthropic-compatible endpoint); "anthropic" runs Claude natively. SCORE_DIMENSION_MODEL
 # optionally overrides the resolved model name.
-from saas.review.pipeline.infra.clients import agent_sdk_target  # noqa: E402
+from paperlib.clients import agent_sdk_target  # noqa: E402
 
 _AGENT_VENDOR = os.getenv("SCORE_AGENT_VENDOR", "deepseek")
 _DIM_MODEL, _AGENT_ENV = agent_sdk_target(_AGENT_VENDOR)
@@ -527,7 +527,7 @@ def score_paper(
 if __name__ == "__main__":  # pragma: no cover — manual smoke test
     logging.basicConfig(level=logging.INFO)
     from saas.review.pipeline.modules.sections.sections import extract_sections
-    from saas.review.pipeline.infra.clients import LLMVendor
+    from paperlib.clients import LLMVendor
 
     path = sys.argv[1] if len(sys.argv) > 1 else "./data/mds_a/4.md"
     md = Path(path).read_text(encoding="utf-8")

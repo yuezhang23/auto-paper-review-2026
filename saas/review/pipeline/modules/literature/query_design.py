@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from saas.review.pipeline.infra.clients import LLMVendor
+from paperlib.clients import LLMVendor
 from saas.review.pipeline.infra.tools import PAPER_PROFILE_TOOL, PROFILE_QUERY_TOOL
 from saas.review.pipeline.modules.shared.utils import call_tool_json
 

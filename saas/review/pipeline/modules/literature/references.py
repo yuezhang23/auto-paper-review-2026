@@ -22,8 +22,8 @@ from __future__ import annotations
 import re
 import logging
 
-from saas.review.pipeline.modules.shared import arxiv_client
-from saas.review.pipeline.modules.shared.arxiv_client import PaperMetadata
+from paperlib import arxiv_client
+from paperlib.arxiv_client import PaperMetadata
 from saas.review.pipeline.modules.literature.query_design import _normalize_title
 
 logger = logging.getLogger(__name__)

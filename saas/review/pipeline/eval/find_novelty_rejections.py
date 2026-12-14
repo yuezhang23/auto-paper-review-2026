@@ -31,7 +31,7 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from saas.review.pipeline.infra.clients import get_tool_call, llm_chat, setup_analysis_client
+from paperlib.clients import get_tool_call, llm_chat, setup_analysis_client
 from saas.review.pipeline.eval.review_scoring import _format_reviews
 
 logger = logging.getLogger(__name__)

@@ -223,9 +223,9 @@ def run_modules_1_3(stem: str, md_path: Path, force_rerun: bool = False) -> dict
     ``paper_md``, ``paper_structure`` and ``ranked_papers``. Makes API calls
     (query generation, Tavily search, relevance ranking).
     """
+    from paperlib.clients import PipelineClients
     from saas.review.pipeline.infra import config
     from saas.review.pipeline.infra.cache import StageCache
-    from saas.review.pipeline.infra.clients import PipelineClients
     from saas.review.pipeline.modules import PipelineContext
     from saas.review.pipeline.modules.markdown import MarkdownModule
     from saas.review.pipeline.modules.sections import SectionParseModule

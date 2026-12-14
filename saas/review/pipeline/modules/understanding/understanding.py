@@ -34,12 +34,12 @@ import requests
 
 from saas.review.pipeline.modules.understanding import section_prep, scorer
 from saas.review.pipeline.modules.sections.sections import extract_sections
-from saas.review.pipeline.modules.shared.arxiv_client import PaperMetadata, download
+from paperlib.arxiv_client import PaperMetadata, download
 from saas.review.pipeline.modules.shared.relevance import RelevanceScore
 from saas.review.pipeline.modules.shared.ocr import convert_pdf_to_markdown
 from saas.review.pipeline.modules.shared.utils import call_tool_json, build_related_work_context
+from paperlib.clients import LLMVendor
 from saas.review.pipeline.infra import config
-from saas.review.pipeline.infra.clients import LLMVendor
 from saas.review.pipeline.infra.tools import PLAN_TOOL as _PLAN_TOOL, REVIEW_TOOL as _REVIEW_TOOL
 from saas.review.pipeline.modules.base import PipelineContext, PipelineModule
 

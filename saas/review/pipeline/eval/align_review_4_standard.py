@@ -28,9 +28,9 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from paperlib.clients import build_llm_client
 from saas.review.pipeline.infra import config
 from saas.review.pipeline.eval.review_scoring import align_reviews_to_dimensions
-from saas.review.pipeline.infra.clients import build_llm_client
 
 logger = logging.getLogger(__name__)
 

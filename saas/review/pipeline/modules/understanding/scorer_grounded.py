@@ -34,7 +34,7 @@ from saas.review.pipeline.infra.tools import (
 )
 from saas.review.pipeline.modules.shared.utils import build_related_work_context, call_tool_json
 from saas.review.pipeline.modules.understanding import ledger as ledger_mod
-from saas.review.pipeline.modules.understanding.rubric import (
+from paperlib.scoring.rubric import (
     DIMENSION_ANCHORS,
     STUB_ROLES,
     section_role,

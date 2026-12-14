@@ -38,7 +38,7 @@ class MarkdownModule(PipelineModule):
         # with a provided --markdown still attaches metadata without a download.
         meta = None
         if ctx.arxiv_id:
-            from saas.review.pipeline.modules.shared import arxiv_client
+            from paperlib import arxiv_client
 
             self._banner(f"fetching arXiv metadata: {ctx.arxiv_id}")
             meta_map = self.stage(
@@ -64,7 +64,7 @@ class MarkdownModule(PipelineModule):
             paper_md = cache.load("ocr")
         else:
             if ctx.arxiv_id and (ctx.pdf_path is None or not Path(ctx.pdf_path).exists()):
-                from saas.review.pipeline.modules.shared import arxiv_client
+                from paperlib import arxiv_client
 
                 self._banner(f"downloading PDF from arXiv: {ctx.arxiv_id}")
                 pdf_url = meta.get("pdf_url") if meta else None

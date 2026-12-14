@@ -57,11 +57,20 @@ lives at `saas/review/pipeline/`, alongside `saas/review/`'s own `service.py`/`t
 `router.py` that wrap it for the product's fast path — one `review/` directory instead of two
 places named for the same thing. Its internal imports are fully qualified
 (`saas.review.pipeline.modules.X`), so it needs nothing beyond the repo root on `sys.path` the
-way the rest of `saas/` already does. It duplicates some paperlib logic under older names
-(`saas/review/pipeline/modules/shared/textmatch.py` vs. `paperlib/textmatch.py`,
-`modules/sections/sections.py` vs. `paperlib/sections.py`) — the duplication is deliberate, not
-an oversight: it is a separate, frozen-at-restore copy, and nothing in `novelty_rag/` or
-`experiments/` depends on it.
+way the rest of `saas/` already does.
+
+**Most of what it duplicated from `paperlib/` was byte-identical or comment-only drift, not a
+real second implementation** — `textmatch.py`, `arxiv_client.py`, `clients.py`, `scoring/
+rubric.py` and `paper_prep.py` had diverged only in import paths and retired "Stage 9b"/"Module
+2" wording, so the pipeline's own copies were deleted and every caller (inside the pipeline and
+in `saas/papers.py`) now imports these directly from `paperlib`. What's left genuinely
+**diverged** and stays a separate, frozen-at-restore copy on purpose — `paperlib/cache.py` grew
+variant-suffix caching and stage aliasing the pipeline never needed, `paperlib/config.py` tunes
+different retrieval-pool sizes and adds MinerU settings the pipeline doesn't use (it has its own
+DeepSeek-OCR backend), and `scoring/ledger.py`, `scoring/scorer.py` and `tools.py` evolved real
+new scoring logic — swapping those would change what the restored CLI pipeline actually outputs,
+not just where its code lives. Nothing in `novelty_rag/` or `experiments/` depends on any of it
+either way.
 
 Three consequences worth knowing before you trust an artifact from the two benchmarks:
 

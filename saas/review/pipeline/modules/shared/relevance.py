@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from typing import TypedDict
 
+from paperlib.arxiv_client import PaperMetadata
+from paperlib.clients import LLMVendor
 from saas.review.pipeline.infra import config
-from saas.review.pipeline.modules.shared.arxiv_client import PaperMetadata
-from saas.review.pipeline.infra.clients import LLMVendor
 from saas.review.pipeline.infra.tools import RELEVANCE_TOOL as _RELEVANCE_TOOL
 from saas.review.pipeline.modules.shared.utils import call_tool_json
 

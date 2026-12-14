@@ -84,7 +84,8 @@ from typing import Optional
 
 from tavily import TavilyClient
 
-from saas.review.pipeline.modules.shared import arxiv_client, relevance
+from paperlib import arxiv_client
+from saas.review.pipeline.modules.shared import relevance
 from saas.review.pipeline.modules.literature.query_design import (
     build_paper_profile,
     generate_search_queries,
