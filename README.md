@@ -20,6 +20,67 @@ rather than generation. It was later restored, verbatim, as the CLI batch tool `
 review generation and OCR — `research/experiments/registry.py` still keeps the original retired
 slots declared, with the reason, so the record of what was tried outlives the code that tried it.
 
+## How each `saas/` feature is implemented
+
+One static frontend, four decoupled feature packages, one shared model gateway. A feature's
+`router.py` and `service.py` are the only files other code may import; the chatbot reaches the
+other three features by calling their `service.py` in-process, never back through its own HTTP
+layer. Full detail in [`saas/README.md`](saas/README.md).
+
+```mermaid
+flowchart LR
+    UI["static/app.html + app.js<br/>(chat + report canvas)"]
+
+    subgraph Chat["Chatbot"]
+        direction TB
+        C1["chat/router.py"] --> C2["toolrag/<br/>top-K tool retrieval"]
+        C2 --> C3["chat/agent.py<br/>Claude Agent SDK"]
+    end
+
+    subgraph Pre["Pre-submission triage"]
+        direction TB
+        P1["presubmission/router.py"] --> P2["presubmission/service.py"]
+        P2 --> P3["paperlib.scoring.ledger<br/>evidence ledger, no search, answers in &lt;1min"]
+    end
+
+    subgraph Rev["Full review"]
+        direction TB
+        R1["review/router.py"] --> R2[("jobs.py<br/>arq queue")]
+        R2 --> R3["review/service.py"]
+        R3 -->|"paper over LONG_PAPER_CHARS"| R4["_compact_paper:<br/>paperlib.scoring.context + ledger"]
+        R3 --> R5["review/pipeline/<br/>vendored CLI generate_review"]
+    end
+
+    subgraph Nov["Novelty check (premium)"]
+        direction TB
+        N1["novelty/router.py"] --> N2[("jobs.py<br/>arq queue")]
+        N2 --> N3["novelty/service.py"]
+        N3 --> N4["research/novelty_rag/system/<br/>(never bench/, which stays frozen)"]
+    end
+
+    UI --> C1
+    UI --> P1
+    UI --> R1
+    UI --> N1
+
+    C3 -->|"in-process tool call"| P2
+    C3 -->|"in-process tool call"| R3
+    C3 -->|"in-process tool call"| N3
+
+    P3 & R3 & R5 & N3 --> G["llm/gateway.py<br/>vendor auto-failover + vision switch"]
+    G --> V[("DeepSeek / OpenAI / Anthropic")]
+
+    P2 & R3 & N3 & C3 --> U["usage.py<br/>UsageEvent log"]
+    U --> UD["usage_ui/<br/>/api/usage — per paper, per stage"]
+```
+
+Every feature-processing request shares the same cross-cutting infra rather than each
+reimplementing it: `papers.py` caches ingestion by the paper's **content hash**
+(`paperlib.cache.StageCache`), `cache.py` rate-limits per account and locks per paper to block
+concurrent regeneration, and `jobs.py` returns `429` once `JOB_QUEUE_BACKPRESSURE_DEPTH`
+in-flight jobs are queued. See `saas/README.md`'s "8 infra problems" section for where each one
+lives in code.
+
 ## Setup
 
 Python 3.12. Secrets go in `.env` at the repo root (git-ignored):

@@ -15,7 +15,8 @@ let pendingImage = null; // {dataUrl, name}
 
 async function loadMe() {
   const me = await api("/api/auth/me");
-  document.getElementById("vendorBadge").textContent = `${me.tier} · ${me.preferred_vendor}`;
+  document.getElementById("vendorBadge").textContent =
+    `${me.tier} · gen: ${me.preferred_vendor} · chat: ${me.preferred_chat_vendor}`;
 }
 
 async function loadModels() {
@@ -205,16 +206,24 @@ function handleToolUsed(name, input, data, isError) {
       append("tool-chip", toolChipHtml(name, input, "report ready"), { isHtml: true });
       openOrUpdateTab(`presubmission:${input.paper_id || activePaperId}`, "presubmission", title, { ...data, status: "done" });
       break;
-    case "regenerate_review":
+    case "regenerate_review": {
       append("tool-chip", toolChipHtml(name, input, "queued"), { isHtml: true });
-      openOrUpdateTab(`review:${data.review_id}`, "review", title, { status: "queued" });
+      const tab = openOrUpdateTab(`review:${data.review_id}`, "review", title, {
+        status: "queued", paperId: input.paper_id || activePaperId,
+      });
+      appendChatProgress(tab);
       startReviewPolling(data.review_id, title);
       break;
-    case "run_novelty_check":
+    }
+    case "run_novelty_check": {
       append("tool-chip", toolChipHtml(name, input, "queued"), { isHtml: true });
-      openOrUpdateTab(`novelty:${data.check_id}`, "novelty", title, { status: "queued" });
+      const tab = openOrUpdateTab(`novelty:${data.check_id}`, "novelty", title, {
+        status: "queued", paperId: input.paper_id || activePaperId,
+      });
+      appendChatProgress(tab);
       startNoveltyPolling(data.check_id, title);
       break;
+    }
     case "revise_section":
       append("tool-chip", toolChipHtml(name, input, data.diff_summary || "revised"), { isHtml: true });
       loadPapers(data.new_paper_id);
@@ -231,6 +240,24 @@ function handleToolUsed(name, input, data, isError) {
 
 function findTab(key) { return tabs.find(t => t.key === key); }
 
+// A second "Review"/"Novelty" click for the same paper while one is still in flight used to
+// either queue a pointless duplicate or, once the backend's per-paper lock (saas/cache.py's
+// acquire_paper_lock, keyed by content hash) rejected it with a 409, just print an error with
+// no way to see the run that's actually in progress. Tracking paperId on the tab lets both
+// paths — pre-empting the duplicate call, and recovering from the 409 — pop the existing tab
+// open instead.
+function findRunningTab(kind, paperId) {
+  return tabs.find(t => t.kind === kind && t.data && t.data.paperId === paperId &&
+    (t.data.status === "queued" || t.data.status === "running"));
+}
+
+function focusTab(key) {
+  activeTabKey = key;
+  setCanvasCollapsed(false);
+  renderTabs();
+  renderActiveTab();
+}
+
 function openOrUpdateTab(key, kind, title, data) {
   let tab = findTab(key);
   if (!tab) {
@@ -243,6 +270,7 @@ function openOrUpdateTab(key, kind, title, data) {
   setCanvasCollapsed(false);
   renderTabs();
   renderActiveTab();
+  return tab;
 }
 
 function closeTab(key) {
@@ -250,6 +278,7 @@ function closeTab(key) {
   if (idx === -1) return;
   const tab = tabs[idx];
   if (tab.pollHandle) clearTimeout(tab.pollHandle);
+  if (tab._streamAbort) tab._streamAbort.abort();
   tabs.splice(idx, 1);
   if (activeTabKey === key) activeTabKey = tabs.length ? tabs[tabs.length - 1].key : null;
   if (!tabs.length) setCanvasCollapsed(true);
@@ -295,17 +324,97 @@ function statusPill(status) {
   return `<span class="status-pill ${status}">${status}</span>`;
 }
 
+// ---------------------------------------------------------------- stage progress bar
+//
+// Weights come from a real measured breakdown (research/data/samples/6.md, a 70KB paper):
+// extract_sections ~0s, build_ledger ~87s, generate_review ~92s — build_ledger and
+// generate_review dominate, parsing/rendering are free. A short (uncompacted) paper skips
+// building_ledger entirely and jumps straight from parsing_sections to generating_review,
+// which just makes the bar advance in one bigger step — still correct, not a bug.
+const REVIEW_STAGES = [
+  { key: "queued", pct: 0, label: "Queued" },
+  { key: "started", pct: 4, label: "Starting" },
+  { key: "loading_paper", pct: 8, label: "Loading paper" },
+  { key: "parsing_sections", pct: 14, label: "Parsing sections" },
+  { key: "building_ledger", pct: 60, label: "Building evidence ledger" },
+  { key: "generating_review", pct: 95, label: "Generating review" },
+  { key: "done", pct: 100, label: "Done" },
+];
+const NOVELTY_STAGES = [
+  { key: "queued", pct: 0, label: "Queued" },
+  { key: "started", pct: 10, label: "Retrieving prior work" },
+  { key: "done", pct: 100, label: "Done" },
+];
+
+function stageInfo(stages, stageKey, status) {
+  const idx = stages.findIndex(s => s.key === (stageKey || status || "queued"));
+  return idx === -1 ? stages[0] : stages[idx];
+}
+
+function renderProgressBar(stages, d) {
+  const isError = d.status === "error" || d.status === "timeout";
+  const info = stageInfo(stages, d.stage, d.status);
+  const pct = isError ? Math.max(info.pct, 4) : info.pct;
+  const elapsed = d._startedAt ? Math.round((Date.now() - d._startedAt) / 1000) : null;
+  return `<div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill${isError ? " error" : ""}" style="width:${pct}%"></div></div>
+    <div class="progress-stage-label">
+      <span>${escapeHtml(isError ? "Failed" : info.label)}</span>
+      <span>${elapsed !== null ? `${elapsed}s elapsed` : ""}</span>
+    </div>
+  </div>`;
+}
+
+// ------------------------------------------------------ progress card inline in the chat log
+//
+// The canvas tab already gets live stage updates (streamJobProgress's SSE handler and the 4s
+// REST poll both call renderActiveTab()); this mirrors the same progress bar into a chat
+// bubble so a user who hasn't opened the canvas still watches the job advance, without needing
+// a second polling loop — tab._chatProgressEl is just re-rendered from the same tab.data every
+// place the canvas already gets updated.
+const CHAT_PROGRESS_LABELS = { review: "Generating review", novelty: "Checking novelty" };
+
+function syncChatProgress(tab) {
+  const el = tab && tab._chatProgressEl;
+  if (!el) return;
+  const stages = tab.kind === "novelty" ? NOVELTY_STAGES : REVIEW_STAGES;
+  const d = tab.data || {};
+  const isDone = d.status === "done";
+  const isError = d.status === "error" || d.status === "timeout";
+  const icon = isDone ? "✅" : isError ? "⚠️" : "⏳";
+  const label = CHAT_PROGRESS_LABELS[tab.kind] || "Working";
+  const openLabel = isDone ? "View report →" : isError ? "View details →" : "View progress →";
+  el.innerHTML = `<div class="chat-progress-title">${icon} ${escapeHtml(label)} — ${escapeHtml(tab.title)}</div>
+    ${renderProgressBar(stages, d)}
+    <button class="chat-progress-open" data-tab-key="${escapeHtml(tab.key)}">${openLabel}</button>`;
+}
+
+function appendChatProgress(tab) {
+  const div = append("assistant", "", { isHtml: true });
+  div.classList.add("chat-progress-msg");
+  tab._chatProgressEl = div;
+  syncChatProgress(tab);
+}
+
+document.getElementById("log").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chat-progress-open");
+  if (!btn) return;
+  if (findTab(btn.dataset.tabKey)) focusTab(btn.dataset.tabKey);
+});
+
 function renderReviewReport(tab) {
   const d = tab.data || {};
   const s = d.structured || {};
   if (d.status === "error") {
     return `<div class="report-page"><h1>${escapeHtml(tab.title)}</h1>
       <div class="report-meta">${statusPill("error")}</div>
+      ${renderProgressBar(REVIEW_STAGES, d)}
       <p>Review failed: ${escapeHtml(d.error || "unknown error")}</p></div>`;
   }
   if (d.status !== "done") {
     return `<div class="report-page"><h1>${escapeHtml(tab.title)}</h1>
-      <div class="report-meta">${statusPill(d.status || "queued")}${d.stage ? ` <span class="muted">${escapeHtml(d.stage)}</span>` : ""}</div>
+      <div class="report-meta">${statusPill(d.status || "queued")}</div>
+      ${renderProgressBar(REVIEW_STAGES, d)}
       <p class="muted">Generating the review — this can take up to a few minutes.</p></div>`;
   }
   return `<div class="report-page">
@@ -355,11 +464,13 @@ function renderNoveltyReport(tab) {
   if (d.status === "error") {
     return `<div class="report-page"><h1>${escapeHtml(tab.title)}</h1>
       <div class="report-meta">${statusPill("error")}</div>
+      ${renderProgressBar(NOVELTY_STAGES, d)}
       <p>Novelty check failed: ${escapeHtml(d.error || "unknown error")}</p></div>`;
   }
   if (d.status !== "done") {
     return `<div class="report-page"><h1>${escapeHtml(tab.title)}</h1>
-      <div class="report-meta">${statusPill(d.status || "queued")}${d.stage ? ` <span class="muted">${escapeHtml(d.stage)}</span>` : ""}</div>
+      <div class="report-meta">${statusPill(d.status || "queued")}</div>
+      ${renderProgressBar(NOVELTY_STAGES, d)}
       <p class="muted">Retrieving and adjudicating prior work — this can take a few minutes.</p></div>`;
   }
   const g = d.graph || {};
@@ -401,8 +512,54 @@ function schedule(tab, fn, ms) {
   tab.pollHandle = setTimeout(fn, ms);
 }
 
+// Stage events come over SSE (saas/jobs.py's Redis pub/sub channel, see
+// saas/usage_ui/router.py:job_events), keyed by the review/novelty-check id itself — not the
+// arq job id, despite the route's {job_id} name; tasks.py publishes under that id. Native
+// EventSource can't send an Authorization header, so this reads the stream by hand with
+// fetch()'s ReadableStream, which can. One id's stream is opened at most once per tab
+// (guarded by tab._streamStarted) and aborted when the tab closes.
+async function streamJobProgress(id, tab) {
+  if (tab._streamStarted) return;
+  tab._streamStarted = true;
+  tab._streamAbort = new AbortController();
+  try {
+    const res = await fetch(`/api/jobs/${id}/events`, {
+      headers: { Authorization: `Bearer ${getToken()}` },
+      signal: tab._streamAbort.signal,
+    });
+    if (!res.ok || !res.body) return;
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) !== -1) {
+        const chunk = buf.slice(0, idx);
+        buf = buf.slice(idx + 2);
+        const line = chunk.split("\n").find(l => l.startsWith("data: "));
+        if (!line) continue;
+        let payload;
+        try { payload = JSON.parse(line.slice(6)); } catch { continue; }
+        if (!tab.data._startedAt) tab.data._startedAt = Date.now();
+        tab.data.stage = payload.stage;
+        if (activeTabKey === tab.key) renderActiveTab();
+        syncChatProgress(tab);
+        if (["done", "error", "timeout"].includes(payload.stage)) return;
+      }
+    }
+  } catch {
+    // aborted on tab close, or the connection dropped — the 4s REST poll is still the source
+    // of truth for final status, so a dropped stream just means the bar stops updating early.
+  }
+}
+
 async function startReviewPolling(reviewId, title) {
   const key = `review:${reviewId}`;
+  const tab = findTab(key);
+  if (tab) streamJobProgress(reviewId, tab);
   const tick = async () => {
     const tab = findTab(key);
     if (!tab) return; // tab closed — stop polling
@@ -411,10 +568,12 @@ async function startReviewPolling(reviewId, title) {
       tab.data = { ...tab.data, ...review };
       if (activeTabKey === key) renderActiveTab();
       renderTabs();
+      syncChatProgress(tab);
       if (review.status === "queued" || review.status === "running") schedule(tab, tick, 4000);
     } catch (e) {
       tab.data = { ...tab.data, status: "error", error: e.message };
       if (activeTabKey === key) renderActiveTab();
+      syncChatProgress(tab);
     }
   };
   tick();
@@ -422,6 +581,8 @@ async function startReviewPolling(reviewId, title) {
 
 async function startNoveltyPolling(checkId, title) {
   const key = `novelty:${checkId}`;
+  const tab = findTab(key);
+  if (tab) streamJobProgress(checkId, tab);
   const tick = async () => {
     const tab = findTab(key);
     if (!tab) return;
@@ -430,10 +591,12 @@ async function startNoveltyPolling(checkId, title) {
       tab.data = { ...tab.data, ...check };
       if (activeTabKey === key) renderActiveTab();
       renderTabs();
+      syncChatProgress(tab);
       if (check.status === "queued" || check.status === "running") schedule(tab, tick, 4000);
     } catch (e) {
       tab.data = { ...tab.data, status: "error", error: e.message };
       if (activeTabKey === key) renderActiveTab();
+      syncChatProgress(tab);
     }
   };
   tick();
@@ -456,22 +619,46 @@ document.querySelectorAll(".quick-actions button[data-action]").forEach(btn => {
         appendSystemNote("Pre-submission report ready.");
       } catch (e) { appendSystemNote(`Pre-submission check failed: ${e.message}`); }
     } else if (action === "review") {
+      const existing = findRunningTab("review", activePaperId);
+      if (existing) {
+        appendSystemNote(`A review is already running for "${title}" — opening it.`);
+        focusTab(existing.key);
+        return;
+      }
       const template = document.getElementById("reviewTemplate").value || "iclr";
       appendSystemNote(`Queuing a ${template} review for "${title}"...`);
       try {
         const review = await api("/api/review/generate", { method: "POST", body: { paper_id: activePaperId, template } });
-        openOrUpdateTab(`review:${review.id}`, "review", title, { status: review.status, template });
+        const tab = openOrUpdateTab(`review:${review.id}`, "review", title, { status: review.status, template, paperId: activePaperId });
+        appendChatProgress(tab);
         startReviewPolling(review.id, title);
-      } catch (e) { appendSystemNote(`Could not queue review: ${e.message}`); }
+      } catch (e) {
+        if (e.status === 409) {
+          const again = findRunningTab("review", activePaperId);
+          if (again) { appendSystemNote(`A review is already running for "${title}" — opening it.`); focusTab(again.key); return; }
+        }
+        appendSystemNote(`Could not queue review: ${e.message}`);
+      }
     } else if (action === "novelty") {
+      const existing = findRunningTab("novelty", activePaperId);
+      if (existing) {
+        appendSystemNote(`A novelty check is already running for "${title}" — opening it.`);
+        focusTab(existing.key);
+        return;
+      }
       appendSystemNote(`Queuing a novelty check for "${title}"...`);
       try {
         const check = await api("/api/novelty/check", { method: "POST", body: { paper_id: activePaperId } });
-        openOrUpdateTab(`novelty:${check.id}`, "novelty", title, { status: check.status });
+        const tab = openOrUpdateTab(`novelty:${check.id}`, "novelty", title, { status: check.status, paperId: activePaperId });
+        appendChatProgress(tab);
         startNoveltyPolling(check.id, title);
       } catch (e) {
         if (e.status === 402) {
           append("assistant", `Novelty checking is a premium feature. <a href="billing.html">Upgrade</a>.`, { isHtml: true });
+        } else if (e.status === 409) {
+          const again = findRunningTab("novelty", activePaperId);
+          if (again) { appendSystemNote(`A novelty check is already running for "${title}" — opening it.`); focusTab(again.key); return; }
+          appendSystemNote(`Could not queue novelty check: ${e.message}`);
         } else {
           appendSystemNote(`Could not queue novelty check: ${e.message}`);
         }

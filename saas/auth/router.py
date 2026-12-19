@@ -27,11 +27,15 @@ class UserOut(BaseModel):
     email: str
     tier: str
     preferred_vendor: str
+    preferred_chat_vendor: str
 
 
 def _user_out(user: User) -> UserOut:
     tier = user.subscription.tier if user.subscription else "free"
-    return UserOut(id=user.id, email=user.email, tier=tier, preferred_vendor=user.preferred_vendor)
+    return UserOut(
+        id=user.id, email=user.email, tier=tier,
+        preferred_vendor=user.preferred_vendor, preferred_chat_vendor=user.preferred_chat_vendor,
+    )
 
 
 @router.post("/signup", response_model=TokenOut)

@@ -43,6 +43,17 @@ logger = logging.getLogger(__name__)
 
 _MCP_SERVER_NAME = "saas"
 
+#: Tools that mean this turn is doing real paper-processing work (planning/orchestrating a
+#: review, novelty check, pre-submission check, or a section revision), as opposed to a plain
+#: conversational reply or a cheap status lookup (list_reviews, get_paper_status,
+#: check_subscription_status, start_checkout, list_available_models). Reasoning helps when the
+#: model has to plan which tool(s) to call and how to use their results; it's wasted latency on
+#: a turn that's just chatting or reading back a status, so thinking is switched on only here.
+_WORK_TOOLS = frozenset({
+    "regenerate_review", "revise_section", "run_novelty_check",
+    "run_presubmission_check", "search_external",
+})
+
 _SYSTEM_PROMPT = (
     "You are the customer-service assistant for an AI paper-review platform. You help "
     "authors run pre-submission checks, generate and revise peer reviews, run the premium "
@@ -67,7 +78,7 @@ def _bind_sdk_tool(spec: ToolSpec, user: User):
     return sdk_tool(spec.name, spec.description, spec.input_schema)(_handler)
 
 
-async def run_turn(user: User, message: str, history: list[dict]) -> dict:
+async def run_turn(user: User, message: str, history: list[dict], paper_id: str | None = None) -> dict:
     """One chat turn. Returns ``{"reply", "tools_offered", "tools_used"}`` — the last two are
     what the usage dashboard reads to show the Tool-RAG token saving (how many tools were
     offered this turn vs. the full registry) and what actually got called.
@@ -78,7 +89,22 @@ async def run_turn(user: User, message: str, history: list[dict]) -> dict:
     )
     allowed = [f"mcp__{_MCP_SERVER_NAME}__{spec.name}" for spec in offered]
 
-    model, env = vendor_mod.agent_sdk_target_for(user.preferred_vendor)
+    # Chat has its own vendor preference (user.preferred_chat_vendor), decoupled from the one
+    # review/novelty/presubmission generation uses (user.preferred_vendor) — the two paths hit
+    # different wire protocols (Agent SDK's Anthropic-compatible CLI vs. OpenAI-compatible Chat
+    # Completions) and have no reason to move together.
+    model, env, vendor_name = vendor_mod.agent_sdk_target_for(user.preferred_chat_vendor)
+    # Auto-switch thinking by what this turn is actually doing: plain chat (or a cheap status
+    # lookup) gets it disabled for a fast, cheap reply; a turn whose *best-matching* tool is
+    # real paper-processing work gets a real budget to plan the tool call(s) with. Checking
+    # only the top couple of ranked tools (not all of `offered`) matters here — work tools are
+    # half the registry, so "any tool in the top-K" would trigger on nearly every message
+    # regardless of intent; the top-ranked tool(s) are the actual signal of what this turn is
+    # asking for. See _WORK_TOOLS.
+    working_on_review = any(spec.name in _WORK_TOOLS for spec in offered[:2])
+    thinking: dict[str, Any] = (
+        {"type": "enabled", "budget_tokens": 4096} if working_on_review else {"type": "disabled"}
+    )
     options = ClaudeAgentOptions(
         system_prompt=_SYSTEM_PROMPT,
         model=model,
@@ -86,6 +112,8 @@ async def run_turn(user: User, message: str, history: list[dict]) -> dict:
         mcp_servers={_MCP_SERVER_NAME: server},
         allowed_tools=allowed,
         max_turns=6,
+        thinking=thinking,
+        effort="low" if not working_on_review else None,
     )
 
     prompt = _render_prompt(message, history)
@@ -116,9 +144,10 @@ async def run_turn(user: User, message: str, history: list[dict]) -> dict:
 
     latency_ms = int((time.monotonic() - start) * 1000)
     usage.log_usage_event(
-        feature="chat", stage="turn", vendor="anthropic", model=model,
+        feature="chat", stage="turn", vendor=vendor_name, model=model,
         tokens_in=(len(prompt) + sum(len(json.dumps(c["input"] or {})) for c in tool_calls.values())) // 4,
         tokens_out=sum(len(t) for t in reply_text) // 4, latency_ms=latency_ms, user_id=user.id,
+        paper_id=paper_id,
     )
     return {
         "reply": "\n".join(reply_text).strip() or "(no text reply — see tool results)",

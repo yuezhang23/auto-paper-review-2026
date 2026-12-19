@@ -345,23 +345,31 @@ def verify_client(client: OpenAI | anthropic.Anthropic, kind: str) -> None:
         ) from exc
 
 
-def _apply_thinking(kwargs: dict[str, Any], provider: str) -> None:
-    """Add reasoning/thinking params appropriate to the vendor.
+def _apply_thinking(kwargs: dict[str, Any], provider: str, want: bool) -> None:
+    """Request or explicitly suppress reasoning, appropriate to the vendor.
 
     Vendors differ in how they expose chain-of-thought:
-      - deepseek: `reasoning_effort` + `extra_body={"thinking": {...}}`
-      - openai (and most reasoning models): plain `reasoning_effort`
-    Anything else gets only `reasoning_effort`, which OpenAI-compatible servers
-    generally ignore when unsupported.
+      - deepseek: `reasoning_effort` + `extra_body={"thinking": {...}}`. Some DeepSeek model
+        ids reason by *default* with no params sent at all — observed on ``deepseek-v4-pro``,
+        which returned non-empty `reasoning_content` (burning the completion budget) on a
+        plain call with no thinking params, unlike ``deepseek-chat``, which defaults to none.
+        So turning thinking off must be sent as `{"type": "disabled"}`, never just omitted —
+        omitting it only suppresses thinking for models that already default to it off, and
+        silently does nothing for one that defaults to it on, which is exactly how a
+        ``thinking=False`` call still exhausted its budget on reasoning before ever reaching
+        the requested tool call (seen on paperlib.scoring.ledger's evidence shard and
+        saas/review/pipeline's generate_review, both already passing thinking=False).
+      - openai (and most reasoning models): plain `reasoning_effort` when wanted; nothing to
+        send to turn it off, since these don't default to reasoning either way.
     """
-    kwargs["reasoning_effort"] = "medium"  # Controls the thinking depth
     if provider == "deepseek":
-        # Explicitly turn DeepSeek thinking on.
-        kwargs["extra_body"] = {"thinking": {"type": "enabled"}}
+        kwargs["extra_body"] = {"thinking": {"type": "enabled" if want else "disabled"}}
+    if want:
+        kwargs["reasoning_effort"] = "medium"  # Controls the thinking depth
 
 
 def _thinking_requested(thinking: bool, provider: str, mode: str) -> bool:
-    """Decide whether to send reasoning params, given the thinking mode."""
+    """Decide whether thinking should be requested *on*, given the thinking mode."""
     if mode == "off" or not thinking:
         return False
     if mode == "on":
@@ -417,8 +425,11 @@ def llm_chat(
     if tools is not None:
         kwargs["tools"] = tools
         kwargs["tool_choice"] = tool_choice
-    if _thinking_requested(thinking, provider, thinking_mode):
-        _apply_thinking(kwargs, provider)
+    want_thinking = _thinking_requested(thinking, provider, thinking_mode)
+    # Always call this for deepseek, even when thinking is unwanted — see _apply_thinking's
+    # docstring on why omitting the "disabled" flag is not equivalent to sending it.
+    if provider == "deepseek" or want_thinking:
+        _apply_thinking(kwargs, provider, want_thinking)
 
     for attempt in range(1, max_retries + 1):
         response = client.chat.completions.create(**kwargs)

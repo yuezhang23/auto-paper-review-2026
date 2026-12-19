@@ -38,16 +38,22 @@ async def run_review_job(
 
         start = time.monotonic()
         try:
+            jobs.publish_progress(review_id, "loading_paper")
             with usage.traced_stage(trace, "load_paper"):
                 markdown = papers.load_markdown(paper_content_hash)
             llm_vendor = vendor_mod.vendor_for(preferred_vendor, "review")
 
-            jobs.publish_progress(review_id, "generating")
+            # Runs on the worker thread generate_full_review executes in (asyncio.to_thread),
+            # so it's a plain synchronous call back onto the main thread's event loop's Redis
+            # client — publish_progress is a quick fire-and-forget call, safe to make from
+            # there the same way it already is from this coroutine.
+            on_stage = lambda stage: jobs.publish_progress(review_id, stage)  # noqa: E731
             with usage.traced_stage(trace, "generate_review"):
                 result = await asyncio.wait_for(
                     asyncio.to_thread(
                         service.generate_full_review, markdown, llm_vendor,
                         template=template, user_id=user_id, paper_id=paper_id,
+                        on_stage=on_stage,
                     ),
                     timeout=settings.REVIEW_STAGE_TIMEOUT_GENERATE + settings.REVIEW_STAGE_TIMEOUT_LITERATURE,
                 )

@@ -8,6 +8,11 @@
   --accent: #5b8def;
   --error: #e0686a;
   --ok: #58b36c;
+  /* Categorical pair for the usage chart (tokens in / tokens out) — dark-surface-validated
+     slots 1 (blue) and 2 (orange) from the dataviz skill's reference palette: adjacent-pair
+     CVD-safe, both clear 3:1 contrast on this page's dark surface. */
+  --series-1: #338ced;
+  --series-2: #e76624;
 }
 * { box-sizing: border-box; }
 body {
@@ -73,6 +78,31 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 }
 .badge.done { color: var(--ok); }
 .badge.error { color: var(--error); }
+/* Usage dashboard's token-count chart (usage.html) — thin horizontal grouped bars, one row per
+   (paper, feature, stage) group, two series (tokens in / tokens out) sharing one scale. */
+.usage-chart-legend {
+  display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted);
+  margin-bottom: 0.7rem;
+}
+.usage-chart-legend .legend-swatch {
+  width: 0.65rem; height: 0.65rem; border-radius: 2px; display: inline-block; margin-left: 0.6rem;
+}
+.usage-chart-legend .legend-swatch:first-child { margin-left: 0; }
+.usage-chart-rows { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.4rem; }
+.usage-chart-row { display: grid; grid-template-columns: minmax(140px, 26%) 1fr; gap: 0.6rem; align-items: center; }
+.usage-chart-label {
+  font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.usage-chart-bars { display: grid; grid-template-columns: 1fr auto; row-gap: 2px; align-items: center; }
+.usage-bar-track {
+  background: #1b1f28; border-radius: 4px; height: 10px; overflow: hidden;
+}
+.usage-bar { height: 100%; border-radius: 4px; }
+.usage-bar.in { background: var(--series-1); }
+.usage-bar.out { background: var(--series-2); }
+.usage-bar-value { font-size: 0.72rem; color: var(--muted); text-align: right; padding-left: 0.4rem; white-space: nowrap; }
+
 .chat-log { display: flex; flex-direction: column; gap: 0.6rem; max-height: 50vh; overflow-y: auto; }
 .chat-msg { padding: 0.5rem 0.75rem; border-radius: 8px; max-width: 80%; }
 .chat-msg.user { align-self: flex-end; background: var(--accent); color: #0b0d11; }
@@ -207,6 +237,31 @@ body.app-body { margin: 0; display: flex; flex-direction: column; overflow: hidd
 .canvas-empty {
   color: var(--muted); font-size: 0.85rem; padding: 2rem; text-align: center;
 }
+.progress-wrap { margin: 0.4rem 0 1rem; }
+.progress-track {
+  background: #ece6d6; border: 1px solid #ddd6c4; border-radius: 999px;
+  height: 0.5rem; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.5s ease;
+}
+.progress-fill.error { background: #a3222a; }
+.progress-stage-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem; color: #6b6557; display: flex; justify-content: space-between;
+  margin-top: 0.3rem;
+}
+/* Progress card inline in the chat log — same bar, dark-theme colors instead of the
+   report-page's paper palette (the two live on opposite backgrounds). */
+.chat-msg.chat-progress-msg { max-width: 90%; }
+.chat-progress-title { font-size: 0.85rem; margin-bottom: 0.3rem; }
+.chat-progress-msg .progress-track { background: #2a2e38; border-color: var(--border); }
+.chat-progress-msg .progress-stage-label { color: var(--muted); }
+.chat-progress-open {
+  margin-top: 0.4rem; background: transparent; color: var(--accent); border: 1px solid var(--border);
+  font-size: 0.78rem; padding: 0.3rem 0.6rem;
+}
+.chat-progress-open:hover { border-color: var(--accent); }
 .popover {
   position: absolute; top: 3.2rem; right: 1rem; z-index: 20; background: var(--panel);
   border: 1px solid var(--border); border-radius: 8px; padding: 1rem; width: 420px;

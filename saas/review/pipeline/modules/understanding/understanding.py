@@ -307,8 +307,13 @@ def generate_review(
         f"Use the submit_review tool."
     )
 
+    # max_tokens/thinking match paperlib.scoring.scorer's equivalent large-context structured
+    # call: on a long compacted paper, thinking left on can burn the whole token budget on
+    # reasoning and return no tool call at all (observed on research/data/samples/6.md, a
+    # ~70KB paper — the model returned empty content 3/3 attempts at the old max_tokens=4096
+    # with thinking on, failing outright rather than slowly).
     review_dict: ILCRReview = call_tool_json(
-        vendor, _REVIEW_TOOL, system_content, user_message, max_tokens=4096,
+        vendor, _REVIEW_TOOL, system_content, user_message, max_tokens=8192, thinking=False,
     )
     return review_dict, format_review_markdown(review_dict, venue=venue, year=year)
 

@@ -10,18 +10,37 @@
 <main>
   <div class="panel">
     <h2 style="margin-top:0;">Model</h2>
-    <p class="muted">Which vendor your reviews, pre-submission checks and chat turns run on.</p>
+    <p class="muted">Generation (reviews, pre-submission checks, the novelty checker) and chat run on
+      independent vendor choices — switching one never changes the other.</p>
     <div class="row">
+      <label class="muted" for="vendor">Generation</label>
       <select id="vendor"></select>
       <button id="save">Save</button>
       <span id="saved" class="ok"></span>
     </div>
+    <div class="row" style="margin-top:0.6rem;">
+      <label class="muted" for="chatVendor">Chat</label>
+      <select id="chatVendor"></select>
+      <button id="saveChat">Save</button>
+      <span id="savedChat" class="ok"></span>
+    </div>
   </div>
   <div class="panel">
     <h2 style="margin-top:0;">Token usage</h2>
-    <p class="muted" id="costBasis"></p>
+    <p class="muted">Per paper, broken down by pipeline stage — a review's evidence-ledger
+      build and its final write-up are tracked separately, not lumped into one total.</p>
+    <div class="row" style="margin-bottom:0.9rem;">
+      <label class="muted" for="paperFilter">Paper</label>
+      <select id="paperFilter"><option value="">All papers</option></select>
+      <span class="muted" id="costBasis"></span>
+    </div>
+    <div class="usage-chart-legend">
+      <span class="legend-swatch" style="background:var(--series-1)"></span> Tokens in
+      <span class="legend-swatch" style="background:var(--series-2)"></span> Tokens out
+    </div>
+    <div class="usage-chart-rows" id="chart"></div>
     <table id="table">
-      <thead><tr><th>Feature</th><th>Vendor</th><th>Model</th><th>Calls</th><th>Tokens in</th><th>Tokens out</th><th>Avg latency</th><th>Est. cost</th></tr></thead>
+      <thead><tr><th>Paper</th><th>Feature</th><th>Stage</th><th>Vendor</th><th>Model</th><th>Calls</th><th>Tokens in</th><th>Tokens out</th><th>Avg latency</th><th>Est. cost</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -34,29 +53,85 @@ document.getElementById("nav").innerHTML = nav("usage.html");
 async function loadVendor() {
   const { available } = await api("/api/vendors");
   const me = await api("/api/auth/me");
-  document.getElementById("vendor").innerHTML = available.map(v =>
-    `<option value="${v}" ${v === me.preferred_vendor ? "selected" : ""}>${v}</option>`
+  const opts = (selected) => available.map(v =>
+    `<option value="${v}" ${v === selected ? "selected" : ""}>${v}</option>`
   ).join("");
+  document.getElementById("vendor").innerHTML = opts(me.preferred_vendor);
+  document.getElementById("chatVendor").innerHTML = opts(me.preferred_chat_vendor);
 }
 document.getElementById("save").onclick = async () => {
   const vendor = document.getElementById("vendor").value;
-  await api("/api/me/vendor", { method: "PATCH", body: { vendor } });
+  await api("/api/me/vendor", { method: "PATCH", body: { vendor, scope: "generation" } });
   document.getElementById("saved").textContent = "saved";
   setTimeout(() => document.getElementById("saved").textContent = "", 1500);
 };
+document.getElementById("saveChat").onclick = async () => {
+  const vendor = document.getElementById("chatVendor").value;
+  await api("/api/me/vendor", { method: "PATCH", body: { vendor, scope: "chat" } });
+  document.getElementById("savedChat").textContent = "saved";
+  setTimeout(() => document.getElementById("savedChat").textContent = "", 1500);
+};
 
-async function loadUsage() {
-  const { rows, cost_basis } = await api("/api/usage");
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function loadPaperFilter() {
+  const { papers } = await api("/api/usage/papers");
+  const select = document.getElementById("paperFilter");
+  select.innerHTML = `<option value="">All papers</option>` +
+    papers.map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join("");
+  select.onchange = () => loadUsage(select.value || null);
+}
+
+// One horizontal grouped bar per (paper, feature, stage, vendor, model) row — tokens in/out as
+// two series, scaled to the largest value in view so every bar is visually comparable (one
+// shared scale, never a per-row one). "All papers" prefixes each row's label with the paper
+// title since rows from different papers are mixed together there; a single-paper view drops
+// it since it would just repeat.
+function renderUsageChart(rows, scopedToOnePaper) {
+  const el = document.getElementById("chart");
+  if (!rows.length) { el.innerHTML = `<p class="muted">No usage recorded yet.</p>`; return; }
+  const maxVal = Math.max(1, ...rows.flatMap(r => [r.tokens_in, r.tokens_out]));
+  el.innerHTML = rows.map(r => {
+    const label = scopedToOnePaper
+      ? `${r.feature} / ${r.stage}`
+      : `${r.paper_title || "(no paper)"} — ${r.feature} / ${r.stage}`;
+    const pctIn = Math.round((r.tokens_in / maxVal) * 100);
+    const pctOut = Math.round((r.tokens_out / maxVal) * 100);
+    return `<div class="usage-chart-row">
+      <div class="usage-chart-label" title="${escapeHtml(r.vendor)} · ${escapeHtml(r.model)}">${escapeHtml(label)}</div>
+      <div class="usage-chart-bars">
+        <div class="usage-bar-track" title="${r.tokens_in} tokens in">
+          <div class="usage-bar in" style="width:${pctIn}%"></div>
+        </div>
+        <span class="usage-bar-value">${r.tokens_in}</span>
+        <div class="usage-bar-track" title="${r.tokens_out} tokens out">
+          <div class="usage-bar out" style="width:${pctOut}%"></div>
+        </div>
+        <span class="usage-bar-value">${r.tokens_out}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function loadUsage(paperId) {
+  const qs = paperId ? `?paper_id=${encodeURIComponent(paperId)}` : "";
+  const { rows, cost_basis } = await api(`/api/usage${qs}`);
   document.getElementById("costBasis").textContent = `cost basis: ${cost_basis}`;
+  renderUsageChart(rows, !!paperId);
   document.querySelector("#table tbody").innerHTML = rows.map(r => `
     <tr>
-      <td>${r.feature}</td><td>${r.vendor}</td><td>${r.model}</td><td>${r.n_calls}</td>
+      <td>${escapeHtml(r.paper_title || "(no paper)")}</td>
+      <td>${escapeHtml(r.feature)}</td><td>${escapeHtml(r.stage)}</td>
+      <td>${escapeHtml(r.vendor)}</td><td>${escapeHtml(r.model)}</td><td>${r.n_calls}</td>
       <td>${r.tokens_in}</td><td>${r.tokens_out}</td><td>${r.avg_latency_ms}ms</td>
       <td>$${r.cost_usd_estimate}</td>
     </tr>`).join("");
 }
 
 loadVendor();
+loadPaperFilter();
 loadUsage();
 </script>
 </body>

@@ -19,3 +19,8 @@ class WorkerSettings:
     #: Matches the backpressure ceiling in saas/settings.py — the worker itself should never
     #: accept more concurrent jobs than the HTTP layer promises to admit.
     max_jobs = settings.JOB_QUEUE_BACKPRESSURE_DEPTH
+    #: arq's own default (300s) sat silently under tasks.py's inner asyncio.wait_for budget
+    #: (SAAS_STAGE_TIMEOUT_GENERATE + _LITERATURE), so a slow job could get killed by arq itself
+    #: before the inner timeout ever fired its own clean "timeout" status. Kept a fixed margin
+    #: above the inner budget so the inner timeout is always the one that trips first.
+    job_timeout = settings.REVIEW_STAGE_TIMEOUT_GENERATE + settings.REVIEW_STAGE_TIMEOUT_LITERATURE + 60

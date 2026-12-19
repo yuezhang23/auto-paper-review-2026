@@ -41,9 +41,17 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    #: Per-user model-switch preference (saas/settings.AVAILABLE_VENDORS). Lives on the user
-    #: row rather than a separate settings table — it's the only per-user preference so far.
+    #: Per-user model-switch preference (saas/settings.AVAILABLE_VENDORS), for review,
+    #: pre-submission and novelty generation (every call through saas.vendor.vendor_for).
+    #: Lives on the user row rather than a separate settings table — it's a per-user
+    #: preference, not a global config knob.
     preferred_vendor: Mapped[str] = mapped_column(String(32), default="deepseek")
+    #: Separate preference for the chat agent (saas.vendor.agent_sdk_target_for) — kept apart
+    #: from preferred_vendor above because the chat path (Claude Agent SDK, native
+    #: Anthropic-compatible endpoint) and the generation path (OpenAI-compatible Chat
+    #: Completions) are different wire protocols with different vendor sets; one picker used
+    #: to drive both, so switching your review vendor silently switched your chat vendor too.
+    preferred_chat_vendor: Mapped[str] = mapped_column(String(32), default="deepseek")
 
     subscription: Mapped["Subscription | None"] = relationship(
         back_populates="user", uselist=False, cascade="all, delete-orphan"
@@ -160,7 +168,9 @@ class UsageEvent(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
     user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
-    paper_id: Mapped[str | None] = mapped_column(ForeignKey("papers.id"), nullable=True)
+    #: Indexed — the usage dashboard filters and groups by this (per-paper tracking, not just
+    #: per-feature totals).
+    paper_id: Mapped[str | None] = mapped_column(ForeignKey("papers.id"), nullable=True, index=True)
     feature: Mapped[str] = mapped_column(String(32))  # chat|presubmission|review|novelty|scoring
     stage: Mapped[str] = mapped_column(String(64))
     vendor: Mapped[str] = mapped_column(String(32))

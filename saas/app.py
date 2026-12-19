@@ -9,7 +9,9 @@ the logic. Run with::
 from __future__ import annotations
 
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
+from starlette.responses import Response
+from starlette.staticfiles import StaticFiles
+from starlette.types import Scope
 
 from saas import settings
 from saas.auth.router import router as auth_router
@@ -30,7 +32,21 @@ for router in (
 ):
     app.include_router(router)
 
-app.mount("/static", StaticFiles(directory=settings.STATIC_DIR, html=True), name="static")
+class _NoCacheStaticFiles(StaticFiles):
+    """Plain StaticFiles sends no Cache-Control at all, so browsers are free to serve a stale
+    app.js/styles.css straight from their own cache after a deploy, without even revalidating —
+    confusing during active frontend iteration. This is the only place that should ever change;
+    a real deployment would want long-lived caching instead, but there is only this one
+    environment so far.
+    """
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+
+app.mount("/static", _NoCacheStaticFiles(directory=settings.STATIC_DIR, html=True), name="static")
 
 
 @app.get("/")

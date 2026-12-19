@@ -51,9 +51,9 @@ async def send_message(
         # cannot see an image passed through its string prompt, so this is a direct gateway
         # call to a vision-capable model *before* the text turn, and its description is
         # folded into the prompt the agent actually sees — one user turn, two models.
-        vision_model, message = await _describe_images_into_message(user, images, message)
+        vision_model, message = await _describe_images_into_message(user, images, message, session.paper_id)
 
-    result = await run_turn(user, message, history)
+    result = await run_turn(user, message, history, session.paper_id)
     result["vision_model"] = vision_model
 
     db.add(ChatMessage(
@@ -64,7 +64,9 @@ async def send_message(
     return result
 
 
-async def _describe_images_into_message(user: User, images: list[str], message: str) -> tuple[str | None, str]:
+async def _describe_images_into_message(
+    user: User, images: list[str], message: str, paper_id: str | None = None,
+) -> tuple[str | None, str]:
     from saas.llm.gateway import describe_image
 
     def _run() -> dict:
@@ -83,7 +85,7 @@ async def _describe_images_into_message(user: User, images: list[str], message: 
     usage.log_usage_event(
         feature="chat", stage="vision", vendor="auto", model=described["model"],
         tokens_in=len(message) // 4, tokens_out=len(described["text"]) // 4,
-        latency_ms=latency_ms, user_id=user.id,
+        latency_ms=latency_ms, user_id=user.id, paper_id=paper_id,
     )
     annotated = f'[image attached — {described["model"]} sees: "{described["text"]}"]\n{message}'
     return described["model"], annotated

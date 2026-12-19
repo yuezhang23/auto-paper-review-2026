@@ -18,7 +18,7 @@ Infra problem #1 (long papers) and #2 (<5min) both live here:
 from __future__ import annotations
 
 import time
-from typing import Any
+from typing import Any, Callable
 
 from paperlib.clients import LLMVendor
 from paperlib.scoring import context as ctx_mod
@@ -40,16 +40,41 @@ TEMPLATES: dict[str, dict[str, Any]] = {
 }
 
 
-def _compact_paper(paper_md: str, vendor: LLMVendor) -> str:
+def _compact_paper(
+    paper_md: str, vendor: LLMVendor, on_stage: Callable[[str], None],
+    *, user_id: str | None = None, paper_id: str | None = None,
+) -> str:
+    on_stage("parsing_sections")
     sections = extract_sections(paper_md)
+
+    on_stage("building_ledger")
+    start = time.monotonic()
     ledger = ledger_mod.build_ledger(paper_md, sections, vendor)
+    latency_ms = int((time.monotonic() - start) * 1000)
+    ledger_text = ledger_mod.format_ledger(ledger)
+    # Its own UsageEvent, not folded into the final "generating_review" row below — this is
+    # the intermediate stage breakdown the usage dashboard shows (the ledger build is usually
+    # the dominant chunk of a compacted review's latency; collapsing it into one "generate"
+    # total hid that). token counts are a char/4 estimate like every other LLM-call estimate in
+    # this codebase (paperlib.scoring.ledger's own _extract_shard calls don't surface the
+    # underlying API's real token usage — call_tool_json discards response.usage — so this
+    # matches the existing convention rather than inventing a precise number it can't back up).
+    usage.log_usage_event(
+        feature="review", stage="building_ledger", vendor=vendor.provider, model=vendor.model,
+        tokens_in=len(paper_md) // 4, tokens_out=len(ledger_text) // 4, latency_ms=latency_ms,
+        user_id=user_id, paper_id=paper_id,
+    )
     return "\n\n".join([
         ctx_mod.paper_card(sections),
         "=== PAPER (sections withheld below are stubbed; the ledger stands in for them) ===",
         ctx_mod.render_body(sections, ledger),
         "=== EVIDENCE LEDGER (verbatim, verified quotes) ===",
-        ledger_mod.format_ledger(ledger),
+        ledger_text,
     ])
+
+
+def _noop_stage(_stage: str) -> None:
+    return None
 
 
 def generate_full_review(
@@ -60,12 +85,24 @@ def generate_full_review(
     summaries: dict | None = None,
     user_id: str | None = None,
     paper_id: str | None = None,
+    on_stage: Callable[[str], None] = _noop_stage,
 ) -> dict:
-    """Returns ``{"structured": {...}, "markdown": "...", "compacted": bool}``."""
+    """Returns ``{"structured": {...}, "markdown": "...", "compacted": bool}``.
+
+    ``on_stage`` is called synchronously at each pipeline-stage transition — ``tasks.py`` binds
+    it to ``jobs.publish_progress`` so the frontend's progress bar reflects where the job
+    actually is (parsing, the evidence-ledger build, or the final generation call) rather than
+    one blanket "generating" for the whole run. This runs inside ``asyncio.to_thread``, so
+    ``on_stage`` must be a plain synchronous callable, never a coroutine.
+    """
     cfg = TEMPLATES.get(template, TEMPLATES["iclr"])
     compacted = len(paper_md) > LONG_PAPER_CHARS
-    review_input = _compact_paper(paper_md, vendor) if compacted else paper_md
+    review_input = (
+        _compact_paper(paper_md, vendor, on_stage, user_id=user_id, paper_id=paper_id)
+        if compacted else paper_md
+    )
 
+    on_stage("generating_review")
     start = time.monotonic()
     review_dict, review_md = generate_review(
         review_input, summaries or {}, vendor=vendor, venue=cfg["venue"], year=2026,
@@ -75,7 +112,7 @@ def generate_full_review(
     latency_ms = int((time.monotonic() - start) * 1000)
 
     usage.log_usage_event(
-        feature="review", stage="generate", vendor=vendor.provider, model=vendor.model,
+        feature="review", stage="generating_review", vendor=vendor.provider, model=vendor.model,
         tokens_in=len(review_input) // 4, tokens_out=len(review_md) // 4, latency_ms=latency_ms,
         user_id=user_id, paper_id=paper_id,
     )

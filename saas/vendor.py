@@ -48,17 +48,27 @@ def vendor_for(preferred_vendor: str | None, stage: str) -> LLMVendor:
     )
 
 
-def agent_sdk_target_for(preferred_vendor: str | None) -> tuple[str, dict[str, str]]:
-    """``(model, env)`` for the Claude Agent SDK's underlying CLI, honoring a user's model
-    preference where the Agent SDK can actually reach it.
+def agent_sdk_target_for(preferred_vendor: str | None) -> tuple[str, dict[str, str], str]:
+    """``(model, env, vendor)`` for the Claude Agent SDK's underlying CLI, honoring a user's
+    model preference where the Agent SDK can actually reach it.
 
     ``paperlib.clients.agent_sdk_target`` only knows ``"deepseek"`` and ``"anthropic"`` — the
     Agent SDK's CLI speaks the Anthropic Messages API, so a plain OpenAI preference (which has
     no Anthropic-compatible endpoint) falls back to the platform default agent vendor rather
     than failing the whole chat turn over an orthogonal model choice.
+
+    ``vendor`` is the resolved vendor key that actually ends up driving the call (after the
+    alias/fallback resolution below) — callers must log *this*, not a hardcoded "anthropic":
+    the Agent SDK's ``env`` override can point its CLI at a completely different vendor's
+    endpoint (DeepSeek's Anthropic-compatible one, by default), so "which vendor served this
+    call" and "which protocol the SDK speaks" are two different questions.
     """
     name = preferred_vendor or settings.DEFAULT_VENDOR
     try:
-        return agent_sdk_target(name)
+        model, env = agent_sdk_target(name)
     except ValueError:
-        return agent_sdk_target(settings.DEFAULT_VENDOR)
+        name = settings.DEFAULT_VENDOR
+        model, env = agent_sdk_target(name)
+    resolved = name.strip().lower()
+    resolved = {"claude": "anthropic", "gpt": "openai"}.get(resolved, resolved)
+    return model, env, resolved
